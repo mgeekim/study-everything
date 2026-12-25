@@ -2,5 +2,6 @@
 import { camera } from './camera/index.js';
 import { database } from './database/index.js';
 import { docker } from './docker/index.js';
+import { network } from './network/index.js';
 
-export const subjects = [database, docker, camera];
+export const subjects = [database, network, docker, camera];

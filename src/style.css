@@ -189,6 +189,7 @@ article { padding: 18px 20px; }
 .shadow { fill: var(--edge); opacity: .2; filter: url(#soft); }
 .groove { fill: none; stroke: var(--edge); stroke-width: 2; opacity: .35; }
 .icon { fill: none; stroke: var(--edge); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.antenna { stroke: var(--ink); } /* 도형 밖으로 나온 선 */
 #stage text { fill: var(--ink); font: 700 15px var(--sans); text-anchor: middle; }
 #stage .name, #stage .tile text { fill: var(--edge); }
 #stage .name { font-size: 17px; transform: scale(var(--label)); transform-box: fill-box; transform-origin: center; }
