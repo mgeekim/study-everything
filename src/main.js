@@ -3,6 +3,7 @@ import { $, make } from './dom.js';
 import { closeLesson, openLesson } from './lesson.js';
 import { openHome, openSubject } from './pages.js';
 import { subjects } from './subjects/index.js';
+import './theme.js';
 
 let shown;
 
