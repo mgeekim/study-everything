@@ -22,11 +22,12 @@ const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
 
 // front/back: 물체 중심에서 연결선 끝까지의 거리. 뒤로 가는 선은 물체에 가려지므로 더 멀리서 시작한다.
+// side: 앞보다 옆이 넓은 물체에만 적는다. 옆(x축)으로 나가는 선이 물체에 가려지지 않게 하는 거리
 // size: 카메라가 담을 범위 [왼쪽, 위, 아래, 오른쪽(왼쪽과 다를 때)]. 뒤에 있는 것부터 적는다.
 export const THINGS = {
   zone: { flat: true, size: [180, 105, 235, 405], draw: () => [plate('', -100, -110, 350, 100, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${iso(50, 126)})` }, '흔히 “DB”라고 부르는 것')] },
   minji: { label: ['민지', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('green') },
-  file: { label: ['orders.txt', -132], front: 24, back: 60, size: [70, 225, 30], draw: () => [paper(44, 88)] },
+  file: { label: ['orders.txt', -132], front: 24, side: 62, back: 60, size: [70, 225, 30], draw: () => [paper(44, 88)] },
   // 이름표를 바꿔 쓰는 표. DB 설계도에서 뒤에 놓이는 것부터
   tableD: table(),
   tableC: table(),

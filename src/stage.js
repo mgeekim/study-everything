@@ -43,7 +43,8 @@ export function createStage(root, cards, onTime) {
     const [a, b] = [step.things[from], step.things[to]];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const [dx, dy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
-    const [m, n] = [THINGS[from][dx + dy < 0 ? 'back' : 'front'], THINGS[to][dx + dy > 0 ? 'back' : 'front']];
+    const gap = (id, behind) => THINGS[id][behind ? 'back' : dx && THINGS[id].side ? 'side' : 'front'];
+    const [m, n] = [gap(from, dx + dy < 0), gap(to, dx + dy > 0)];
     const [sx, sy] = [Math.abs(dy) * lane, Math.abs(dx) * lane];
     return [[a[0] + dx * m + sx, a[1] + dy * m + sy], [b[0] - dx * n + sx, b[1] - dy * n + sy]];
   }
