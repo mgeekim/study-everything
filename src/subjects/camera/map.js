@@ -45,14 +45,14 @@ export const map = {
       cards: [{ title: '미리보기 한 장', cols: ['누가', '하는 일'], lines: timeline([[['HAL', '버퍼에 이미지를 채움'], 2.3], [['카메라 서비스', '번호표를 받아 넘김'], 3.3], [['화면', '버퍼를 읽어 보여 줌'], 4.4]]) }],
     },
     {
-      kind: '개념', short: '프레임워크', title: '카메라 FW는 그 일부입니다',
-      body: ['<strong>안드로이드 프레임워크</strong>는 화면, 알림, 위치처럼 앱이 쓰는 기능을 제공하는 부분입니다. 카메라 개발에서 말하는 <strong>FW</strong>는 그중 카메라를 맡은 부분으로, Camera2 API와 카메라 서비스를 함께 이릅니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다.'],
+      kind: '개념', short: '프레임워크', title: '카메라도 프레임워크의 일부입니다',
+      body: ['<strong>안드로이드 프레임워크</strong>는 화면, 알림, 위치처럼 앱이 쓰는 기능을 제공하는 부분입니다. 그중 카메라를 맡은 부분이 <strong>카메라 프레임워크</strong>이고, Camera2 API와 카메라 서비스로 이루어집니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다.'],
       things: {}, trays: tower('Camera2 API', '서비스'),
-      cards: [{ title: 'FW에 드는 것', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
+      cards: [{ title: '카메라 프레임워크', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
     },
     {
       kind: '요약', short: '정리', title: '카메라 시스템의 지도',
-      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>프레임워크(FW)</dt><dd>Camera2 API와 카메라 서비스. 부탁을 받아 검사하고 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '층을 하나씩 보기 전에, 자주 나오는 용어부터 익힙니다.'],
+      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>카메라 프레임워크</dt><dd>Camera2 API와 카메라 서비스. 부탁을 받아 검사하고 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '층을 하나씩 보기 전에, 자주 나오는 용어부터 익힙니다.'],
       ...PATH, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2), answer('sensor', 'hal', 3.4), answer('hal', 'service', 4.5), answer('service', 'camapp', 5.6)],
     },
   ],
