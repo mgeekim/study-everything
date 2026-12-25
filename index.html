@@ -6,6 +6,12 @@
     <title>Study Everything</title>
     <meta name="description" content="움직이는 그림으로 개념을 배웁니다." />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      // 첫 화면이 그려지기 전에 테마를 정해 번쩍임을 막는다. 고른 적이 없으면 기기 설정을 따른다.
+      let theme;
+      try { theme = localStorage.getItem('theme'); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
     <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
@@ -19,6 +25,10 @@
         <span>Study Everything</span>
       </a>
       <nav id="crumbs" aria-label="현재 위치"></nav>
+      <button id="theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+      </button>
     </header>
     <main id="page"></main>
     <main id="lesson" hidden>
@@ -30,13 +40,13 @@
         </div>
         <svg id="stage" role="img" aria-labelledby="title"></svg>
       </div>
-      <div id="cards"></div>
-      <nav aria-label="단계"><ol id="steps"></ol></nav>
       <article id="panel" aria-live="polite">
         <p class="meta"><span id="number"></span><span id="kind"></span></p>
         <h2 id="title"></h2>
         <div id="body"></div>
       </article>
+      <div id="cards"></div>
+      <nav aria-label="단계"><ol id="steps"></ol></nav>
       <div class="pager">
         <button id="prev">← 이전</button>
         <button id="next" class="primary"></button>

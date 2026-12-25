@@ -61,6 +61,9 @@ export function paper(a, h) {
   return g('', box('paper', a, 8, h, 7), svg('path', { class: 'ruled', d: lines, transform: `matrix(${COS} .5 0 1 ${x} ${y})` }));
 }
 
+// 상자의 왼쪽 앞면에 붙이는 그림. (x, z)가 (0, 0)인 자리에서 가로는 x축, 세로는 아래를 따른다.
+export const onFace = (x, y, z, ...children) => svg('g', { transform: `matrix(${COS} .5 0 1 ${iso(x, y, z)})` }, ...children);
+
 export function person(tone, x, y) {
   const [px, py] = iso(x, y, 12);
   return svg('g', { class: `person ${tone}`, transform: `translate(${px} ${py})` },

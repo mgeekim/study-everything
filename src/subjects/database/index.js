@@ -1,7 +1,10 @@
-import { box, cylinder, iso, svg } from '../../iso.js';
+import { box, cylinder, iso, onFace, svg } from '../../iso.js';
+import { design } from './design.js';
+import { group } from './group.js';
 import { join } from './join.js';
 import { real } from './real.js';
 import { safe } from './safe.js';
+import { shared } from './shared.js';
 import { sql } from './sql.js';
 import { tables } from './tables.js';
 import { why } from './why.js';
@@ -14,7 +17,12 @@ export const database = {
   summary: '데이터를 안전하게 저장하고, 필요한 것만 꺼내는 방법',
   color: 'var(--violet)', // style.css의 색 이름
   // 섬 위에 올릴 그림. 원점은 섬의 중심이다.
-  art: () => [put(-24, -24, 12, cylinder('violet', 40, 62)), ...[-52, 0, 52].map((x, i) => put(x, 58, 12, box(['green', 'gold', 'blue'][i], 20, 20, 14, 7)))],
-  lessons: [why, tables, sql, join, safe, real],
+  // 원판을 쌓은 DB 원통과 표
+  art: () => [
+    ...[0, 25, 50].map((z) => put(-26, -34, 12 + z, cylinder('violet', 44, 20))),
+    put(16, 58, 12, box('paper', 50, 6, 64, 6)),
+    onFace(-34, 64, 76, svg('path', { class: 'table-head', d: 'M6 7H94V23H6Z' }), svg('path', { class: 'table-line', d: 'M6 23H94M6 36H94M6 49H94M34 7V58M64 7V58' })),
+  ],
+  lessons: [why, tables, sql, join, group, design, safe, shared, real],
   soon: [],
 };

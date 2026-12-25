@@ -14,7 +14,7 @@ export const hardware = {
   steps: [
     {
       kind: '개념', short: '드라이버', title: '커널의 드라이버가 부품을 움직입니다',
-      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다.'],
+      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
       ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, 'ioctl'), ask('driver', 'sensor', 1.2, '설정'), answer('sensor', 'driver', 2.6), answer('driver', 'hal', 3.7, '완료')],
       cards: [{ title: '어디서 도나', cols: ['이름', '있는 곳'], lines: still(['HAL', '사용자 공간'], ['드라이버', '커널'], ['센서', '하드웨어']) }],
     },
@@ -56,7 +56,7 @@ export const hardware = {
     },
     {
       kind: '요약', short: '정리', title: '빛에서 사진까지',
-      body: ['<dl class="terms"><dt>드라이버</dt><dd>커널에서 부품을 켜고 제어합니다</dd><dt>센서</dt><dd>빛을 재서 한 색씩 RAW로 내보냅니다</dd><dt>ISP</dt><dd>RAW를 실시간으로 사진으로 바꿉니다</dd><dt>펌웨어</dt><dd>부품 안에서 도는 프로그램입니다</dd></dl>', '그런데 노출과 초점은 누가 정할까요? 다음 레슨의 3A가 답입니다.'],
+      body: ['<dl class="terms"><dt>드라이버</dt><dd>커널에서 부품을 켜고 제어합니다</dd><dt>센서</dt><dd>빛을 재서 한 색씩 RAW로 내보냅니다</dd><dt>ISP</dt><dd>RAW를 실시간으로 사진으로 바꿉니다</dd><dt>펌웨어</dt><dd>부품 안에서 도는 프로그램입니다</dd></dl>', '이 부품들이 어떻게 안드로이드의 카메라 목록에 오르는지 다음 레슨에서 이어 봅니다.'],
       ...PARTS, packets: [ask('driver', 'sensor', 0, '노출 시작'), ...[1.2, 1.7, 2.2, 2.7].map((t) => image('sensor', 'isp', t, t === 1.2 ? 'RAW' : ''))],
     },
   ],

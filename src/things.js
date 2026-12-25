@@ -10,6 +10,11 @@ const cargo = (tone) => ({ label: ['컨테이너', -132], front: 68, back: 116, 
 const part = (tone, title, icon = () => '') => ({ front: 68, back: 118, size: [100, 160, 60], draw: () => [box(tone, 56, 56, 66, 14), icon(), name(-32, title)] });
 const aperture = () => svg('path', { class: 'icon', d: 'M-16-82h7l4-5h10l4 5h7v19h-32zM6-72.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0' });
 const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95, 190, 60], draw: () => [box('sand', 50, 50, 18, 10), put(0, 0, 18, cylinder('blue', 32, 24)), put(0, 0, 42, cylinder('violet', 19, 8))] });
+// 이름표가 위에 떠 있는 상자. labels로 이름을 바꿀 수 있다
+const tower = (title, tone, icon) => ({ label: [title, -132], front: 60, back: 116, size: [95, 190, 55], draw: () => [box(tone, 46, 46, 68, 10), icon()] });
+const chip = () => svg('path', { class: 'icon', d: `M${[[-20, -20], [20, -20], [20, 20], [-20, 20]].map(([x, y]) => iso(x, y, 68)).join('L')}z` });
+const antenna = () => svg('path', { class: 'icon antenna', d: [-28, 0, 28].map((x) => `M${iso(x, -36, 22)}v-46`).join('') });
+const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
 
 // front/back: 물체 중심에서 연결선 끝까지의 거리. 뒤로 가는 선은 물체에 가려지므로 더 멀리서 시작한다.
@@ -27,11 +32,20 @@ export const THINGS = {
   sensor: lens('이미지 센서'),
   screen: { label: ['화면', -132], front: 66, back: 110, size: [95, 190, 60], draw: () => [put(0, 0, 0, box('sand', 48, 26, 8, 8)), put(0, 0, 8, box('blue', 52, 6, 82, 7))] },
   codec: part('sand', '인코더'),
+  init: part('gold', 'init', gear),
   driver: part('sand', '드라이버', server),
   halB: part('green', 'HAL', gear),
   hal: part('green', 'HAL', gear),
   service: part('gold', '카메라 서비스', gear),
   fwk: part('violet', '프레임워크', server),
+  // 안드로이드 시스템
+  kernel: part('sand', '커널', gear),
+  registry: tower('서비스 관리자', 'gold', gear),
+  flinger: tower('SurfaceFlinger', 'gold', gear),
+  zygote: part('gold', 'Zygote', server),
+  sysserver: part('violet', '시스템 서버', server),
+  maps: part('green', '지도 앱', server),
+  photos: part('blue', '사진 앱', aperture),
   phone: part('red', '통화 앱', server),
   camapp: part('blue', '카메라 앱', aperture),
   hub: { label: ['레지스트리', -132], front: 74, back: 116, size: [105, 160, 70], draw: () => [box('sand', 60, 60, 26, 10), put(-28, -22, 26, crate('violet', 20, 26, 28)), put(26, -22, 26, crate('gold', 20, 26, 28)), put(0, 34, 26, crate('blue', 26, 20, 28))] },
@@ -42,10 +56,27 @@ export const THINGS = {
   dbms: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('gold', 56, 56, 66, 14), gear(), name(-32, 'DBMS')] },
   db: { label: ['데이터베이스', -132], front: 58, back: 72, size: [80, 225, 40], draw: () => [cylinder('violet', 44, 74)] },
   docs: { label: ['문서 DB', -132], front: 58, back: 72, size: [80, 170, 40], draw: () => [cylinder('green', 44, 74)] },
+  stage: tower('스테이지', 'gold', rack), // Git
+  // 운영체제
+  disk: { label: ['디스크', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('sand', 44, 50)] },
+  cpu: tower('CPU', 'pink', chip),
+  ram: tower('메모리', 'violet', rack),
+  browser: tower('브라우저', 'green', server),
+  music: tower('음악 앱', 'blue', server),
+  // 네트워크와 시스템 설계
+  dns: tower('DNS 서버', 'gold', rack),
+  cache: { label: ['캐시', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('gold', 44, 50)] },
+  queue: tower('메시지 큐', 'violet', gear),
+  worker: part('green', '처리 앱', gear),
   app: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('blue', 56, 56, 66, 14), server(), name(-32, '서점 앱')] },
   ledger: { front: 68, back: 118, size: [100, 170, 60], draw: () => [box('green', 56, 56, 66, 14), server(), name(-32, '정산 앱')] },
-  server: { label: ['서버', -132], front: 60, back: 116, size: [90, 190, 55], draw: () => [box('sand', 46, 46, 68, 10), rack()] },
-  laptop: { label: ['내 컴퓨터', 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] },
+  serverC: tower('서버', 'sand', rack),
+  serverB: tower('서버', 'sand', rack),
+  server: tower('서버', 'sand', rack),
+  router: { label: ['공유기', -132], front: 64, back: 100, size: [95, 190, 60], draw: () => [antenna(), box('gold', 50, 50, 22, 10)] },
+  balancer: tower('로드 밸런서', 'gold', gear),
+  laptop: notebook('내 컴퓨터'),
+  laptopB: notebook('동료 컴퓨터'),
   junho: { label: ['준호', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('orange') },
   customer: { label: ['손님', 122], front: 102, back: 102, size: [155, 100, 158], draw: () => [box('sand', 88, 88, 12, 14), person('green', -40, 24), person('orange', 6, -34), person('blue', 40, 18), person('orange', -4, 42)] },
 };

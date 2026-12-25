@@ -37,7 +37,7 @@ export const connect = {
     },
     {
       kind: '해결', short: '볼륨', title: '데이터는 컨테이너 밖에 둡니다',
-      body: ['<strong>볼륨</strong>은 Docker가 관리하는, 컨테이너와 따로 사는 보관 공간입니다. <code>-v 볼륨:안쪽 폴더</code>로 붙입니다.', 'DB가 그 폴더에 쓴 데이터는 볼륨에 저장됩니다. 컨테이너를 지우고 새로 만들어도 <strong>같은 볼륨을 붙이면</strong> 그대로 이어집니다.', '볼륨은 백업이 아닙니다. 중요한 데이터는 따로 백업해 두세요.'],
+      body: ['<strong>볼륨</strong>은 Docker가 관리하는, 컨테이너와 따로 사는 보관 공간입니다. <code>-v 볼륨:안쪽 폴더</code>로 붙입니다.', 'DB가 그 폴더에 쓴 데이터는 볼륨에 저장됩니다. 컨테이너를 지우고 새로 만들어도 <strong>같은 볼륨을 붙이면</strong> 그대로 이어집니다.', '안쪽 폴더의 위치는 이미지마다 정해져 있습니다. PostgreSQL은 18부터 <code>/var/lib/postgresql</code>에 붙입니다.', '볼륨은 백업이 아닙니다. 중요한 데이터는 따로 백업해 두세요.'],
       ...DATA, off: { store: [2.8, 4.2] },
       packets: [ask('app', 'store', 0, '주문'), ask('store', 'volume', 1.1, '저장'), ask('app', 'store', 4.4, '주문 목록'), ask('store', 'volume', 5.5), answer('volume', 'store', 6.6), answer('store', 'app', 7.7, '2건')],
       notes: [{ on: 'store', at: 2.8, until: 4.2, text: '지우고 새로 만듦' }],
