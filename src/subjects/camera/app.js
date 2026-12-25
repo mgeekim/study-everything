@@ -27,7 +27,7 @@ export const app = {
     {
       kind: '개념', short: '고르기', title: '카메라 목록에서 하나를 고릅니다',
       body: ['<code>CameraManager</code>가 카메라 ID 목록을 줍니다. ID마다 <code>CameraCharacteristics</code>라는 <strong>설명서</strong>가 있습니다. 방향, 지원 크기, 플래시 여부가 적혀 있습니다.', '“0번은 후면”이라고 가정하지 말고 설명서를 읽어 고르세요. 폰마다 가진 것이 다릅니다.'],
-      ...TOP, packets: [ask('camapp', 'fwk', 0, '목록'), ask('fwk', 'service', 1.1, '목록'), answer('service', 'fwk', 2.3), answer('fwk', 'camapp', 3.4, '설명서')],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, '어떤 카메라가 있나요?'), ask('fwk', 'service', 1.1, '어떤 카메라가 있나요?'), answer('service', 'fwk', 2.3, '0번, 1번'), answer('fwk', 'camapp', 3.4, '0번, 1번')],
       code: 'for (id in manager.cameraIdList) {\n  val info =\n    manager.getCameraCharacteristics(id)\n  val facing = info[LENS_FACING]\n}',
       cards: [{ title: '어떤 폰의 예', cols: ['ID', '방향', '플래시'], lines: timeline([[['0', '후면', '있음'], 4.4, '선택'], [['1', '전면', '없음'], 4.6, '', '']]) }],
     },

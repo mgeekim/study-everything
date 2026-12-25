@@ -18,9 +18,9 @@ export const hal = {
     },
     {
       kind: '개념', short: '세 인터페이스', title: '찾고, 열고, 찍는 창구',
-      body: ['HAL은 세 단계의 창구를 줍니다. <code>Provider</code>가 카메라 목록을 주고, <code>Device</code>가 카메라 한 대를, <code>Session</code>이 열려 있는 카메라를 나타냅니다.', '결과는 반대 방향의 <code>ICameraDeviceCallback</code>으로 돌아옵니다. AOSP의 <code>hardware/interfaces/camera</code>에 정의되어 있습니다.'],
-      ...LOW, packets: [ask('service', 'hal', 0, '목록'), ask('service', 'hal', 1.2, 'open'), ask('service', 'hal', 2.4, '요청'), answer('hal', 'service', 3.8, '결과')],
-      cards: [{ title: 'HAL 인터페이스', cols: ['이름', '하는 일'], lines: timeline([[['ICameraProvider', '목록 주기'], 1], [['ICameraDevice', '열기'], 2.2], [['ICameraDeviceSession', '설정, 촬영'], 3.4], [['ICameraDeviceCallback', '결과 알림'], 4.8]]) }],
+      body: ['카메라 서비스는 이 폰에 어떤 카메라가 있는지 처음에는 모릅니다. 그래서 HAL에 묻고, 받은 <strong>카메라 목록</strong>을 기억해 둡니다.', 'HAL은 세 단계의 창구를 줍니다. <code>Provider</code>는 어떤 카메라가 있는지 답하고, <code>Device</code>는 카메라 한 대를, <code>Session</code>은 열려 있는 카메라를 나타냅니다.', '결과는 반대 방향의 <code>ICameraDeviceCallback</code>으로 돌아옵니다. AOSP의 <code>hardware/interfaces/camera</code>에 정의되어 있습니다.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '어떤 카메라가 있나요?'), answer('hal', 'service', 1.2, '0번, 1번'), ask('service', 'hal', 2.6, '0번 열기'), ask('service', 'hal', 3.8, '요청'), answer('hal', 'service', 5.2, '결과')],
+      cards: [{ title: 'HAL 인터페이스', cols: ['이름', '하는 일'], lines: timeline([[['ICameraProvider', '목록 답하기'], 1], [['ICameraDevice', '열기'], 3.6], [['ICameraDeviceSession', '설정, 촬영'], 4.8], [['ICameraDeviceCallback', '결과 알림'], 6.2]]) }],
     },
     {
       kind: '개념', short: '스트림 설정', title: 'configureStreams로 길을 닦습니다',
