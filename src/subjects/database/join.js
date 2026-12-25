@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, books, customers, grow, only, orders, still, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, orders, still, trayOf } from './shop.js';
 
 const person = (o) => customers[o[2] - 1];
 const wide = orders.map((o) => [o[0], person(o)[1], person(o)[2], books[o[1] - 1][1]]);
@@ -57,7 +57,7 @@ export const join = {
     },
     {
       kind: '해결', short: '없는 고객', title: '없는 번호는 가리킬 수 없습니다',
-      body: ['99번 고객은 없습니다. 외래키로 정해 두면 이런 주문은 DB가 거절합니다.', '반대로 주문이 남아 있는 고객을 지우려 할 때도 기본적으로 막아 줍니다. 주인 없는 주문이 생기지 않습니다.'],
+      body: ['99번 고객은 없습니다. 외래키로 정해 두면 이런 주문은 DB가 거절합니다.', '반대로 주문이 남아 있는 고객을 지우려 할 때도 기본적으로 막아 줍니다. 주인 없는 주문이 생기지 않습니다.', 'SQLite는 이 검사가 기본으로 꺼져 있어, 연결할 때마다 <code>PRAGMA foreign_keys = ON</code>으로 켭니다.'],
       ...APP_DB, packets: [ask('app', 'db', 0, '주문 추가'), answer('db', 'app', 1.9, '오류')],
       sql: 'INSERT INTO orders\n  (id, book_id, customer_id)\nVALUES (5, 1, 99);', error: /FOREIGN KEY constraint failed/,
       trays: [trayOf('orders 주문', strange)], cards: [{ title: 'orders', cols: ORDERS, mark: ['customer_id'], lines: strange, check: 'SELECT * FROM orders' }],
