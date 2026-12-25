@@ -4,6 +4,7 @@ import { box, crate, cylinder, g, iso, paper, person, plate, svg } from './iso.j
 const name = (y, value) => svg('text', { class: 'name', y }, value);
 const server = () => svg('path', { class: 'icon', d: 'M-15-84h30v11h-30zM-15-70h30v11h-30zM-9-78.5h2M-9-64.5h2' });
 const gear = () => svg('path', { class: 'icon', d: 'M-13-80h26M-13-71h26M-13-62h26M-5-84v8M6-75v8M-3-66v8' });
+const plug = () => svg('path', { class: 'icon', d: 'M-5-87v8M5-87v8M-11-79h22v6a11 11 0 0 1-22 0zM0-62v7' });
 const rack = () => svg('path', { class: 'icon', d: [0, 1, 2].map((i) => `M${iso(-32, 46, 54 - i * 18)}L${iso(12, 46, 54 - i * 18)}M${iso(26, 46, 54 - i * 18)}l.1 0`).join('') });
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const cargo = (tone) => ({ label: ['컨테이너', -132], front: 68, back: 116, size: [95, 190, 60], draw: () => [crate(tone, 44, 54, 62)] });
@@ -34,8 +35,8 @@ export const THINGS = {
   codec: part('sand', '인코더'),
   init: part('gold', 'init', gear),
   driver: part('sand', '드라이버', server),
-  halB: part('green', 'HAL', gear),
-  hal: part('green', 'HAL', gear),
+  halB: part('green', 'HAL', plug),
+  hal: part('green', 'HAL', plug),
   service: part('gold', '카메라 서비스', gear),
   fwk: part('violet', 'Camera2 API', server),
   // 안드로이드 시스템
