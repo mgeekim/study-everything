@@ -59,8 +59,6 @@ export const THINGS = {
   cache: { label: ['캐시', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('gold', 44, 50)] },
   queue: tower('메시지 큐', 'violet', gear),
   worker: part('green', '처리 앱', gear),
-  appC: part('blue', '서점 앱', server),
-  appB: part('blue', '서점 앱', server),
   app: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('blue', 56, 56, 66, 14), server(), name(-32, '서점 앱')] },
   ledger: { front: 68, back: 118, size: [100, 170, 60], draw: () => [box('green', 56, 56, 66, 14), server(), name(-32, '정산 앱')] },
   serverC: tower('서버', 'sand', rack),

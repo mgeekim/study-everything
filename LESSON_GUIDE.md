@@ -15,7 +15,7 @@
 
 1. 레슨 파일 `src/subjects/<주제>/<레슨>.js`에서 `id, title, summary, legend, steps`를 내보낸다.
 2. `src/subjects/<주제>/index.js`의 `lessons`에 배우는 순서대로 넣는다. 새 주제라면 `id, title, summary, color, art, lessons, soon`을 적고 `src/subjects/index.js`에 더한다.
-3. 여러 레슨이 쓰는 배치와 도구는 그 주제의 `kit.js`에 모은다(`docker/kit.js`, `camera/kit.js` 참고).
+3. 여러 레슨이 쓰는 배치와 도구는 그 주제의 `kit.js`에 모은다. 모든 주제가 쓰는 `row`, `fork`, `timeline`, `marked`, `stack`, `trip`은 `src/subjects/kit.js`에 있다.
 4. 앞뒤 레슨의 마지막 문장이 새 순서와 맞는지 고친다. 마지막 단계는 다음 레슨을 예고한다.
 5. `PLAN.md`의 학습 순서를 고친다.
 6. 7장의 확인을 모두 거친다.
