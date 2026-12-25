@@ -17,7 +17,7 @@ const stage = createStage($('stage'), $('cards'), (step, t, paused) => {
   if ($('pause').textContent !== label) $('pause').textContent = label;
 });
 
-const KEYWORDS = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|GROUP BY|HAVING|LIMIT|LIKE|IS NULL|NOT NULL|UNIQUE|CHECK|ALTER TABLE|ADD COLUMN|GRANT|DESC|COUNT|AVG|MAX|AS|INSERT INTO|VALUES|UPDATE|SET|DELETE|CREATE TABLE|CREATE INDEX|PRIMARY KEY|REFERENCES|LEFT JOIN|JOIN|ON|INTEGER|TEXT|BEGIN|COMMIT|ROLLBACK|WORKDIR|COPY|RUN|CMD|USER|ENV|interface|oneway|service|val|override|fun|adb shell|docker(?: compose)? [a-z]+)\b/;
+const KEYWORDS = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|GROUP BY|HAVING|LIMIT|LIKE|IS NULL|NOT NULL|UNIQUE|CHECK|ALTER TABLE|ADD COLUMN|GRANT|DESC|COUNT|AVG|MAX|AS|INSERT INTO|VALUES|UPDATE|SET|DELETE|CREATE TABLE|CREATE INDEX|PRIMARY KEY|REFERENCES|LEFT JOIN|JOIN|ON|INTEGER|TEXT|BEGIN|COMMIT|ROLLBACK|WORKDIR|COPY|RUN|CMD|USER|ENV|interface|oneway|service|val|override|fun|adb shell|git [a-z-]+|docker(?: compose)? [a-z]+)\b/;
 const showCode = (code) => make('pre', {}, ...code.split(KEYWORDS).map((part, i) => (i % 2 ? make('b', { textContent: part }) : part)));
 
 function showCard({ title, cols, types, mark = [], lines }) {

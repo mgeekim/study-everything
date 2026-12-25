@@ -19,6 +19,18 @@
 
 [LESSON_GUIDE.md](LESSON_GUIDE.md)를 따른다. 구성, 애니메이션 시간표와 상태, 무대 배치, 확인할 것이 있다.
 
+## Git 학습 순서 (모두 완료)
+
+1. 왜 버전을 관리할까: 커밋, 저장소, 분산, Git과 GitHub
+2. 골라 담아 커밋하기: 스테이지, status와 diff, 메시지, .gitignore, log
+3. 커밋의 속 들여다보기: 해시, blob과 tree, 부모, 브랜치와 HEAD
+4. 갈라지고 합쳐지기: switch, 빨리 감기, 병합 커밋, 충돌
+5. 되돌리는 여러 방법: restore, amend, reset, revert, reflog, stash
+6. 함께 쓰는 저장소: clone, push, fetch와 pull, 거절된 push, 풀 리퀘스트
+7. 읽기 좋은 기록 만들기: rebase, squash, cherry-pick, 태그, 작업 흐름
+
+Git 명령은 테스트가 실행하지 않는다. 고칠 때는 임시 저장소에서 실행해 결과를 대조한다.
+
 ## 데이터베이스 학습 순서 (모두 완료)
 
 1. 왜 DB인가

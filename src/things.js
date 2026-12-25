@@ -13,6 +13,7 @@ const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95
 // 이름표가 위에 떠 있는 상자. labels로 이름을 바꿀 수 있다
 const tower = (title, tone, icon) => ({ label: [title, -132], front: 60, back: 116, size: [95, 190, 55], draw: () => [box(tone, 46, 46, 68, 10), icon()] });
 const antenna = () => svg('path', { class: 'icon antenna', d: [-28, 0, 28].map((x) => `M${iso(x, -36, 22)}v-46`).join('') });
+const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
 
 // front/back: 물체 중심에서 연결선 끝까지의 거리. 뒤로 가는 선은 물체에 가려지므로 더 멀리서 시작한다.
@@ -54,6 +55,7 @@ export const THINGS = {
   dbms: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('gold', 56, 56, 66, 14), gear(), name(-32, 'DBMS')] },
   db: { label: ['데이터베이스', -132], front: 58, back: 72, size: [80, 225, 40], draw: () => [cylinder('violet', 44, 74)] },
   docs: { label: ['문서 DB', -132], front: 58, back: 72, size: [80, 170, 40], draw: () => [cylinder('green', 44, 74)] },
+  stage: tower('스테이지', 'gold', rack), // Git
   // 네트워크와 시스템 설계
   dns: tower('DNS 서버', 'gold', rack),
   cache: { label: ['캐시', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('gold', 44, 50)] },
@@ -66,7 +68,8 @@ export const THINGS = {
   server: tower('서버', 'sand', rack),
   router: { label: ['공유기', -132], front: 64, back: 100, size: [95, 190, 60], draw: () => [antenna(), box('gold', 50, 50, 22, 10)] },
   balancer: tower('로드 밸런서', 'gold', gear),
-  laptop: { label: ['내 컴퓨터', 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] },
+  laptop: notebook('내 컴퓨터'),
+  laptopB: notebook('동료 컴퓨터'),
   junho: { label: ['준호', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('orange') },
   customer: { label: ['손님', 122], front: 102, back: 102, size: [155, 100, 158], draw: () => [box('sand', 88, 88, 12, 14), person('green', -40, 24), person('orange', 6, -34), person('blue', 40, 18), person('orange', -4, 42)] },
 };
