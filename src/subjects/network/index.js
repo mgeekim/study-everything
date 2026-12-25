@@ -3,6 +3,7 @@ import { address } from './address.js';
 import { fast } from './fast.js';
 import { http } from './http.js';
 import { memory } from './memory.js';
+import { origin } from './origin.js';
 import { packets } from './packets.js';
 import { secure } from './secure.js';
 import { why } from './why.js';
@@ -26,6 +27,6 @@ export const network = {
     put(-62, 62, 12, box('green', 20, 20, 24, 7)),
     put(62, 62, 12, box('red', 20, 20, 24, 7)),
   ],
-  lessons: [why, address, packets, http, secure, memory, fast],
+  lessons: [why, address, packets, http, secure, memory, origin, fast],
   soon: [],
 };

@@ -9,7 +9,7 @@ const NEAR = fork('laptop', 'cache', 'server');
 export const memory = {
   id: 'memory',
   title: '기억하고 다시 쓰기',
-  summary: '쿠키, 세션과 토큰, 브라우저 캐시, 출처와 CORS',
+  summary: '쿠키, 세션과 토큰, 브라우저 캐시, ETag',
   legend,
   steps: [
     {
@@ -49,14 +49,8 @@ export const memory = {
       cards: [{ title: '표지 그림', cols: ['', '크기 (예)'], lines: timeline([[['처음 받을 때', '200KB'], 0.1, '', ''], [['304를 받을 때', '1KB 안쪽'], 2.4, '그대로 사용']]) }],
     },
     {
-      kind: '개념', short: '출처', title: '다른 사이트의 답은 읽지 못합니다',
-      body: ['브라우저는 약속, 이름, 포트가 모두 같아야 같은 <strong>출처</strong>로 봅니다. 한 페이지의 코드가 다른 출처의 답을 마음대로 읽지 못하게 막습니다.', '서버가 “그 출처는 읽어도 된다”고 헤더에 적으면 열어 줍니다. 이 약속이 <strong>CORS</strong>입니다. 막는 쪽은 서버가 아니라 브라우저입니다.'],
-      ...DIRECT, labels: { laptop: '서점 페이지', server: '날씨 서버' }, packets: trip(PAIR, 0, '날씨?', '맑음'), notes: [{ on: 'laptop', at: 2.6, text: '허락 확인' }],
-      cards: [{ title: 'Access-Control-Allow-Origin', cols: ['서버가 적은 값', '브라우저'], lines: timeline([[['https://shop.example', '읽게 해 줌'], 2.6, '통과'], [['(없음)', '읽지 못하게 함'], 3.1, '막힘', 'bad']]) }],
-    },
-    {
       kind: '요약', short: '정리', title: '잊는 HTTP 위에 기억을 얹기',
-      body: ['<dl class="terms"><dt>쿠키</dt><dd>브라우저가 저절로 붙여 보내는 값</dd><dt>세션과 토큰</dt><dd>서버가 적어 두거나, 서명해서 들려 줍니다</dd><dt>캐시</dt><dd>받은 것을 두었다가 다시 씁니다</dd><dt>출처와 CORS</dt><dd>다른 사이트의 답을 읽는 조건</dd></dl>', '다시 쓰기만으로 부족하다면, 길 자체를 짧고 넓게 만들 차례입니다.'],
+      body: ['<dl class="terms"><dt>쿠키</dt><dd>브라우저가 저절로 붙여 보내는 값</dd><dt>세션과 토큰</dt><dd>서버가 적어 두거나, 서명해서 들려 줍니다</dd><dt>캐시</dt><dd>받은 것을 두었다가 다시 씁니다</dd><dt>ETag</dt><dd>바뀌었는지만 묻고, 그대로면 다시 씁니다</dd></dl>', '다음에는 페이지가 다른 곳의 서버와 이야기할 때 브라우저가 지키는 규칙을 봅니다.'],
       ...NEAR, labels: { cache: '브라우저 캐시' }, packets: [ask(...PAIR, 0, '쿠키'), answer('server', 'laptop', 1.4, '응답'), ask('laptop', 'cache', 2.8, '저장된 것?'), answer('cache', 'laptop', 4)],
     },
   ],
