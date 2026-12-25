@@ -56,7 +56,7 @@ export const real = {
     },
     {
       kind: '개념', short: '여러 서버', title: '서버가 여러 대가 되면',
-      body: ['손님이 늘어 컨테이너를 여러 서버에 나눠 켜야 합니다. 어느 서버에 켤지, 서버가 죽으면 어디로 옮길지 사람이 정하기는 어렵습니다.', '이 일을 맡는 도구를 <strong>오케스트레이션</strong> 도구라고 하고, <strong>쿠버네티스</strong>(Kubernetes)가 대표적입니다.', '배울 것과 관리할 것이 많습니다. 서버 한 대로 충분하다면 Compose로 시작해도 괜찮습니다.'],
+      body: ['손님이 늘어 컨테이너를 여러 서버에 나눠 켜야 합니다. 어느 서버에 켤지, 서버가 죽으면 어디로 옮길지 사람이 정하기는 어렵습니다.', '이 일을 맡는 도구를 <strong>오케스트레이션</strong> 도구라고 하고, <strong>쿠버네티스</strong>(Kubernetes)가 대표적입니다.', '배울 것과 관리할 것이 많습니다. 서버 한 대로 충분하다면 Compose로 시작해도 괜찮습니다. 자세한 내용은 쿠버네티스 주제에서 이어집니다.'],
       things: { manager: [0, 0], shop: [-290, 0], spare: [0, -290] }, links: [['manager', 'shop'], ['manager', 'spare']], labels: { shop: '서버 A의 앱', spare: '서버 B의 앱' },
       packets: [ask('manager', 'shop', 0, '상태?'), ask('manager', 'spare', 0, '상태?'), answer('shop', 'manager', 1.2, '정상'), answer('spare', 'manager', 1.2, '정상'), ask('manager', 'spare', 2.8, '하나 더')], off: { shop: 2.2 },
       cards: [{ title: '켜 둘 앱: 2개', cols: ['서버', '실행 중'], lines: [{ cells: ['A', '1개'], then: [{ at: 2.2, state: 'bad', note: '고장', cells: ['A', '0개'] }] }, { cells: ['B', '1개'], then: [{ at: 3.8, state: 'new', note: '늘림', cells: ['B', '2개'] }] }] }],

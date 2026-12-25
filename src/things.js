@@ -14,6 +14,8 @@ const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95
 // 이름표가 위에 떠 있는 상자. labels로 이름을 바꿀 수 있다
 const tower = (title, tone, icon) => ({ label: [title, -132], front: 60, back: 116, size: [95, 190, 55], draw: () => [box(tone, 46, 46, 68, 10), icon()] });
 const chip = () => svg('path', { class: 'icon', d: `M${[[-20, -20], [20, -20], [20, 20], [-20, 20]].map(([x, y]) => iso(x, y, 68)).join('L')}z` });
+// 받침 위의 컨테이너. 쿠버네티스의 파드
+const pod = (tone) => ({ label: ['파드', -132], front: 72, back: 116, size: [100, 190, 62], draw: () => [box('sand', 56, 56, 12, 14), put(0, 0, 12, crate(tone, 38, 42, 52))] });
 const antenna = () => svg('path', { class: 'icon antenna', d: [-28, 0, 28].map((x) => `M${iso(x, -36, 22)}v-46`).join('') });
 const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
@@ -64,6 +66,18 @@ export const THINGS = {
   ram: tower('메모리', 'violet', rack),
   browser: tower('브라우저', 'green', server),
   music: tower('음악 앱', 'blue', server),
+  // 쿠버네티스
+  etcd: { label: ['etcd', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('violet', 44, 60)] },
+  scheduler: tower('스케줄러', 'gold', gear),
+  controller: tower('컨트롤러', 'gold', gear),
+  svcB: tower('서비스', 'violet', plug),
+  pod: pod('blue'),
+  podB: pod('blue'),
+  kubelet: tower('kubelet', 'green', gear),
+  svc: tower('서비스', 'violet', plug),
+  gateway: tower('게이트웨이', 'gold', plug),
+  api: part('gold', 'API 서버', gear),
+  k8s: part('gold', '쿠버네티스', gear),
   // 네트워크와 시스템 설계
   dns: tower('DNS 서버', 'gold', rack),
   cache: { label: ['캐시', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('gold', 44, 50)] },
