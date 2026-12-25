@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { marked, row, stack, still, timeline } from '../kit.js';
+import { row, stack, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const START = { things: { sysserver: [0, 0], screen: [0, 290], zygote: [-290, 0], photos: [0, -290] }, links: [['screen', 'sysserver'], ['sysserver', 'zygote'], ['sysserver', 'photos']], labels: { screen: '홈 앱' } };

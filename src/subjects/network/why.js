@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, marked, stack, still, timeline, trip } from '../kit.js';
+import { along, marked, stack, timeline, trip } from '../kit.js';
 import { DIRECT, legend, LOOKUP, NET, VIA } from './kit.js';
 
 const LAYERS = [['링크', '바로 옆 기기까지'], ['IP', '목적지 컴퓨터까지'], ['TCP', '빠짐없이 순서대로'], ['HTTP', '부탁과 답의 뜻']];

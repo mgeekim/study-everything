@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, marked, still, timeline, trip } from '../kit.js';
+import { along, still, timeline, trip } from '../kit.js';
 import { DIRECT, legend, NET, VIA } from './kit.js';
 
 const PAIR = ['laptop', 'server'];

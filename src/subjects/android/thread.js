@@ -1,6 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { marked, row, still, timeline } from '../kit.js';
-import { data, legend } from './kit.js';
+import { row, timeline } from '../kit.js';
+import { legend } from './kit.js';
 
 const JOBS = [['1. 터치', '짧음'], ['2. 그리기', '짧음'], ['3. 터치', '짧음'], ['4. 그리기', '짧음']];
 // late: 이 번호부터는 늦게 처리된 일감

@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, row, stack, still, timeline, trip } from '../kit.js';
+import { fork, marked, row, stack, still, timeline } from '../kit.js';
 import { data, legend, room } from './kit.js';
 
 const LAYERS = [['커널', '메모리, 프로세스, 드라이버'], ['HAL', '제조사의 하드웨어 코드'], ['ART', '앱의 코드를 실행'], ['프레임워크', '앱이 쓰는 기능의 창구'], ['앱', '홈, 전화, 내가 설치한 앱']];

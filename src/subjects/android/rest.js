@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, row, still, timeline } from '../kit.js';
+import { fork, marked, row, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const APPS = fork('sysserver', 'photos', 'maps');

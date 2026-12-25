@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, still, timeline, trip } from '../kit.js';
+import { marked, still, timeline, trip } from '../kit.js';
 import { DIRECT, legend, LOOKUP, NET, packet, VIA } from './kit.js';
 
 const HOME = { things: { router: [0, 0], laptop: [0, 290], screen: [-290, 0], server: [0, -290] }, links: [['laptop', 'router'], ['screen', 'router'], ['router', 'server']], labels: { screen: '텔레비전' } };

@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, row, still, timeline } from '../kit.js';
+import { fork, row, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const BOOT = [['부트로더', '커널을 확인하고 켬'], ['커널', '하드웨어를 준비'], ['init', '바탕 서비스를 켬'], ['Zygote', '앱의 틀을 준비'], ['시스템 서버', '관리자들을 켬'], ['홈 앱', '첫 화면을 그림']];

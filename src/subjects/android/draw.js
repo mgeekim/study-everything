@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { marked, row, stack, still, timeline } from '../kit.js';
+import { row, stack, still, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const PIPE = row('photos', 'flinger', 'screen');
