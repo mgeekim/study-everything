@@ -37,6 +37,13 @@ export function box(tone, a, b, h, r) {
     svg('clipPath', { id }, path('', outline, r)), faces, path('outline', outline, r));
 }
 
+// 화물 컨테이너. 앞의 두 면에 세로 홈을 넣는다.
+export function crate(tone, a, b, h) {
+  const groove = (x, y) => `M${iso(x, y, h - 7)}L${iso(x, y, 7)}`;
+  const at = [-0.6, -0.2, 0.2, 0.6];
+  return g('', box(tone, a, b, h, 5), svg('path', { class: 'groove', d: at.map((k) => groove(k * a, b) + groove(a, k * b)).join('') }));
+}
+
 export function cylinder(tone, r, h) {
   const [rx, ry] = [r * Math.SQRT2 * COS, r / Math.SQRT2]; // 바닥 원의 투영
   const top = { cx: 0, cy: -h, rx, ry };

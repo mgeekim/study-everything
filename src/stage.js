@@ -8,13 +8,17 @@ const mix = (a, b, k) => a + (b - a) * k;
 const inOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
 const settle = (k) => 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2; // 살짝 지나쳤다가 내려앉는다
 
-// 표는 점선 판 위에 놓인 블록이다. 블록 하나가 행 하나이고, 상태에 따라 높이가 달라진다.
+// 표(tray)는 점선 판 위에 놓인 블록이다. 블록 하나가 행 하나이고, 상태에 따라 높이가 달라진다.
+// stack이면 블록을 옆으로 늘어놓지 않고 아래부터 층층이 쌓는다.
 const GAP = 62;
 const LIFT = { hidden: 70, checking: 20, new: 12, bad: 12, passed: -4, lost: -8 };
 const SEEN = { hidden: 0, lost: 0.5 };
-const tileAt = (tray, i) => [tray.at[0] + i * GAP, tray.at[1]];
-const nameAt = ({ at: [x, y], back }) => iso(x - 34, y + (back ? -84 : 68)); // back: 이름을 표 뒤쪽에 적는다
-const trayEnd = (tray) => tray.at[0] + (Math.max(tray.lines.length, tray.slots ?? 0) - 1) * GAP + 44;
+const LAYER = 28;
+const tileAt = ({ at: [x, y], stack }, i) => (stack ? [x, y, i * LAYER] : [x + i * GAP, y, 0]);
+// 점선 판의 네 변 [왼쪽 x, 뒤 y, 오른쪽 x, 앞 y]
+const frame = ({ at: [x, y], stack, lines, slots = 0 }) => (stack ? [x - 76, y - 76, x + 76, y + 76] : [x - 44, y - 46, x + (Math.max(lines.length, slots) - 1) * GAP + 44, y + 46]);
+const framesOf = (step) => [...(step.trays ?? []).map((tray) => ({ ...tray, frame: frame(tray) })), ...(step.zones ?? []).map((z) => ({ ...z, frame: z.at }))];
+const nameAt = ({ frame: [x0, y0, , y1], back }) => iso(x0 + 10, back ? y0 - 38 : y1 + 22); // back: 이름을 표 뒤쪽에 적는다
 
 export function createStage(root, cards, onTime) {
   const grid = g('grid');
@@ -57,10 +61,17 @@ export function createStage(root, cards, onTime) {
     for (const tray of step.trays ?? []) {
       for (let i = 0; i < Math.max(tray.lines.length, tray.slots ?? 0); i++) {
         const [x, y] = iso(...tileAt(tray, i));
-        ends.push([x - 80, y - 60, x + 80, y + 50]);
+        ends.push(tray.stack ? [x - 135, y - 110, x + 135, y + 80] : [x - 80, y - 60, x + 80, y + 50]);
       }
-      const [x, y] = nameAt(tray);
+    }
+    for (const area of framesOf(step)) {
+      const [x, y] = nameAt(area);
       ends.push([x - 16, y - 16, x + 125, y + 80]);
+    }
+    for (const { at: [x0, y0, x1, y1] } of step.zones ?? []) {
+      for (const k of [0, 0.25, 0.5, 0.75, 1]) {
+        for (const [x, y] of [iso(mix(x0, x1, k), y0), iso(x1, mix(y0, y1, k)), iso(mix(x0, x1, k), y1), iso(x0, mix(y0, y1, k))]) ends.push([x, y, x, y]);
+      }
     }
     const [x0, y0] = [0, 1].map((i) => Math.min(...ends.map((e) => e[i])));
     const [x1, y1] = [2, 3].map((i) => Math.max(...ends.map((e) => e[i])));
@@ -105,14 +116,17 @@ export function createStage(root, cards, onTime) {
     }
     wires.replaceChildren(...Object.values(links));
     const trays = step.trays ?? [];
-    const key = trays.map((x) => [x.label, x.at, x.lines.length]).join();
+    const areas = framesOf(step);
+    const key = areas.map((x) => [x.label, x.frame]).join();
     traysFresh = key !== trayKey;
     trayKey = key;
-    plates.replaceChildren(...trays.map((x) => {
-      const [x0, y] = x.at;
-      return g('zone', plate('', x0 - 44, y - 46, trayEnd(x), y + 46, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${nameAt(x)})` }, x.label));
-    }));
-    tiles.replaceChildren(...trays.flatMap((x) => x.lines.map((line) => g('tile', box('violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, line.tile ?? line.cells[0])))));
+    plates.replaceChildren(...areas.map((x) => g('zone', plate('', ...x.frame, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${nameAt(x)})` }, x.label))));
+    tiles.replaceChildren(...trays.flatMap((x) => x.lines.map((line) => {
+      const text = line.tile ?? line.cells[0];
+      return x.stack
+        ? g('tile', box('violet', 60, 60, LAYER, 8), svg('text', { transform: `matrix(.866 .5 0 1 ${iso(0, 60, LAYER / 2 - 5)})` }, text)) // 이름은 앞면에 적는다
+        : g('tile', box('violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, text));
+    })));
     joins.replaceChildren(...(step.joins ?? []).map(({ from, to }) => {
       const [a, b] = [tileAt(trays[from[0]], from[1]), tileAt(trays[to[0]], to[1])];
       const up = a[1] > b[1]; // 뒤쪽 표로 가는 선은 블록 높이에 가려지는 만큼 더 뒤에서 시작한다
@@ -150,7 +164,8 @@ export function createStage(root, cards, onTime) {
       if (x.label) x.tag.setAttribute('transform', `translate(0 ${Math.sign(x.label[1]) * away})`);
       x.el.style.opacity = clamp(x.now.on * 1.6);
       x.el.style.display = x.now.on ? '' : 'none';
-      x.el.dataset.state = t >= (step.off?.[x.id] ?? Infinity) ? 'off' : '';
+      const [offAt, onAt = Infinity] = [step.off?.[x.id] ?? Infinity].flat(); // 꺼진 시각, 또는 [꺼진 시각, 다시 켜진 시각]
+      x.el.dataset.state = t >= offAt && t < onAt ? 'off' : '';
     }
     for (const w of wires.children) w.style.opacity = w.fresh ? clamp((u - 0.75) / 0.3) : 1;
 
@@ -161,9 +176,11 @@ export function createStage(root, cards, onTime) {
       linesAt(tray.lines, t).forEach((line, i) => {
         const tile = tiles.children[n++];
         const e = inOut(clamp(line.since / 0.35));
+        const [x, y, z] = tileAt(tray, i);
+        const lift = (state) => (tray.stack && state !== 'hidden' ? 0 : LIFT[state] ?? 0); // 층이 떠오르면 위층이 이름을 가린다
         tile.dataset.state = line.state;
         tile.style.opacity = arrived * mix(SEEN[line.before] ?? 1, SEEN[line.state] ?? 1, e);
-        tile.setAttribute('transform', `translate(${iso(...tileAt(tray, i), mix(LIFT[line.before] ?? 0, LIFT[line.state] ?? 0, e))})`);
+        tile.setAttribute('transform', `translate(${iso(x, y, z + mix(lift(line.before), lift(line.state), e))})`);
       });
     }
     (step.joins ?? []).forEach((j, i) => (joins.children[i].style.opacity = clamp((t - j.at) / 0.3)));

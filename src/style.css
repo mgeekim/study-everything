@@ -106,7 +106,7 @@ button.primary:hover:not(:disabled) { background: var(--action-hover); }
 .legend i { display: inline-block; width: 11px; height: 11px; margin: 0 4px 0 8px; border: 1.5px solid var(--ink); border-radius: 50%; }
 
 #cards { position: relative; display: grid; gap: 10px; align-content: end; font-variant-ligatures: none; }
-#cards pre { margin: 0; padding: 10px 14px; border-radius: 11px; background: var(--ink); color: #fff; font: 14px/1.6 var(--sans); font-variant-ligatures: none; white-space: pre-wrap; }
+#cards pre { margin: 0; padding: 10px 14px; border-radius: 11px; background: var(--ink); color: #fff; font: 14px/1.6 var(--sans); font-variant-ligatures: none; white-space: pre; overflow-x: auto; }
 #cards pre b { color: var(--action); }
 .card { padding: 10px 12px 12px; border: 1.5px solid var(--ink); border-radius: 11px; background: var(--paper); box-shadow: 0 3px 0 var(--ink); overflow-x: auto; }
 .card h2 { margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 14px; }
@@ -148,7 +148,7 @@ article { padding: 18px 20px; }
 #title { margin: 10px 0; font-size: 21px; line-height: 1.4; text-wrap: balance; }
 #body p + p, #body dl + p { margin-top: 12px; }
 #body strong { background: linear-gradient(transparent 62%, var(--action) 0); }
-#body code { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); font: inherit; font-size: .93em; font-variant-ligatures: none; }
+#body code { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); font: inherit; font-size: .93em; font-variant-ligatures: none; white-space: nowrap; }
 #body dl { display: grid; gap: 10px; }
 #body dt { color: var(--soft); text-decoration: line-through; }
 #body dd { font-weight: 700; }
@@ -168,6 +168,7 @@ article { padding: 18px 20px; }
 .shine { fill: none; stroke: #fff; stroke-width: 2; opacity: .65; }
 .outline { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
 .shadow { fill: var(--ink); opacity: .2; filter: url(#soft); }
+.groove { fill: none; stroke: var(--ink); stroke-width: 2; opacity: .35; }
 .icon { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 #stage text { fill: var(--ink); font: 700 15px var(--sans); text-anchor: middle; }
 #stage .name { font-size: 17px; transform: scale(var(--label)); transform-box: fill-box; transform-origin: center; }
@@ -191,7 +192,7 @@ article { padding: 18px 20px; }
 .solid.paper { --tone: var(--paper); }
 .solid.paper .top { fill: #fff; }
 .ruled { fill: none; stroke: var(--dash); stroke-width: 3; stroke-linecap: round; }
-[data-state='off'] .solid { --tone: var(--off); }
+[data-state='off'] .solid.solid { --tone: var(--off); }
 [data-state='off'] .icon, #stage [data-state='off'] .name { opacity: .45; }
 .solid path { transition: fill .25s; }
 
