@@ -107,7 +107,7 @@ button.primary:hover:not(:disabled) { background: var(--action-hover); }
 
 #lesson { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .view, #lesson nav, article { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
-.view { position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.view { position: relative; scroll-margin-top: 14px; display: flex; flex-direction: column; overflow: hidden; }
 #stage { display: block; flex: 1; width: 100%; min-height: 0; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px 4px; }
 .legend { margin-left: auto; color: var(--soft); font-size: 13px; }

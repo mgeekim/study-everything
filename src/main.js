@@ -29,6 +29,10 @@ function render() {
     const next = subject.lessons[subject.lessons.indexOf(lesson) + 1];
     openLesson(subject, lesson, (Math.trunc(Number(n)) || 1) - 1, next ? { href: `#/${subject.id}/${next.id}/1`, label: `다음 레슨: ${next.title}` } : { href: `#/${subject.id}`, label: '레슨 목록으로' });
   }
+  if (lesson && page === shown) {
+    const view = document.querySelector('.view');
+    if (view.getBoundingClientRect().top < 0) view.scrollIntoView(); // 좁은 화면에서 설명을 읽던 자리에 머물면 새 그림이 가려진다
+  }
   if (shown !== undefined && page !== shown) {
     scrollTo(0, 0);
     document.querySelector(lesson ? '#crumbs h1' : '#page h1').focus({ preventScroll: true }); // 화면이 바뀐 것을 화면 낭독기에 알린다
