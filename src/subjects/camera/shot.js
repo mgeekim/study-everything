@@ -1,0 +1,56 @@
+import { ask } from '../../story.js';
+import { fork, image, legend, marked, row, still, timeline } from './kit.js';
+
+const OUT = fork('hal', 'file', 'screen');
+const PHOTO = { labels: { file: '사진 파일' } };
+
+export const shot = {
+  id: 'shot',
+  title: '사진과 동영상',
+  summary: '셔터 지연, ZSL, HDR과 야간 모드, 동영상',
+  legend,
+  steps: [
+    {
+      kind: '개념', short: '끼워 넣기', title: '미리보기 사이에 사진을 끼웁니다',
+      body: ['셔터를 누르면 반복되는 미리보기 요청 사이에 <strong>사진 요청 하나</strong>가 끼어듭니다. 반복 요청보다 먼저 처리됩니다.', '이 요청은 화질을 우선하고, 받을 곳도 큰 사진용 버퍼입니다. 화면이 멈추지 않도록 미리보기 버퍼도 함께 넣는 것이 보통입니다.'],
+      things: {}, trays: [{ label: '요청의 줄', at: [0, 0], lines: ['미리', '미리', '사진', '미리', '미리', '미리'].map((name, i) => ({ cells: [name], at: 0.4 + i * 0.5, state: i === 2 ? 'new' : '' })) }],
+      cards: [{ title: '두 종류의 요청', cols: ['', '미리보기', '사진'], lines: still(['템플릿', 'PREVIEW', 'STILL_CAPTURE'], ['크기', '화면 크기', '최대'], ['중요한 것', '속도', '화질']) }],
+    },
+    {
+      kind: '문제', short: '셔터 지연', title: '누른 순간이 아니라 조금 뒤가 찍힙니다',
+      body: ['아이가 뛰어오르는 순간 눌렀는데 착지한 모습이 찍혔습니다. 누른 뒤에 요청이 내려가고, 앞선 요청이 끝나고, 그제야 노출이 시작되기 때문입니다.', '화면에 보이는 장면도 이미 조금 전의 것입니다. 이 차이를 <strong>셔터 지연</strong>이라고 합니다.'],
+      ...row('camapp', 'service', 'hal', 'sensor'), packets: [ask('camapp', 'service', 0, '찰칵!'), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2)],
+      notes: [{ on: 'camapp', at: 0, until: 1.2, text: '지금 누름' }, { on: 'sensor', at: 3.2, text: '이제야 노출', tone: 'bad' }],
+      cards: [{ title: '누른 뒤의 시간', lines: marked([['요청이 내려감', 1, '', 'checking'], ['앞선 요청을 기다림', 2.1, '', 'checking'], ['노출 시작', 3.2, '늦음', 'bad']]) }],
+    },
+    {
+      kind: '해결', short: 'ZSL', title: '이미 찍어 둔 장면에서 고릅니다',
+      body: ['<strong>ZSL</strong>(제로 셔터 랙)은 미리보기 중에도 큰 이미지를 계속 찍어 최근 몇 장을 보관합니다. 셔터를 누르면 <strong>누른 순간과 가장 가까운 장</strong>을 골라 사진으로 만듭니다.', '큰 이미지를 계속 찍으니 메모리와 전기를 더 씁니다. 플래시가 필요한 장면에는 쓸 수 없습니다. 이미 지나간 장면에는 플래시를 켤 수 없기 때문입니다.'],
+      things: {}, trays: [{ label: '최근 장면', at: [0, 0], lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ cells: [n], at: 0.3 + i * 0.45, then: [...(i < 2 ? [{ at: 2.2 + i * 0.45, state: 'lost' }] : []), ...(i === 4 ? [{ at: 3.4, state: 'new' }] : [])] })) }],
+      cards: [{ title: '보관함 (최근 4장)', lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ text: `${n}번 장면`, at: 0.3 + i * 0.45, then: [...(i < 2 ? [{ at: 2.2 + i * 0.45, state: 'lost', note: '버림' }] : []), ...(i === 4 ? [{ at: 3.4, state: 'new', note: '누른 순간' }] : [])] })) }],
+    },
+    {
+      kind: '개념', short: '사진 만들기', title: '사진은 미리보기보다 늦게 나옵니다',
+      body: ['큰 사진은 잡음을 더 꼼꼼히 줄이고 JPEG로 압축하느라 시간이 걸립니다. 그동안에도 미리보기는 <strong>다른 스트림</strong>이라 계속 흐릅니다.', '그래서 앱은 “찰칵” 효과를 먼저 보여 주고, 저장이 끝나면 작은 그림을 바꿔 줍니다. 형식에 따라 미리보기가 잠깐 늦어지는 시간도 설명서에 적혀 있습니다.'],
+      ...OUT, ...PHOTO, packets: [...[0, 0.6, 1.2, 1.8, 2.4, 3, 3.6].map((t) => image('hal', 'screen', t)), image('hal', 'file', 2.8, 'JPEG')],
+      cards: [{ title: '사진 한 장의 시간', lines: timeline([['노출', 0.3], ['화질 처리', 1, '', 'checking'], ['JPEG 압축', 2, '', 'checking'], ['파일로 저장', 3.8, '완료']]) }],
+    },
+    {
+      kind: '해결', short: '여러 장 합치기', title: 'HDR과 야간 모드는 여러 장을 합칩니다',
+      body: ['창밖은 하얗게, 방 안은 까맣게 나올 때가 있습니다. <strong>HDR</strong>은 밝기를 달리해 여러 장을 찍고, 각 장에서 잘 나온 부분을 합칩니다.', '<strong>야간 모드</strong>도 여러 장을 겹쳐 잡음을 줄입니다. 몇 초가 걸리기도 하니 폰을 움직이지 말아야 합니다. 제조사의 이런 기능은 <strong>카메라 확장</strong>(Extensions) API로 다른 앱도 쓸 수 있습니다. 지원 여부는 기기마다 다릅니다.'],
+      things: {}, trays: [{ label: '밝기가 다른 세 장', at: [0, 0], lines: timeline([['어둡게', 0.4, '', 'checking'], ['보통', 0.9, '', 'checking'], ['밝게', 1.4, '', 'checking']]).map((l, i) => ({ ...l, tile: ['-', '0', '+'][i] })) }, { label: '합친 사진', at: [62, -170], back: true, lines: [{ cells: ['완성'], tile: '✓', at: 2.4, state: 'new' }] }],
+      cards: [{ title: '어느 장에서 가져올까', cols: ['부분', '고른 장'], lines: timeline([[['창밖', '어둡게 찍은 장'], 1.9], [['방 안', '밝게 찍은 장'], 2.2], [['나머지', '보통 장'], 2.5]]) }],
+    },
+    {
+      kind: '개념', short: '동영상', title: '동영상은 인코더로 바로 보냅니다',
+      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼를 인코더가 바로 읽어 압축하므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
+      ...fork('hal', 'codec', 'screen'), packets: [0, 0.7, 1.4, 2.1, 2.8].flatMap((t) => [image('hal', 'screen', t, t ? '' : '미리보기'), image('hal', 'codec', t, t ? '' : '녹화')]),
+      code: 'r = device.createCaptureRequest(\n  TEMPLATE_RECORD)\nr.addTarget(previewSurface)\nr.addTarget(encoderSurface)\nr.set(CONTROL_AE_TARGET_FPS_RANGE,\n  Range(30, 30))',
+    },
+    {
+      kind: '요약', short: '정리', title: '셔터 한 번에 숨은 일',
+      body: ['<dl class="terms"><dt>사진 요청</dt><dd>미리보기 사이에 한 번 끼워 넣습니다</dd><dt>ZSL</dt><dd>이미 찍어 둔 장면에서 골라 지연을 줄입니다</dd><dt>HDR, 야간</dt><dd>여러 장을 찍어 좋은 부분을 합칩니다</dd><dt>동영상</dt><dd>인코더로 바로 보내고 간격을 지킵니다</dd></dl>', '지금까지는 카메라가 하나라고 생각했습니다. 요즘 폰에는 여러 개가 있습니다.'],
+      ...OUT, ...PHOTO, packets: [...[0, 0.6, 1.2, 1.8, 2.4].map((t) => image('hal', 'screen', t)), image('hal', 'file', 1.6, '사진')],
+    },
+  ],
+};

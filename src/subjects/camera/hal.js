@@ -1,0 +1,69 @@
+import { answer, ask } from '../../story.js';
+import { fork, legend, marked, process, row, still, timeline, tower } from './kit.js';
+
+const LOW = { ...row('service', 'hal'), zones: [process('cameraserver', 0), process('HAL 프로세스', 1)] };
+
+export const hal = {
+  id: 'hal',
+  title: 'HAL: 제조사의 몫',
+  summary: '공통 약속을 지키며 저마다의 하드웨어를 움직입니다',
+  legend,
+  steps: [
+    {
+      kind: '개념', short: '공통 약속', title: '안은 달라도 겉은 같습니다',
+      body: ['<strong>HAL</strong>(하드웨어 추상화 계층)은 안드로이드가 정한 함수 목록을 제조사가 자기 하드웨어에 맞게 채운 것입니다.', '카메라 서비스는 어느 회사의 폰이든 <strong>같은 함수</strong>를 부릅니다. 그 안에서 어떤 센서를 어떻게 움직일지는 HAL만 압니다.'],
+      ...fork('service', 'hal', 'halB'), packets: [ask('service', 'hal', 0.2, '한 장'), ask('service', 'halB', 0.2, '한 장'), answer('hal', 'service', 1.8), answer('halB', 'service', 2.1)],
+      notes: [{ on: 'hal', at: 1.2, text: 'A사의 방법' }, { on: 'halB', at: 1.2, text: 'B사의 방법' }],
+      cards: [{ title: '같은 것과 다른 것', cols: ['', '제조사마다'], lines: still(['부르는 함수', '같음'], ['안쪽 구현', '다름'], ['화질 처리', '다름']) }],
+    },
+    {
+      kind: '개념', short: '세 인터페이스', title: '찾고, 열고, 찍는 창구',
+      body: ['HAL은 세 단계의 창구를 줍니다. <code>Provider</code>가 카메라 목록을 주고, <code>Device</code>가 카메라 한 대를, <code>Session</code>이 열려 있는 카메라를 나타냅니다.', '결과는 반대 방향의 <code>ICameraDeviceCallback</code>으로 돌아옵니다. AOSP의 <code>hardware/interfaces/camera</code>에 정의되어 있습니다.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '목록'), ask('service', 'hal', 1.2, 'open'), ask('service', 'hal', 2.4, '요청'), answer('hal', 'service', 3.8, '결과')],
+      cards: [{ title: 'HAL 인터페이스', cols: ['이름', '하는 일'], lines: timeline([[['ICameraProvider', '목록 주기'], 1], [['ICameraDevice', '열기'], 2.2], [['ICameraDeviceSession', '설정, 촬영'], 3.4], [['ICameraDeviceCallback', '결과 알림'], 4.8]]) }],
+    },
+    {
+      kind: '개념', short: '스트림 설정', title: 'configureStreams로 길을 닦습니다',
+      body: ['세션을 만들면 서비스가 출력 목록을 HAL에 넘깁니다. HAL은 센서 모드와 처리 경로를 정하고, <strong>버퍼가 몇 개 필요한지</strong> 답합니다.', '센서와 파이프라인을 다시 설정하는 무거운 일입니다. 약속에는 500ms 안에 끝내는 것이 좋고, 1초는 넘기지 말라고 적혀 있습니다. 모드를 바꿀 때 화면이 잠깐 멈추는 이유입니다.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '스트림 2개'), answer('hal', 'service', 3, '버퍼 수')],
+      notes: [{ on: 'hal', at: 1, until: 3, text: '다시 설정하는 중' }],
+      cards: [{ title: '스트림별 답의 예', cols: ['스트림', '최대 버퍼'], lines: marked([[['미리보기 1920×1080', '4'], 4, '정해짐'], [['사진 4000×3000', '2'], 4.2, '정해짐']]) }],
+    },
+    {
+      kind: '개념', short: '요청 받기', title: '받기만 하고 바로 돌아옵니다',
+      body: ['<code>processCaptureRequest</code>는 사진이 다 될 때까지 기다리지 않습니다. 다음 요청을 받을 준비가 되면 돌아가고, 결과는 나중에 따로 보냅니다.', '너무 늦게 돌아가면 프레임이 끊깁니다. 한 프레임 간격 안에 돌아오는 것이 권장됩니다. 30fps라면 <strong>약 33ms</strong>입니다.'],
+      ...LOW, packets: [0, 0.8, 1.6, 2.4].map((t, i) => ask('service', 'hal', t, `${i + 1}번`)).concat([answer('hal', 'service', 3.2, '1번'), answer('hal', 'service', 4, '2번')]),
+      cards: [{ title: 'HAL 안의 요청', lines: [1, 2, 3, 4].map((n, i) => ({ text: `${n}번`, at: 1 + i * 0.8, state: 'checking', note: '처리 중', then: i < 2 ? [{ at: 3.2 + i * 0.8, state: 'new', note: '돌려보냄' }] : [] })) }],
+    },
+    {
+      kind: '개념', short: '결과 보내기', title: '셔터를 알리고, 결과를 돌려줍니다',
+      body: ['노출을 시작하면 <code>notify</code>로 셔터 시각을 알립니다. 정보와 버퍼는 <code>processCaptureResult</code>로 돌려주며, 한 요청의 결과를 <strong>여러 번에 나눠</strong> 보낼 수 있습니다.', '같은 스트림의 버퍼는 요청 순서대로 돌려줘야 합니다. 하지만 스트림끼리는 독립적이라, 5번 사진보다 6번 미리보기가 먼저 가도 됩니다. 실패했을 때도 <strong>버퍼는 꼭 돌려줍니다</strong>.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '5번'), ask('service', 'hal', 0.6, '6번'), answer('hal', 'service', 1.8, '5번 셔터'), answer('hal', 'service', 2.8, '6번 미리보기'), answer('hal', 'service', 4.2, '5번 사진')],
+      cards: [{ title: '돌려준 순서', cols: ['요청', '내용'], lines: timeline([[['5번', '셔터, 미리보기'], 2.8], [['6번', '미리보기'], 3.8], [['5번', '사진'], 5.2, '늦어도 됨']]) }],
+    },
+    {
+      kind: '문제', short: '믿지 않기', title: '위에서 온 값도 의심합니다',
+      body: ['HAL은 카메라 서비스가 만지지 못하는 하드웨어와 드라이버에 닿을 수 있습니다. 그래서 둘 사이는 <strong>보안 경계</strong>입니다.', '서비스가 공격당했을 수도 있으니, HAL은 받은 버퍼 크기와 값이 범위 안에 있는지 확인한 뒤에 써야 합니다. 확인 없이 드라이버에 넘기면 폰 전체가 위험해질 수 있습니다.'],
+      ...row('service', 'hal', 'driver'), packets: [ask('service', 'hal', 0.2, '이상한 길이'), answer('hal', 'service', 2.4, '오류')],
+      notes: [{ on: 'hal', at: 1.4, text: '범위를 벗어남', tone: 'bad' }],
+      cards: [{ title: 'HAL의 확인', cols: ['받은 값', '허용 범위'], lines: marked([[['버퍼 길이 -1', '0 이상'], 1.4, '거절', 'bad']]) }],
+    },
+    {
+      kind: '개념', short: '바뀌어 온 길', title: '업데이트를 쉽게 하려고 바뀌어 왔습니다',
+      body: ['예전에는 안드로이드와 HAL이 한 덩어리에 가까워, 새 버전을 올리려면 HAL도 함께 고쳐야 했습니다.', 'Android 8.0의 <strong>Treble</strong>이 둘을 나누고 안정된 약속(HIDL)을 두었습니다. Android 13부터는 <strong>AIDL</strong>로 새 기능을 추가합니다. 코드에서 HIDL과 AIDL이 함께 보이는 이유입니다.'],
+      things: {}, trays: tower('HAL'),
+      cards: [{ title: '카메라 HAL의 약속', cols: ['버전', '방식'], lines: timeline([[['7.0 이하', '한 프로세스에서 직접'], 0.5, '', ''], [['8.0부터', 'HIDL, 프로세스 분리'], 1.2, '', 'checking'], [['13부터', 'AIDL'], 1.9, '지금']]) }],
+    },
+    {
+      kind: '개념', short: '기기 등급', title: '할 수 있는 만큼 등급을 밝힙니다',
+      body: ['HAL은 자기가 어디까지 지원하는지 <strong>하드웨어 등급</strong>으로 알립니다. 등급이 높을수록 노출, 초점 등을 더 세밀하게 다룰 수 있습니다.', '등급이 낮아도 어떤 기능은 따로 지원할 수 있습니다. 앱은 등급만 보지 말고 필요한 <strong>기능이 있는지</strong> 확인하는 것이 좋습니다.'],
+      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '등급?'), ask('service', 'hal', 1.1), answer('hal', 'service', 2.3, 'FULL'), answer('service', 'camapp', 3.4, 'FULL')],
+      cards: [{ title: '하드웨어 등급', cols: ['등급', '뜻'], lines: timeline([[['LEGACY', '옛 기기 호환'], 0.4, '', ''], [['LIMITED', '기본 + 일부 기능'], 0.7, '', ''], [['FULL', '장마다 수동 조절'], 1, '', ''], [['LEVEL_3', 'FULL + RAW, 재처리'], 1.3, '', '']]).map((l, i) => (i === 2 ? { ...l, then: [{ at: 4.4, state: 'new', note: '이 폰' }] } : l)) }],
+    },
+    {
+      kind: '요약', short: '정리', title: '약속을 지키는 통역사',
+      body: ['<dl class="terms"><dt>Provider, Device, Session</dt><dd>찾고, 열고, 찍는 세 창구</dd><dt>configureStreams</dt><dd>출력에 맞춰 길을 닦는 무거운 일</dd><dt>processCaptureRequest</dt><dd>빨리 받고, 결과는 나중에 보냅니다</dd><dt>processCaptureResult</dt><dd>스트림마다 순서를 지켜 돌려줍니다</dd></dl>', 'HAL이 통역한 말은 이제 드라이버를 거쳐 센서로 갑니다.'],
+      ...row('service', 'hal', 'driver'), packets: [ask('service', 'hal', 0), ask('hal', 'driver', 1.1), answer('driver', 'hal', 2.3), answer('hal', 'service', 3.4)],
+    },
+  ],
+};
