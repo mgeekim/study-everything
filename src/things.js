@@ -12,6 +12,7 @@ const aperture = () => svg('path', { class: 'icon', d: 'M-16-82h7l4-5h10l4 5h7v1
 const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95, 190, 60], draw: () => [box('sand', 50, 50, 18, 10), put(0, 0, 18, cylinder('blue', 32, 24)), put(0, 0, 42, cylinder('violet', 19, 8))] });
 // 이름표가 위에 떠 있는 상자. labels로 이름을 바꿀 수 있다
 const tower = (title, tone, icon) => ({ label: [title, -132], front: 60, back: 116, size: [95, 190, 55], draw: () => [box(tone, 46, 46, 68, 10), icon()] });
+const chip = () => svg('path', { class: 'icon', d: `M${[[-20, -20], [20, -20], [20, 20], [-20, 20]].map(([x, y]) => iso(x, y, 68)).join('L')}z` });
 const antenna = () => svg('path', { class: 'icon antenna', d: [-28, 0, 28].map((x) => `M${iso(x, -36, 22)}v-46`).join('') });
 const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
@@ -56,6 +57,12 @@ export const THINGS = {
   db: { label: ['데이터베이스', -132], front: 58, back: 72, size: [80, 225, 40], draw: () => [cylinder('violet', 44, 74)] },
   docs: { label: ['문서 DB', -132], front: 58, back: 72, size: [80, 170, 40], draw: () => [cylinder('green', 44, 74)] },
   stage: tower('스테이지', 'gold', rack), // Git
+  // 운영체제
+  disk: { label: ['디스크', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('sand', 44, 50)] },
+  cpu: tower('CPU', 'pink', chip),
+  ram: tower('메모리', 'violet', rack),
+  browser: tower('브라우저', 'green', server),
+  music: tower('음악 앱', 'blue', server),
   // 네트워크와 시스템 설계
   dns: tower('DNS 서버', 'gold', rack),
   cache: { label: ['캐시', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('gold', 44, 50)] },

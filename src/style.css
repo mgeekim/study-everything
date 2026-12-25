@@ -36,6 +36,7 @@
   --orange: #ff9f5a;
   --red: #f29a97;
   --teal: #6fcbd0;
+  --pink: #eba0c8;
   --write: light-dark(#4a5a8c, #93a5dd);
   --slab: #d6e0ec;
   --off: #bfc9d6;
@@ -224,6 +225,7 @@ article { padding: 18px 20px; }
 .solid.paper .top { fill: #fff; }
 .ruled { fill: none; stroke: var(--dash); stroke-width: 3; stroke-linecap: round; }
 .solid.teal { --tone: var(--teal); }
+.solid.pink { --tone: var(--pink); }
 [data-state='off'] .solid.solid { --tone: var(--off); }
 [data-state='off'] .icon, #stage [data-state='off'] .name { opacity: .45; }
 .solid path { transition: fill .25s; }

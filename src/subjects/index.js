@@ -5,6 +5,7 @@ import { database } from './database/index.js';
 import { docker } from './docker/index.js';
 import { git } from './git/index.js';
 import { network } from './network/index.js';
+import { os } from './os/index.js';
 import { system } from './system/index.js';
 
-export const subjects = [git, database, network, docker, system, android, camera];
+export const subjects = [git, os, database, network, docker, system, android, camera];
