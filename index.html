@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Everything</title>
+    <meta name="description" content="움직이는 그림으로 개념을 배웁니다." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true"><filter id="soft" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7" /></filter></svg>
+    <header>
+      <a class="brand" href="#/" aria-label="Study Everything 홈">
+        <svg viewBox="0 0 36 34" aria-hidden="true"><path d="M18 2l14 8v14l-14 8-14-8V10z" /><path d="M4 10l14 8 14-8M18 18v14" /></svg>
+        <span>Study Everything</span>
+      </a>
+      <nav id="crumbs" aria-label="현재 위치"></nav>
+    </header>
+    <main id="page"></main>
+    <main id="lesson" hidden>
+      <div class="view">
+        <div class="bar">
+          <button id="replay">↻ 다시 보기</button>
+          <button id="pause"></button>
+          <p class="legend" id="legend"></p>
+        </div>
+        <svg id="stage" role="img" aria-labelledby="title"></svg>
+      </div>
+      <div id="cards"></div>
+      <nav aria-label="단계"><ol id="steps"></ol></nav>
+      <article id="panel" aria-live="polite">
+        <p class="meta"><span id="number"></span><span id="kind"></span></p>
+        <h2 id="title"></h2>
+        <div id="body"></div>
+      </article>
+      <div class="pager">
+        <button id="prev">← 이전</button>
+        <button id="next" class="primary"></button>
+      </div>
+    </main>
+    <noscript>이 페이지는 JavaScript가 필요합니다. 브라우저 설정에서 켠 뒤 새로고침하세요.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

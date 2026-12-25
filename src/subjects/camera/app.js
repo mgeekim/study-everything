@@ -1,0 +1,68 @@
+import { answer, ask } from '../../story.js';
+import { fork, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
+
+const TOP = row('camapp', 'fwk', 'service');
+
+export const app = {
+  id: 'app',
+  title: '앱에서 카메라 쓰기',
+  summary: 'CameraX와 Camera2, 권한, 열기, 세션, 반복 요청',
+  legend,
+  steps: [
+    {
+      kind: '개념', short: '두 가지 API', title: 'CameraX로 시작하고, 필요하면 Camera2로',
+      body: ['<strong>Camera2</strong>는 프레임워크가 주는 기본 API입니다. 세밀하게 조절할 수 있지만 직접 챙길 것이 많습니다.', '<strong>CameraX</strong>는 Camera2 위에 만든 라이브러리입니다. “미리보기”, “사진”처럼 쓰임새만 고르면 나머지를 맡아 줍니다. 새 앱에는 CameraX가 권장됩니다.', '이 주제는 속을 보는 것이 목적이라, 이제부터 Camera2로 설명합니다.'],
+      ...row('camapp', 'fwk'), packets: [ask('camapp', 'fwk', 0, 'CameraX'), ask('camapp', 'fwk', 1.4, 'Camera2')],
+      code: 'provider.bindToLifecycle(\n  owner,\n  CameraSelector.DEFAULT_BACK_CAMERA,\n  preview, imageCapture\n)',
+      cards: [{ title: '비교', cols: ['', 'CameraX', 'Camera2'], lines: still(['수명 관리', '맡아 줌', '직접'], ['기기별 차이', '많이 줄여 줌', '직접'], ['세부 조절', '일부', '모두']) }],
+    },
+    {
+      kind: '개념', short: '권한', title: '먼저 사용자에게 허락을 받습니다',
+      body: ['카메라는 민감한 권한입니다. 설정 파일에 적는 것만으로는 부족하고, 실행 중에 <strong>사용자가 허용</strong>해야 합니다.', '허락 없이 열면 거절됩니다. 거절해도 나머지 기능은 쓸 수 있게 만드는 것이 좋습니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, '열기'), ask('fwk', 'service', 1.1), answer('service', 'fwk', 2.3, '권한 없음'), answer('fwk', 'camapp', 3.4, '예외')],
+      notes: [{ on: 'service', at: 2.2, text: '거절', tone: 'bad' }],
+      code: '<uses-permission\n  android:name="android.permission.CAMERA"\n/>',
+      cards: [{ title: '두 번의 확인', lines: [{ text: '설정 파일에 적기', state: 'new', note: '했음' }, { text: '사용자의 허용', then: [{ at: 2.2, state: 'bad', note: '아직' }] }] }],
+    },
+    {
+      kind: '개념', short: '고르기', title: '카메라 목록에서 하나를 고릅니다',
+      body: ['<code>CameraManager</code>가 카메라 ID 목록을 줍니다. ID마다 <code>CameraCharacteristics</code>라는 <strong>설명서</strong>가 있습니다. 방향, 지원 크기, 플래시 여부가 적혀 있습니다.', '“0번은 후면”이라고 가정하지 말고 설명서를 읽어 고르세요. 폰마다 가진 것이 다릅니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, '목록'), ask('fwk', 'service', 1.1), answer('service', 'fwk', 2.3), answer('fwk', 'camapp', 3.4, '설명서')],
+      code: 'for (id in manager.cameraIdList) {\n  val info =\n    manager.getCameraCharacteristics(id)\n  val facing = info[LENS_FACING]\n}',
+      cards: [{ title: '어떤 폰의 예', cols: ['ID', '방향', '플래시'], lines: timeline([[['0', '후면', '있음'], 4.4, '선택'], [['1', '전면', '없음'], 4.6, '', '']]) }],
+    },
+    {
+      kind: '개념', short: '열기', title: '여는 데는 시간이 걸립니다',
+      body: ['<code>openCamera</code>는 바로 돌아오고, 준비가 끝나면 <code>onOpened</code>로 알려 줍니다. 이런 방식을 <strong>비동기</strong>라고 합니다.', '기다리는 동안 화면이 멈추지 않습니다. 대신 카메라가 필요한 일은 <strong>알림을 받은 뒤</strong>에 시작해야 합니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, 'openCamera'), ask('fwk', 'service', 1.1), answer('service', 'fwk', 3.6), answer('fwk', 'camapp', 4.7, 'onOpened')],
+      notes: [{ on: 'service', at: 2.1, until: 3.6, text: '카메라 준비 중' }],
+      code: 'manager.openCamera(id, executor,\n  object : CameraDevice.StateCallback() {\n    override fun onOpened(c: CameraDevice)\n    override fun onDisconnected(c: …)\n    override fun onError(c: …, error: Int)\n  })',
+    },
+    {
+      kind: '개념', short: '세션', title: '이미지를 받을 곳을 미리 정합니다',
+      body: ['이미지가 도착할 곳을 <code>Surface</code>라고 합니다. 화면에 보여 줄 Surface, 사진을 받을 Surface처럼 쓰임마다 하나씩 준비합니다.', '이들을 묶어 <strong>캡처 세션</strong>을 만듭니다. 만든 뒤에는 목록을 마음대로 늘리거나 줄일 수 없어, 바꾸려면 보통 세션을 새로 만듭니다. 시간이 드는 일이니 <strong>쓸 것을 처음에 모두</strong> 넣습니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, 'Surface 2개'), ask('fwk', 'service', 1.1), answer('service', 'fwk', 3), answer('fwk', 'camapp', 4.1, 'onConfigured')],
+      code: 'device.createCaptureSession(\n  SessionConfiguration(\n    SESSION_REGULAR,\n    listOf(previewOut, jpegOut),\n    executor, callback))',
+      cards: [{ title: '세션의 출력', cols: ['쓰임', '받는 곳'], lines: marked([[['미리보기', 'SurfaceView'], 3, '준비됨'], [['사진', 'ImageReader'], 3.2, '준비됨']]) }],
+    },
+    {
+      kind: '개념', short: '반복 요청', title: '미리보기는 요청의 반복입니다',
+      body: ['<code>setRepeatingRequest</code>는 같은 요청을 <strong>계속 되풀이</strong>하라는 뜻입니다. 한 장씩 이어지면 움직이는 미리보기가 됩니다.', '사진을 찍을 때는 <code>capture</code>로 요청을 <strong>한 번만</strong> 끼워 넣습니다. 미리보기 반복을 멈출 필요가 없습니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, '반복'), ...[1.1, 1.9, 2.7, 4.3].map((t) => ask('fwk', 'service', t)), ask('camapp', 'fwk', 2.4, '사진 1장'), ask('fwk', 'service', 3.5, '사진')],
+      code: 'session.setRepeatingRequest(\n  previewRequest, callback, handler)\n\n// 셔터를 눌렀을 때\nsession.capture(\n  photoRequest, callback, handler)',
+    },
+    {
+      kind: '문제', short: '닫지 않으면', title: '화면을 떠나면 카메라를 돌려줍니다',
+      body: ['카메라는 여러 앱이 나눠 쓰는 <strong>하나뿐인 자원</strong>입니다. 앱이 닫지 않으면 배터리를 쓰고, 다른 앱이 쓰는 데 방해가 됩니다.', '반대로 더 중요한 앱이 카메라를 가져가면 <code>onDisconnected</code>가 옵니다. 이때도 <code>close()</code>를 부르고, 화면으로 돌아오면 다시 엽니다. CameraX는 이 일을 대신해 줍니다.'],
+      ...fork('service', 'camapp', 'phone'), packets: [ask('phone', 'service', 0.6, '열기'), answer('service', 'camapp', 1.9, 'onDisconnected'), answer('service', 'phone', 3, 'onOpened')], off: { camapp: 2.9 },
+      code: 'override fun onDisconnected(\n  camera: CameraDevice\n) {\n  camera.close()\n}',
+      cards: [{ title: '0번 카메라의 주인', cols: ['앱', '상태'], lines: [{ cells: ['카메라 앱', '사용 중'], then: [{ at: 1.9, state: 'bad', note: '끊김', cells: ['카메라 앱', '닫음'] }] }, { cells: ['통화 앱', '기다림'], then: [{ at: 4, state: 'new', note: '열림', cells: ['통화 앱', '사용 중'] }] }] }],
+    },
+    {
+      kind: '요약', short: '정리', title: '앱이 밟는 순서',
+      body: ['<dl class="terms"><dt>고르기</dt><dd>권한을 받고, 설명서를 읽어 카메라를 고릅니다</dd><dt>열기</dt><dd>onOpened를 기다립니다</dd><dt>세션</dt><dd>이미지를 받을 Surface를 모두 정합니다</dd><dt>요청</dt><dd>미리보기는 반복하고, 사진은 한 번 보냅니다</dd><dt>닫기</dt><dd>화면을 떠나면 돌려줍니다</dd></dl>', '이 부탁들이 실제로 도착하는 곳이 다음 레슨의 카메라 서비스입니다.'],
+      ...PREVIEW,
+      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...[2.3, 2.9, 3.5, 4.1].map((t) => image('hal', 'screen', t))],
+    },
+  ],
+};
