@@ -1,4 +1,9 @@
 import { box, cylinder, iso, svg } from '../../iso.js';
+import { join } from './join.js';
+import { real } from './real.js';
+import { safe } from './safe.js';
+import { sql } from './sql.js';
+import { tables } from './tables.js';
 import { why } from './why.js';
 
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
@@ -10,6 +15,6 @@ export const database = {
   color: 'var(--violet)', // style.css의 색 이름
   // 섬 위에 올릴 그림. 원점은 섬의 중심이다.
   art: () => [put(-24, -24, 12, cylinder('violet', 40, 62)), ...[-52, 0, 52].map((x, i) => put(x, 58, 12, box(['green', 'gold', 'blue'][i], 20, 20, 14, 7)))],
-  lessons: [why],
-  soon: ['표 이해하기', 'SQL로 대화하기', '표 연결하기', '안전하고 빠르게', '실제로 쓰기'],
+  lessons: [why, tables, sql, join, safe, real],
+  soon: [],
 };

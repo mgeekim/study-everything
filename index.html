@@ -23,17 +23,14 @@
     <main id="page"></main>
     <main id="lesson" hidden>
       <div class="view">
-        <div class="controls">
+        <div class="bar">
           <button id="replay">↻ 다시 보기</button>
           <button id="pause"></button>
+          <p class="legend" id="legend"></p>
         </div>
         <svg id="stage" role="img" aria-labelledby="title"></svg>
-        <p class="legend" id="legend"></p>
       </div>
-      <section class="card" id="card" aria-labelledby="card-title">
-        <h2 id="card-title"></h2>
-        <ol id="lines"></ol>
-      </section>
+      <div id="cards"></div>
       <nav aria-label="단계"><ol id="steps"></ol></nav>
       <article id="panel" aria-live="polite">
         <p class="meta"><span id="number"></span><span id="kind"></span></p>

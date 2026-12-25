@@ -20,10 +20,11 @@
 1. `src/subjects/<주제>/index.js`에 `id, title, summary, color, art, lessons, soon`을 적고 `src/subjects/index.js`에 더한다.
 2. 레슨 파일은 `database/why.js`처럼 `id, title, summary, legend, steps`를 내보낸다.
 3. 필요한 물체가 없으면 `src/things.js`에 더한다. `npm test`가 새 레슨의 연결선·점·주소도 검사한다.
+4. 데이터베이스 레슨의 `sql`은 테스트가 SQLite로 실행해, `check`가 있는 카드의 행과 같은지 확인한다. 표는 `trays`, 표 사이의 선은 `joins`에 적는다.
 
-## 데이터베이스 학습 순서
+## 데이터베이스 학습 순서 (모두 완료)
 
-1. 왜 DB인가 (완료)
+1. 왜 DB인가
 2. 표 이해하기: 테이블·행·열·타입·기본키
 3. SQL로 대화하기: SELECT/WHERE, 정렬·집계, INSERT/UPDATE/DELETE
 4. 표 연결하기: 외래키와 JOIN, 테이블 설계

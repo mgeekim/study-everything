@@ -1,6 +1,6 @@
 // 무대: 물체, 연결선, 점, 카메라를 그리고 이야기를 재생한다.
-import { g, iso, pill, svg } from './iso.js';
-import { ending, HOP, REST } from './story.js';
+import { box, g, iso, pill, plate, svg } from './iso.js';
+import { ending, HOP, linesAt, REST } from './story.js';
 import { THINGS } from './things.js';
 
 const clamp = (k) => Math.min(1, Math.max(0, k));
@@ -8,21 +8,29 @@ const mix = (a, b, k) => a + (b - a) * k;
 const inOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
 const settle = (k) => 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2; // 살짝 지나쳤다가 내려앉는다
 
-export function createStage(root, onTime) {
+// 표는 점선 판 위에 놓인 블록이다. 블록 하나가 행 하나이고, 상태에 따라 높이가 달라진다.
+const GAP = 62;
+const LIFT = { hidden: 70, checking: 20, new: 12, bad: 12, passed: -4, lost: -8 };
+const SEEN = { hidden: 0, lost: 0.5 };
+const tileAt = (tray, i) => [tray.at[0] + i * GAP, tray.at[1]];
+const nameAt = ({ at: [x, y], back }) => iso(x - 34, y + (back ? -84 : 68)); // back: 이름을 표 뒤쪽에 적는다
+const trayEnd = (tray) => tray.at[0] + (Math.max(tray.lines.length, tray.slots ?? 0) - 1) * GAP + 44;
+
+export function createStage(root, cards, onTime) {
   const grid = g('grid');
   for (let i = -1600; i <= 1600; i += 40) grid.append(svg('path', { d: `M${iso(i, -1900)}L${iso(i, 1300)}M${iso(-1600, i - 300)}L${iso(1600, i - 300)}` }));
   const things = Object.entries(THINGS).map(([id, def]) => {
     const label = g('');
     return { ...def, id, text: def.label?.[0], tag: label, el: g(id, ...def.draw(), label), now: { x: 0, y: 0, on: 0 } };
   });
-  const [wires, dots, notes] = [g('wires'), g('packets'), g('notes')];
-  const world = g('world', grid, ...things.filter((x) => x.flat).map((x) => x.el), wires, ...things.filter((x) => !x.flat).map((x) => x.el), dots, notes);
+  const [wires, dots, notes, plates, joins, tiles] = ['wires', 'packets', 'notes', 'plates', 'joins', 'tiles'].map((cls) => g(cls));
+  const world = g('world', grid, ...things.filter((x) => x.flat).map((x) => x.el), plates, joins, wires, tiles, ...things.filter((x) => !x.flat).map((x) => x.el), dots, notes);
   root.append(world);
 
   // u는 단계가 바뀐 뒤 흐른 시간, t는 이야기의 시각이다
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay = matchMedia('(min-width: 1000px)');
-  let step, u = 0, t = 0, paused = still, cam, camFrom, links = {};
+  let step, u = 0, t = 0, paused = still, cam, camFrom, links = {}, trayKey = '', traysFresh;
 
   function line(from, to) {
     const [a, b] = [step.things[from], step.things[to]];
@@ -39,18 +47,36 @@ export function createStage(root, onTime) {
     return g('wire', svg('path', { class: 'line', d: `M${p}L${q}` }), tip(q, turn), tip(p, turn + 180));
   }
 
+  // 모든 물체와 표가 들어오고 카드에 가리지 않는 가장 큰 배율과 위치를 찾는다
   function target() {
     const { clientWidth: W, clientHeight: H } = root;
     const ends = Object.entries(step.things).map(([id, at]) => {
       const [x, y] = iso(...at), [w, up, down, right = w] = THINGS[id].size;
       return [x - w, y - up, x + right, y + down];
     });
+    for (const tray of step.trays ?? []) {
+      for (let i = 0; i < Math.max(tray.lines.length, tray.slots ?? 0); i++) {
+        const [x, y] = iso(...tileAt(tray, i));
+        ends.push([x - 80, y - 60, x + 80, y + 50]);
+      }
+      const [x, y] = nameAt(tray);
+      ends.push([x - 16, y - 16, x + 125, y + 80]);
+    }
     const [x0, y0] = [0, 1].map((i) => Math.min(...ends.map((e) => e[i])));
     const [x1, y1] = [2, 3].map((i) => Math.max(...ends.map((e) => e[i])));
-    const s = Math.max(Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0), 1.25), 0.05);
-    // 카드가 무대 오른쪽 아래에 겹쳐 놓이는 화면에서는 그림을 왼쪽으로 붙여 자리를 비운다
-    const x = step.card && overlay.matches ? 20 + (W - 40 - s * (x1 - x0)) * 0.1 - s * x0 : W / 2 - (s * (x0 + x1)) / 2;
-    return { x, y: H / 2 - (s * (y0 + y1)) / 2, s };
+    const most = Math.max(Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0), 1.25), 0.05);
+    const middle = { x: W / 2 - (most * (x0 + x1)) / 2, y: H / 2 - (most * (y0 + y1)) / 2, s: most };
+    if (cards.hidden || !overlay.matches) return middle;
+    const [view, card] = [root, cards].map((el) => el.getBoundingClientRect());
+    const [left, top] = [card.left - view.left - 12, card.top - view.top - 12];
+    for (let s = most; s > 0.05; s *= 0.97) {
+      const [roomX, roomY] = [W - 40 - s * (x1 - x0), H - 40 - s * (y1 - y0)];
+      for (const [kx, ky] of [[0.1, 0.5], [0, 0.5], [0, 0.2], [0, 0]]) {
+        const [x, y] = [20 + roomX * kx - s * x0, 20 + roomY * ky - s * y0];
+        if (ends.every((e) => x + s * e[2] < left || y + s * e[3] < top)) return { x, y, s };
+      }
+    }
+    return middle;
   }
 
   function show(next) {
@@ -71,14 +97,30 @@ export function createStage(root, onTime) {
       if (at && text && x.shown !== text) x.tag.replaceChildren(pill((x.shown = text), 0, x.label[1]));
     }
     links = {};
-    for (const [from, to] of step.links) {
+    for (const [from, to] of step.links ?? []) {
       const ends = line(from, to);
-      const key = `${from} ${to} ${ends}`;
-      links[key] = before[key] ?? wire(ends);
-      links[key].fresh = !before[key];
+      const id = `${from} ${to} ${ends}`;
+      links[id] = before[id] ?? wire(ends);
+      links[id].fresh = !before[id];
     }
     wires.replaceChildren(...Object.values(links));
-    dots.replaceChildren(...step.packets.map((p) => {
+    const trays = step.trays ?? [];
+    const key = trays.map((x) => [x.label, x.at, x.lines.length]).join();
+    traysFresh = key !== trayKey;
+    trayKey = key;
+    plates.replaceChildren(...trays.map((x) => {
+      const [x0, y] = x.at;
+      return g('zone', plate('', x0 - 44, y - 46, trayEnd(x), y + 46, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${nameAt(x)})` }, x.label));
+    }));
+    tiles.replaceChildren(...trays.flatMap((x) => x.lines.map((line) => g('tile', box('violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, line.tile ?? line.cells[0])))));
+    joins.replaceChildren(...(step.joins ?? []).map(({ from, to }) => {
+      const [a, b] = [tileAt(trays[from[0]], from[1]), tileAt(trays[to[0]], to[1])];
+      const up = a[1] > b[1]; // 뒤쪽 표로 가는 선은 블록 높이에 가려지는 만큼 더 뒤에서 시작한다
+      const path = wire([[a[0], a[1] + (up ? -46 : 30)], [b[0], b[1] + (up ? 30 : -46)]]);
+      path.lastChild.remove();
+      return path;
+    }));
+    dots.replaceChildren(...(step.packets ?? []).map((p) => {
       p.path = line(p.from, p.to);
       const shape = p.kind === 'write' ? svg('rect', { class: 'dot', x: -7, y: -7, width: 14, height: 14, rx: 3 }) : svg('circle', { class: 'dot', r: 7 });
       return g(p.kind, svg('circle', { class: 'ring' }), shape, g('', ...(p.tag ? [pill(p.tag, 0, -26, 'small')] : [])));
@@ -91,6 +133,7 @@ export function createStage(root, onTime) {
 
   function draw() {
     if (!step) return;
+    onTime(step, t, paused); // 카드가 채워져야 그 크기를 피해 그림을 놓을 수 있다
     const to = target();
     const k = inOut(clamp(u / 0.9));
     cam = camFrom ? { x: mix(camFrom.x, to.x, k), y: mix(camFrom.y, to.y, k), s: mix(camFrom.s, to.s, k) } : to;
@@ -111,7 +154,21 @@ export function createStage(root, onTime) {
     }
     for (const w of wires.children) w.style.opacity = w.fresh ? clamp((u - 0.75) / 0.3) : 1;
 
-    step.packets.forEach((p, i) => {
+    let n = 0;
+    const arrived = traysFresh ? clamp((u - 0.4) / 0.4) : 1;
+    plates.style.opacity = arrived;
+    for (const tray of step.trays ?? []) {
+      linesAt(tray.lines, t).forEach((line, i) => {
+        const tile = tiles.children[n++];
+        const e = inOut(clamp(line.since / 0.35));
+        tile.dataset.state = line.state;
+        tile.style.opacity = arrived * mix(SEEN[line.before] ?? 1, SEEN[line.state] ?? 1, e);
+        tile.setAttribute('transform', `translate(${iso(...tileAt(tray, i), mix(LIFT[line.before] ?? 0, LIFT[line.state] ?? 0, e))})`);
+      });
+    }
+    (step.joins ?? []).forEach((j, i) => (joins.children[i].style.opacity = clamp((t - j.at) / 0.3)));
+
+    (step.packets ?? []).forEach((p, i) => {
       const el = dots.children[i];
       const [ring, dot, tag] = el.children;
       const way = (t - p.at) / HOP;
@@ -132,7 +189,6 @@ export function createStage(root, onTime) {
       notes.children[i].setAttribute('transform', `translate(${x} ${y - up})`);
       notes.children[i].style.opacity = clamp(Math.min((t - n.at) / 0.2, ((n.until ?? Infinity) - t) / 0.2));
     });
-    onTime(step, t, paused);
   }
 
   let last = performance.now();
@@ -158,6 +214,7 @@ export function createStage(root, onTime) {
     close() {
       step = cam = undefined;
       links = {};
+      trayKey = '';
       for (const x of things) x.now.on = 0;
     },
     pause() {

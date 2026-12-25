@@ -14,6 +14,7 @@ export const THINGS = {
   file: { label: ['orders.txt', -132], front: 24, back: 60, size: [70, 225, 30], draw: () => [paper(44, 88)] },
   dbms: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('gold', 56, 56, 66, 14), gear(), name(-32, 'DBMS')] },
   db: { label: ['데이터베이스', -132], front: 58, back: 72, size: [80, 225, 40], draw: () => [cylinder('violet', 44, 74)] },
+  docs: { label: ['문서 DB', -132], front: 58, back: 72, size: [80, 170, 40], draw: () => [cylinder('green', 44, 74)] },
   app: { front: 68, back: 118, size: [100, 130, 60], draw: () => [box('blue', 56, 56, 66, 14), server(), name(-32, '서점 앱')] },
   junho: { label: ['준호', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('orange') },
   customer: { label: ['손님', 122], front: 102, back: 102, size: [155, 100, 158], draw: () => [box('sand', 88, 88, 12, 14), person('green', -40, 24), person('orange', 6, -34), person('blue', 40, 18), person('orange', -4, 42)] },
