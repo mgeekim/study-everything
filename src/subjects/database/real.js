@@ -14,7 +14,7 @@ const near = (lines) => ({ trays: [trayOf('customers 고객', lines, -560)], car
 export const real = {
   id: 'real',
   title: '실제로 쓰기',
-  summary: '앱에서 연결하고, 안전하게 묻고, 알맞은 DB를 고릅니다',
+  summary: '앱에서 연결하고, 비밀번호와 입력값을 안전하게 다룹니다',
   legend: { ask: '요청', answer: '응답' },
   steps: [
     {
@@ -49,21 +49,8 @@ export const real = {
       sql: 'SELECT * FROM customers\nWHERE name = ?;', params: [EVIL], ...near(nobody),
     },
     {
-      kind: '개념', short: '문서 DB', title: '표가 아닌 DB도 있습니다',
-      body: ['지금까지 본 것처럼 표와 SQL을 쓰는 DB를 <strong>관계형 DB</strong>라고 합니다. 그 밖의 DB는 흔히 <strong>NoSQL</strong>이라고 부릅니다.', '그중 <strong>문서 DB</strong>는 주문 하나를 고객, 책까지 묶어 문서 한 장으로 저장합니다. 한 번에 꺼내기 쉽고 문서마다 모양이 달라도 됩니다. 대신 같은 정보가 여러 문서에 반복될 수 있습니다.'],
-      things: { app: [0, 0], db: [0, -280], docs: [-300, 0] }, labels: { db: '관계형 DB' }, links: [['app', 'db'], ['app', 'docs']],
-      packets: [ask('app', 'docs', 0, '1번 주문'), answer('docs', 'app', 1.4, '문서 1장')],
-      code: '{\n  "id": 1,\n  "customer": {\n    "name": "김민지", "city": "서울"\n  },\n  "book": "파도의 시간"\n}',
-    },
-    {
-      kind: '개념', short: '고르기', title: '무엇으로 시작할까요?',
-      body: ['<dl class="terms"><dt>관계형 DB</dt><dd>데이터끼리 연결되고 정확해야 할 때. 주문, 결제, 회원</dd><dt>문서 DB</dt><dd>한 덩어리로 읽고 쓰며 모양이 자주 바뀔 때. 상품 상세, 설정</dd><dt>키-값 DB</dt><dd>이름표로 아주 빠르게 꺼낼 때. 로그인 상태, 임시 저장</dd></dl>', '경계가 뚜렷하지는 않습니다. 관계형 DB도 문서를 담을 수 있고, 트랜잭션을 지원하는 문서 DB도 있습니다. 확신이 없다면 <strong>관계형 DB로 시작</strong>하는 편이 무난합니다.'],
-      things: { app: [0, 0], db: [0, -280], docs: [-300, 0] }, labels: { db: '관계형 DB' }, links: [['app', 'db'], ['app', 'docs']],
-      packets: [ask('app', 'db', 0, '주문'), answer('db', 'app', 1.4), ask('app', 'docs', 1.8, '상품 상세'), answer('docs', 'app', 3.2)],
-    },
-    {
       kind: '요약', short: '정리', title: '이제 DB와 대화할 수 있습니다',
-      body: ['<dl class="terms"><dt>연결</dt><dd>앱이 드라이버로 SQL을 보냅니다. 비밀번호는 환경 변수에 둡니다</dd><dt>입력값</dt><dd>SQL에 이어 붙이지 말고 따로 보냅니다</dd><dt>선택</dt><dd>데이터가 어떻게 연결되고 쓰이는지 보고 고릅니다</dd></dl>', '파일에 적던 서점의 주문은 이제 표에 담기고, 서로 연결되고, 안전하게 저장됩니다. 작은 앱을 하나 골라 표부터 그려 보세요.'],
+      body: ['<dl class="terms"><dt>연결</dt><dd>앱이 드라이버로 SQL을 보냅니다</dd><dt>비밀번호</dt><dd>코드가 아니라 환경 변수에 둡니다</dd><dt>입력값</dt><dd>SQL에 이어 붙이지 말고 따로 보냅니다</dd></dl>', '파일에 적던 서점의 주문은 이제 표에 담기고, 서로 연결되고, 안전하게 저장됩니다. 작은 앱을 하나 골라 표부터 그려 보세요.'],
       ...LINE, packets: [0, 0.8, 1.6].flatMap((d) => [ask('customer', 'app', d, '검색'), ask('app', 'db', d + 1.1, 'SQL'), answer('db', 'app', d + 2.5), answer('app', 'customer', d + 3.6)]),
       trays: [trayOf('customers 고객', still(customers), -560)],
     },

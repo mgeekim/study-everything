@@ -2,9 +2,11 @@ import { box, cylinder, iso, onFace, svg } from '../../iso.js';
 import { design } from './design.js';
 import { group } from './group.js';
 import { join } from './join.js';
+import { kinds } from './kinds.js';
 import { knowhow } from './knowhow.js';
 import { real } from './real.js';
 import { safe } from './safe.js';
+import { schema } from './schema.js';
 import { shared } from './shared.js';
 import { sql } from './sql.js';
 import { tables } from './tables.js';
@@ -24,6 +26,6 @@ export const database = {
     put(16, 58, 12, box('paper', 50, 6, 64, 6)),
     onFace(-34, 64, 76, svg('path', { class: 'table-head', d: 'M6 7H94V23H6Z' }), svg('path', { class: 'table-line', d: 'M6 23H94M6 36H94M6 49H94M34 7V58M64 7V58' })),
   ],
-  lessons: [why, tables, sql, join, group, design, safe, shared, knowhow, real],
+  lessons: [why, tables, sql, join, group, design, safe, shared, knowhow, schema, kinds, real],
   soon: [],
 };

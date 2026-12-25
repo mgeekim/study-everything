@@ -13,6 +13,7 @@ const aperture = () => svg('path', { class: 'icon', d: 'M-16-82h7l4-5h10l4 5h7v1
 const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95, 190, 60], draw: () => [box('sand', 50, 50, 18, 10), put(0, 0, 18, cylinder('blue', 32, 24)), put(0, 0, 42, cylinder('violet', 19, 8))] });
 // 이름표가 위에 떠 있는 상자. labels로 이름을 바꿀 수 있다
 const tower = (title, tone, icon) => ({ label: [title, -132], front: 60, back: 116, size: [95, 190, 55], draw: () => [box(tone, 46, 46, 68, 10), icon()] });
+const table = () => ({ label: ['표', -118], front: 60, back: 90, size: [100, 170, 50], draw: () => [box('violet', 50, 46, 26, 9), svg('path', { class: 'icon', d: `M${iso(-50, -18, 26)}L${iso(50, -18, 26)}M${iso(-50, 14, 26)}L${iso(50, 14, 26)}M${iso(-14, -46, 26)}L${iso(-14, 46, 26)}` })] });
 const chip = () => svg('path', { class: 'icon', d: `M${[[-20, -20], [20, -20], [20, 20], [-20, 20]].map(([x, y]) => iso(x, y, 68)).join('L')}z` });
 // 받침 위의 컨테이너. 쿠버네티스의 파드
 const pod = (tone) => ({ label: ['파드', -132], front: 72, back: 116, size: [100, 190, 62], draw: () => [box('sand', 56, 56, 12, 14), put(0, 0, 12, crate(tone, 38, 42, 52))] });
@@ -26,6 +27,11 @@ export const THINGS = {
   zone: { flat: true, size: [180, 105, 235, 405], draw: () => [plate('', -100, -110, 350, 100, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${iso(50, 126)})` }, '흔히 “DB”라고 부르는 것')] },
   minji: { label: ['민지', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('green') },
   file: { label: ['orders.txt', -132], front: 24, back: 60, size: [70, 225, 30], draw: () => [paper(44, 88)] },
+  // 이름표를 바꿔 쓰는 표. DB 설계도에서 뒤에 놓이는 것부터
+  tableD: table(),
+  tableC: table(),
+  tableB: table(),
+  tableA: table(),
   volume: { label: ['볼륨', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('green', 44, 74)] },
   store: cargo('violet'), // DB가 든 컨테이너
   // 안드로이드 카메라: 하드웨어가 뒤, 앱이 앞

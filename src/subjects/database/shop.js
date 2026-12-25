@@ -1,5 +1,6 @@
 // 레슨들이 함께 쓰는 서점 데이터와, 표 장면을 만드는 작은 도구
 import { answer, ask } from '../../story.js';
+import { timeline } from '../kit.js';
 
 export const books = [
   [1, '파도의 시간', 12000, 5],
@@ -34,3 +35,9 @@ export const grow = (rows, at, each = 0.25, note = '') => rows.map((cells, i) =>
 
 // 앱이 묻고, DB가 count개의 행을 돌려준다
 export const query = (count, back, tag = 'SQL') => [ask('app', 'db', 0, tag), ...Array.from({ length: count }, (_, i) => answer('db', 'app', back + i * 0.22))];
+
+// 블록과 카드의 줄이 같은 시각에 함께 나타난다
+export const line = (label, title, cols, rows) => ({
+  things: {}, trays: [{ label, at: [0, 0], lines: rows.map(([name], i) => ({ cells: [name], at: 0.4 + i * 0.6, state: 'new' })) }],
+  cards: [{ title, cols, lines: timeline(rows.map(([, cells], i) => [cells, 0.4 + i * 0.6])) }],
+});

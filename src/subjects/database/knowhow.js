@@ -1,6 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { timeline } from '../kit.js';
-import { APP_DB, customers, legend, query, still, trayOf } from './shop.js';
+import { APP_DB, customers, legend, line, query, still, trayOf } from './shop.js';
 
 const ACCOUNTS = `CREATE TABLE members (email TEXT PRIMARY KEY, name TEXT);
 CREATE TABLE reviews (id INTEGER PRIMARY KEY, email TEXT REFERENCES members(email));
@@ -12,11 +11,6 @@ const events = [...still([[1, '주문', '03-02'], [1, '결제', '03-02']]), { ce
 const left = customers.slice(0, 3).map(([id, name], i) => ({ cells: [id, name, null], then: i === 1 ? [{ at: 1.2, state: 'passed', note: '탈퇴', cells: [id, name, '03-05'] }] : [] }));
 const DATED = "ALTER TABLE orders ADD COLUMN ordered_at TEXT; UPDATE orders SET ordered_at = '03-0' || (id + 1);";
 const sorted = [[1, '03-02', 1], [1, '03-03', 2], [2, '03-04', 3], [3, '03-05', 4]].map((cells, i) => ({ cells, then: [i < 2 ? { at: 1.4 + i * 0.4, state: 'new', note: '1번 고객' } : { at: 2.4, state: 'passed', note: '' }] }));
-// 블록과 카드의 줄이 같은 시각에 함께 나타난다
-const line = (label, title, cols, rows) => ({
-  things: {}, trays: [{ label, at: [0, 0], lines: rows.map(([name], i) => ({ cells: [name], at: 0.4 + i * 0.6, state: 'new' })) }],
-  cards: [{ title, cols, lines: timeline(rows.map(([, cells], i) => [cells, 0.4 + i * 0.6])) }],
-});
 
 export const knowhow = {
   id: 'knowhow',
@@ -78,7 +72,7 @@ export const knowhow = {
     },
     {
       kind: '요약', short: '정리', title: '오래 가는 설계의 습관',
-      body: ['<dl class="terms"><dt>질문에서 시작</dt><dd>무엇을 물어볼지 적고 표를 그립니다</dd><dt>바뀌지 않는 키</dt><dd>뜻 없는 번호를 쓰고, 겹침은 따로 막습니다</dd><dt>이력과 삭제</dt><dd>무엇을 남기고 지울지 미리 정합니다</dd><dt>질문에 맞춘 인덱스</dt><dd>찾는 열을 앞에, 정렬할 열을 뒤에</dd><dt>작게 바꾸기</dt><dd>더하고, 옮기고, 나중에 지웁니다</dd></dl>', '이제 앱에서 DB를 실제로 써 봅니다.'],
+      body: ['<dl class="terms"><dt>질문에서 시작</dt><dd>무엇을 물어볼지 적고 표를 그립니다</dd><dt>바뀌지 않는 키</dt><dd>뜻 없는 번호를 쓰고, 겹침은 따로 막습니다</dd><dt>이력과 삭제</dt><dd>무엇을 남기고 지울지 미리 정합니다</dd><dt>질문에 맞춘 인덱스</dt><dd>찾는 열을 앞에, 정렬할 열을 뒤에</dd><dt>작게 바꾸기</dt><dd>더하고, 옮기고, 나중에 지웁니다</dd></dl>', '다음에는 많은 표를 엮어 봅니다.'],
       ...APP_DB, packets: query(2, 1.4),
     },
   ],
