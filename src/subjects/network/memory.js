@@ -57,7 +57,7 @@ export const memory = {
     {
       kind: '요약', short: '정리', title: '잊는 HTTP 위에 기억을 얹기',
       body: ['<dl class="terms"><dt>쿠키</dt><dd>브라우저가 저절로 붙여 보내는 값</dd><dt>세션과 토큰</dt><dd>서버가 적어 두거나, 서명해서 들려 줍니다</dd><dt>캐시</dt><dd>받은 것을 두었다가 다시 씁니다</dd><dt>출처와 CORS</dt><dd>다른 사이트의 답을 읽는 조건</dd></dl>', '다시 쓰기만으로 부족하다면, 길 자체를 짧고 넓게 만들 차례입니다.'],
-      ...NEAR, labels: { cache: '브라우저 캐시' }, packets: [ask(...PAIR, 0, '쿠키'), answer('server', 'laptop', 1.4, '응답'), ask('laptop', 'cache', 2.8), answer('cache', 'laptop', 4)],
+      ...NEAR, labels: { cache: '브라우저 캐시' }, packets: [ask(...PAIR, 0, '쿠키'), answer('server', 'laptop', 1.4, '응답'), ask('laptop', 'cache', 2.8, '저장된 것?'), answer('cache', 'laptop', 4)],
     },
   ],
 };

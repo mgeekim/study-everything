@@ -12,7 +12,7 @@ export const debug = {
     {
       kind: '문제', short: '어디서 막혔나', title: '검은 화면만 나옵니다',
       body: ['검은 화면의 원인은 어느 층에나 있을 수 있습니다. 아무 데나 고치기 전에 <strong>어디까지 갔는지</strong>부터 확인합니다.', '요청이 서비스에 왔는지, HAL까지 갔는지, 결과가 돌아왔는지 차례로 봅니다. 마지막으로 정상인 층과 처음으로 이상한 층 <strong>사이</strong>에 원인이 있습니다.'],
-      ...PATH, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), { ...ask('hal', 'sensor', 2.2), stop: 0.5 }],
+      ...PATH, packets: [ask('camapp', 'service', 0, '요청'), ask('service', 'hal', 1.1, '요청'), { ...ask('hal', 'sensor', 2.2, '설정'), stop: 0.5 }],
       notes: [{ on: 'hal', at: 2.7, text: '여기까지 옴', tone: 'bad' }],
       cards: [{ title: '차례로 확인', cols: ['층', '볼 것'], lines: marked([[['앱', 'onOpened가 왔나'], 0.4, '정상'], [['서비스', '요청이 쌓였나'], 1.2, '정상'], [['HAL', '결과를 보냈나'], 2.7, '없음', 'bad'], [['센서', '프레임이 나왔나'], 3.2, '확인 필요', 'checking']]) }],
     },
@@ -26,7 +26,7 @@ export const debug = {
     {
       kind: '개념', short: '오류 코드', title: '오류 코드가 층을 알려 줍니다',
       body: ['<code>onError</code>에는 숫자가 함께 옵니다. 이름을 보면 <strong>누구의 문제인지</strong> 짐작할 수 있습니다.', '다른 앱이 쓰는 중이라면 기다렸다가, 기기나 서비스의 오류라면 닫고 다시 여는 것이 기본입니다. 오류가 온 <code>CameraDevice</code>는 다시 쓸 수 없습니다.'],
-      ...PATH, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), answer('hal', 'service', 2.5, '오류'), answer('service', 'camapp', 3.7, 'onError')], off: { hal: 2.3 },
+      ...PATH, packets: [ask('camapp', 'service', 0, '열기'), ask('service', 'hal', 1.1, '열기'), answer('hal', 'service', 2.5, '오류'), answer('service', 'camapp', 3.7, 'onError')], off: { hal: 2.3 },
       notes: [{ on: 'hal', at: 2.3, text: '심각한 오류', tone: 'bad' }],
       cards: [{ title: 'ERROR_…', cols: ['코드', '뜻'], lines: still(['CAMERA_IN_USE', '다른 앱이 사용 중'], ['MAX_CAMERAS_IN_USE', '너무 많이 열림'], ['CAMERA_DISABLED', '정책으로 막힘'], ['CAMERA_DEVICE', '기기의 오류'], ['CAMERA_SERVICE', '서비스의 오류']).map((l, i) => (i === 3 ? { ...l, then: [{ at: 4.7, state: 'bad' }] } : l)) }],
     },
@@ -41,7 +41,7 @@ export const debug = {
     {
       kind: '개념', short: '느린 시작', title: '첫 화면까지의 시간을 나눠 잽니다',
       body: ['“카메라가 늦게 켜져요”를 고치려면 먼저 나눠야 합니다. 열기, 스트림 설정, 첫 이미지 중 <strong>어디가 긴지</strong>에 따라 고칠 층이 다릅니다.', '<strong>Perfetto</strong>로 기록하면 앱, 서비스, HAL이 한 시간 축에 나란히 보입니다. 앱에서는 화면 준비와 카메라 열기를 동시에 시작하면 줄일 수 있습니다.'],
-      ...PATH, packets: [ask('camapp', 'service', 0, '열기'), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2), image('sensor', 'hal', 3.6, '첫 장'), image('hal', 'service', 4.7), image('service', 'camapp', 5.8)],
+      ...PATH, packets: [ask('camapp', 'service', 0, '열기'), ask('service', 'hal', 1.1, '열기'), ask('hal', 'sensor', 2.2, '센서 켜기'), image('sensor', 'hal', 3.6, '첫 장'), image('hal', 'service', 4.7), image('service', 'camapp', 5.8)],
       cards: [{ title: '시작 시간 (가상의 예)', cols: ['구간', '시간'], lines: timeline([[['열기', '180ms'], 2.1], [['스트림 설정', '240ms'], 3.2, '가장 김', 'checking'], [['첫 이미지까지', '120ms'], 6.8]]) }],
     },
     {
@@ -59,7 +59,7 @@ export const debug = {
     {
       kind: '요약', short: '정리', title: '층을 알면 길이 보입니다',
       body: ['<dl class="terms"><dt>좁히기</dt><dd>마지막으로 정상인 층을 찾습니다</dd><dt>보기</dt><dd>dumpsys와 watch로 서비스의 상태를 봅니다</dd><dt>재기</dt><dd>Perfetto로 구간을 나눠 잽니다</dd><dt>시험</dt><dd>VTS, CTS, ITS로 약속을 확인합니다</dd></dl>', '더 깊이 보고 싶다면 AOSP에서 <code>Camera3Device.cpp</code>와 <code>ICameraDeviceSession.aidl</code>을 열어 보세요. 이제 아는 이름들이 보일 것입니다.'],
-      ...PATH, packets: [0, 0.8, 1.6].flatMap((d) => [ask('camapp', 'service', d), ask('service', 'hal', d + 1.1), ask('hal', 'sensor', d + 2.2), image('sensor', 'hal', d + 3.4), answer('hal', 'service', d + 4.5), answer('service', 'camapp', d + 5.6)]),
+      ...PATH, packets: [0, 0.8, 1.6].flatMap((d) => [ask('camapp', 'service', d, '요청'), ask('service', 'hal', d + 1.1, '요청'), ask('hal', 'sensor', d + 2.2, '설정'), image('sensor', 'hal', d + 3.4), answer('hal', 'service', d + 4.5), answer('service', 'camapp', d + 5.6)]),
     },
   ],
 };

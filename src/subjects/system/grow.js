@@ -19,7 +19,7 @@ export const grow = {
     {
       kind: '문제', short: '손님 몰림', title: '방송에 나온 날, 서점이 멈췄습니다',
       body: ['손님이 백 배로 늘자 요청이 앱 앞에 쌓입니다. 앱이 한 번에 처리할 수 있는 양은 정해져 있어, 나머지는 <strong>기다립니다</strong>.', '기다리다 지친 손님은 새로 고침을 누르고, 요청은 더 늘어납니다.'],
-      ...FULL, packets: [0, 1, 2, 3, 4, 5].map((i) => ask('customer', 'app', 0.2 + i * 0.3)), notes: [{ on: 'app', at: 2.4, text: '감당 못 함', tone: 'bad' }],
+      ...FULL, packets: [0, 1, 2, 3, 4, 5].map((i) => ask('customer', 'app', 0.2 + i * 0.3, '주문')), notes: [{ on: 'app', at: 2.4, text: '감당 못 함', tone: 'bad' }],
       cards: [{ title: '응답 시간 (예)', cols: ['1초에', '걸린 시간'], lines: timeline([[['10건', '0.1초'], 1.2], [['50건', '0.3초'], 1.9, '', 'checking'], [['200건', '12초'], 2.7, '너무 느림', 'bad']]) }],
     },
     {
@@ -31,13 +31,13 @@ export const grow = {
     {
       kind: '개념', short: '병목', title: '가장 좁은 곳이 전체를 정합니다',
       body: ['앱이 1초에 500건을 처리해도, DB가 200건만 처리하면 전체는 200건입니다. 이렇게 가장 좁은 곳을 <strong>병목</strong>이라고 합니다.', '다른 곳을 아무리 넓혀도 소용이 없습니다. 먼저 재어 보고, 가장 좁은 곳부터 넓힙니다. 그러면 병목은 다음으로 좁은 곳으로 옮겨 갑니다.'],
-      ...FULL, packets: trip(PATH, 0, '', ''), notes: [{ on: 'db', at: 2.3, text: '가장 좁은 곳' }],
+      ...FULL, packets: trip(PATH, 0, '주문', '응답'), notes: [{ on: 'db', at: 2.3, text: '가장 좁은 곳' }],
       cards: [{ title: '1초에 처리하는 양 (예)', cols: ['어디', '처리량'], lines: marked([[['서점 앱', '500건'], 1.1, '여유', 'passed'], [['데이터베이스', '200건'], 2.3, '병목', 'checking'], [['전체', '200건'], 4.8]]) }],
     },
     {
       kind: '개념', short: '두 가지 방법', title: '더 크게, 아니면 더 많이',
       body: ['서버를 더 좋은 것으로 바꾸는 것이 <strong>수직 확장</strong>입니다. 앱을 고칠 필요가 없지만, 살 수 있는 크기에 끝이 있고 한 대가 멈추면 모두 멈춥니다.', '같은 서버를 여러 대 두는 것이 <strong>수평 확장</strong>입니다. 계속 늘릴 수 있지만 일을 나누는 방법이 필요합니다.'],
-      ...PAIR, packets: [ask('customer', 'balancer', 0), ask('balancer', 'serverB', 1.2), ask('customer', 'balancer', 0.6), ask('balancer', 'server', 1.8)],
+      ...PAIR, packets: [ask('customer', 'balancer', 0, '주문'), ask('balancer', 'serverB', 1.2, '주문'), ask('customer', 'balancer', 0.6, '주문'), ask('balancer', 'server', 1.8, '주문')],
       cards: [{ title: '두 가지 확장', cols: ['', '크게', '많이'], lines: still(['앱 고치기', '거의 없음', '필요'], ['한계', '있음', '멀리 있음'], ['한 대가 멈추면', '모두 멈춤', '나머지가 받음']) }],
     },
     {
@@ -49,7 +49,7 @@ export const grow = {
     {
       kind: '개념', short: '맞바꿈', title: '공짜로 얻는 것은 없습니다',
       body: ['빠르게 하려고 복사본을 두면 서로 달라질 수 있고, 서버를 늘리면 고장 날 곳도 늘어납니다. 설계는 정답 찾기가 아니라 <strong>무엇을 내주고 무엇을 얻을지</strong> 고르는 일입니다.', '이제부터 나오는 도구마다 얻는 것과 내주는 것을 함께 봅니다.'],
-      ...FULL, packets: trip(PATH, 0, '', ''),
+      ...FULL, packets: trip(PATH, 0, '주문', '응답'),
       cards: [{ title: '앞으로 볼 도구', cols: ['도구', '얻는 것', '내주는 것'], lines: timeline([[['서버 늘리기', '처리량', '단순함'], 0.6], [['캐시', '속도', '최신 값'], 1.4], [['DB 나누기', '용량', '쉬운 조인'], 2.2], [['메시지 큐', '여유', '바로 끝남'], 3]]) }],
     },
     {

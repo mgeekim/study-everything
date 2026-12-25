@@ -20,7 +20,7 @@ export const inside = {
     {
       kind: '개념', short: '메타데이터', title: '설정은 이름표가 붙은 값의 묶음입니다',
       body: ['노출, 초점 같은 설정은 함수가 따로 있지 않습니다. 모두 <strong>키와 값</strong>으로 적어 한 묶음으로 보냅니다. 이 묶음이 <strong>메타데이터</strong>입니다.', '설명서, 요청, 결과가 모두 같은 모양입니다. 그래서 층 사이의 함수를 바꾸지 않고도 <strong>키만 더해</strong> 새 기능을 넣을 수 있습니다.'],
-      ...row('fwk', 'service', 'hal'), packets: [ask('fwk', 'service', 0, '키와 값'), ask('service', 'hal', 1.1), answer('hal', 'service', 2.4, '키와 값'), answer('service', 'fwk', 3.5)],
+      ...row('fwk', 'service', 'hal'), packets: [ask('fwk', 'service', 0, '키와 값'), ask('service', 'hal', 1.1, '키와 값'), answer('hal', 'service', 2.4, '키와 값'), answer('service', 'fwk', 3.5)],
       cards: [{ title: '같은 모양, 다른 쓰임', cols: ['묶음', '키의 예', '값'], lines: timeline([[['설명서', '센서 각도', '90'], 0.4, '', ''], [['요청', '노출 시간', '10ms'], 1], [['결과', '노출 시간', '9.98ms'], 4.5, '실제 값', 'checking']]) }],
     },
     {
@@ -32,7 +32,7 @@ export const inside = {
     {
       kind: '개념', short: '빠른 통로', title: '작은 메시지도 빠른 길로 보냅니다',
       body: ['요청과 결과의 메타데이터는 이미지보다 작지만, 1초에 수십 번 오갑니다. 매번 Binder로 복사하면 부담이 됩니다.', '그래서 서비스와 HAL은 <strong>FMQ</strong>(빠른 메시지 큐)를 함께 씁니다. 공유 메모리에 적어 두고, Binder로는 “얼마나 적었는지”만 알립니다. 이미지 버퍼를 핸들로 넘기는 것과 같은 생각입니다.'],
-      ...row('service', 'hal'), zones: [process('cameraserver', 0), process('HAL 프로세스', 1)], packets: [ask('service', 'hal', 0.3, '크기만'), ask('service', 'hal', 1.1), ask('service', 'hal', 1.9), answer('hal', 'service', 3.2, '크기만')],
+      ...row('service', 'hal'), zones: [process('cameraserver', 0), process('HAL 프로세스', 1)], packets: [ask('service', 'hal', 0.3, '크기만'), ask('service', 'hal', 1.1, '크기만'), ask('service', 'hal', 1.9, '크기만'), answer('hal', 'service', 3.2, '크기만')],
       cards: [{ title: '무엇이 어디로', cols: ['내용', '통로'], lines: still(['함수 호출', 'Binder'], ['메타데이터', 'FMQ (공유 메모리)'], ['이미지', '그래픽 버퍼']) }],
     },
     {
@@ -50,7 +50,7 @@ export const inside = {
     {
       kind: '개념', short: '미리 보내기', title: '설정은 몇 장 앞서 보냅니다',
       body: ['센서에 노출을 바꾸라고 해도 바로 다음 장부터 적용되지 않습니다. 이미 노출 중인 줄이 있기 때문입니다. 흔히 <strong>한두 프레임</strong> 뒤에 적용됩니다.', '노출, 감도, 렌즈는 늦는 정도가 서로 다릅니다. HAL은 이 차이를 계산해 각각 다른 때에 보내고, 한 장에 <strong>같은 요청의 설정</strong>이 모이게 합니다. 요청마다 다른 설정을 약속할 수 있는 이유입니다.'],
-      ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, '노출'), ask('driver', 'sensor', 1.1), ask('hal', 'driver', 1.4, '감도'), ask('driver', 'sensor', 2.5)],
+      ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, '노출'), ask('driver', 'sensor', 1.1, '노출'), ask('hal', 'driver', 1.4, '감도'), ask('driver', 'sensor', 2.5, '감도')],
       cards: [{ title: '5번 장에 맞추려면 (예)', cols: ['설정', '적용까지', '보내는 때'], lines: timeline([[['노출', '2장 뒤', '3번 장'], 2.1], [['감도', '1장 뒤', '4번 장'], 3.5], [['ISP 설정', '바로', '5번 장'], 4]]) }],
     },
     {

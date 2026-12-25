@@ -64,7 +64,7 @@ export const real = {
     {
       kind: '요약', short: '정리', title: '이제 DB와 대화할 수 있습니다',
       body: ['<dl class="terms"><dt>연결</dt><dd>앱이 드라이버로 SQL을 보냅니다. 비밀번호는 환경 변수에 둡니다</dd><dt>입력값</dt><dd>SQL에 이어 붙이지 말고 따로 보냅니다</dd><dt>선택</dt><dd>데이터가 어떻게 연결되고 쓰이는지 보고 고릅니다</dd></dl>', '파일에 적던 서점의 주문은 이제 표에 담기고, 서로 연결되고, 안전하게 저장됩니다. 작은 앱을 하나 골라 표부터 그려 보세요.'],
-      ...LINE, packets: [0, 0.8, 1.6].flatMap((d) => [ask('customer', 'app', d), ask('app', 'db', d + 1.1), answer('db', 'app', d + 2.5), answer('app', 'customer', d + 3.6)]),
+      ...LINE, packets: [0, 0.8, 1.6].flatMap((d) => [ask('customer', 'app', d, '검색'), ask('app', 'db', d + 1.1, 'SQL'), answer('db', 'app', d + 2.5), answer('app', 'customer', d + 3.6)]),
       trays: [trayOf('customers 고객', still(customers), -560)],
     },
   ],

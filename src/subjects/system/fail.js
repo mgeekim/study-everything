@@ -39,7 +39,7 @@ export const fail = {
     {
       kind: '개념', short: '차단기', title: '계속 실패하면 잠시 끊습니다',
       body: ['열 번 중 아홉 번 실패한다면 보내 봐야 서로 힘만 듭니다. <strong>서킷 브레이커</strong>는 집의 차단기처럼 연결을 끊고, 물어보지 않고 바로 실패로 답합니다.', '잠시 뒤 한 건만 보내 보고, 되면 다시 잇습니다. 그동안 추천 목록처럼 없어도 되는 것은 <strong>빼고</strong> 보여 줍니다.'],
-      ...CALL, labels: { server: '추천 서버' }, packets: [{ ...ask('app', 'server', 0), stop: 0.7 }, { ...ask('app', 'server', 0.5), stop: 0.7 }, ask('app', 'server', 4, '한 건만'), answer('server', 'app', 5.2, '됨')], off: { server: [-9, 3.6] }, notes: [{ on: 'app', at: 1.4, until: 3.9, text: '보내지 않음' }],
+      ...CALL, labels: { server: '추천 서버' }, packets: [{ ...ask('app', 'server', 0, '추천?'), stop: 0.7 }, { ...ask('app', 'server', 0.5, '추천?'), stop: 0.7 }, ask('app', 'server', 4, '한 건만'), answer('server', 'app', 5.2, '됨')], off: { server: [-9, 3.6] }, notes: [{ on: 'app', at: 1.4, until: 3.9, text: '보내지 않음' }],
       cards: [{ title: '차단기의 상태', cols: ['상태', '하는 일'], lines: timeline([[['닫힘', '평소처럼 보냄'], 0, '', ''], [['열림', '바로 실패로 답함'], 1.4, '', 'bad'], [['반쯤 열림', '한 건만 보내 봄'], 4, '', 'checking'], [['닫힘', '평소처럼 보냄'], 6.2, '되살아남']]) }],
     },
     {

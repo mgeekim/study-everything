@@ -24,7 +24,7 @@ export const service = {
     {
       kind: '개념', short: '네 가지 약속', title: '오가는 말은 AIDL에 적혀 있습니다',
       body: ['두 프로세스가 주고받을 함수 목록은 <strong>AIDL</strong>(안드로이드 인터페이스 정의 언어) 파일로 정합니다. 카메라에는 크게 네 가지가 있습니다.', '두 개는 앱 쪽에서 서비스를 부를 때, 두 개는 서비스가 앱 쪽에 알려 줄 때 씁니다. AOSP의 <code>frameworks/av/camera/aidl</code>에서 직접 볼 수 있습니다.'],
-      ...row('fwk', 'service'), packets: [ask('fwk', 'service', 0.2), answer('service', 'fwk', 2)],
+      ...row('fwk', 'service'), packets: [ask('fwk', 'service', 0.2, '함수 호출'), answer('service', 'fwk', 2)],
       cards: [{ title: '네 가지 인터페이스', cols: ['이름', '쓰임'], lines: timeline([[['ICameraService', '목록, 열기'], 0.6], [['ICameraDeviceUser', '요청 보내기'], 1.1], [['ICameraServiceListener', '상태 변화'], 2.4], [['ICameraDeviceCallbacks', '촬영 결과'], 2.9]]) }],
     },
     {
@@ -63,7 +63,7 @@ export const service = {
     {
       kind: '요약', short: '정리', title: '카메라 서비스는 문지기입니다',
       body: ['<dl class="terms"><dt>Binder와 AIDL</dt><dd>프로세스를 건너 부르는 통로와 약속</dd><dt>검사</dt><dd>권한과 앱의 상태를 확인합니다</dd><dt>배정</dt><dd>우선순위에 따라 누가 쓸지 정합니다</dd><dt>정리</dt><dd>앱이 죽으면 대신 닫습니다</dd></dl>', '문을 통과한 뒤에는 요청이 쉬지 않고 흐릅니다. 그 모양을 다음 레슨에서 봅니다.'],
-      ...MID, packets: [ask('fwk', 'service', 0), ask('service', 'hal', 1.2), answer('hal', 'service', 2.4), answer('service', 'fwk', 3.6)],
+      ...MID, packets: [ask('fwk', 'service', 0, '촬영 요청'), ask('service', 'hal', 1.2, '촬영 요청'), answer('hal', 'service', 2.4), answer('service', 'fwk', 3.6)],
     },
   ],
 };

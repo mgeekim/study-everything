@@ -98,7 +98,7 @@ export const safe = {
     {
       kind: '요약', short: '정리', title: '안전과 속도를 위한 도구',
       body: ['<dl class="terms"><dt>트랜잭션</dt><dd>여러 변경을 묶어 함께 확정하거나 함께 취소합니다</dd><dt>조건이 있는 UPDATE</dt><dd>확인과 변경 사이에 끼어들 틈을 없앱니다</dd><dt>인덱스</dt><dd>찾기는 빨라지고 쓰기는 조금 느려집니다</dd></dl>', '트랜잭션으로 묶는 것만으로 모든 동시성 문제가 풀리지는 않습니다. 얼마나 엄격하게 나눌지는 DB의 <strong>격리 수준</strong> 설정에 따라 다릅니다.'],
-      ...APP_DB, packets: [ask('app', 'db', 0, 'BEGIN'), ask('app', 'db', 0.9), ask('app', 'db', 1.6), ask('app', 'db', 2.4, 'COMMIT'), answer('db', 'app', 3.6, '확정')],
+      ...APP_DB, packets: [ask('app', 'db', 0, 'BEGIN'), ask('app', 'db', 0.9, '주문 추가'), ask('app', 'db', 1.6, '재고 -1'), ask('app', 'db', 2.4, 'COMMIT'), answer('db', 'app', 3.6, '확정')],
       trays: [trayOf('books 책', still(only(books, 0)))],
     },
   ],

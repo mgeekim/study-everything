@@ -15,7 +15,7 @@ export const shared = {
     {
       kind: '개념', short: '네 가지 약속', title: '트랜잭션은 네 가지를 약속합니다',
       body: ['앞에서 본 트랜잭션의 성질을 영어 첫 글자를 따서 <strong>ACID</strong>라고 부릅니다.', '함께 성공하거나 함께 취소되고, 규칙을 어기지 않고, 서로 방해하지 않고, 확정되면 사라지지 않습니다. 이 레슨은 세 번째인 <strong>격리성</strong>에서 시작합니다.'],
-      ...APP_DB, packets: [ask('app', 'db', 0, 'BEGIN'), ask('app', 'db', 1), ask('app', 'db', 2, 'COMMIT'), answer('db', 'app', 3.4, '확정')],
+      ...APP_DB, packets: [ask('app', 'db', 0, 'BEGIN'), ask('app', 'db', 1, '변경'), ask('app', 'db', 2, 'COMMIT'), answer('db', 'app', 3.4, '확정')],
       cards: [{ title: 'ACID', cols: ['', '이름', '약속'], lines: steps([[['A', '원자성', '모두 되거나, 모두 안 되거나'], 1], [['C', '일관성', '정해 둔 규칙을 지킨다'], 1.6], [['I', '격리성', '동시에 해도 서로 덜 방해한다'], 2.2], [['D', '지속성', '확정된 것은 꺼져도 남는다'], 3.4]]) }],
     },
     {
@@ -39,7 +39,7 @@ export const shared = {
     {
       kind: '개념', short: '커넥션 풀', title: '연결을 미리 열어 두고 돌려 씁니다',
       body: ['DB에 연결하려면 주소를 찾고 비밀번호를 확인하는 준비가 필요합니다. 요청마다 새로 연결하면 <strong>준비만 되풀이</strong>합니다.', '그래서 앱은 연결 몇 개를 열어 두고, 필요할 때 빌려 쓰고 돌려놓습니다. 이것이 <strong>커넥션 풀</strong>입니다. DB가 받을 수 있는 연결 수에는 한계가 있어, 풀의 크기도 정해 둡니다.'],
-      ...APP_DB, packets: [0, 1, 2].flatMap((i) => [ask('app', 'db', 0.6 + i * 0.5), answer('db', 'app', 2 + i * 0.5)]).concat([ask('app', 'db', 4.4, '1번 재사용')]),
+      ...APP_DB, packets: [0, 1, 2].flatMap((i) => [ask('app', 'db', 0.6 + i * 0.5, 'SQL'), answer('db', 'app', 2 + i * 0.5)]).concat([ask('app', 'db', 4.4, '1번 재사용')]),
       trays: [trayOf('연결', pool)], cards: [{ title: '커넥션 풀', cols: ['연결'], lines: pool.map((l) => ({ ...l, cells: [`${l.cells[0]}번`], then: l.then.map((c) => ({ ...c, at: c.at + 1 })) })) }],
     },
     {

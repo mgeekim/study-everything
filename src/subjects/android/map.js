@@ -56,7 +56,7 @@ export const map = {
     {
       kind: '요약', short: '정리', title: '방은 따로, 부탁은 한곳으로',
       body: ['<dl class="terms"><dt>샌드박스</dt><dd>앱마다 나눠진 프로세스와 UID</dd><dt>시스템 서버</dt><dd>창, 앱, 전원을 맡은 관리자들</dd><dt>구성 요소</dt><dd>시스템이 앱에 들어가는 네 가지 문</dd><dt>인텐트</dt><dd>하고 싶은 일을 적은 쪽지</dd></dl>', '이 많은 것은 언제 켜졌을까요? 다음에는 전원 버튼부터 따라갑니다.'],
-      ...fork('sysserver', 'photos', 'maps'), packets: [ask('photos', 'sysserver', 0), ask('maps', 'sysserver', 0.5), answer('sysserver', 'photos', 1.8), answer('sysserver', 'maps', 2.3), data('sysserver', 'photos', 3.4)],
+      ...fork('sysserver', 'photos', 'maps'), packets: [ask('photos', 'sysserver', 0, '화면 열기'), ask('maps', 'sysserver', 0.5, '위치'), answer('sysserver', 'photos', 1.8), answer('sysserver', 'maps', 2.3), data('sysserver', 'photos', 3.4)],
     },
   ],
 };

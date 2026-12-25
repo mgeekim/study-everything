@@ -38,7 +38,7 @@ export const data = {
     {
       kind: '문제', short: '쏠림', title: '한 샤드만 바쁩니다',
       body: ['유명한 작가의 책에 주문이 몰리면, 그 책이 있는 샤드만 바빠집니다. 이런 곳을 <strong>핫스팟</strong>이라고 합니다. 다른 샤드가 놀고 있어도 도울 수 없습니다.', '여기서는 책 번호로 나눴습니다. 몰리는 것만 더 잘게 쪼개거나, 앞에 캐시를 두어 덜어 줍니다.'],
-      ...SHARDS, packets: [...[0, 1, 2, 3, 4].map((i) => ask('app', 'db', 0.2 + i * 0.35, i ? '' : '3번 책')), ask('app', 'docs', 1, '2번 책')], notes: [{ on: 'db', at: 2.7, text: '여기만 바쁨', tone: 'bad' }],
+      ...SHARDS, packets: [...[0, 1, 2, 3, 4].map((i) => ask('app', 'db', 0.2 + i * 0.35, '3번 책')), ask('app', 'docs', 1, '2번 책')], notes: [{ on: 'db', at: 2.7, text: '여기만 바쁨', tone: 'bad' }],
       cards: [{ title: '받은 주문 (예)', cols: ['샤드', '1초에'], lines: marked([[['A', '20건'], 2, '한가함', 'passed'], [['B', '900건'], 2.7, '핫스팟', 'bad']]) }],
     },
     {

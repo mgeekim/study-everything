@@ -50,7 +50,7 @@ export const caching = {
     {
       kind: '문제', short: '한꺼번에 몰림', title: '인기 책이 만료되는 순간',
       body: ['모두가 보는 책의 캐시가 사라지면, 그 순간의 요청이 <strong>모두 DB로</strong> 몰립니다. 이것을 캐시 스탬피드라고 합니다.', '그래서 한 요청만 DB에 가고 나머지는 잠깐 기다리게 하거나, 만료 시간을 조금씩 다르게 둡니다. 만료되기 전에 미리 새로 담기도 합니다.'],
-      ...ASIDE, packets: [ask('app', 'cache', 0, '3번 책?'), answer('cache', 'app', 1.2, '없음'), ...[0, 1, 2, 3].map((i) => ask('app', 'db', 2.5 + i * 0.25, i ? '' : '3번 책?'))], notes: [{ on: 'db', at: 4, text: '몰림', tone: 'bad' }],
+      ...ASIDE, packets: [ask('app', 'cache', 0, '3번 책?'), answer('cache', 'app', 1.2, '없음'), ...[0, 1, 2, 3].map((i) => ask('app', 'db', 2.5 + i * 0.25, '3번 책?'))], notes: [{ on: 'db', at: 4, text: '몰림', tone: 'bad' }],
       cards: [{ title: '막는 방법', lines: marked([['한 요청만 DB로 보내기', 4.4], ['만료 시간을 흩어 놓기', 4.8], ['만료 전에 미리 담기', 5.2]]) }],
     },
     {

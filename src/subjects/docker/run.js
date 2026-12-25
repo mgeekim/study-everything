@@ -28,7 +28,7 @@ export const run = {
     {
       kind: '개념', short: '목록 보기', title: '무엇이 켜져 있는지 봅니다',
       body: ['<code>docker ps</code>는 <strong>실행 중인</strong> 컨테이너만 보여 줍니다. 멈춘 것까지 보려면 <code>-a</code>를 붙입니다.', '컨테이너는 안에서 돌던 주 프로그램이 끝나면 함께 멈춥니다. 방금 켠 컨테이너가 목록에 없다면 <code>-a</code>로 확인해 보세요.'],
-      ...TWINS, labels: NAMES, packets: [ask('engine', 'shop', 0), ask('engine', 'spare', 0), answer('shop', 'engine', 1.1, 'Up'), answer('spare', 'engine', 1.1, 'Exited')], off: { spare: -9 },
+      ...TWINS, labels: NAMES, packets: [ask('engine', 'shop', 0, '상태?'), ask('engine', 'spare', 0, '상태?'), answer('shop', 'engine', 1.1, 'Up'), answer('spare', 'engine', 1.1, 'Exited')], off: { spare: -9 },
       code: 'docker ps -a',
       cards: [{ title: '모든 컨테이너', cols: PS, lines: [{ cells: ['shop-1', 'my-shop:1.0', 'Up'], at: 2.1, state: 'new' }, { cells: ['shop-2', 'my-shop:1.0', 'Exited'], at: 2.3, state: 'passed', note: '멈춤' }] }],
     },
@@ -50,7 +50,7 @@ export const run = {
     {
       kind: '해결', short: '들여다보기', title: '문제가 생기면 안을 봅니다',
       body: ['<code>logs</code>는 앱이 화면에 출력한 글을 보여 줍니다. 컨테이너가 왜 멈췄는지 볼 때 가장 먼저 확인합니다.', '<code>exec</code>는 실행 중인 컨테이너 안에서 명령을 하나 더 실행합니다. <code>sh</code>를 실행하면 안에 들어간 것처럼 파일을 둘러볼 수 있습니다.', '안에서 직접 고친 것은 컨테이너와 함께 사라집니다. 고칠 때는 이미지를 다시 만드세요.'],
-      ...row('laptop', 'engine', 'shop'), labels: NAMES, packets: [ask('laptop', 'engine', 0, 'logs'), ask('engine', 'shop', 1.1), answer('shop', 'engine', 2.2), answer('engine', 'laptop', 3.3, '로그')],
+      ...row('laptop', 'engine', 'shop'), labels: NAMES, packets: [ask('laptop', 'engine', 0, 'logs'), ask('engine', 'shop', 1.1, 'logs'), answer('shop', 'engine', 2.2), answer('engine', 'laptop', 3.3, '로그')],
       code: 'docker logs shop-1\ndocker exec -it shop-1 sh',
       cards: [{ title: 'shop-1의 로그', lines: [{ text: '서점 앱을 시작합니다', at: 4.3 }, { text: '3000번 포트에서 대기 중', at: 4.6 }, { text: 'DB에 연결할 수 없습니다', at: 4.9, state: 'bad', note: '원인' }] }],
     },

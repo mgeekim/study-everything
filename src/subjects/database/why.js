@@ -80,13 +80,13 @@ const steps = [
     kind: '개념', short: 'DB의 정체', title: '그래서 DB란 무엇인가요?',
     body: ['<strong>데이터베이스(DB)</strong>는 여러 곳에서 함께 쓰려고 정리해 모아 둔 데이터입니다.', '그 데이터를 저장하고, 찾고, 지키는 프로그램이 <strong>DBMS</strong>(데이터베이스 관리 시스템)입니다. MySQL, PostgreSQL, SQLite가 DBMS입니다.', '평소에는 둘을 합쳐 그냥 “DB”라고 부릅니다. 앱은 항상 DBMS를 거쳐 데이터를 다룹니다.'],
     things: { app: [0, -280], dbms: STORE, db: [250, -560], zone: STORE }, labels: { db: '모아 둔 데이터' }, links: [['app', 'dbms'], ['dbms', 'db']],
-    packets: [ask('app', 'dbms', 0, '찾아 줘'), ask('dbms', 'db', 1.3), answer('db', 'dbms', 2.6), answer('dbms', 'app', 3.8, '결과')],
+    packets: [ask('app', 'dbms', 0, '찾아 줘'), ask('dbms', 'db', 1.3, '찾기'), answer('db', 'dbms', 2.6), answer('dbms', 'app', 3.8, '결과')],
   },
   {
     kind: '요약', short: '정리', title: 'DB가 해 주는 일',
     body: ['<dl><dt>동시에 저장하면 사라지던 주문</dt><dd>추가 부탁이 서로를 덮어쓰지 않습니다.</dd><dt>반만 저장된 줄</dt><dd>끝까지 저장되거나, 아예 저장되지 않습니다.</dd><dt>처음부터 훑던 검색</dt><dd>필요한 것만 부탁하면 찾아 줍니다.</dd></dl>', 'DB는 데이터를 맡아 저장하고, 찾고, 지켜 줍니다. 덕분에 앱은 서점 일에 집중할 수 있습니다.'],
     things: { ...SHOP, db: STORE }, links: [['customer', 'app'], ['app', 'db']],
-    packets: [0, 0.7, 1.4].flatMap((d) => [ask('customer', 'app', d), ask('app', 'db', d + 1.1), answer('db', 'app', d + 2.7), answer('app', 'customer', d + 3.8)]),
+    packets: [0, 0.7, 1.4].flatMap((d) => [ask('customer', 'app', d, '주문'), ask('app', 'db', d + 1.1, '저장'), answer('db', 'app', d + 2.7), answer('app', 'customer', d + 3.8)]),
   },
 ];
 

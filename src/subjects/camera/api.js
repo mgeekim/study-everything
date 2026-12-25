@@ -42,7 +42,7 @@ export const api = {
     {
       kind: '개념', short: '콜백', title: '답은 나중에, 여러 번에 나눠 옵니다',
       body: ['카메라의 일은 시간이 걸립니다. 그래서 함수는 대개 바로 돌아오고, 앱이 맡겨 둔 함수를 나중에 불러 줍니다. 이것이 <strong>콜백</strong>입니다.', '한 장을 찍어도 노출을 시작할 때와 결과가 다 모였을 때 따로 알려 줍니다. 이미지는 콜백이 아니라 <code>Surface</code>로 갑니다.'],
-      ...LINE, packets: [ask('camapp', 'fwk', 0, 'capture'), ask('fwk', 'service', 1.1), answer('service', 'fwk', 2.7, '노출 시작'), answer('fwk', 'camapp', 3.8, 'Started'), answer('service', 'fwk', 4.6, '결과'), answer('fwk', 'camapp', 5.7, 'Completed')],
+      ...LINE, packets: [ask('camapp', 'fwk', 0, 'capture'), ask('fwk', 'service', 1.1, '촬영 요청'), answer('service', 'fwk', 2.7, '노출 시작'), answer('fwk', 'camapp', 3.8, 'Started'), answer('service', 'fwk', 4.6, '결과'), answer('fwk', 'camapp', 5.7, 'Completed')],
       cards: [{ title: '한 장의 콜백', cols: ['onCapture…', '불리는 때'], lines: timeline([[['Started', '노출을 시작할 때'], 4.8], [['Completed', '결과가 다 모였을 때'], 6.7]]) }],
     },
     {

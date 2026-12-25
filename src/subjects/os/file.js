@@ -29,13 +29,13 @@ export const file = {
     {
       kind: '개념', short: '열기', title: '열면 짧은 번호표를 받습니다',
       body: ['<code>open</code>을 하면 커널이 이름을 찾고 권한을 살핀 뒤 <strong>파일 디스크립터</strong>라는 번호를 줍니다. 그다음부터는 이 번호로 읽고 씁니다.', '0, 1, 2번은 처음부터 정해져 있습니다. 그래서 처음 여는 파일은 보통 3번입니다. 커널은 어디까지 읽었는지도 함께 기억합니다.'],
-      ...CALL, packets: [ask('music', 'kernel', 0, '열기'), answer('kernel', 'music', 1.2, '3번'), ask('music', 'kernel', 2.4, '3번 읽기'), ask('kernel', 'disk', 3.5), answer('disk', 'kernel', 4.7, '내용'), answer('kernel', 'music', 5.8, '내용')], code: 'fd = open("노래.mp3", O_RDONLY);\nread(fd, buf, 4096);',
+      ...CALL, packets: [ask('music', 'kernel', 0, '열기'), answer('kernel', 'music', 1.2, '3번'), ask('music', 'kernel', 2.4, '3번 읽기'), ask('kernel', 'disk', 3.5, '읽기'), answer('disk', 'kernel', 4.7, '내용'), answer('kernel', 'music', 5.8, '내용')], code: 'fd = open("노래.mp3", O_RDONLY);\nread(fd, buf, 4096);',
       cards: [{ title: '음악 앱이 연 파일', cols: ['번호', '무엇'], lines: [...still(['0', '표준 입력'], ['1', '표준 출력'], ['2', '표준 오류']), { cells: ['3', '노래.mp3'], at: 1.2, state: 'new', note: '새로 받음' }] }],
     },
     {
       kind: '개념', short: '페이지 캐시', title: '한 번 읽은 것은 메모리에 둡니다',
       body: ['커널은 디스크에서 읽은 내용을 남는 메모리에 둡니다. 이것이 <strong>페이지 캐시</strong>입니다. 같은 파일을 다시 읽으면 디스크까지 가지 않습니다.', '앱을 두 번째 켤 때 더 빠른 까닭입니다. 메모리가 필요해지면 언제든 비울 수 있습니다.'],
-      ...CALL, packets: [ask('music', 'kernel', 0, '읽기'), ask('kernel', 'disk', 1.1), answer('disk', 'kernel', 2.2, '내용'), answer('kernel', 'music', 3.3, '내용'), ask('music', 'kernel', 4.6, '또 읽기'), answer('kernel', 'music', 5.7, '내용')],
+      ...CALL, packets: [ask('music', 'kernel', 0, '읽기'), ask('kernel', 'disk', 1.1, '읽기'), answer('disk', 'kernel', 2.2, '내용'), answer('kernel', 'music', 3.3, '내용'), ask('music', 'kernel', 4.6, '또 읽기'), answer('kernel', 'music', 5.7, '내용')],
       cards: [{ title: '노래.mp3 읽기', cols: ['때', '어디서'], lines: timeline([[['처음', '디스크'], 4.3, '느림', 'checking'], [['두 번째', '페이지 캐시'], 6.7, '빠름']]) }],
     },
     {
@@ -59,7 +59,7 @@ export const file = {
     {
       kind: '요약', short: '정리', title: '이름, 정보 카드, 그리고 블록',
       body: ['<dl class="terms"><dt>아이노드</dt><dd>크기와 권한, 블록 위치를 적은 카드</dd><dt>폴더</dt><dd>이름과 아이노드 번호의 목록</dd><dt>파일 디스크립터</dt><dd>열어 둔 파일을 가리키는 번호</dd><dt>페이지 캐시</dt><dd>읽고 쓴 내용을 담아 두는 메모리</dd></dl>', '이 번호표는 파일에만 쓰이지 않습니다. 다음에는 프로세스끼리 이야기하는 데에도 씁니다.'],
-      ...CALL, packets: [ask('music', 'kernel', 0, '읽기'), ask('kernel', 'disk', 1.1), answer('disk', 'kernel', 2.2, '내용'), answer('kernel', 'music', 3.3, '내용')],
+      ...CALL, packets: [ask('music', 'kernel', 0, '읽기'), ask('kernel', 'disk', 1.1, '읽기'), answer('disk', 'kernel', 2.2, '내용'), answer('kernel', 'music', 3.3, '내용')],
     },
   ],
 };

@@ -13,7 +13,7 @@ export const io = {
     {
       kind: '문제', short: '속도 차이', title: 'CPU에게 디스크는 너무 느립니다',
       body: ['CPU가 한 걸음 걷는 시간을 1초로 늘리면, 메모리는 몇 분, SSD는 하루쯤, 하드디스크는 <strong>몇 달</strong>을 기다려야 합니다.', '그동안 가만히 서 있으면 큰 낭비입니다. 그래서 운영체제는 <strong>기다리는 동안 다른 일</strong>을 시킵니다.'],
-      ...row('cpu', 'ram', 'disk'), packets: [ask('cpu', 'ram', 0.2), ask('ram', 'disk', 1.4)],
+      ...row('cpu', 'ram', 'disk'), packets: [ask('cpu', 'ram', 0.2, '읽기'), ask('ram', 'disk', 1.4, '읽기')],
       cards: [{ title: 'CPU의 한 걸음이 1초라면 (어림)', cols: ['어디', '실제', '느낌'], lines: timeline([[['CPU 한 걸음', '0.3ns'], 0, '1초', ''], [['메모리', '100ns'], 1.2, '5분', ''], [['SSD', '20µs'], 2.4, '18시간', 'checking'], [['하드디스크', '5ms'], 2.9, '6달', 'bad']].map(([c, at, note, s]) => [[...c, note], at, '', s])) }],
     },
     {
@@ -31,7 +31,7 @@ export const io = {
     {
       kind: '개념', short: '블로킹', title: '올 때까지 잠들어 기다립니다',
       body: ['보통의 <code>read</code>는 데이터가 올 때까지 돌아오지 않습니다. 이것이 <strong>블로킹</strong>입니다. 스레드는 대기 상태로 잠들고, CPU는 다른 일을 합니다.', '쓰기 쉽지만, 손님이 천 명이면 기다리는 스레드도 <strong>천 개</strong>가 필요합니다.'],
-      ...CALL, packets: [ask('music', 'kernel', 0, 'read'), ask('kernel', 'disk', 1.1), answer('disk', 'kernel', 2.8, '내용'), answer('kernel', 'music', 3.9, '내용')],
+      ...CALL, packets: [ask('music', 'kernel', 0, 'read'), ask('kernel', 'disk', 1.1, '읽기'), answer('disk', 'kernel', 2.8, '내용'), answer('kernel', 'music', 3.9, '내용')],
       cards: [{ title: '음악 앱의 상태', lines: timeline([['실행', 0, '', ''], ['대기', 1, '잠듦', 'checking'], ['실행', 4.9, '깨어남']]) }],
     },
     {

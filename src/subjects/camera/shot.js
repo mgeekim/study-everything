@@ -16,7 +16,7 @@ export const shot = {
     {
       kind: '문제', short: '셔터 지연', title: '누른 순간이 아니라 조금 뒤가 찍힙니다',
       body: ['아이가 뛰어오르는 순간 눌렀는데 착지한 모습이 찍혔습니다. 누른 뒤에 요청이 내려가고, 앞선 요청이 끝나고, 그제야 노출이 시작되기 때문입니다.', '화면에 보이는 장면도 이미 조금 전의 것입니다. 이 차이를 <strong>셔터 지연</strong>이라고 합니다.'],
-      ...row('camapp', 'service', 'hal', 'sensor'), packets: [ask('camapp', 'service', 0, '찰칵!'), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2)],
+      ...row('camapp', 'service', 'hal', 'sensor'), packets: [ask('camapp', 'service', 0, '사진 요청'), ask('service', 'hal', 1.1, '사진 요청'), ask('hal', 'sensor', 2.2, '노출 시작')],
       notes: [{ on: 'camapp', at: 0, until: 1.2, text: '지금 누름' }, { on: 'sensor', at: 3.2, text: '이제야 노출', tone: 'bad' }],
       cards: [{ title: '누른 뒤의 시간', lines: marked([['요청이 내려감', 1, '', 'checking'], ['앞선 요청을 기다림', 2.1, '', 'checking'], ['노출 시작', 3.2, '늦음', 'bad']]) }],
     },

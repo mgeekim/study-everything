@@ -15,7 +15,7 @@ export const connect = {
     {
       kind: '문제', short: '닫힌 문', title: '켰는데 접속이 되지 않습니다',
       body: ['컨테이너 안의 앱은 3000번 포트에서 기다리고 있습니다. 그런데 브라우저로는 열리지 않습니다.', '컨테이너는 자기만의 네트워크를 가집니다. 그 안의 포트는 <strong>따로 열어 주지 않으면</strong> 내 컴퓨터의 포트로 이어지지 않습니다.'],
-      ...OUT, packets: [ask('customer', 'server', 0, '8080'), { ...ask('server', 'shop', 1.2), stop: 0.5 }, answer('server', 'customer', 2.4, '연결 거부')],
+      ...OUT, packets: [ask('customer', 'server', 0, '8080'), { ...ask('server', 'shop', 1.2, '8080'), stop: 0.5 }, answer('server', 'customer', 2.4, '연결 거부')],
       notes: [{ on: 'server', at: 1.8, text: '이어진 곳이 없음', tone: 'bad' }],
       code: 'docker run -d --name shop my-shop:1.0',
       cards: [{ title: '포트 연결', cols: ['내 컴퓨터', '컨테이너'], lines: [{ cells: ['8080', '없음'], then: [{ at: 1.8, state: 'bad', note: '연결 안 됨' }] }] }],
@@ -39,7 +39,7 @@ export const connect = {
       kind: '해결', short: '볼륨', title: '데이터는 컨테이너 밖에 둡니다',
       body: ['<strong>볼륨</strong>은 Docker가 관리하는, 컨테이너와 따로 사는 보관 공간입니다. <code>-v 볼륨:안쪽 폴더</code>로 붙입니다.', 'DB가 그 폴더에 쓴 데이터는 볼륨에 저장됩니다. 컨테이너를 지우고 새로 만들어도 <strong>같은 볼륨을 붙이면</strong> 그대로 이어집니다.', '안쪽 폴더의 위치는 이미지마다 정해져 있습니다. PostgreSQL은 18부터 <code>/var/lib/postgresql</code>에 붙입니다.', '볼륨은 백업이 아닙니다. 중요한 데이터는 따로 백업해 두세요.'],
       ...DATA, off: { store: [2.8, 4.2] },
-      packets: [ask('app', 'store', 0, '주문'), ask('store', 'volume', 1.1, '저장'), ask('app', 'store', 4.4, '주문 목록'), ask('store', 'volume', 5.5), answer('volume', 'store', 6.6), answer('store', 'app', 7.7, '2건')],
+      packets: [ask('app', 'store', 0, '주문'), ask('store', 'volume', 1.1, '저장'), ask('app', 'store', 4.4, '주문 목록'), ask('store', 'volume', 5.5, '읽기'), answer('volume', 'store', 6.6), answer('store', 'app', 7.7, '2건')],
       notes: [{ on: 'store', at: 2.8, until: 4.2, text: '지우고 새로 만듦' }],
       code: 'docker run -d --name db \\\n  --env-file db.env \\\n  -v shop-data:/var/lib/postgresql/data \\\n  postgres:17',
       cards: [{ title: 'shop-data 볼륨', lines: [{ text: BOOKS[0] }, { text: BOOKS[1], at: 2.1, state: 'new', note: '저장됨', then: [{ at: 4.2, state: 'new', note: '남아 있음' }] }] }],

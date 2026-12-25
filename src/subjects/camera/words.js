@@ -63,7 +63,7 @@ export const words = {
     {
       kind: '요약', short: '정리', title: '카메라 문서를 읽는 말',
       body: ['<dl class="terms"><dt>프로세스와 커널</dt><dd>따로 도는 프로그램과, 하드웨어를 맡은 중심</dd><dt>인터페이스와 구현</dt><dd>부를 함수의 약속과, 실제 코드</dd><dt>버퍼와 스트림</dt><dd>이미지를 담는 그릇과, 한곳으로 가는 흐름</dd><dt>파이프라인</dt><dd>겹쳐서 도는 처리 단계</dd></dl>', '이제 앱이 부르는 Camera2 API부터 봅니다.'],
-      ...PREVIEW, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), ...frames(2.4, 2, 0.8)],
+      ...PREVIEW, packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1, '반복 요청'), ...frames(2.4, 2, 0.8)],
     },
   ],
 };

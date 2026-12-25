@@ -13,7 +13,7 @@ export const aaa = {
     {
       kind: '개념', short: '세 가지 자동', title: '셔터를 누르기 전에 이미 일하고 있습니다',
       body: ['사진이 또렷하고, 알맞게 밝고, 색이 자연스러우려면 세 가지를 맞춰야 합니다. 이름이 모두 A(Auto)로 시작해 <strong>3A</strong>라고 부릅니다.', '3A 계산은 HAL 쪽이 맡습니다. 앱은 방법을 고르거나 “여기에 맞춰 줘”라고 부탁하고, <strong>지금 상태</strong>를 결과로 받습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '자동으로'), ask('service', 'hal', 1.1), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6)],
+      ...LINE, packets: [ask('camapp', 'service', 0, '자동으로'), ask('service', 'hal', 1.1, '자동으로'), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6)],
       cards: [{ title: '3A', cols: ['이름', '맞추는 것', '움직이는 것'], lines: still(['AF', '초점', '렌즈 위치'], ['AE', '밝기', '노출, 감도'], ['AWB', '색', '색 보정값']) }],
     },
     {
@@ -25,7 +25,7 @@ export const aaa = {
     {
       kind: '개념', short: 'AE', title: '노출: 빛을 얼마나 모을까',
       body: ['밝게 하는 방법은 둘입니다. <strong>오래 모으면</strong> 움직임이 흐려지고, <strong>신호를 키우면</strong>(감도) 잡음이 늘어납니다. AE는 둘 사이에서 균형을 잡습니다.', '맞추는 동안은 <code>SEARCHING</code>, 알맞은 값을 찾으면 <code>CONVERGED</code>입니다. 한 번에 바꾸지 않고 나눠 가는 것은 화면이 번쩍이지 않게 하기 위해서입니다.'],
-      ...LOOP, packets: [0, 1.6, 3.2].flatMap((d) => [ask('hal', 'sensor', d, d ? '' : '더 밝게'), image('sensor', 'isp', d + 0.9), answer('isp', 'hal', d + 1.9)]),
+      ...LOOP, packets: [0, 1.6, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '더 밝게'), image('sensor', 'isp', d + 0.9), answer('isp', 'hal', d + 1.9)]),
       cards: [{ title: '어두운 방에 들어갔을 때 (예)', cols: ['노출', '감도', '상태'], lines: timeline([[['10ms', '100', 'SEARCHING'], 0.2, '어두움', 'checking'], [['20ms', '200', 'SEARCHING'], 1.8, '조금 밝음', 'checking'], [['33ms', '400', 'CONVERGED'], 3.4, '알맞음']]) }],
     },
     {
@@ -50,13 +50,13 @@ export const aaa = {
     {
       kind: '해결', short: '찍기 직전', title: '사진을 찍기 전에 한 번 더 잽니다',
       body: ['플래시를 쓰면 밝기와 색이 완전히 달라집니다. 그래서 찍기 직전에 <strong>사전 측정</strong>(precapture)을 합니다. 플래시를 미리 켜 보며 노출을 정하기도 합니다.', '초점을 고정하고, 사전 측정을 시작하고, 끝났다는 상태를 본 뒤 사진을 요청하는 것이 기본 순서입니다. CameraX는 이 순서를 대신해 줍니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1), ask('camapp', 'service', 2.4, '사전 측정'), ask('service', 'hal', 3.5), answer('hal', 'service', 4.8, '준비됨'), answer('service', 'camapp', 5.9), ask('camapp', 'service', 7.1, '사진')],
+      ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1, '초점 고정'), ask('camapp', 'service', 2.4, '사전 측정'), ask('service', 'hal', 3.5, '사전 측정'), answer('hal', 'service', 4.8, '준비됨'), answer('service', 'camapp', 5.9), ask('camapp', 'service', 7.1, '사진')],
       cards: [{ title: '사진 찍는 순서', lines: marked([['초점 고정', 2.1, '완료'], ['사전 측정', 4.5, '완료'], ['노출이 정해졌는지 확인', 6.9, '확인'], ['사진 요청', 7.1, '보냄']]) }],
     },
     {
       kind: '요약', short: '정리', title: '쉬지 않고 도는 고리',
       body: ['<dl class="terms"><dt>AF</dt><dd>렌즈를 움직여 초점을 맞춥니다</dd><dt>AE</dt><dd>노출 시간과 감도로 밝기를 맞춥니다</dd><dt>AWB</dt><dd>조명의 색을 짐작해 되돌립니다</dd><dt>트리거와 상태</dt><dd>신호는 한 번 보내고, 상태를 보며 기다립니다</dd></dl>', '이제 준비가 끝났습니다. 셔터를 눌러 봅시다.'],
-      ...LOOP, packets: [0, 3.2].flatMap((d) => [ask('hal', 'sensor', d), image('sensor', 'isp', d + 1), answer('isp', 'hal', d + 2)]),
+      ...LOOP, packets: [0, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '새 설정'), image('sensor', 'isp', d + 1), answer('isp', 'hal', d + 2)]),
     },
   ],
 };

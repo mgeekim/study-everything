@@ -56,7 +56,7 @@ export const launch = {
     {
       kind: '요약', short: '정리', title: '복제로 태어나 자리가 없으면 떠납니다',
       body: ['<dl class="terms"><dt>APK와 DEX</dt><dd>앱 묶음과, 그 안의 실행용 코드</dd><dt>fork</dt><dd>데워 둔 Zygote를 복제합니다</dd><dt>ART</dt><dd>자주 쓰는 코드를 기계어로 번역합니다</dd><dt>우선순위</dt><dd>덜 중요한 프로세스부터 끝냅니다</dd></dl>', '여기까지 프로세스끼리 여러 번 부탁했습니다. 벽을 넘어 어떻게 말을 전했을까요?'],
-      ...START, packets: [ask('screen', 'sysserver', 0), ask('sysserver', 'zygote', 1.3), answer('zygote', 'sysserver', 2.5), ask('sysserver', 'photos', 3.8)],
+      ...START, packets: [ask('screen', 'sysserver', 0, '앱 열기'), ask('sysserver', 'zygote', 1.3, '프로세스'), answer('zygote', 'sysserver', 2.5), ask('sysserver', 'photos', 3.8, '화면 시작')],
     },
   ],
 };
