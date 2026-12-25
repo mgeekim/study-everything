@@ -6,11 +6,13 @@ export { fork, marked, row, still, timeline } from '../kit.js';
 export const legend = { ask: '요청', answer: '결과', write: '이미지' };
 export const image = (from, to, at, tag) => send(from, to, at, 'write', { tag });
 
-// 요청은 층을 따라 내려가고, 이미지는 HAL에서 화면으로 바로 간다
+// 요청은 층을 따라 내려가고, HAL이 채운 버퍼는 카메라 서비스가 받아 화면에 넘긴다
 export const PREVIEW = {
-  things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], screen: [-290, -560] },
-  links: [['camapp', 'service'], ['service', 'hal'], ['hal', 'screen']],
+  things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], screen: [-290, -280] },
+  links: [['camapp', 'service'], ['service', 'hal'], ['service', 'screen']],
 };
+// 첫 이미지가 at에 HAL을 떠나 at + 2.1에 화면에 닿는다
+export const frames = (at, count, gap, tag = '') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', 'screen', t + 1.1, i ? '' : tag)]);
 // row의 from번째부터 to번째까지를 감싸는 프로세스 구역
 export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
 

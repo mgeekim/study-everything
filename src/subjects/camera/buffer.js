@@ -1,7 +1,7 @@
-import { image, legend, marked, row, still, timeline } from './kit.js';
+import { frames, image, legend, marked, row, still, timeline } from './kit.js';
 
-const FLOW = row('hal', 'screen');
-const pool = (lines, label, gap = 128) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
+const FLOW = row('hal', 'service', 'screen');
+const pool = (lines, label, gap = 185) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
 
 export const buffer = {
   id: 'buffer',
@@ -18,28 +18,28 @@ export const buffer = {
     },
     {
       kind: '해결', short: '번호표만', title: '이미지는 두고 번호표만 넘깁니다',
-      body: ['이미지는 여러 프로세스가 함께 볼 수 있는 <strong>그래픽 버퍼</strong>에 한 번만 씁니다. 층 사이에는 어느 버퍼인지 가리키는 <strong>핸들</strong>만 오갑니다.', '이 버퍼를 마련하는 일은 <strong>Gralloc</strong>이 맡습니다. 카메라가 쓰고 화면이 읽는다는 쓰임을 알려 주면, 양쪽 하드웨어가 모두 다룰 수 있는 메모리를 줍니다.'],
-      ...FLOW, trays: [pool([{ cells: [1], then: [{ at: 0.5, state: 'checking' }, { at: 1.8, state: 'new' }] }], '버퍼 1')], packets: [image('hal', 'screen', 1.8, '1번')],
-      cards: [{ title: '같은 버퍼, 다른 때', cols: ['누가', '하는 일'], lines: marked([[['HAL', '버퍼에 쓰기'], 0.5, '1번'], [['화면', '버퍼에서 읽기'], 2.8, '1번']]) }],
+      body: ['이미지는 여러 프로세스가 함께 볼 수 있는 <strong>그래픽 버퍼</strong>에 한 번만 씁니다. 층 사이에는 어느 버퍼인지 가리키는 <strong>핸들</strong>만 오갑니다. HAL이 돌려준 핸들은 카메라 서비스가 화면에 넘깁니다.', '이 버퍼를 마련하는 일은 <strong>Gralloc</strong>이 맡습니다. 카메라가 쓰고 화면이 읽는다는 쓰임을 알려 주면, 양쪽 하드웨어가 모두 다룰 수 있는 메모리를 줍니다.'],
+      ...FLOW, trays: [pool([{ cells: [1], then: [{ at: 0.5, state: 'checking' }, { at: 1.8, state: 'new' }] }], '버퍼 1')], packets: frames(1.8, 1, 1, '1번'),
+      cards: [{ title: '같은 버퍼, 다른 때', cols: ['누가', '하는 일'], lines: marked([[['HAL', '버퍼에 쓰기'], 0.5, '1번'], [['카메라 서비스', '핸들 넘기기'], 2.8, '1번'], [['화면', '버퍼에서 읽기'], 3.9, '1번']]) }],
     },
     {
       kind: '개념', short: 'BufferQueue', title: '버퍼 몇 개를 돌려 씁니다',
-      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 빈 버퍼를 꺼내 채우고, 넘기고, 다 쓰면 돌려받습니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더가 저마다 통로를 가집니다.'],
-      ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.9, state: 'checking' }, { at: 1.2 + i * 0.9, state: 'new' }, { at: 2.6 + i * 0.9, state: '' }] })), '버퍼 3개')],
-      packets: [0, 1, 2].map((i) => image('hal', 'screen', 1.2 + i * 0.9, `${i + 1}번`)),
-      cards: [{ title: '버퍼의 한 바퀴', cols: ['함수', '뜻'], lines: timeline([[['dequeueBuffer', '빈 것 꺼내기'], 0.3], [['queueBuffer', '채워서 넘기기'], 1.2], [['acquireBuffer', '받아서 쓰기'], 2.2], [['releaseBuffer', '돌려주기'], 2.6]]) }],
+      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 카메라 서비스가 빈 버퍼를 꺼내 HAL에 주고, 다 채우면 화면에 넘기고, 화면이 다 쓰면 돌아옵니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더가 저마다 통로를 가집니다.'],
+      ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.9, state: 'checking' }, { at: 1.2 + i * 0.9, state: 'new' }, { at: 3.8 + i * 0.9, state: '' }] })), '버퍼 3개')],
+      packets: [0, 1, 2].flatMap((i) => frames(1.2 + i * 0.9, 1, 1, `${i + 1}번`)),
+      cards: [{ title: '버퍼의 한 바퀴', cols: ['함수', '뜻'], lines: timeline([[['dequeueBuffer', '빈 것 꺼내기'], 0.3], [['queueBuffer', '채운 것 넘기기'], 2.3], [['acquireBuffer', '받아서 쓰기'], 3.3], [['releaseBuffer', '돌려주기'], 3.8]]) }],
     },
     {
       kind: '개념', short: '펜스', title: '아직 덜 채운 버퍼도 먼저 보냅니다',
       body: ['HAL은 하드웨어가 버퍼를 다 채우기 전에 결과를 돌려줄 수 있습니다. 대신 “다 되면 알려 줄게”라는 표시인 <strong>펜스</strong>(sync fence)를 붙입니다.', '받는 쪽은 펜스의 신호를 확인한 뒤에 읽습니다. 미리 넘겨 두니 다음 준비를 일찍 시작할 수 있어 <strong>기다리는 시간이 줄어듭니다</strong>.'],
-      ...FLOW, trays: [pool([{ cells: [1], state: 'checking', then: [{ at: 3, state: 'new' }] }], '버퍼 1')], packets: [image('hal', 'screen', 0.4, '버퍼+펜스')],
-      notes: [{ on: 'screen', at: 1.4, until: 3, text: '신호를 기다림' }, { on: 'screen', at: 3, text: '이제 읽기' }],
-      cards: [{ title: '시간 순서', lines: timeline([['버퍼와 펜스를 넘김', 0.4], ['하드웨어가 계속 채움', 1.4, '', 'checking'], ['펜스 신호', 3, '다 채움'], ['화면이 읽기 시작', 3.3]]) }],
+      ...FLOW, trays: [pool([{ cells: [1], state: 'checking', then: [{ at: 4, state: 'new' }] }], '버퍼 1')], packets: frames(0.4, 1, 1, '버퍼+펜스'),
+      notes: [{ on: 'screen', at: 2.5, until: 4, text: '신호를 기다림' }, { on: 'screen', at: 4, text: '이제 읽기' }],
+      cards: [{ title: '시간 순서', lines: timeline([['버퍼와 펜스를 넘김', 0.4], ['하드웨어가 계속 채움', 1.4, '', 'checking'], ['펜스 신호', 4, '다 채움'], ['화면이 읽기 시작', 4.3]]) }],
     },
     {
       kind: '문제', short: '돌려주지 않으면', title: '버퍼를 돌려주지 않으면 멈춥니다',
       body: ['앱이 <code>ImageReader</code>로 받은 이미지를 닫지 않으면 버퍼가 돌아가지 않습니다. 빈 버퍼가 없어지면 카메라는 <strong>더 쓸 곳이 없어 멈춥니다</strong>.', '미리보기가 몇 장 나오다 굳는다면 가장 먼저 의심할 부분입니다. 다 쓴 이미지는 반드시 <code>close()</code>하세요. 처리가 느리다면 <code>acquireLatestImage()</code>로 최신 것만 받습니다.'],
-      ...row('hal', 'camapp'), trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 1.3 + i * 0.7, state: 'bad' }] })), 'ImageReader', 170)],
+      ...row('hal', 'camapp'), trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 1.3 + i * 0.7, state: 'bad' }] })), 'ImageReader')],
       packets: [...[0, 1, 2].map((i) => image('hal', 'camapp', 0.3 + i * 0.7, `${i + 1}번`)), { ...image('hal', 'camapp', 3.2), stop: 0.15 }],
       notes: [{ on: 'hal', at: 3.4, text: '빈 버퍼가 없음', tone: 'bad' }],
       code: 'val image = reader.acquireLatestImage()\nimage?.use {   // 끝나면 close()\n  analyze(it)\n}',
@@ -61,8 +61,8 @@ export const buffer = {
     {
       kind: '요약', short: '정리', title: '큰 것은 두고, 가리키기만 합니다',
       body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
-      ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 2.2 + i * 0.6, state: '' }] })), '버퍼 3개')],
-      packets: [0, 1, 2].map((i) => image('hal', 'screen', 1 + i * 0.6)),
+      ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 3.6 + i * 0.6, state: '' }] })), '버퍼 3개')],
+      packets: frames(1, 3, 0.6),
     },
   ],
 };

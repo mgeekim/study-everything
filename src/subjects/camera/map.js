@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, image, LAYERS, legend, marked, PREVIEW, process, row, still, timeline, tower } from './kit.js';
+import { fork, frames, LAYERS, legend, marked, PREVIEW, process, row, still, timeline, tower } from './kit.js';
 
 const JOB = { 앱: '화면과 버튼', 프레임워크: '앱이 부르는 카메라 API', 서비스: '검사하고 나눠 주기', HAL: '제조사가 채우는 부분', 커널: '하드웨어를 직접 제어', 하드웨어: '렌즈, 센서, ISP' };
 const PATH = row('camapp', 'service', 'hal', 'sensor');
@@ -39,16 +39,16 @@ export const map = {
     },
     {
       kind: '개념', short: '이미지의 길', title: '이미지는 앱을 거치지 않아도 됩니다',
-      body: ['미리보기를 1초에 30장씩 층마다 복사하면 너무 느립니다. 그래서 큰 이미지는 <strong>공유 메모리(버퍼)</strong>에 담고, 층 사이에는 “어느 버퍼인지”만 주고받습니다.', '미리보기는 앱의 코드가 그림을 한 장씩 만지지 않아도 화면에 나옵니다. 앱은 처음에 <strong>어디로 보낼지</strong>만 정해 둡니다.'],
+      body: ['미리보기를 1초에 30장씩 층마다 복사하면 너무 느립니다. 큰 이미지는 <strong>공유 메모리(버퍼)</strong>에 그대로 두고, “몇 번 버퍼인지” 적은 <strong>번호표</strong>만 넘깁니다.', 'HAL이 버퍼를 채우면 번호표는 카메라 서비스로 돌아오고, 서비스가 화면에 넘깁니다. 다른 레슨의 그림에서는 이 걸음을 줄여 HAL과 화면을 바로 잇기도 합니다.'],
       ...PREVIEW,
-      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...[2.3, 2.9, 3.5, 4.1, 4.7].map((t) => image('hal', 'screen', t, t === 2.3 ? '이미지' : '')), answer('hal', 'service', 2.6, '결과 정보'), answer('service', 'camapp', 3.7)],
-      cards: [{ title: '오가는 것의 크기', cols: ['무엇', '크기'], lines: still(['요청, 결과 정보', '작음'], ['이미지', '수 MB 이상']) }],
+      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...frames(2.3, 3, 0.8, '번호표')],
+      cards: [{ title: '미리보기 한 장', cols: ['누가', '하는 일'], lines: timeline([[['HAL', '버퍼에 이미지를 채움'], 2.3], [['카메라 서비스', '번호표를 받아 넘김'], 3.3], [['화면', '버퍼를 읽어 보여 줌'], 4.4]]) }],
     },
     {
-      kind: '개념', short: 'FW의 두 뜻', title: 'FW는 두 가지 뜻으로 쓰입니다',
-      body: ['카메라 문서에서 <strong>FW</strong>는 문맥에 따라 다릅니다. 앱 바로 아래의 <strong>프레임워크</strong>(framework)일 수도 있고, 센서나 ISP 같은 부품 안에서 도는 <strong>펌웨어</strong>(firmware)일 수도 있습니다.', '이 주제에서는 줄여 쓰지 않고 “프레임워크”와 “펌웨어”로 나눠 부릅니다. 펌웨어는 하드웨어 레슨에서 다룹니다.'],
-      things: {}, trays: tower('프레임워크', '하드웨어'),
-      cards: [{ title: 'FW가 가리키는 것', cols: ['이름', '있는 곳'], lines: [{ cells: ['프레임워크', '안드로이드'], state: 'new' }, { cells: ['펌웨어', '카메라 부품 안'], state: 'new' }] }],
+      kind: '개념', short: '프레임워크', title: 'FW는 프레임워크입니다',
+      body: ['카메라 개발에서 <strong>FW</strong>는 앱과 HAL 사이의 <strong>프레임워크</strong>(framework)를 말합니다. 앱이 부르는 Camera2 API와 그 부탁을 받는 카메라 서비스를 함께 이르는 말입니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다.'],
+      things: {}, trays: tower('프레임워크', '서비스'),
+      cards: [{ title: 'FW에 드는 것', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
     },
     {
       kind: '요약', short: '정리', title: '카메라 시스템의 지도',

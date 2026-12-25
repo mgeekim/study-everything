@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
+import { fork, frames, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
 
 const TOP = row('camapp', 'fwk', 'service');
 
@@ -62,7 +62,7 @@ export const app = {
       kind: '요약', short: '정리', title: '앱이 밟는 순서',
       body: ['<dl class="terms"><dt>고르기</dt><dd>권한을 받고, 설명서를 읽어 카메라를 고릅니다</dd><dt>열기</dt><dd>onOpened를 기다립니다</dd><dt>세션</dt><dd>이미지를 받을 Surface를 모두 정합니다</dd><dt>요청</dt><dd>미리보기는 반복하고, 사진은 한 번 보냅니다</dd><dt>닫기</dt><dd>화면을 떠나면 돌려줍니다</dd></dl>', '다음에는 이미지를 화면에 바르게 보여 줍니다.'],
       ...PREVIEW,
-      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...[2.3, 2.9, 3.5, 4.1].map((t) => image('hal', 'screen', t))],
+      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...frames(2.3, 4, 0.6)],
     },
   ],
 };

@@ -42,14 +42,14 @@ export const shot = {
       cards: [{ title: '어느 장에서 가져올까', cols: ['부분', '고른 장'], lines: timeline([[['창밖', '어둡게 찍은 장'], 1.9], [['방 안', '밝게 찍은 장'], 2.2], [['나머지', '보통 장'], 2.5]]) }],
     },
     {
-      kind: '개념', short: '동영상', title: '동영상은 인코더로 바로 보냅니다',
-      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼를 인코더가 바로 읽어 압축하므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
+      kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',
+      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼를 인코더가 그대로 읽어 압축하므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
       ...fork('hal', 'codec', 'screen'), packets: [0, 0.7, 1.4, 2.1, 2.8].flatMap((t) => [image('hal', 'screen', t, t ? '' : '미리보기'), image('hal', 'codec', t, t ? '' : '녹화')]),
       code: 'r = device.createCaptureRequest(\n  TEMPLATE_RECORD)\nr.addTarget(previewSurface)\nr.addTarget(encoderSurface)\nr.set(CONTROL_AE_TARGET_FPS_RANGE,\n  Range(30, 30))',
     },
     {
       kind: '요약', short: '정리', title: '셔터 한 번에 숨은 일',
-      body: ['<dl class="terms"><dt>사진 요청</dt><dd>미리보기 사이에 한 번 끼워 넣습니다</dd><dt>ZSL</dt><dd>이미 찍어 둔 장면에서 골라 지연을 줄입니다</dd><dt>HDR, 야간</dt><dd>여러 장을 찍어 좋은 부분을 합칩니다</dd><dt>동영상</dt><dd>인코더로 바로 보내고 간격을 지킵니다</dd></dl>', '지금까지는 카메라가 하나라고 생각했습니다. 요즘 폰에는 여러 개가 있습니다.'],
+      body: ['<dl class="terms"><dt>사진 요청</dt><dd>미리보기 사이에 한 번 끼워 넣습니다</dd><dt>ZSL</dt><dd>이미 찍어 둔 장면에서 골라 지연을 줄입니다</dd><dt>HDR, 야간</dt><dd>여러 장을 찍어 좋은 부분을 합칩니다</dd><dt>동영상</dt><dd>앱을 거치지 않고 인코더로 보내며 간격을 지킵니다</dd></dl>', '지금까지는 카메라가 하나라고 생각했습니다. 요즘 폰에는 여러 개가 있습니다.'],
       ...OUT, ...PHOTO, packets: [...[0, 0.6, 1.2, 1.8, 2.4].map((t) => image('hal', 'screen', t)), image('hal', 'file', 1.6, '사진')],
     },
   ],
