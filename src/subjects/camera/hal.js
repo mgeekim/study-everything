@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, legend, marked, process, row, still, timeline, tower } from './kit.js';
+import { fork, image, legend, marked, process, row, still, timeline, tower } from './kit.js';
 
 const LOW = { ...row('service', 'hal'), zones: [process('cameraserver', 0), process('HAL 프로세스', 1)] };
 
@@ -36,10 +36,25 @@ export const hal = {
       cards: [{ title: 'HAL 안의 요청', cols: ['번호', '받을 곳'], lines: ['화면', '화면', '사진+화면', '화면'].map((to, i) => ({ cells: [`${i + 1}번`, to], at: 1 + i * 0.8, state: 'checking', note: '처리 중', then: i < 2 ? [{ at: 3.2 + i * 0.8, state: 'new', note: '돌려보냄' }] : [] })) }],
     },
     {
-      kind: '개념', short: '결과 보내기', title: '셔터를 알리고, 결과를 돌려줍니다',
-      body: ['노출을 시작하면 <code>notify</code>로 셔터 시각을 알립니다. 정보와 버퍼는 <code>processCaptureResult</code>로 돌려주며, 한 요청의 결과를 <strong>여러 번에 나눠</strong> 보낼 수 있습니다.', '같은 스트림의 버퍼는 요청 순서대로 돌려줘야 합니다. 하지만 스트림끼리는 독립적이라, 5번 사진보다 6번 미리보기가 먼저 가도 됩니다. 실패했을 때도 <strong>버퍼는 꼭 돌려줍니다</strong>.'],
-      ...LOW, packets: [ask('service', 'hal', 0, '5번'), ask('service', 'hal', 0.6, '6번'), answer('hal', 'service', 1.8, '5번 셔터'), answer('hal', 'service', 2.8, '6번 미리보기'), answer('hal', 'service', 4.2, '5번 사진')],
-      cards: [{ title: '돌려준 순서', cols: ['요청', '내용'], lines: timeline([[['5번', '셔터, 미리보기'], 2.8], [['6번', '미리보기'], 3.8], [['5번', '사진'], 5.2, '늦어도 됨']]) }],
+      kind: '개념', short: '결과 보내기', title: '준비된 것부터 나눠서 돌려줍니다',
+      body: [
+        'HAL은 요청 하나의 결과를 한꺼번에 보내지 않습니다. 빛을 모으기 시작하면 먼저 “지금 찍기 시작했습니다”라고 <strong>셔터 시각</strong>을 알립니다(<code>notify</code>). 그다음 촬영 정보와 이미지의 번호표를 준비되는 대로 보냅니다(<code>processCaptureResult</code>). 여러 요청의 <strong>알림과 이미지는 서로 섞여서</strong> 옵니다.',
+        '그림의 5번과 6번은 스트림이 아니라 <strong>요청의 번호</strong>입니다. 스트림은 화면과 사진 두 개입니다. 5번은 두 스트림에 모두 보내 달라는 요청이고, 6번은 화면 스트림에만 보내 달라는 요청입니다. 그림에서는 요청이 간 길을 지우고, 받는 길 셋(알림, 화면, 사진)만 남겼습니다.',
+        '마트의 계산대 두 줄과 비슷합니다. <strong>같은 줄에서는 차례를 지킵니다.</strong> 화면 스트림에서는 5번 다음에 6번이 갑니다. 하지만 <strong>옆 줄은 기다리지 않습니다.</strong> 큰 사진은 만드는 데 오래 걸리므로, 6번 화면이 5번 사진보다 먼저 가도 됩니다.',
+        '촬영에 실패해도 번호표는 꼭 돌려줍니다. 그래야 그 버퍼를 다음 장에 다시 쓸 수 있습니다.',
+      ],
+      // 요청이 간 길이 사라지면 받는 길 셋(알림, 화면, 사진)이 나타난다. 알림과 이미지는 서로 섞여서 온다.
+      ...LOW, legend: { ...legend, write: '번호표' }, links: [['service', 'hal', 0, [-1, 2.4]], ...[-40, 0, 40].map((lane, i) => ['service', 'hal', lane, [2.6 + i * 0.2]])],
+      packets: [
+        { ...ask('service', 'hal', 0, '5번 사진+화면'), lane: 0 }, { ...ask('service', 'hal', 1, '6번 화면'), lane: 0 },
+        { ...answer('hal', 'service', 3.5, '5번 셔터'), lane: -40 }, { ...image('hal', 'service', 4.6, '5번 화면'), lane: 0 },
+        { ...answer('hal', 'service', 5.7, '6번 셔터'), lane: -40 }, { ...image('hal', 'service', 6.8, '6번 화면'), lane: 0 },
+        { ...image('hal', 'service', 8.3, '5번 사진'), lane: 40 },
+      ],
+      cards: [{ title: '스트림마다 도착한 것', cols: ['요청', '화면', '사진'], lines: [
+        { cells: ['5번', '-', '-'], at: 1, then: [{ at: 5.6, cells: ['5번', '도착', '-'], state: 'checking', note: '사진 기다림' }, { at: 9.3, cells: ['5번', '도착', '도착'], state: 'new', note: '다 받음' }] },
+        { cells: ['6번', '-', '안 씀'], at: 2, then: [{ at: 7.8, cells: ['6번', '도착', '안 씀'], state: 'new', note: '다 받음' }] },
+      ] }],
     },
     {
       kind: '문제', short: '믿지 않기', title: '위에서 온 값도 의심합니다',

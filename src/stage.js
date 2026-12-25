@@ -114,7 +114,7 @@ export function createStage(root, cards, onTime) {
     links = {};
     for (const [from, to, lane, shown = []] of step.links ?? []) {
       const ends = line(from, to, lane);
-      const id = `${from} ${to} ${ends}`;
+      const id = `${from} ${to} ${ends} ${shown}`;
       links[id] = before[id] ?? wire(ends);
       links[id].fresh = !before[id];
       links[id].shown = shown; // 길이 보이는 동안 [생기는 시각, 사라지는 시각]
