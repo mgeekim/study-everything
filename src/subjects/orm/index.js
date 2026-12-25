@@ -1,8 +1,10 @@
 import { box, cylinder, iso, onFace, svg } from '../../iso.js';
+import { compare } from './compare.js';
 import { migrate } from './migrate.js';
 import { query } from './query.js';
 import { schema } from './schema.js';
 import { start } from './start.js';
+import { teammate } from './teammate.js';
 import { version } from './version.js';
 
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
@@ -19,6 +21,6 @@ export const orm = {
     put(-34, 46, 12, box('paper', 46, 6, 66, 6)),
     onFace(-80, 52, 78, svg('path', { class: 'icon', d: 'M28 20l-12 13 12 13M64 20l12 13-12 13M52 16L40 50' })),
   ],
-  lessons: [start, schema, migrate, query, version],
+  lessons: [start, schema, migrate, query, version, compare, teammate],
   soon: [],
 };

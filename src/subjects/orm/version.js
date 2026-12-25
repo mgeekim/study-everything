@@ -27,7 +27,7 @@ export const version = {
     },
     {
       kind: '개념', short: '동료의 변경', title: '받은 다음에는 적용까지 합니다',
-      body: ['동료가 표를 바꿨습니다. <code>git pull</code>로 코드를 받았는데 화면에 오류가 납니다. 코드는 새것인데 <strong>내 DB는 아직 옛 모양</strong>이기 때문입니다.', '받은 뒤에 적용 명령을 한 번 실행하면 됩니다. 새 마이그레이션이 없으면 아무 일도 하지 않으니, 받을 때마다 습관처럼 실행해도 괜찮습니다.'],
+      body: ['동료가 표를 바꿨습니다. <code>git pull</code>로 코드를 받았는데 화면에 오류가 납니다. 코드는 새것인데 <strong>내 DB는 아직 옛 모양</strong>이기 때문입니다.', '받은 뒤에 적용 명령을 한 번 실행하면 됩니다. 새 마이그레이션이 없으면 아무 일도 하지 않으니, 받을 때마다 습관처럼 실행해도 괜찮습니다. 자세한 과정은 7번 레슨에서 따라갑니다.'],
       ...DESK, packets: [ask('laptop', 'hub', 0, 'pull'), file('hub', 'laptop', 1.2, '새 SQL'), file('laptop', 'db', 3.2, '적용'), answer('db', 'laptop', 4.4, '됨')],
       notes: [{ on: 'db', at: 2.2, until: 4.2, text: '아직 옛 모양', tone: 'bad' }],
       code: 'git pull\nnpx prisma db migrate     # Prisma\nnpx drizzle-kit migrate   # Drizzle',
@@ -73,7 +73,7 @@ export const version = {
     },
     {
       kind: '요약', short: '정리', title: '코드와 표가 함께 나이를 먹습니다',
-      body: ['<dl class="terms"><dt>함께 커밋</dt><dd>스키마, 마이그레이션, 코드를 한 묶음으로</dd><dt>적용한 파일</dt><dd>고치지 않고 새 파일로 바로잡습니다</dd><dt>갈라진 브랜치</dt><dd>합치기 전에 순서를 바로잡습니다</dd><dt>배포</dt><dd>표를 먼저 바꾸고 새 앱을 올립니다</dd></dl>', '처음 들이는 일부터 운영까지 한 바퀴를 돌았습니다. 표를 나누는 법은 “데이터베이스” 주제에서 이어 보세요.'],
+      body: ['<dl class="terms"><dt>함께 커밋</dt><dd>스키마, 마이그레이션, 코드를 한 묶음으로</dd><dt>적용한 파일</dt><dd>고치지 않고 새 파일로 바로잡습니다</dd><dt>갈라진 브랜치</dt><dd>합치기 전에 순서를 바로잡습니다</dd><dt>배포</dt><dd>표를 먼저 바꾸고 새 앱을 올립니다</dd></dl>', '이제 변경 하나를 골라, 스키마부터 운영까지 두 도구의 명령을 나란히 견줘 봅시다.'],
       ...DEPLOY, packets: [file('hub', 'server', 0, '코드, SQL'), file('server', 'docs', 1.4, '남은 SQL'), answer('docs', 'server', 2.8, '됨')],
     },
   ],
