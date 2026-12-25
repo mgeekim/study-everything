@@ -24,7 +24,7 @@ export const compare = {
     },
     {
       kind: '개념', short: '2 코드 만들기', title: 'Prisma는 앱이 읽을 파일을 만듭니다',
-      body: ['<code>contract.prisma</code>는 전용 문법이라 타입스크립트가 읽지 못합니다. 그래서 <code>contract emit</code>으로 앱이 읽을 <code>contract.json</code>과 <code>contract.d.ts</code>를 만듭니다. <strong>번역본</strong>을 새로 뽑는 것과 같습니다.', 'Drizzle의 스키마는 처음부터 타입스크립트라서 앱이 그대로 읽습니다. Prisma 7까지는 이 번역본이 <strong>Prisma Client</strong>라는 코드였고, 만드는 명령은 <code>prisma generate</code>였습니다.'],
+      body: ['<code>contract.prisma</code>는 전용 문법이라 타입스크립트가 읽지 못합니다. 그래서 <code>contract emit</code>으로 앱이 읽을 <code>contract.json</code>과 <code>contract.d.ts</code>를 만듭니다. <strong>번역본</strong>을 새로 뽑는 것과 같습니다.', 'Drizzle의 스키마는 처음부터 타입스크립트라서 앱이 그대로 읽습니다.', '<strong>Prisma 8에서 이 걸음이 달라졌습니다.</strong> 7까지는 <code>prisma generate</code>로 조회 기능까지 담긴 코드인 <strong>Prisma Client</strong>를 만들었습니다. 8은 조회 기능을 라이브러리에 두고, 표의 모양을 적은 번역본만 만듭니다. 스키마를 고칠 때마다 명령을 실행해야 하는 것은 같습니다.'],
       things: {}, trays: [
         { label: 'Drizzle', at: [0, -230], back: true, lines: [{ cells: ['스키마'], at: 0.4, state: 'new' }, { cells: ['앱'], at: 1, state: 'new' }] },
         { label: 'Prisma', at: [0, 0], lines: [{ cells: ['스키마'], at: 0.4, state: 'new' }, { cells: ['번역본'], at: 1.6, state: 'checking' }, { cells: ['앱'], at: 2.2, state: 'new' }] },
