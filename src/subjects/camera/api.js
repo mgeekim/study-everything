@@ -54,7 +54,7 @@ export const api = {
     {
       kind: '요약', short: '정리', title: '요청을 보내고 결과를 받는 창구',
       body: ['<dl class="terms"><dt>Camera2 API</dt><dd>앱이 카메라를 쓰려고 부르는 함수의 모음</dd><dt>요청과 결과</dt><dd>설정을 장마다 붙여 보내고, 짝이 되는 결과를 받습니다</dd><dt>여섯 객체</dt><dd>찾기, 읽기, 열기, 묶기, 요청, 결과</dd><dt>콜백</dt><dd>일이 되면 앱의 함수를 불러 알립니다</dd></dl>', '이제 이 API로 앱에서 카메라를 열어 봅니다.'],
-      ...LINE, packets: [ask('camapp', 'fwk', 0, '요청'), ask('fwk', 'service', 1.2), answer('service', 'fwk', 2.6), answer('fwk', 'camapp', 3.8, '결과')],
+      ...LINE, packets: [ask('camapp', 'fwk', 0, '요청'), ask('fwk', 'service', 1.2, '요청'), answer('service', 'fwk', 2.6), answer('fwk', 'camapp', 3.8, '결과')],
     },
   ],
 };
