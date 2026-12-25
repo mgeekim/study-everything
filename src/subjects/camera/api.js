@@ -27,8 +27,8 @@ export const api = {
       cards: [{ title: '2번 장 뒤에 밝게 바꿨다면', cols: ['장', '밝기'], lines: timeline([[['1, 2', '보통'], 0.9, '', ''], [['3, 4', '?'], 1.9, '알 수 없음', 'checking'], [['5, 6', '밝게'], 2.9, '바뀜']]) }],
     },
     {
-      kind: '해결', short: '장마다 요청', title: '설정을 장마다 붙여 보냅니다',
-      body: ['Camera2에는 고쳐 쓰는 설정이 없습니다. 한 장을 찍을 때마다 필요한 설정을 모두 담은 <strong>요청</strong>을 보냅니다. 요청 하나에 결과 하나가 돌아옵니다.', '그래서 몇 번째 장이 밝아질지 정확히 정할 수 있고, 여러 요청을 <strong>미리 줄 세워</strong> 끊김 없이 찍을 수 있습니다.'],
+      kind: '해결', short: '장마다 요청', title: '요청마다 설정을 적습니다',
+      body: ['Camera2에는 고쳐 쓰는 설정이 없습니다. 앱은 “이 설정으로 한 장 찍어 줘”라는 <strong>요청</strong>을 보내고, 촬영은 카메라가 합니다. 요청 하나에 결과 하나가 돌아옵니다.', '그래서 몇 번째 장이 밝아질지 정확히 정할 수 있고, 여러 요청을 <strong>미리 줄 세워</strong> 끊김 없이 찍을 수 있습니다.'],
       things: {}, trays: shots(['', '', 'new', 'new', 'new', 'new']),
       code: 'r.set(\n  CONTROL_AE_EXPOSURE_COMPENSATION, 2)\nsession.capture(r.build(), cb, handler)',
       cards: [{ title: '3번 요청부터 밝게 적었다면', cols: ['장', '밝기'], lines: timeline([[['1, 2', '보통'], 0.9, '', ''], [['3, 4', '밝게'], 1.9, '적은 대로'], [['5, 6', '밝게'], 2.9, '적은 대로']]) }],
@@ -53,7 +53,7 @@ export const api = {
     },
     {
       kind: '요약', short: '정리', title: '요청을 보내고 결과를 받는 창구',
-      body: ['<dl class="terms"><dt>Camera2 API</dt><dd>앱이 카메라를 쓰려고 부르는 함수의 모음</dd><dt>요청과 결과</dt><dd>설정을 장마다 붙여 보내고, 짝이 되는 결과를 받습니다</dd><dt>여섯 객체</dt><dd>찾기, 읽기, 열기, 묶기, 요청, 결과</dd><dt>콜백</dt><dd>일이 되면 앱의 함수를 불러 알립니다</dd></dl>', '이제 이 API로 앱에서 카메라를 열어 봅니다.'],
+      body: ['<dl class="terms"><dt>Camera2 API</dt><dd>앱이 카메라를 쓰려고 부르는 함수의 모음</dd><dt>요청과 결과</dt><dd>설정을 적은 요청을 보내고, 짝이 되는 결과를 받습니다</dd><dt>여섯 객체</dt><dd>찾기, 읽기, 열기, 묶기, 요청, 결과</dd><dt>콜백</dt><dd>일이 되면 앱의 함수를 불러 알립니다</dd></dl>', '이제 이 API로 앱에서 카메라를 열어 봅니다.'],
       ...LINE, packets: [ask('camapp', 'fwk', 0, '요청'), ask('fwk', 'service', 1.2, '요청'), answer('service', 'fwk', 2.6), answer('fwk', 'camapp', 3.8, '결과')],
     },
   ],

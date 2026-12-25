@@ -8,12 +8,12 @@ const flow = (i) => [{ at: 0.4 + i * 0.6, state: 'checking', note: '노출 중' 
 export const request = {
   id: 'request',
   title: '요청과 결과',
-  summary: '한 장마다 주문서를 쓰고, 여러 장을 겹쳐서 처리합니다',
+  summary: '앱은 한 장마다 주문서를 보내고, 여러 장을 겹쳐서 처리합니다',
   legend,
   steps: [
     {
       kind: '개념', short: '주문서', title: '사진 한 장에 주문서 하나',
-      body: ['<code>CaptureRequest</code>는 한 장을 찍기 위한 <strong>주문서</strong>입니다. 노출, 초점, 플래시 같은 설정과 이미지를 받을 곳이 모두 들어 있습니다.', '카메라의 상태를 따로 바꾸는 것이 아니라, <strong>장마다 설정을 붙여</strong> 보냅니다. 그래서 바로 다음 장의 설정을 다르게 할 수 있습니다.'],
+      body: ['<code>CaptureRequest</code>는 한 장을 찍기 위한 <strong>주문서</strong>입니다. 노출, 초점, 플래시 같은 설정과 이미지를 받을 곳이 모두 들어 있습니다.', '앱은 직접 찍지 않습니다. 주문서만 보내고, <strong>촬영은 센서가</strong> 합니다. 주문서마다 설정이 따로 적혀 있어, 바로 다음 장을 다른 설정으로 찍어 달라고 할 수 있습니다.'],
       ...LINE, packets: [ask('camapp', 'service', 0.4, '주문서'), ask('service', 'hal', 1.6, '주문서')],
       code: 'val r = device.createCaptureRequest(\n  TEMPLATE_PREVIEW)\nr.addTarget(previewSurface)\nr.set(CONTROL_AF_MODE,\n  CONTROL_AF_MODE_CONTINUOUS_PICTURE)',
       cards: [{ title: '주문서의 내용', cols: ['항목', '값'], lines: still(['초점', '계속 맞추기'], ['노출', '자동'], ['플래시', '끔'], ['받을 곳', '미리보기']) }],
