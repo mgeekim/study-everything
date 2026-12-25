@@ -40,7 +40,7 @@ export const app = {
     },
     {
       kind: '개념', short: '세션', title: '이미지를 받을 곳을 미리 정합니다',
-      body: ['이미지가 도착할 곳을 <code>Surface</code>라고 합니다. 화면에 보여 줄 Surface, 사진을 받을 Surface처럼 쓰임마다 하나씩 준비합니다.', '이들을 묶어 <strong>캡처 세션</strong>을 만듭니다. 만든 뒤에는 목록을 마음대로 늘리거나 줄일 수 없어, 바꾸려면 보통 세션을 새로 만듭니다. 시간이 드는 일이니 <strong>쓸 것을 처음에 모두</strong> 넣습니다.'],
+      body: ['이미지가 도착할 곳을 <code>Surface</code>라고 합니다. 화면에 보여 줄 Surface, 사진을 받을 Surface처럼 쓰임마다 하나씩 준비합니다.', '받을 곳의 목록을 알려 주고 카메라가 준비를 마친 상태가 <strong>캡처 세션</strong>입니다. 만든 뒤에는 목록을 마음대로 늘리거나 줄일 수 없어, 바꾸려면 보통 세션을 새로 만듭니다. 시간이 드는 일이니 <strong>쓸 것을 처음에 모두</strong> 넣습니다.'],
       ...TOP, packets: [ask('camapp', 'fwk', 0, 'Surface 2개'), ask('fwk', 'service', 1.1, 'Surface 2개'), answer('service', 'fwk', 3), answer('fwk', 'camapp', 4.1, 'onConfigured')],
       code: 'device.createCaptureSession(\n  SessionConfiguration(\n    SESSION_REGULAR,\n    listOf(previewOut, jpegOut),\n    executor, callback))',
       cards: [{ title: '세션의 출력', cols: ['쓰임', '받는 곳'], lines: marked([[['미리보기', 'SurfaceView'], 3, '준비됨'], [['사진', 'ImageReader'], 3.2, '준비됨']]) }],

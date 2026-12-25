@@ -75,9 +75,9 @@ test('표를 잇는 선은 번호가 맞는 행끼리 잇는다', () => {
 
 test('점과 연결선, 말풍선은 그 단계에 있는 물체와 선만 쓴다', () => {
   for (const { short, things, links = [], packets = [], notes = [], off = {} } of steps) {
-    for (const id of [...links.flat(), ...notes.map((n) => n.on), ...Object.keys(off)]) assert.ok(things[id], `${short} ${id}`);
+    for (const id of [...links.flatMap(([a, b]) => [a, b]), ...notes.map((n) => n.on), ...Object.keys(off)]) assert.ok(things[id], `${short} ${id}`);
     for (const id of Object.keys(things)) assert.ok(THINGS[id], `${short} ${id}`);
-    for (const p of packets) assert.ok(links.some((l) => l.includes(p.from) && l.includes(p.to)), `${short} ${p.from}→${p.to}`);
+    for (const p of packets) assert.ok(links.some((l) => l.includes(p.from) && l.includes(p.to) && l[2] === p.lane && (l[3]?.[0] ?? 0) <= p.at && p.end <= (l[3]?.[1] ?? Infinity)), `${short} ${p.from}→${p.to}`);
   }
 });
 

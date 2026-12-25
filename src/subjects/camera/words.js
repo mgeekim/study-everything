@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, frames, image, legend, PREVIEW, process, row, still, tower } from './kit.js';
+import { fork, frames, image, legend, PREVIEW, process, row, still, STREAMS, tower } from './kit.js';
 
 const FLOW = [{ at: 0.4, state: 'checking', note: '노출' }, { at: 1.4, state: 'checking', note: '읽기' }, { at: 2.4, state: 'checking', note: '처리' }, { at: 3.4, state: 'new', note: '완료' }];
 
@@ -45,8 +45,8 @@ export const words = {
     {
       kind: '개념', short: '스트림', title: '한곳으로 이어지는 이미지의 흐름',
       body: ['<strong>스트림</strong>은 크기와 형식이 정해진 이미지가 한곳으로 계속 가는 흐름입니다. 화면용, 사진용처럼 받을 곳마다 하나씩 있습니다.', '받을 곳의 입구를 앱에서는 <strong>Surface</strong>라고 부릅니다. 앱이 Surface를 넘기면 HAL 쪽에서는 스트림 하나가 됩니다.'],
-      ...PREVIEW, packets: frames(0.3, 3, 0.8, '프레임'),
-      cards: [{ title: '함께 흐르는 스트림 (예)', cols: ['받을 곳', '크기', '흐름'], lines: still(['화면', '1920×1080', '계속'], ['사진', '4000×3000', '찍을 때만']) }],
+      ...STREAMS,
+      cards: [{ title: '함께 흐르는 스트림 (예)', cols: ['받을 곳', '크기', '흐름'], lines: still(['화면', '1920×1080', '계속'], ['QR 분석', '1280×720', '계속'], ['사진', '4000×3000', '찍을 때만']) }],
     },
     {
       kind: '개념', short: '파이프라인', title: '여러 단계를 이어 놓은 길입니다',

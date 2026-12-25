@@ -38,12 +38,14 @@ export function createStage(root, cards, onTime) {
   const overlay = matchMedia('(min-width: 1000px)');
   let step, u = 0, t = 0, paused = still, cam, camFrom, links = {}, trayKey = '', traysFresh;
 
-  function line(from, to) {
+  // lane: 같은 두 물체 사이에 선을 여럿 놓을 때 옆으로 비키는 거리
+  function line(from, to, lane = 0) {
     const [a, b] = [step.things[from], step.things[to]];
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const [dx, dy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
     const [m, n] = [THINGS[from][dx + dy < 0 ? 'back' : 'front'], THINGS[to][dx + dy > 0 ? 'back' : 'front']];
-    return [[a[0] + dx * m, a[1] + dy * m], [b[0] - dx * n, b[1] - dy * n]];
+    const [sx, sy] = [Math.abs(dy) * lane, Math.abs(dx) * lane];
+    return [[a[0] + dx * m + sx, a[1] + dy * m + sy], [b[0] - dx * n + sx, b[1] - dy * n + sy]];
   }
 
   function wire([a, b]) {
@@ -110,11 +112,12 @@ export function createStage(root, cards, onTime) {
       if (at && text && x.shown !== text) x.tag.replaceChildren(pill((x.shown = text), 0, x.label[1]));
     }
     links = {};
-    for (const [from, to] of step.links ?? []) {
-      const ends = line(from, to);
+    for (const [from, to, lane, shown = []] of step.links ?? []) {
+      const ends = line(from, to, lane);
       const id = `${from} ${to} ${ends}`;
       links[id] = before[id] ?? wire(ends);
       links[id].fresh = !before[id];
+      links[id].shown = shown; // 길이 보이는 동안 [생기는 시각, 사라지는 시각]
     }
     wires.replaceChildren(...Object.values(links));
     const trays = step.trays ?? [];
@@ -137,7 +140,7 @@ export function createStage(root, cards, onTime) {
       return path;
     }));
     dots.replaceChildren(...(step.packets ?? []).map((p) => {
-      p.path = line(p.from, p.to);
+      p.path = line(p.from, p.to, p.lane);
       const shape = p.kind === 'write' ? svg('rect', { class: 'dot', x: -7, y: -7, width: 14, height: 14, rx: 3 }) : svg('circle', { class: 'dot', r: 7 });
       return g(p.kind, svg('circle', { class: 'ring' }), shape, g('', ...(p.tag ? [pill(p.tag, 0, -26, 'small')] : [])));
     }));
@@ -169,7 +172,10 @@ export function createStage(root, cards, onTime) {
       const [offAt, onAt = Infinity] = [step.off?.[x.id] ?? Infinity].flat(); // 꺼진 시각, 또는 [꺼진 시각, 다시 켜진 시각]
       x.el.dataset.state = t >= offAt && t < onAt ? 'off' : '';
     }
-    for (const w of wires.children) w.style.opacity = w.fresh ? clamp((u - 0.75) / 0.3) : 1;
+    for (const w of wires.children) {
+      const [from = -Infinity, until = Infinity] = w.shown;
+      w.style.opacity = Math.min(w.fresh ? clamp((u - 0.75) / 0.3) : 1, clamp((t - from) / 0.4), clamp((until - t) / 0.4));
+    }
 
     let n = 0;
     const arrived = traysFresh ? clamp((u - 0.4) / 0.4) : 1;

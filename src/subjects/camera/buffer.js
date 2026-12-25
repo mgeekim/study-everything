@@ -1,5 +1,4 @@
-import { answer, ask } from '../../story.js';
-import { frames, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
+import { frames, image, legend, marked, PREVIEW, row, STREAMS, timeline } from './kit.js';
 
 const FLOW = row('hal', 'service', 'screen');
 const pool = (lines, label, gap = 185) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
@@ -47,34 +46,33 @@ export const buffer = {
       cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 2.3, '앱이 쥐고 있음', 'bad'], ['2번', 3, '앱이 쥐고 있음', 'bad'], ['3번', 3.7, '앱이 쥐고 있음', 'bad']]) }],
     },
     {
-      kind: '개념', short: '스트림 조합', title: '함께 받을 이미지의 묶음입니다',
-      body: ['앱은 화면, 분석, 사진처럼 여러 스트림을 한 세션에 묶습니다. 이 묶음이 <strong>스트림 조합</strong>입니다. 스트림마다 형식과 크기를 정합니다.', '하나씩은 되는 크기라도 함께는 안 될 수 있습니다. 모든 스트림이 센서, ISP, 메모리의 <strong>처리량을 나눠 쓰기</strong> 때문입니다.'],
-      ...PREVIEW,
-      packets: [...frames(0, 4, 0.8, '미리보기'), ...frames(0.4, 1, 0, '분석', 'camapp'), ...frames(2, 1, 0, '사진', 'camapp')],
-      cards: [{ title: '한 세션의 조합 (예)', cols: ['쓰임', '형식', '크기', '흐름'], lines: still(['미리보기', 'PRIV', '화면 크기', '계속'], ['분석', 'YUV', '화면 크기', '계속'], ['사진', 'JPEG', '최대', '찍을 때만']) }],
-    },
-    {
-      kind: '개념', short: '보장된 조합', title: '등급마다 반드시 되는 조합이 있습니다',
-      body: ['안드로이드는 기기 등급마다 <strong>반드시 되는 조합</strong>을 표로 정해 둡니다. 윗등급은 아랫등급의 조합도 모두 됩니다.', '크기는 세 이름으로 적습니다. <code>PREVIEW</code>는 화면 크기와 1080p 중 작은 쪽, <code>RECORD</code>는 녹화할 수 있는 최대, <code>MAXIMUM</code>은 그 형식의 최대입니다.'],
-      things: {}, trays: [{ label: '기기 등급', at: [0, 0], stack: true, lines: ['LEGACY', 'LIMITED', 'FULL'].map((name, i) => ({ cells: [name], at: 0.4 + i * 0.7, state: 'new' })) }],
-      cards: [{ title: '등급마다 더해지는 조합 (일부)', cols: ['등급', '함께 받는 것'], lines: timeline([[['LEGACY', '화면 + 분석 + 최대 사진'], 0.4], [['LIMITED', '화면 + 녹화 + 녹화 크기 사진'], 1.1], [['FULL', '화면 + 최대 크기 YUV'], 1.8]]) }],
-    },
-    {
-      kind: '해결', short: '조합 확인', title: '표에 없으면 먼저 물어봅니다',
-      body: ['표에 없는 조합도 되는 폰이 있습니다. <code>isSessionConfigurationSupported</code>로 물으면 세션을 만들기 전에 <strong>되는지 알 수 있습니다</strong>(Android 10부터). 답하지 못하는 폰도 있습니다.', '안 된다면 크기를 줄이거나, 스트림 수를 줄입니다. 묻지 않고 만들면 <code>onConfigureFailed</code>로 실패할 수 있습니다.'],
-      ...row('camapp', 'service', 'hal'),
-      packets: [ask('camapp', 'service', 0, '이 조합?'), ask('service', 'hal', 1.1, '이 조합?'), answer('hal', 'service', 2.4, '안 됨'), answer('service', 'camapp', 3.5, '안 됨'), ask('camapp', 'service', 4.9, '줄이면?'), ask('service', 'hal', 6, '줄이면?'), answer('hal', 'service', 7.2, '됨'), answer('service', 'camapp', 8.3, '됨')],
-      cards: [{ title: '물어본 조합 (예)', cols: ['화면', '녹화', '사진'], lines: timeline([[['1080p', '4K', '최대'], 4.5, '안 됨', 'bad'], [['1080p', '4K', '4K'], 9.3, '됨']]) }],
+      kind: '개념', short: '스트림 조합', title: '무엇을 함께 받을지 정한 목록입니다',
+      body: [
+        '카메라 앱은 같은 장면을 여러 곳에 씁니다. 화면에는 작은 이미지를 계속 보여 주고, 사진은 큰 이미지로 저장합니다. 받을 곳마다 이미지가 가는 길이 하나씩 있고, 이 길이 스트림입니다. 화면용은 화면으로 가고, 분석용과 사진용은 앱이 받습니다.',
+        '앱은 촬영하기 전에 “화면, QR 분석, 사진으로 보내 줘”라고 <strong>받을 곳의 목록을 한꺼번에</strong> 알려 줍니다. 이것이 여러 스트림을 한 세션으로 묶는다는 뜻입니다. 이미지를 하나로 합치는 것이 아닙니다. 목록에 적은 크기와 형식의 짝이 <strong>스트림 조합</strong>입니다.',
+        '목록을 받으면 <strong>카메라 서비스가 받을 곳마다 스트림을 하나씩 만들고</strong>, HAL이 그에 맞춰 준비합니다. 그림에서는 부탁이 간 길을 지우고 새로 생긴 스트림의 길만 남겼습니다.',
+        '모두 크게 받을 수는 없습니다. 주방의 불이 세 개뿐이면 큰 냄비를 여러 개 한꺼번에 올릴 수 없는 것과 같습니다. 카메라도 센서와 처리 회로, 메모리를 모든 스트림이 나눠 씁니다.',
+        '그래서 안드로이드는 폰의 등급마다 <strong>반드시 되는 조합</strong>을 표로 정해 두었습니다. 표에 없는 조합은 “이것도 되나요?”라고 먼저 물어보고(<code>isSessionConfigurationSupported</code>), 안 되면 크기를 줄이거나 하나를 뺍니다.',
+      ],
+      ...STREAMS,
+      cards: [
+        { title: '앱이 알려 준 목록', cols: ['받을 곳', '크기', '언제'], lines: [[['화면', '작게', '계속'], 3.3, 6.3], [['QR 분석', '작게', '계속'], 3.6, 6.9], [['사진', '크게', '누를 때만'], 3.9, 8.1]].map(([cells, ready, got]) => ({ cells, then: [{ at: ready, state: 'checking', note: '길 준비됨' }, { at: got, state: 'new', note: '도착' }] })) },
+        { title: '다른 조합이라면 (예)', cols: ['화면', '분석', '사진'], lines: [{ cells: ['크게', '크게', '크게'], state: 'bad', note: '안 됨' }] },
+      ],
     },
     {
       kind: '해결', short: '필요할 때 받기', title: '버퍼는 필요한 순간에 받습니다',
-      body: ['요청 여덟 개가 줄 서 있어도, 실제로 이미지를 쓰는 것은 마지막 단계의 두 개뿐일 수 있습니다. 요청마다 버퍼를 미리 주면 여섯 벌이 놀게 됩니다.', 'Android 10부터 HAL은 요청과 버퍼를 따로 다룰 수 있습니다. 필요할 때 <code>requestStreamBuffers</code>로 받으면, 고급 기기에서는 <strong>수백 MB</strong>까지 아낄 수 있습니다.'],
-      things: {}, trays: [{ label: '대기 중인 요청', at: [0, 0], lines: Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], then: [{ at: 0.8, state: i < 2 ? 'new' : 'passed' }] })) }],
-      cards: [{ title: '요청 8개일 때 버퍼', cols: ['방식', '버퍼'], lines: timeline([[['요청마다 미리', '8벌'], 0.4, '6벌은 놀고 있음', 'bad'], [['필요할 때 받기', '2벌'], 1.2, '아낌']]) }],
+      body: [
+        '미리보기가 끊기지 않게 하려고 요청 여러 개를 미리 줄 세워 둡니다. 하지만 요청이 왔다고 이미지를 담을 버퍼가 바로 필요한 것은 아닙니다. 빛을 모으는 동안 버퍼는 빈 채로 기다리고, 이미지를 <strong>담을 때가 되어야</strong> 쓰입니다.',
+        '식당에 비유하면 요청은 주문, 버퍼는 접시입니다. 주문이 여덟 개 밀렸다고 접시 여덟 개를 미리 꺼내 두면 자리만 차지합니다. <strong>지금 음식을 담을 두 개</strong>만 꺼내면 됩니다.',
+        'Android 10부터 이 방식을 지원하는 폰이 있습니다. HAL은 요청만 먼저 받아 두고, 담을 때가 되면 카메라 서비스에 “빈 버퍼를 주세요”라고 부탁합니다(<code>requestStreamBuffers</code>). 큰 이미지는 버퍼 하나가 수십 MB라서, 고급 폰에서는 수백 MB까지 아낄 수 있습니다.',
+      ],
+      things: {}, trays: [{ label: '줄 선 요청', at: [0, 0], lines: Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], then: [{ at: 0.8, state: i < 2 ? 'new' : 'passed' }] })) }],
+      cards: [{ title: '요청 8개에 꺼내 둔 버퍼 (예)', cols: ['방식', '버퍼'], lines: timeline([[['요청마다 미리', '8개'], 0.4, '6개는 빈 채로 대기', 'bad'], [['필요할 때 받기', '2개'], 1.2, '담는 중인 것만']]) }],
     },
     {
       kind: '요약', short: '정리', title: '큰 것은 두고, 가리키기만 합니다',
-      body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>보장된 것을 쓰고, 벗어나면 물어봅니다</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
+      body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>무엇을 어떤 크기로 함께 받을지 정한 것</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
       ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 3.6 + i * 0.6, state: '' }] })), '버퍼 3개')],
       packets: frames(1, 3, 0.6),
     },

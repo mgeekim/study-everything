@@ -1,5 +1,5 @@
 // 카메라 레슨들이 함께 쓰는 배치와 도구
-import { send } from '../../story.js';
+import { ask, send } from '../../story.js';
 
 export { fork, marked, row, still, timeline } from '../kit.js';
 
@@ -13,6 +13,22 @@ export const PREVIEW = {
 };
 // 첫 이미지가 at에 HAL을 떠나 at + 2.1에 받는 곳에 닿는다
 export const frames = (at, count, gap, tag = '', to = 'screen') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', to, t + 1.1, i ? '' : tag)]);
+// 앱의 부탁을 받아 카메라 서비스가 스트림을 만들고 HAL이 준비하면 길이 하나씩 생기고, 이미지가 저마다의 길로 간다. 분석용과 사진용은 앱이 받는다.
+// 부탁은 이미지가 아니라 함수 호출이므로 스트림과 다른 선(CALL)으로 가고, 전해지면 그 선은 사라진다.
+const CALL = -48;
+const LANES = { 화면용: ['screen', -16, 3.3], 분석용: ['camapp', 16, 3.6], 사진용: ['camapp', 48, 3.9] }; // 받는 곳, 자리, 길이 생기는 시각
+export const STREAMS = {
+  things: PREVIEW.things,
+  links: [['camapp', 'service', CALL, [-1, 3.3]], ['service', 'hal', CALL, [-1, 3.3]], ...Object.values(LANES).flatMap(([to, lane, at]) => [['service', 'hal', lane, [at]], ['service', to, to === 'camapp' ? lane : undefined, [at]]])],
+  packets: [
+    { ...ask('camapp', 'service', 0, '받을 곳 3개'), lane: CALL }, { ...ask('service', 'hal', 2.1, '스트림 3개'), lane: CALL },
+    ...['화면용', '분석용', '화면용', '사진용', '화면용'].flatMap((tag, i) => {
+      const [to, lane] = LANES[tag];
+      return [{ ...image('hal', 'service', 4.2 + i * 0.6, tag), lane }, { ...image('service', to, 5.3 + i * 0.6, tag), ...(to === 'camapp' && { lane }) }];
+    }),
+  ],
+  notes: [{ on: 'service', at: 1, until: 2.1, text: '스트림 만들기' }, { on: 'hal', at: 3.1, until: 4.2, text: '준비' }],
+};
 // row의 from번째부터 to번째까지를 감싸는 프로세스 구역
 export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
 
