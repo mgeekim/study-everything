@@ -174,7 +174,10 @@ article { padding: 18px 20px; }
 #kind[data-kind='문제'] { background: var(--bad); }
 #kind[data-kind='해결'] { background: var(--good); }
 #kind[data-kind='요약'] { background: var(--sum); }
-#title { margin: 10px 0; font-size: 21px; line-height: 1.4; text-wrap: balance; }
+article h2 { margin: 10px 0 12px; line-height: 1.4; }
+#term, #title { display: block; text-wrap: balance; }
+#term { margin-bottom: 6px; font-size: 23px; }
+#title { font-size: 16px; }
 #body p + p, #body dl + p { margin-top: 12px; }
 #body strong { background: linear-gradient(transparent 62%, var(--action) 0); }
 #body code { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); font: inherit; font-size: .93em; font-variant-ligatures: none; white-space: nowrap; }

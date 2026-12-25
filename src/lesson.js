@@ -57,6 +57,7 @@ export function openLesson(subject, lesson, i, next) {
   const step = steps[i];
   $('number').textContent = `${i + 1} / ${steps.length}`;
   $('kind').textContent = $('kind').dataset.kind = step.kind;
+  $('term').textContent = step.short;
   $('title').textContent = step.title;
   $('body').innerHTML = step.body.map((b) => (b.startsWith('<dl>') ? b : `<p>${b}</p>`)).join(''); // story.js에 직접 쓴 글만 들어온다
   const code = step.sql ?? step.code;
