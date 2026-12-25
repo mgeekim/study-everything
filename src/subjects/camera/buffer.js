@@ -1,4 +1,4 @@
-import { frames, image, legend, marked, row, still, timeline } from './kit.js';
+import { frames, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
 
 const FLOW = row('hal', 'service', 'screen');
 const pool = (lines, label, gap = 185) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
@@ -39,17 +39,17 @@ export const buffer = {
     {
       kind: '문제', short: '돌려주지 않으면', title: '버퍼를 돌려주지 않으면 멈춥니다',
       body: ['앱이 <code>ImageReader</code>로 받은 이미지를 닫지 않으면 버퍼가 돌아가지 않습니다. 빈 버퍼가 없어지면 카메라는 <strong>더 쓸 곳이 없어 멈춥니다</strong>.', '미리보기가 몇 장 나오다 굳는다면 가장 먼저 의심할 부분입니다. 다 쓴 이미지는 반드시 <code>close()</code>하세요. 처리가 느리다면 <code>acquireLatestImage()</code>로 최신 것만 받습니다.'],
-      ...row('hal', 'camapp'), trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 1.3 + i * 0.7, state: 'bad' }] })), 'ImageReader')],
-      packets: [...[0, 1, 2].map((i) => image('hal', 'camapp', 0.3 + i * 0.7, `${i + 1}번`)), { ...image('hal', 'camapp', 3.2), stop: 0.15 }],
-      notes: [{ on: 'hal', at: 3.4, text: '빈 버퍼가 없음', tone: 'bad' }],
+      ...row('hal', 'service', 'camapp'), trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 2.3 + i * 0.7, state: 'bad' }] })), 'ImageReader')],
+      packets: [...[0, 1, 2].flatMap((i) => frames(0.2 + i * 0.7, 1, 0, `${i + 1}번`, 'camapp')), { ...image('hal', 'service', 4), stop: 0.15 }],
+      notes: [{ on: 'hal', at: 4.2, text: '빈 버퍼가 없음', tone: 'bad' }],
       code: 'val image = reader.acquireLatestImage()\nimage?.use {   // 끝나면 close()\n  analyze(it)\n}',
-      cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 1.3, '앱이 쥐고 있음', 'bad'], ['2번', 2, '앱이 쥐고 있음', 'bad'], ['3번', 2.7, '앱이 쥐고 있음', 'bad']]) }],
+      cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 2.3, '앱이 쥐고 있음', 'bad'], ['2번', 3, '앱이 쥐고 있음', 'bad'], ['3번', 3.7, '앱이 쥐고 있음', 'bad']]) }],
     },
     {
       kind: '개념', short: '스트림 조합', title: '아무 조합이나 되는 것은 아닙니다',
       body: ['출력 하나하나를 <strong>스트림</strong>이라고 합니다. 하드웨어의 처리량에는 한계가 있어, 모든 출력을 가장 큰 크기로 동시에 받을 수는 없습니다.', '안드로이드는 기기 등급에 따라 <strong>반드시 되는 조합</strong>을 문서로 정해 둡니다. 미리보기 둘에 큰 사진 하나는 널리 되는 조합입니다. 벗어난 조합은 먼저 되는지 물어보세요.'],
-      things: { hal: [0, 0], screen: [0, -290], camapp: [-290, 0] }, links: [['hal', 'screen'], ['hal', 'camapp']],
-      packets: [...[0, 0.6, 1.2, 1.8].map((t) => image('hal', 'screen', t, t ? '' : '미리보기')), ...[0.3, 1.5].map((t) => image('hal', 'camapp', t, t < 1 ? '분석' : '사진'))],
+      ...PREVIEW,
+      packets: [...frames(0, 4, 0.8, '미리보기'), ...frames(0.4, 1, 0, '분석', 'camapp'), ...frames(2, 1, 0, '사진', 'camapp')],
       cards: [{ title: '함께 쓰는 스트림의 예', cols: ['쓰임', '형식', '크기'], lines: still(['미리보기', 'PRIV', '화면 크기'], ['분석', 'YUV', '화면 크기'], ['사진', 'JPEG', '최대']) }],
     },
     {

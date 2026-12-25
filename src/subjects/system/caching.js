@@ -38,8 +38,8 @@ export const caching = {
     {
       kind: '해결', short: '만료와 지우기', title: '시간이 지나면 버리고, 바뀌면 지웁니다',
       body: ['담을 때 <strong>만료 시간</strong>(TTL)을 정합니다. 60초로 하면 아무리 틀려도 1분쯤이면 바로잡힙니다.', '더 빨리 맞추려면 DB를 바꾼 뒤 캐시를 <strong>지웁니다</strong>. 다음 요청이 새 값을 담습니다. 순서가 겹치면 옛 값이 남을 수 있어, 지우더라도 만료 시간을 함께 둡니다.'],
-      ...ASIDE, packets: [copy('app', 'db', 0, '15000'), ask('app', 'cache', 1.3, '지우기'), ask('app', 'cache', 3.2, '가격?'), ask('app', 'db', 4.4, '가격?')],
-      cards: [{ title: '3번 책의 가격', cols: ['어디', '가격'], lines: [{ cells: ['데이터베이스', '12000'], then: [{ at: 1, state: 'new', cells: ['데이터베이스', '15000'], note: '바뀜' }] }, { cells: ['캐시', '12000'], then: [{ at: 2.3, state: 'lost', note: '지움' }, { at: 5.6, state: 'new', cells: ['캐시', '15000'], note: '새로 담음' }] }] }],
+      ...ASIDE, packets: [copy('app', 'db', 0, '15000'), ask('app', 'cache', 1.1, '지우기'), ask('app', 'cache', 2.4, '가격?'), answer('cache', 'app', 3.4, '없음'), ask('app', 'db', 4.4, '가격?'), answer('db', 'app', 5.4, '15000'), copy('app', 'cache', 6.4, '담기')],
+      cards: [{ title: '3번 책의 가격', cols: ['어디', '가격'], lines: [{ cells: ['데이터베이스', '12000'], then: [{ at: 1, state: 'new', cells: ['데이터베이스', '15000'], note: '바뀜' }] }, { cells: ['캐시', '12000'], then: [{ at: 2.1, state: 'lost', note: '지움' }, { at: 7.4, state: 'new', cells: ['캐시', '15000'], note: '새로 담음' }] }] }],
     },
     {
       kind: '개념', short: '내보내기', title: '자리가 차면 안 쓰는 것부터',

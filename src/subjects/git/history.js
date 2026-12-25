@@ -19,7 +19,7 @@ export const history = {
     {
       kind: '개념', short: 'merge와 비교', title: '있었던 그대로, 또는 한 줄로',
       body: ['<strong>merge</strong>는 언제 갈라지고 합쳤는지 그대로 남깁니다. <strong>rebase</strong>는 처음부터 차례로 일한 것처럼 한 줄로 만듭니다.', '마지막 파일의 내용은 대개 같습니다. 무엇을 남기고 싶은지에 따라 고르고, 팀에서 하나로 정해 두면 편합니다.'],
-      things: {}, trays: [{ label: 'merge', at: [0, 0], back: true, lines: ['A', 'B', 'C', 'M'].map((id, i) => (i === 3 ? commit(id, null, 0.8) : commit(id))) }, { label: 'rebase', at: [0, 190], lines: [...line('A', 'B', 'C'), commit('D′', null, 1.4), commit('E′', null, 1.8)] }],
+      things: {}, trays: [branch('cart', 2, [commit('D', 'B'), commit('E', 'D')]), { label: 'merge', at: [0, 0], back: true, lines: [...line('A', 'B', 'C'), commit('M', 'E', 0.8)] }, { label: 'rebase', at: [0, 380], lines: [...line('A', 'B', 'C'), commit('D′', null, 1.4), commit('E′', null, 1.8)] }], joins: [OFF, { from: [1, 3], to: [0, 1], at: 1.2 }],
       cards: [{ title: '두 방법', cols: ['', 'merge', 'rebase'], lines: still(['기록의 모양', '갈라짐이 보임', '한 줄'], ['커밋 번호', '그대로', '바뀜'], ['어울리는 때', '함께 쓴 브랜치', '나만 쓴 브랜치']) }],
     },
     {

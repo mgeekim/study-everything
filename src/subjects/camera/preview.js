@@ -1,7 +1,8 @@
 import { answer, ask } from '../../story.js';
-import { fork, image, legend, row, still, timeline } from './kit.js';
+import { frames as flow, image, legend, PREVIEW, row, still, timeline } from './kit.js';
 
-const OUT = fork('hal', 'camapp', 'screen');
+// SurfaceView는 바로, TextureView는 앱이 한 번 더 그려서 화면에 닿는다
+const VIEWS = { things: { camapp: [0, 0], service: [0, -290], screen: [-290, -290] }, links: [['camapp', 'service'], ['service', 'screen'], ['screen', 'camapp']] };
 const frames = [1, 2, 3, 4, 5, 6];
 
 export const preview = {
@@ -40,13 +41,13 @@ export const preview = {
     {
       kind: '개념', short: '비율', title: '센서와 화면은 비율이 다릅니다',
       body: ['센서는 4:3이 많고, 폰 화면은 20:9처럼 훨씬 깁니다. 억지로 늘리면 얼굴이 길쭉해집니다.', '비율은 지키면서 <strong>남는 곳을 비우거나</strong>(FIT), <strong>넘치는 곳을 자릅니다</strong>(FILL). 잘라서 보여 준다면 화면에 보이는 것보다 넓게 찍힐 수 있습니다. 보이는 만큼만 저장하려면 자를 영역도 함께 정합니다.'],
-      ...OUT, packets: [0, 0.7, 1.4].map((t) => image('hal', 'screen', t, t ? '' : '4:3')),
-      cards: [{ title: '화면에 맞추는 방법', cols: ['방법', '얻는 것', '잃는 것'], lines: timeline([[['늘리기', '꽉 참', '모양이 일그러짐'], 1.2, '', 'bad'], [['FIT', '전체가 보임', '빈 띠'], 1.8], [['FILL', '꽉 참', '가장자리 잘림'], 2.4]]) }],
+      ...PREVIEW, packets: flow(0, 3, 0.7, '4:3'),
+      cards: [{ title: '화면에 맞추는 방법', cols: ['방법', '얻는 것', '잃는 것'], lines: timeline([[['늘리기', '꽉 참', '모양이 일그러짐'], 2.2, '', 'bad'], [['FIT', '전체가 보임', '빈 띠'], 2.8], [['FILL', '꽉 참', '가장자리 잘림'], 3.4]]) }],
     },
     {
       kind: '개념', short: '보여 주는 통로', title: '화면에 그리는 통로는 두 가지입니다',
       body: ['<strong>SurfaceView</strong>는 앱의 화면과 별도의 층을 가집니다. 시스템이 이미지를 바로 겹쳐 보여 줘 빠르고 전기를 덜 씁니다.', '<strong>TextureView</strong>는 앱의 화면 안에 그림처럼 그려집니다. 투명하게 하거나 자유롭게 움직이기 쉽지만 한 번 더 그려야 합니다. CameraX의 <code>PreviewView</code>는 상황에 맞게 골라 줍니다.'],
-      ...OUT, packets: [...[0, 0.6, 1.2, 1.8].map((t) => image('hal', 'screen', t, t ? '' : '바로')), ...[0.3, 1.5].map((t) => image('hal', 'camapp', t, t < 1 ? '앱을 거쳐' : ''))],
+      ...VIEWS, packets: [...[0, 0.8, 1.6, 2.4].map((t) => image('service', 'screen', t, t ? '' : '바로')), ...[0.4, 2].flatMap((t) => [image('service', 'camapp', t, t < 1 ? '앱을 거쳐' : ''), image('camapp', 'screen', t + 1.2, t < 1 ? '다시 그림' : '')])],
       cards: [{ title: '비교', cols: ['', 'SurfaceView', 'TextureView'], lines: still(['그리는 곳', '별도의 층', '앱의 화면 안'], ['전기', '적게', '더 많이'], ['효과 주기', '제한적', '자유로움']) }],
     },
     {
@@ -70,7 +71,7 @@ export const preview = {
     {
       kind: '요약', short: '정리', title: '바르게, 부드럽게 보여 주기',
       body: ['<dl class="terms"><dt>CameraX</dt><dd>쓰임새를 고르면 생명주기까지 맡아 줍니다</dd><dt>회전</dt><dd>센서의 각도와 화면의 각도로 정합니다</dd><dt>비율</dt><dd>늘리지 말고 비우거나 자릅니다</dd><dt>분석</dt><dd>밀리지 않게 최신 한 장만 봅니다</dd><dt>손떨림 보정</dt><dd>렌즈로 막거나 이미지로 맞춥니다</dd></dl>', '이제 앱을 벗어나, 부탁이 실제로 도착하는 카메라 서비스로 내려갑니다.'],
-      ...OUT, packets: [...[0, 0.6, 1.2, 1.8].map((t) => image('hal', 'screen', t)), ...[0.3, 1.5].map((t) => image('hal', 'camapp', t))],
+      ...PREVIEW, packets: [...flow(0, 4, 0.6), ...flow(0.3, 2, 1.2, '', 'camapp')],
     },
   ],
 };

@@ -47,8 +47,8 @@ export const app = {
     },
     {
       kind: '개념', short: '반복 요청', title: '미리보기는 요청의 반복입니다',
-      body: ['<code>setRepeatingRequest</code>는 같은 요청을 <strong>계속 되풀이</strong>하라는 뜻입니다. 한 장씩 이어지면 움직이는 미리보기가 됩니다.', '사진을 찍을 때는 <code>capture</code>로 요청을 <strong>한 번만</strong> 끼워 넣습니다. 미리보기 반복을 멈출 필요가 없습니다.'],
-      ...TOP, packets: [ask('camapp', 'fwk', 0, '반복'), ...[1.1, 1.9, 2.7, 4.3].map((t) => ask('fwk', 'service', t)), ask('camapp', 'fwk', 2.4, '사진 1장'), ask('fwk', 'service', 3.5, '사진')],
+      body: ['<code>setRepeatingRequest</code>는 같은 요청을 <strong>계속 되풀이</strong>하라는 뜻입니다. 앱은 한 번만 부탁하고, <strong>카메라 서비스</strong>가 장마다 HAL에 다시 보냅니다. 이어지면 움직이는 미리보기가 됩니다.', '사진을 찍을 때는 <code>capture</code>로 요청을 <strong>한 번만</strong> 끼워 넣습니다. 미리보기 반복을 멈출 필요가 없습니다.'],
+      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '반복'), ...[1.1, 1.9, 2.7, 4.3, 5.1].map((t) => ask('service', 'hal', t, t < 1.5 ? '반복' : '')), ask('camapp', 'service', 2.4, '사진 1장'), ask('service', 'hal', 3.5, '사진')],
       code: 'session.setRepeatingRequest(\n  previewRequest, callback, handler)\n\n// 셔터를 눌렀을 때\nsession.capture(\n  photoRequest, callback, handler)',
     },
     {

@@ -37,15 +37,15 @@ export const rest = {
     },
     {
       kind: '개념', short: '푸시', title: '묻지 말고 불러 줄 때까지',
-      body: ['새 글이 있는지 앱마다 서버에 물으면 그때마다 폰이 깹니다. <strong>푸시</strong>는 폰 전체가 연결 하나만 열어 두고, 소식이 있을 때 받는 방법입니다.', '흔히 쓰는 것이 FCM입니다. 메시지가 오면 시스템이 알맞은 앱을 깨워 전합니다. 급한 것이 아니면 다음에 깰 때까지 미루기도 합니다.'],
-      things: { server: [0, -570], sysserver: [0, -280], photos: [0, 0], maps: [-290, -280] }, links: [['server', 'sysserver'], ['sysserver', 'photos'], ['sysserver', 'maps']], labels: { server: '푸시 서버' }, packets: [data('server', 'sysserver', 0.2, '새 글'), ask('sysserver', 'photos', 1.4, '새 글')],
+      body: ['새 글이 있는지 앱마다 서버에 물으면 그때마다 폰이 깹니다. <strong>푸시</strong>는 폰 전체가 연결 하나만 열어 두고, 소식이 있을 때 받는 방법입니다.', '흔히 쓰는 것이 FCM입니다. <strong>Google Play 서비스</strong>가 연결을 맡고, 메시지가 오면 알맞은 앱에 전합니다. 급한 것이 아니면 다음에 깰 때까지 미루기도 합니다.'],
+      things: { server: [0, -570], registry: [0, -280], photos: [0, 0], maps: [-290, -280] }, links: [['server', 'registry'], ['registry', 'photos'], ['registry', 'maps']], labels: { server: '푸시 서버', registry: 'Play 서비스' }, packets: [data('server', 'registry', 0.2, '새 글'), ask('registry', 'photos', 1.4, '새 글')],
       cards: [{ title: '열어 둔 연결', cols: ['방법', '연결'], lines: marked([[['앱마다 묻기', '앱의 수만큼'], 0.2, '', 'passed'], [['푸시', '폰에 하나'], 1.2]]) }],
     },
     {
       kind: '개념', short: '대기 버킷', title: '안 쓰는 앱은 덜 깨웁니다',
       body: ['시스템은 앱을 얼마나 최근에, 자주 쓰는지에 따라 <strong>대기 버킷</strong>으로 나눕니다. 드물게 쓰는 앱일수록 예약한 일을 드물게 실행해 줍니다.', '사용자가 다시 열면 활성으로 돌아옵니다. 앱을 만드는 쪽은 어느 버킷에 있어도 문제없게 만들어야 합니다.'],
-      things: {}, trays: [{ label: '앱', at: [0, 0], lines: [1, 2, 3, 4].map((n, i) => ({ cells: [n], then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed'][i] }] })) }],
-      cards: [{ title: '네 버킷', cols: ['버킷', '예약한 일'], lines: [['1. 활성', '거의 그대로'], ['2. 작업 중', '조금 줄임'], ['3. 자주', '더 줄임'], ['4. 드묾', '많이 줄임']].map((cells, i) => ({ cells, then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed'][i], note: '' }] })) }],
+      things: {}, trays: [{ label: '앱', at: [0, 0], lines: [1, 2, 3, 4, 5].map((n, i) => ({ cells: [n], then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed', 'bad'][i] }] })) }],
+      cards: [{ title: '다섯 버킷 (Android 12부터)', cols: ['버킷', '예약한 일'], lines: [['1. 활성', '거의 그대로'], ['2. 작업 중', '조금 줄임'], ['3. 자주', '더 줄임'], ['4. 드묾', '많이 줄임'], ['5. 제한됨', '하루에 한 번쯤']].map((cells, i) => ({ cells, then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed', 'bad'][i], note: '' }] })) }],
     },
     {
       kind: '요약', short: '정리', title: '모으고, 알리고, 기다립니다',

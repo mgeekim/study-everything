@@ -1,7 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { image, legend, marked, process, row, still, timeline } from './kit.js';
 
-const HALS = { things: { hal: [0, 0], sensor: [0, -290], isp: [-290, 0] }, links: [['hal', 'sensor'], ['hal', 'isp']] };
+const HALS = { things: { hal: [0, 0], sensor: [0, -290], isp: [-290, -290] }, links: [['hal', 'sensor'], ['sensor', 'isp'], ['isp', 'hal']] };
 const layers = (label, names, each = 0.5) => [{ label, at: [0, 0], stack: true, lines: names.map((name, i) => ({ cells: [name], at: 0.4 + (names.length - 1 - i) * each, state: 'new' })) }];
 const chain = (label, names, y, at, more) => ({ label, at: [0, y], lines: names.map((name, i) => ({ cells: [name], at: at + i * 0.4, state: 'new' })), ...more });
 
@@ -56,8 +56,8 @@ export const inside = {
     {
       kind: '개념', short: '튜닝', title: '같은 부품도 맞추기에 따라 달라집니다',
       body: ['ISP의 단계마다 “잡음을 얼마나 지울까, 윤곽을 얼마나 살릴까” 같은 숫자가 수없이 있습니다. 이 값을 찾는 일을 <strong>튜닝</strong>이라고 합니다.', '센서와 렌즈의 조합마다, 또 밝기와 조명의 색마다 값이 다릅니다. HAL은 정리된 튜닝 데이터에서 <strong>지금 상황에 맞는 값</strong>을 골라 ISP에 넣습니다. 같은 센서를 쓴 폰의 사진이 서로 다른 이유입니다.'],
-      ...HALS, packets: [image('sensor', 'hal', 0, '어두움'), ask('hal', 'isp', 1.8, '어두운 곳 값')],
-      cards: [{ title: '밝기에 따른 값 (가상의 예)', cols: ['밝기', '잡음 제거', '윤곽 살리기'], lines: marked([[['밝은 낮', '10', '60'], 1.2, '', 'passed'], [['실내', '35', '45'], 1.2, '', 'passed'], [['어두운 밤', '80', '20'], 1.8, '선택']]) }],
+      ...HALS, packets: [image('sensor', 'isp', 0, 'RAW'), answer('isp', 'hal', 1.1, '어두움'), ask('hal', 'isp', 2.6, '어두운 곳 값')],
+      cards: [{ title: '밝기에 따른 값 (가상의 예)', cols: ['밝기', '잡음 제거', '윤곽 살리기'], lines: marked([[['밝은 낮', '10', '60'], 2.2, '', 'passed'], [['실내', '35', '45'], 2.2, '', 'passed'], [['어두운 밤', '80', '20'], 2.4, '선택']]) }],
     },
     {
       kind: '개념', short: '발열', title: '뜨거워지면 일을 줄입니다',
@@ -68,7 +68,7 @@ export const inside = {
     {
       kind: '요약', short: '정리', title: '약속은 단순하게, 안쪽은 정교하게',
       body: ['<dl class="terms"><dt>메타데이터</dt><dd>모든 설정을 키와 값으로 주고받습니다</dd><dt>벤더 태그</dt><dd>제조사가 자기만의 키를 더합니다</dd><dt>처리 길</dt><dd>출력에 맞춰 단계를 잇습니다</dd><dt>미리 보내기</dt><dd>설정을 앞서 보내 한 장에 모읍니다</dd><dt>튜닝</dt><dd>상황에 맞는 값을 골라 화질을 만듭니다</dd></dl>', '이제 HAL이 움직이는 부품을 하나씩 살펴봅니다.'],
-      ...HALS, packets: [ask('hal', 'sensor', 0, '설정'), image('sensor', 'hal', 1.2), ask('hal', 'isp', 2.4, '튜닝 값')],
+      ...HALS, packets: [ask('hal', 'sensor', 0, '설정'), image('sensor', 'isp', 1.1, 'RAW'), answer('isp', 'hal', 2.2, '통계'), ask('hal', 'isp', 3.6, '튜닝 값')],
     },
   ],
 };

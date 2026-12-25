@@ -3,6 +3,7 @@ import { row, stack, timeline } from '../kit.js';
 import { cells, data, legend, TURNS, TWO } from './kit.js';
 
 const START = row('disk', 'kernel', 'ram');
+const BOOKS = { labels: { music: '음악 앱의 장부', browser: '브라우저의 장부' } };
 
 export const process = {
   id: 'process',
@@ -50,7 +51,7 @@ export const process = {
     {
       kind: '개념', short: '문맥 교환', title: '하던 자리를 적어 두고 바꿉니다',
       body: ['CPU가 음악 앱에서 브라우저로 옮겨 갈 때, 커널은 쓰던 값(<strong>레지스터</strong>)을 장부에 적고 브라우저의 값을 꺼냅니다. 이것이 <strong>문맥 교환</strong>입니다.', '바꾸는 동안은 아무 앱도 나아가지 못합니다. 캐시도 새로 채워야 해서, 너무 자주 바꾸면 손해입니다.'],
-      ...TURNS, packets: [data('cpu', 'music', 0.4, '적어 두기'), data('browser', 'cpu', 1.8, '꺼내기')],
+      ...TURNS, ...BOOKS, packets: [data('cpu', 'music', 0.4, '적어 두기'), data('browser', 'cpu', 1.8, '꺼내기')],
       cards: [{ title: 'CPU가 하는 일', lines: timeline([['음악 앱 실행', 0, '', 'passed'], ['음악 앱의 값 적기', 1.4, '교환', 'checking'], ['브라우저의 값 꺼내기', 2.8, '교환', 'checking'], ['브라우저 실행', 3.2, '이어서']]) }],
     },
     {
@@ -62,7 +63,7 @@ export const process = {
     {
       kind: '요약', short: '정리', title: '저마다 울타리를 가진 실행 단위',
       body: ['<dl class="terms"><dt>프로세스</dt><dd>메모리와 장부를 가진, 실행 중인 프로그램</dd><dt>상태</dt><dd>준비, 실행, 대기를 오갑니다</dd><dt>fork와 exec</dt><dd>복사한 다음 다른 프로그램으로 바꿉니다</dd><dt>문맥 교환</dt><dd>하던 자리를 적고 다른 것을 꺼냅니다</dd></dl>', '울타리는 든든하지만 함께 일하기에는 불편합니다. 한 울타리 안에 일꾼을 여럿 두면 어떨까요?'],
-      ...TURNS, packets: [data('cpu', 'music', 0.4), data('browser', 'cpu', 1.8)],
+      ...TURNS, ...BOOKS, packets: [data('cpu', 'music', 0.4), data('browser', 'cpu', 1.8)],
     },
   ],
 };

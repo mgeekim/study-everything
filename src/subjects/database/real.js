@@ -4,7 +4,7 @@ import { customers, grow, scan, still, trayOf } from './shop.js';
 const LINE = { things: { customer: [0, 0], app: [0, -280], db: [0, -560] }, links: [['customer', 'app'], ['app', 'db']] };
 const COLS = ['id', 'name', 'city'];
 const EVIL = "' OR '1'='1";
-const trip = (word, count, tag = 'SQL') => [ask('customer', 'app', 0, word), ask('app', 'db', 1.2, tag), ...Array.from({ length: count }, (_, i) => answer('db', 'app', 4.4 + i * 0.22)), answer('app', 'customer', 5.5 + count * 0.22, `${count}명`)];
+const trip = (word, count, tag = 'SQL') => [ask('customer', 'app', 0, word), ask('app', 'db', 1.2, tag), ...Array.from({ length: Math.max(count, 1) }, (_, i) => answer('db', 'app', 4.4 + i * 0.22, count ? '' : '0행')), answer('app', 'customer', 5.5 + count * 0.22, `${count}명`)];
 const look = (test, more) => scan(customers, test, { at: 2.4, ...more });
 const normal = look((c) => c[1] === '이준호', { yes: '찾음', no: '아님' });
 const leaked = customers.map((cells, i) => ({ cells, then: [{ at: 2.4 + i * 0.45, state: 'checking', note: '확인 중' }, { at: 2.85 + i * 0.45, state: 'bad', note: '유출' }] }));

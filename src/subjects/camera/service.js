@@ -29,10 +29,10 @@ export const service = {
     },
     {
       kind: '개념', short: '검사', title: '서비스가 문 앞에서 확인합니다',
-      body: ['서비스는 카메라 권한이 있는지, 앱이 지금 활성 상태인지, 사용자가 카메라를 통째로 꺼 두지 않았는지 확인합니다.', '뒤에 숨은 앱이 몰래 찍지 못하는 이유입니다. 검사가 앱이 아니라 <strong>서비스에</strong> 있으므로 앱이 건너뛸 수 없습니다.', '카메라를 쓰는 동안에는 화면 구석에 초록 표시가 뜹니다(Android 12부터).'],
+      body: ['서비스는 카메라 권한이 있는지, 앱이 지금 활성 상태인지 확인합니다.', '뒤에 숨은 앱이 몰래 찍지 못하는 이유입니다. 검사가 앱이 아니라 <strong>서비스에</strong> 있으므로 앱이 건너뛸 수 없습니다.', 'Android 12부터는 카메라를 쓰는 동안 화면 구석에 초록 표시가 뜹니다. 사용자가 카메라를 통째로 꺼 두면, 지원하는 폰에서는 앱에 <strong>검은 이미지만</strong> 갑니다.'],
       ...row('phone', 'service', 'hal'), packets: [ask('phone', 'service', 0, '열기'), answer('service', 'phone', 3, '거절')],
       notes: [{ on: 'phone', at: 0, until: 2.9, text: '화면 뒤에 있음' }],
-      cards: [{ title: '확인 목록', lines: marked([['카메라 권한', 1.3, '통과'], ['활성 상태인 앱', 2, '실패', 'bad'], ['카메라 차단 스위치', 2.6, '확인 안 함', 'passed']]) }],
+      cards: [{ title: '확인 목록', lines: marked([['카메라 권한', 1.3, '통과'], ['활성 상태인 앱', 2, '실패', 'bad']]) }],
     },
     {
       kind: '문제', short: '둘이 원하면', title: '두 앱이 같은 카메라를 원합니다',
@@ -56,7 +56,7 @@ export const service = {
     },
     {
       kind: '요약', short: '정리', title: '카메라 서비스는 문지기입니다',
-      body: ['<dl class="terms"><dt>Binder와 AIDL</dt><dd>프로세스를 건너 부르는 통로와 약속</dd><dt>검사</dt><dd>권한, 앱의 상태, 차단 스위치를 확인합니다</dd><dt>배정</dt><dd>우선순위에 따라 누가 쓸지 정합니다</dd><dt>정리</dt><dd>앱이 죽으면 대신 닫습니다</dd></dl>', '문을 통과한 뒤에는 요청이 쉬지 않고 흐릅니다. 그 모양을 다음 레슨에서 봅니다.'],
+      body: ['<dl class="terms"><dt>Binder와 AIDL</dt><dd>프로세스를 건너 부르는 통로와 약속</dd><dt>검사</dt><dd>권한과 앱의 상태를 확인합니다</dd><dt>배정</dt><dd>우선순위에 따라 누가 쓸지 정합니다</dd><dt>정리</dt><dd>앱이 죽으면 대신 닫습니다</dd></dl>', '문을 통과한 뒤에는 요청이 쉬지 않고 흐릅니다. 그 모양을 다음 레슨에서 봅니다.'],
       ...MID, packets: [ask('fwk', 'service', 0), ask('service', 'hal', 1.2), answer('hal', 'service', 2.4), answer('service', 'fwk', 3.6)],
     },
   ],

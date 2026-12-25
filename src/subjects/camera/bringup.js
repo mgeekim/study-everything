@@ -32,7 +32,7 @@ export const bringup = {
     {
       kind: '개념', short: '장치 파일', title: '커널은 부품을 파일로 보여 줍니다',
       body: ['리눅스에서는 부품도 파일처럼 엽니다. V4L2를 쓰는 카메라는 <code>/dev/video0</code>, <code>/dev/v4l-subdev0</code> 같은 <strong>장치 파일</strong>로 나타납니다.', '센서, 수신부, ISP가 어떻게 이어지는지는 <strong>미디어 그래프</strong>로 알 수 있습니다. HAL은 이 파일들을 열어 설정하고 이미지를 받습니다. 이름과 구성은 칩마다 다릅니다.'],
-      things: { hal: [0, 0], driver: [0, -290], file: [-290, 0] }, links: [['hal', 'file'], ['hal', 'driver']], labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('hal', 'driver', 1.4, 'ioctl')],
+      ...row('hal', 'file', 'driver'), labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('file', 'driver', 1.1), ask('hal', 'file', 2.6, 'ioctl'), ask('file', 'driver', 3.7)],
       cards: [{ title: '장치 파일의 예', cols: ['파일', '가리키는 것'], lines: still(['/dev/media0', '연결 그래프'], ['/dev/v4l-subdev0', '센서 같은 부품'], ['/dev/video0', '이미지가 나오는 곳']) }],
     },
     {

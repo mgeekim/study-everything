@@ -14,7 +14,7 @@ export const hardware = {
   steps: [
     {
       kind: '개념', short: '드라이버', title: '커널의 드라이버가 부품을 움직입니다',
-      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다.'],
+      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
       ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, 'ioctl'), ask('driver', 'sensor', 1.2, '설정'), answer('sensor', 'driver', 2.6), answer('driver', 'hal', 3.7, '완료')],
       cards: [{ title: '어디서 도나', cols: ['이름', '있는 곳'], lines: still(['HAL', '사용자 공간'], ['드라이버', '커널'], ['센서', '하드웨어']) }],
     },

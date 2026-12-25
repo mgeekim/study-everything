@@ -11,8 +11,8 @@ export const PREVIEW = {
   things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], screen: [-290, -280] },
   links: [['camapp', 'service'], ['service', 'hal'], ['service', 'screen']],
 };
-// 첫 이미지가 at에 HAL을 떠나 at + 2.1에 화면에 닿는다
-export const frames = (at, count, gap, tag = '') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', 'screen', t + 1.1, i ? '' : tag)]);
+// 첫 이미지가 at에 HAL을 떠나 at + 2.1에 받는 곳에 닿는다
+export const frames = (at, count, gap, tag = '', to = 'screen') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', to, t + 1.1, i ? '' : tag)]);
 // row의 from번째부터 to번째까지를 감싸는 프로세스 구역
 export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
 

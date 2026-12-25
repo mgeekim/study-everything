@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { image, legend, marked, row, still, timeline } from './kit.js';
+import { frames, image, legend, marked, row, still, timeline } from './kit.js';
 
 const PATH = row('camapp', 'service', 'hal', 'sensor');
 
@@ -33,10 +33,10 @@ export const debug = {
     {
       kind: '문제', short: '굳는 화면', title: '몇 장 나오다 화면이 굳습니다',
       body: ['처음 몇 장은 정상이라면 여는 과정은 문제가 없습니다. <strong>돌아와야 할 버퍼</strong>가 돌아오지 않는 경우가 많습니다.', '앱이 이미지를 닫지 않았는지 먼저 보고, 아니라면 HAL이 결과나 버퍼를 돌려주지 않은 요청이 있는지 봅니다. 하나만 빠져도 그 뒤의 요청이 줄줄이 기다립니다.'],
-      ...row('hal', 'camapp'), trays: [{ label: '버퍼 4개', at: [-356, -280], lines: [1, 2, 3, 4].map((n, i) => ({ cells: [n], then: [{ at: 1.2 + i * 0.6, state: 'bad' }] })) }],
-      packets: [0, 1, 2, 3].map((i) => image('hal', 'camapp', 0.2 + i * 0.6)),
-      notes: [{ on: 'hal', at: 3.2, text: '기다리는 중', tone: 'bad' }],
-      cards: [{ title: '의심할 순서', lines: timeline([['앱이 Image를 닫았나', 3.2, '먼저', 'checking'], ['HAL이 버퍼를 돌려줬나', 3.6, '다음', 'checking'], ['센서가 멈췄나', 4, '그다음', 'checking']]) }],
+      ...row('hal', 'service', 'camapp'), trays: [{ label: '버퍼 4개', at: [-371, -280], lines: [1, 2, 3, 4].map((n, i) => ({ cells: [n], then: [{ at: 2.3 + i * 0.6, state: 'bad' }] })) }],
+      packets: frames(0.2, 4, 0.6, '', 'camapp'),
+      notes: [{ on: 'hal', at: 4.3, text: '기다리는 중', tone: 'bad' }],
+      cards: [{ title: '의심할 순서', lines: timeline([['앱이 Image를 닫았나', 4.3, '먼저', 'checking'], ['HAL이 버퍼를 돌려줬나', 4.7, '다음', 'checking'], ['센서가 멈췄나', 5.1, '그다음', 'checking']]) }],
     },
     {
       kind: '개념', short: '느린 시작', title: '첫 화면까지의 시간을 나눠 잽니다',

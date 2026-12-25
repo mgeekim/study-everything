@@ -29,7 +29,7 @@ export const file = {
     {
       kind: '개념', short: '열기', title: '열면 짧은 번호표를 받습니다',
       body: ['<code>open</code>을 하면 커널이 이름을 찾고 권한을 살핀 뒤 <strong>파일 디스크립터</strong>라는 번호를 줍니다. 그다음부터는 이 번호로 읽고 씁니다.', '0, 1, 2번은 처음부터 정해져 있습니다. 그래서 처음 여는 파일은 보통 3번입니다. 커널은 어디까지 읽었는지도 함께 기억합니다.'],
-      ...CALL, packets: [ask('music', 'kernel', 0, '열기'), answer('kernel', 'music', 1.4, '3번'), ask('music', 'kernel', 2.8, '3번 읽기'), answer('kernel', 'music', 4.2, '내용')], code: 'fd = open("노래.mp3", O_RDONLY);\nread(fd, buf, 4096);',
+      ...CALL, packets: [ask('music', 'kernel', 0, '열기'), answer('kernel', 'music', 1.2, '3번'), ask('music', 'kernel', 2.4, '3번 읽기'), ask('kernel', 'disk', 3.5), answer('disk', 'kernel', 4.7, '내용'), answer('kernel', 'music', 5.8, '내용')], code: 'fd = open("노래.mp3", O_RDONLY);\nread(fd, buf, 4096);',
       cards: [{ title: '음악 앱이 연 파일', cols: ['번호', '무엇'], lines: [...still(['0', '표준 입력'], ['1', '표준 출력'], ['2', '표준 오류']), { cells: ['3', '노래.mp3'], at: 1.2, state: 'new', note: '새로 받음' }] }],
     },
     {
@@ -41,8 +41,8 @@ export const file = {
     {
       kind: '개념', short: '쓰기', title: '썼다고 해도 아직 메모리입니다',
       body: ['<code>write</code>는 보통 페이지 캐시에 적고 바로 돌아옵니다. 디스크에는 커널이 <strong>조금 뒤에 모아서</strong> 씁니다. 빠르지만 그 사이 전원이 나가면 사라집니다.', '꼭 남아야 하는 것은 <code>fsync</code>로 “디스크에 다 쓸 때까지 기다릴게”라고 합니다. 데이터베이스가 이렇게 합니다.'],
-      ...CALL, packets: [data('music', 'kernel', 0, 'write'), answer('kernel', 'music', 1.2, '받음'), ask('music', 'kernel', 2.6, 'fsync'), data('kernel', 'disk', 3.8, '내용'), answer('kernel', 'music', 5.2, '끝')],
-      cards: [{ title: '새 재생 목록', cols: ['때', '어디까지'], lines: timeline([[['write 뒤', '메모리'], 1, '꺼지면 사라짐', 'checking'], [['fsync 뒤', '디스크'], 4.8, '남음']]) }],
+      ...CALL, packets: [data('music', 'kernel', 0, 'write'), answer('kernel', 'music', 1.2, '받음'), ask('music', 'kernel', 2.4, 'fsync'), data('kernel', 'disk', 3.5, '내용'), answer('disk', 'kernel', 4.7, '다 씀'), answer('kernel', 'music', 5.8, '끝')],
+      cards: [{ title: '새 재생 목록', cols: ['때', '어디까지'], lines: timeline([[['write 뒤', '메모리'], 1, '꺼지면 사라짐', 'checking'], [['fsync 뒤', '디스크'], 4.5, '남음']]) }],
     },
     {
       kind: '개념', short: '저널링', title: '할 일을 먼저 적고 고칩니다',

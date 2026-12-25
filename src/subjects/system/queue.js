@@ -21,7 +21,7 @@ export const queue = {
     {
       kind: '해결', short: '메시지 큐', title: '적어 두고 먼저 답합니다',
       body: ['앱은 주문만 저장하고, “메일 보내기”를 <strong>메시지 큐</strong>에 적은 뒤 바로 답합니다. 뒤에서 처리 앱이 하나씩 꺼내 일합니다.', '이렇게 끝나기를 기다리지 않는 방식을 <strong>비동기</strong>라고 합니다. 넣는 쪽은 생산자, 꺼내는 쪽은 소비자라고 부릅니다.'],
-      ...LINE, packets: [copy('app', 'queue', 0.6, '메일'), copy('app', 'queue', 1, '영수증'), copy('queue', 'worker', 2.2, '메일'), copy('queue', 'worker', 3.6, '영수증')], notes: [{ on: 'app', at: 1.4, text: '손님께 답함' }],
+      ...LINE, packets: [copy('app', 'queue', 0.6, '메일'), copy('app', 'queue', 1, '영수증'), copy('queue', 'worker', 2.2, '메일'), copy('queue', 'worker', 3.6, '영수증')], notes: [{ on: 'app', at: 2, text: '손님께 답함' }],
       cards: [{ title: '누가 언제 하나', cols: ['할 일', '맡은 곳'], lines: timeline([[['주문 저장', '서점 앱'], 0.3, '바로'], [['메일 보내기', '처리 앱'], 3.2, '나중에'], [['영수증 만들기', '처리 앱'], 4.6, '나중에']]) }],
     },
     {

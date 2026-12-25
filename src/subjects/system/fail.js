@@ -3,7 +3,7 @@ import { row, timeline } from '../kit.js';
 import { legend, PAIR } from './kit.js';
 
 const CALL = { ...row('app', 'server'), labels: { server: '결제 서버' } };
-const REGIONS = { things: { customer: [0, 310], dns: [0, 0], serverB: [-290, 0], server: [0, -290] }, links: [['customer', 'dns'], ['dns', 'serverB'], ['dns', 'server']], labels: { serverB: '서울', server: '도쿄' } };
+const REGIONS = { things: { dns: [0, 310], customer: [0, 0], serverB: [-320, 0], server: [0, -320] }, links: [['dns', 'customer'], ['customer', 'serverB'], ['customer', 'server']], labels: { serverB: '서울', server: '도쿄' } };
 
 export const fail = {
   id: 'fail',
@@ -51,9 +51,9 @@ export const fail = {
     },
     {
       kind: '개념', short: '여러 지역', title: '건물이 통째로 멈춰도',
-      body: ['정전이나 화재는 데이터센터 하나를 통째로 멈춥니다. 그래서 서로 떨어진 <strong>여러 지역</strong>에 같은 것을 둡니다. 손님은 가까운 곳으로 갑니다.', '한 지역이 멈추면 다른 지역이 받습니다. 멀리 떨어진 DB를 늘 똑같이 맞추기는 어려워, 앞에서 본 일관성을 다시 골라야 합니다.'],
-      ...REGIONS, packets: [ask('customer', 'dns', 0, '서점?'), answer('dns', 'customer', 1.2, '도쿄')], off: { serverB: 0.3 }, notes: [{ on: 'serverB', at: 0.4, text: '정전', tone: 'bad' }],
-      cards: [{ title: '손님을 보내는 곳', cols: ['지역', '상태'], lines: [{ cells: ['서울', '가까움'], then: [{ at: 0.4, state: 'lost', cells: ['서울', '멈춤'], note: '' }] }, { cells: ['도쿄', '여분'], then: [{ at: 1.2, state: 'new', cells: ['도쿄', '받는 중'], note: '대신 받음' }] }] }],
+      body: ['정전이나 화재는 데이터센터 하나를 통째로 멈춥니다. 그래서 서로 떨어진 <strong>여러 지역</strong>에 같은 것을 둡니다. 손님은 가까운 곳으로 갑니다.', '한 지역이 멈추면 DNS가 다른 지역의 주소를 알려 주어 그쪽이 받습니다. 멀리 떨어진 DB를 늘 똑같이 맞추기는 어려워, 앞에서 본 일관성을 다시 골라야 합니다.'],
+      ...REGIONS, packets: [ask('customer', 'dns', 0, '서점?'), answer('dns', 'customer', 1.2, '도쿄'), ask('customer', 'server', 2.6, '주문'), answer('server', 'customer', 3.8, '완료')], off: { serverB: 0.3 }, notes: [{ on: 'serverB', at: 0.4, text: '정전', tone: 'bad' }],
+      cards: [{ title: '손님을 보내는 곳', cols: ['지역', '상태'], lines: [{ cells: ['서울', '가까움'], then: [{ at: 0.4, state: 'lost', cells: ['서울', '멈춤'], note: '' }] }, { cells: ['도쿄', '여분'], then: [{ at: 3.6, state: 'new', cells: ['도쿄', '받는 중'], note: '대신 받음' }] }] }],
     },
     {
       kind: '개념', short: '가용성', title: '99.9%는 1년에 아홉 시간',

@@ -1,8 +1,5 @@
 import { ask } from '../../story.js';
-import { fork, image, legend, marked, row, still, timeline } from './kit.js';
-
-const OUT = fork('hal', 'file', 'screen');
-const PHOTO = { labels: { file: '사진 파일' } };
+import { frames, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
 
 export const shot = {
   id: 'shot',
@@ -32,8 +29,8 @@ export const shot = {
     {
       kind: '개념', short: '사진 만들기', title: '사진은 미리보기보다 늦게 나옵니다',
       body: ['큰 사진은 잡음을 더 꼼꼼히 줄이고 JPEG로 압축하느라 시간이 걸립니다. 그동안에도 미리보기는 <strong>다른 스트림</strong>이라 계속 흐릅니다.', '그래서 앱은 “찰칵” 효과를 먼저 보여 주고, 저장이 끝나면 작은 그림을 바꿔 줍니다. 형식에 따라 미리보기가 잠깐 늦어지는 시간도 설명서에 적혀 있습니다.'],
-      ...OUT, ...PHOTO, packets: [...[0, 0.6, 1.2, 1.8, 2.4, 3, 3.6].map((t) => image('hal', 'screen', t)), image('hal', 'file', 2.8, 'JPEG')],
-      cards: [{ title: '사진 한 장의 시간', lines: timeline([['노출', 0.3], ['화질 처리', 1, '', 'checking'], ['JPEG 압축', 2, '', 'checking'], ['파일로 저장', 3.8, '완료']]) }],
+      ...PREVIEW, packets: [...frames(0, 7, 0.6), ...frames(2.7, 1, 0, 'JPEG', 'camapp')],
+      cards: [{ title: '사진 한 장의 시간', lines: timeline([['노출', 0.3], ['화질 처리', 1, '', 'checking'], ['JPEG 압축', 2, '', 'checking'], ['앱이 받아 파일로 저장', 4.8, '완료']]) }],
     },
     {
       kind: '해결', short: '여러 장 합치기', title: 'HDR과 야간 모드는 여러 장을 합칩니다',
@@ -43,14 +40,14 @@ export const shot = {
     },
     {
       kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',
-      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼를 인코더가 그대로 읽어 압축하므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
-      ...fork('hal', 'codec', 'screen'), packets: [0, 0.7, 1.4, 2.1, 2.8].flatMap((t) => [image('hal', 'screen', t, t ? '' : '미리보기'), image('hal', 'codec', t, t ? '' : '녹화')]),
+      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼는 카메라 서비스를 거쳐 인코더로 넘어가 압축되므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
+      things: { screen: [0, 0], service: [0, -280], hal: [0, -560], codec: [-290, -280] }, links: [['screen', 'service'], ['service', 'hal'], ['service', 'codec']], packets: [...frames(0, 4, 0.8, '미리보기'), ...frames(0.4, 4, 0.8, '녹화', 'codec')],
       code: 'r = device.createCaptureRequest(\n  TEMPLATE_RECORD)\nr.addTarget(previewSurface)\nr.addTarget(encoderSurface)\nr.set(CONTROL_AE_TARGET_FPS_RANGE,\n  Range(30, 30))',
     },
     {
       kind: '요약', short: '정리', title: '셔터 한 번에 숨은 일',
       body: ['<dl class="terms"><dt>사진 요청</dt><dd>미리보기 사이에 한 번 끼워 넣습니다</dd><dt>ZSL</dt><dd>이미 찍어 둔 장면에서 골라 지연을 줄입니다</dd><dt>HDR, 야간</dt><dd>여러 장을 찍어 좋은 부분을 합칩니다</dd><dt>동영상</dt><dd>앱을 거치지 않고 인코더로 보내며 간격을 지킵니다</dd></dl>', '지금까지는 카메라가 하나라고 생각했습니다. 요즘 폰에는 여러 개가 있습니다.'],
-      ...OUT, ...PHOTO, packets: [...[0, 0.6, 1.2, 1.8, 2.4].map((t) => image('hal', 'screen', t)), image('hal', 'file', 1.6, '사진')],
+      ...PREVIEW, packets: [...frames(0, 5, 0.6), ...frames(1.5, 1, 0, '사진', 'camapp')],
     },
   ],
 };

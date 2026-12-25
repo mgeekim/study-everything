@@ -25,9 +25,9 @@ export const draw = {
     },
     {
       kind: '개념', short: 'VSYNC', title: '박자에 맞춰 시작합니다',
-      body: ['아무 때나 그리면 화면이 바뀌는 때와 어긋납니다. 그래서 화면은 새 그림을 받을 때마다 <strong>VSYNC</strong>라는 신호를 보냅니다.', '앱은 이 신호에 맞춰 터치를 처리하고, 애니메이션을 움직이고, 그리기 시작합니다. 앱에서 이 일을 맡는 것이 <strong>Choreographer</strong>입니다.'],
-      ...row('photos', 'screen'), packets: [ask('screen', 'photos', 0, 'VSYNC'), data('photos', 'screen', 1.2, '1번'), ask('screen', 'photos', 2.4, 'VSYNC'), data('photos', 'screen', 3.6, '2번')],
-      cards: [{ title: '신호를 받으면', lines: timeline([['1. 터치 처리', 1], ['2. 애니메이션 움직이기', 1.4], ['3. 재고, 놓고, 그리기', 1.8]]) }],
+      body: ['아무 때나 그리면 화면이 바뀌는 때와 어긋납니다. 그래서 화면은 한 장을 바꿀 때마다 <strong>VSYNC</strong>라는 신호를 보내고, SurfaceFlinger가 이 박자를 앱에 전합니다.', '앱은 이 신호에 맞춰 터치를 처리하고, 애니메이션을 움직이고, 그리기 시작합니다. 앱에서 이 일을 맡는 것이 <strong>Choreographer</strong>입니다.'],
+      ...PIPE, packets: [ask('screen', 'flinger', 0, 'VSYNC'), ask('flinger', 'photos', 1.1, 'VSYNC'), data('photos', 'flinger', 3, '1번'), ask('screen', 'flinger', 4.3, 'VSYNC'), data('flinger', 'screen', 5.5, '1번')],
+      cards: [{ title: '신호를 받으면', lines: timeline([['1. 터치 처리', 2.1], ['2. 애니메이션 움직이기', 2.4], ['3. 재고, 놓고, 그리기', 2.7]]) }],
     },
     {
       kind: '개념', short: 'RenderThread', title: '색칠은 GPU에 맡깁니다',
@@ -45,7 +45,7 @@ export const draw = {
     {
       kind: '개념', short: '전용 회로', title: '겹치는 일은 화면 회로가 합니다',
       body: ['층을 겹치는 일까지 GPU로 하면 전기가 듭니다. 화면을 내보내는 회로는 층 몇 장을 <strong>내보내면서 겹칠</strong> 수 있습니다.', 'SurfaceFlinger는 <strong>HWC</strong>(하드웨어 컴포저)에 어느 층을 맡을 수 있는지 묻습니다. 못 맡는 층만 GPU로 먼저 합칩니다.'],
-      ...row('flinger', 'hal', 'screen'), packets: [ask('flinger', 'hal', 0, '몇 장?'), answer('hal', 'flinger', 1.4, '3장'), data('flinger', 'hal', 2.8, '층들'), data('hal', 'screen', 4, '한 장')], notes: [{ on: 'hal', at: 0.1, text: 'HWC' }],
+      ...row('flinger', 'hal', 'screen'), packets: [ask('flinger', 'hal', 0, '몇 장?'), answer('hal', 'flinger', 1.4, '2장'), data('flinger', 'hal', 2.8, '층들'), data('hal', 'screen', 4, '한 장')], notes: [{ on: 'hal', at: 0.1, text: 'HWC' }],
       cards: [{ title: '누가 겹치나 (예)', cols: ['층', '맡은 곳'], lines: timeline([[['사진 앱', '화면 회로'], 2.4], [['상태 표시줄', '화면 회로'], 2.7], [['둥근 창', 'GPU'], 3, '', 'checking']]) }],
     },
     {

@@ -4,7 +4,7 @@ import { DIRECT, legend, packet } from './kit.js';
 
 const PAIR = ['laptop', 'server'];
 const NEAR = fork('laptop', 'serverB', 'server');
-const FILES = ['HTML', 'CSS', '그림'];
+const FILES = ['CSS', '코드', '그림']; // HTML을 읽고 나서 부탁하는 파일들
 
 export const fast = {
   id: 'fast',
@@ -20,7 +20,7 @@ export const fast = {
     },
     {
       kind: '문제', short: '줄 서기', title: '앞의 답을 기다리느라 늦습니다',
-      body: ['HTTP/1.1은 연결 하나에서 보통 요청을 <strong>하나씩</strong> 처리합니다. 앞의 답이 와야 다음 것을 부탁합니다.', '그래서 브라우저는 한 서버에 연결을 여러 개 맺어 나눠 받았습니다. 하지만 연결마다 인사하는 시간이 듭니다.'],
+      body: ['HTTP/1.1은 연결 하나에서 보통 요청을 <strong>하나씩</strong> 처리합니다. HTML을 읽고 파일 셋이 더 필요해도, 앞의 답이 와야 다음 것을 부탁합니다.', '그래서 브라우저는 한 서버에 연결을 여러 개 맺어 나눠 받았습니다. 하지만 연결마다 인사하는 시간이 듭니다.'],
       ...DIRECT, packets: FILES.flatMap((f, i) => [ask(...PAIR, i * 2.3, f), answer('server', 'laptop', i * 2.3 + 1.15)]),
       cards: [{ title: '받은 순서', cols: ['파일', '걸린 시간'], lines: timeline(FILES.map((f, i) => [[f, `왕복 ${i + 1}번`], i * 2.3 + 2.15])) }],
     },
@@ -33,8 +33,8 @@ export const fast = {
     {
       kind: '개념', short: 'HTTP/3', title: '하나를 잃어도 나머지는 갑니다',
       body: ['HTTP/2에서도 TCP는 순서를 지킵니다. 그림 조각 하나를 잃으면, 이미 온 CSS 조각까지 기다려야 합니다.', '<strong>HTTP/3</strong>는 TCP 대신 <strong>QUIC</strong> 위에서 돌아갑니다. QUIC은 UDP를 쓰면서 재전송을 흐름마다 따로 맡고, 연결과 TLS 준비도 한꺼번에 합니다.'],
-      ...DIRECT, packets: [packet('server', 'laptop', 0.3, 'CSS'), { ...packet('server', 'laptop', 0.8, '그림'), stop: 0.5 }, packet('server', 'laptop', 1.3, 'HTML'), packet('server', 'laptop', 3.3, '그림')],
-      cards: [{ title: '흐름마다 따로', cols: ['흐름'], lines: [{ cells: ['CSS'], at: 1.3, state: 'new', note: '바로 사용' }, { cells: ['그림'], at: 1.9, state: 'lost', note: '사라짐', then: [{ at: 4.3, state: 'new', note: '다시 받음' }] }, { cells: ['HTML'], at: 2.3, state: 'new', note: '바로 사용' }] }],
+      ...DIRECT, packets: [packet('server', 'laptop', 0.3, 'CSS'), { ...packet('server', 'laptop', 0.8, '그림'), stop: 0.5 }, packet('server', 'laptop', 1.3, '코드'), packet('server', 'laptop', 3.3, '그림')],
+      cards: [{ title: '흐름마다 따로', cols: ['흐름'], lines: [{ cells: ['CSS'], at: 1.3, state: 'new', note: '바로 사용' }, { cells: ['그림'], at: 1.9, state: 'lost', note: '사라짐', then: [{ at: 4.3, state: 'new', note: '다시 받음' }] }, { cells: ['코드'], at: 2.3, state: 'new', note: '바로 사용' }] }],
     },
     {
       kind: '개념', short: 'CDN', title: '손님 가까이에 복사본을 둡니다',

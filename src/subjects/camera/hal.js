@@ -57,8 +57,8 @@ export const hal = {
     {
       kind: '개념', short: '기기 등급', title: '할 수 있는 만큼 등급을 밝힙니다',
       body: ['HAL은 자기가 어디까지 지원하는지 <strong>하드웨어 등급</strong>으로 알립니다. 등급이 높을수록 노출, 초점 등을 더 세밀하게 다룰 수 있습니다.', '등급이 낮아도 어떤 기능은 따로 지원할 수 있습니다. 앱은 등급만 보지 말고 필요한 <strong>기능이 있는지</strong> 확인하는 것이 좋습니다.'],
-      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '등급?'), ask('service', 'hal', 1.1), answer('hal', 'service', 2.3, 'FULL'), answer('service', 'camapp', 3.4, 'FULL')],
-      cards: [{ title: '하드웨어 등급', cols: ['등급', '뜻'], lines: timeline([[['LEGACY', '옛 기기 호환'], 0.4, '', ''], [['LIMITED', '기본 + 일부 기능'], 0.7, '', ''], [['FULL', '장마다 수동 조절'], 1, '', ''], [['LEVEL_3', 'FULL + RAW, 재처리'], 1.3, '', '']]).map((l, i) => (i === 2 ? { ...l, then: [{ at: 4.4, state: 'new', note: '이 폰' }] } : l)) }],
+      ...row('camapp', 'service', 'hal'), packets: [ask('service', 'hal', 0, '설명서?'), answer('hal', 'service', 1.1, 'FULL'), ask('camapp', 'service', 2.5, '등급?'), answer('service', 'camapp', 3.6, 'FULL')],
+      cards: [{ title: '하드웨어 등급', cols: ['등급', '뜻'], lines: timeline([[['LEGACY', '옛 기기 호환'], 0.4, '', ''], [['LIMITED', '기본 + 일부 기능'], 0.7, '', ''], [['FULL', '장마다 수동 조절'], 1, '', ''], [['LEVEL_3', 'FULL + RAW, 재처리'], 1.3, '', '']]).map((l, i) => (i === 2 ? { ...l, then: [{ at: 4.6, state: 'new', note: '이 폰' }] } : l)) }],
     },
     {
       kind: '요약', short: '정리', title: '약속을 지키는 통역사',

@@ -4,6 +4,9 @@ import { cells, data, legend, MEMORY } from './kit.js';
 
 const WALK = row('music', 'cpu', 'ram');
 const FAULT = row('music', 'kernel', 'disk');
+// 앱이 쓴 가상 주소는 CPU를 지나며 진짜 주소로 바뀐다
+const MAPPED = { things: { browser: [0, 280], music: [-290, 0], cpu: [0, 0], ram: [0, -280] }, links: [['cpu', 'music'], ['browser', 'cpu'], ['cpu', 'ram']] };
+const mapped = [data('music', 'cpu', 0.2, '1000'), data('cpu', 'ram', 1.3, '7000'), data('browser', 'cpu', 2.8, '1000'), data('cpu', 'ram', 3.9, '3000')];
 const page = (tile, to) => ({ cells: [tile, to], tile });
 
 export const memory = {
@@ -21,8 +24,8 @@ export const memory = {
     {
       kind: '해결', short: '가상 주소', title: '저마다 가짜 주소를 씁니다',
       body: ['앱이 보는 주소는 <strong>가상 주소</strong>입니다. CPU가 메모리에 닿기 전에 앱마다 다른 <strong>진짜 주소</strong>로 바꿔 줍니다.', '그래서 둘 다 1000번지에 써도 다른 자리에 놓입니다. 남의 자리로 가는 길은 아예 없습니다.'],
-      ...MEMORY, packets: [data('music', 'ram', 0.2, '노래'), data('browser', 'ram', 1.6, '웹')],
-      cards: [{ title: '메모리', cols: ['앱의 주소', '진짜 주소', '내용'], lines: timeline([[['음악 앱 1000', '7000', '노래'], 1.2], [['브라우저 1000', '3000', '웹'], 2.6, '따로']]) }],
+      ...MAPPED, packets: mapped,
+      cards: [{ title: '메모리', cols: ['앱의 주소', '진짜 주소', '내용'], lines: timeline([[['음악 앱 1000', '7000', '노래'], 2.3], [['브라우저 1000', '3000', '웹'], 4.9, '따로']]) }],
     },
     {
       kind: '개념', short: '페이지', title: '같은 크기로 잘라 옮겨 담습니다',
@@ -39,8 +42,8 @@ export const memory = {
     {
       kind: '개념', short: 'TLB', title: '방금 찾은 주소는 외워 둡니다',
       body: ['표도 메모리에 있으니, 한 번 읽을 때마다 표까지 보면 메모리를 <strong>여러 번</strong> 다녀와야 합니다.', '그래서 CPU 안에 최근에 바꾼 짝을 적어 두는 작은 캐시가 있습니다. 이것이 <strong>TLB</strong>입니다. 프로그램은 근처를 자꾸 쓰므로 대부분 여기서 찾습니다.'],
-      ...row('cpu', 'ram'), packets: [ask('cpu', 'ram', 0, '표 보기'), answer('ram', 'cpu', 1.2, '0번 칸'), ask('cpu', 'ram', 2.4, '데이터'), ask('cpu', 'ram', 4.6, '데이터')],
-      cards: [{ title: '1번 페이지 읽기', cols: ['때', 'TLB', '메모리에 간 횟수'], lines: timeline([[['처음', '없음', '표 + 데이터'], 3.4, '느림', 'checking'], [['두 번째', '있음', '데이터만'], 5.6, '빠름']]) }],
+      ...row('cpu', 'ram'), packets: [ask('cpu', 'ram', 0, '표 보기'), answer('ram', 'cpu', 1.2, '0번 칸'), ask('cpu', 'ram', 2.4, '읽기'), answer('ram', 'cpu', 3.5, '데이터'), ask('cpu', 'ram', 4.9, '읽기'), answer('ram', 'cpu', 6, '데이터')],
+      cards: [{ title: '1번 페이지 읽기', cols: ['때', 'TLB', '메모리에 간 횟수'], lines: timeline([[['처음', '없음', '표 + 데이터'], 4.5, '느림', 'checking'], [['두 번째', '있음', '데이터만'], 7, '빠름']]) }],
     },
     {
       kind: '개념', short: '페이지 폴트', title: '실제로 쓸 때 채워 줍니다',
@@ -63,7 +66,7 @@ export const memory = {
     {
       kind: '요약', short: '정리', title: '모두 자기만의 메모리로 압니다',
       body: ['<dl class="terms"><dt>가상 주소</dt><dd>앱이 보는, 진짜로 바꿔야 하는 주소</dd><dt>페이지 테이블</dt><dd>페이지가 어느 칸에 있는지 적은 표</dd><dt>페이지 폴트</dt><dd>없는 페이지를 건드려 커널이 채우는 일</dd><dt>스왑</dt><dd>안 쓰는 페이지를 디스크로 내보냅니다</dd></dl>', '메모리는 전원이 꺼지면 사라집니다. 다음은 오래 남는 파일입니다.'],
-      ...MEMORY, packets: [data('music', 'ram', 0.2, '1000'), data('browser', 'ram', 1.6, '1000')],
+      ...MAPPED, packets: mapped,
     },
   ],
 };
