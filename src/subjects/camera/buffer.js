@@ -1,3 +1,4 @@
+import { answer, ask } from '../../story.js';
 import { frames, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
 
 const FLOW = row('hal', 'service', 'screen');
@@ -46,11 +47,24 @@ export const buffer = {
       cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 2.3, '앱이 쥐고 있음', 'bad'], ['2번', 3, '앱이 쥐고 있음', 'bad'], ['3번', 3.7, '앱이 쥐고 있음', 'bad']]) }],
     },
     {
-      kind: '개념', short: '스트림 조합', title: '아무 조합이나 되는 것은 아닙니다',
-      body: ['출력 하나하나를 <strong>스트림</strong>이라고 합니다. 하드웨어의 처리량에는 한계가 있어, 모든 출력을 가장 큰 크기로 동시에 받을 수는 없습니다.', '안드로이드는 기기 등급에 따라 <strong>반드시 되는 조합</strong>을 문서로 정해 둡니다. 미리보기 둘에 큰 사진 하나는 널리 되는 조합입니다. 벗어난 조합은 먼저 되는지 물어보세요.'],
+      kind: '개념', short: '스트림 조합', title: '함께 받을 이미지의 묶음입니다',
+      body: ['앱은 화면, 분석, 사진처럼 여러 스트림을 한 세션에 묶습니다. 이 묶음이 <strong>스트림 조합</strong>입니다. 스트림마다 형식과 크기를 정합니다.', '하나씩은 되는 크기라도 함께는 안 될 수 있습니다. 모든 스트림이 센서, ISP, 메모리의 <strong>처리량을 나눠 쓰기</strong> 때문입니다.'],
       ...PREVIEW,
       packets: [...frames(0, 4, 0.8, '미리보기'), ...frames(0.4, 1, 0, '분석', 'camapp'), ...frames(2, 1, 0, '사진', 'camapp')],
-      cards: [{ title: '함께 쓰는 스트림의 예', cols: ['쓰임', '형식', '크기'], lines: still(['미리보기', 'PRIV', '화면 크기'], ['분석', 'YUV', '화면 크기'], ['사진', 'JPEG', '최대']) }],
+      cards: [{ title: '한 세션의 조합 (예)', cols: ['쓰임', '형식', '크기', '흐름'], lines: still(['미리보기', 'PRIV', '화면 크기', '계속'], ['분석', 'YUV', '화면 크기', '계속'], ['사진', 'JPEG', '최대', '찍을 때만']) }],
+    },
+    {
+      kind: '개념', short: '보장된 조합', title: '등급마다 반드시 되는 조합이 있습니다',
+      body: ['안드로이드는 기기 등급마다 <strong>반드시 되는 조합</strong>을 표로 정해 둡니다. 윗등급은 아랫등급의 조합도 모두 됩니다.', '크기는 세 이름으로 적습니다. <code>PREVIEW</code>는 화면 크기와 1080p 중 작은 쪽, <code>RECORD</code>는 녹화할 수 있는 최대, <code>MAXIMUM</code>은 그 형식의 최대입니다.'],
+      things: {}, trays: [{ label: '기기 등급', at: [0, 0], stack: true, lines: ['LEGACY', 'LIMITED', 'FULL'].map((name, i) => ({ cells: [name], at: 0.4 + i * 0.7, state: 'new' })) }],
+      cards: [{ title: '등급마다 더해지는 조합 (일부)', cols: ['등급', '함께 받는 것'], lines: timeline([[['LEGACY', '화면 + 분석 + 최대 사진'], 0.4], [['LIMITED', '화면 + 녹화 + 녹화 크기 사진'], 1.1], [['FULL', '화면 + 최대 크기 YUV'], 1.8]]) }],
+    },
+    {
+      kind: '해결', short: '조합 확인', title: '표에 없으면 먼저 물어봅니다',
+      body: ['표에 없는 조합도 되는 폰이 있습니다. <code>isSessionConfigurationSupported</code>로 물으면 세션을 만들기 전에 <strong>되는지 알 수 있습니다</strong>(Android 10부터). 답하지 못하는 폰도 있습니다.', '안 된다면 크기를 줄이거나, 스트림 수를 줄입니다. 묻지 않고 만들면 <code>onConfigureFailed</code>로 실패할 수 있습니다.'],
+      ...row('camapp', 'service', 'hal'),
+      packets: [ask('camapp', 'service', 0, '이 조합?'), ask('service', 'hal', 1.1, '이 조합?'), answer('hal', 'service', 2.4, '안 됨'), answer('service', 'camapp', 3.5, '안 됨'), ask('camapp', 'service', 4.9, '줄이면?'), ask('service', 'hal', 6, '줄이면?'), answer('hal', 'service', 7.2, '됨'), answer('service', 'camapp', 8.3, '됨')],
+      cards: [{ title: '물어본 조합 (예)', cols: ['화면', '녹화', '사진'], lines: timeline([[['1080p', '4K', '최대'], 4.5, '안 됨', 'bad'], [['1080p', '4K', '4K'], 9.3, '됨']]) }],
     },
     {
       kind: '해결', short: '필요할 때 받기', title: '버퍼는 필요한 순간에 받습니다',
@@ -60,7 +74,7 @@ export const buffer = {
     },
     {
       kind: '요약', short: '정리', title: '큰 것은 두고, 가리키기만 합니다',
-      body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
+      body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>보장된 것을 쓰고, 벗어나면 물어봅니다</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
       ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 3.6 + i * 0.6, state: '' }] })), '버퍼 3개')],
       packets: frames(1, 3, 0.6),
     },
