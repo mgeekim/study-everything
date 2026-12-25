@@ -1,4 +1,4 @@
-import { crate, iso, svg } from '../../iso.js';
+import { box, crate, iso, onFace, svg } from '../../iso.js';
 import { build } from './build.js';
 import { compose } from './compose.js';
 import { connect } from './connect.js';
@@ -13,7 +13,15 @@ export const docker = {
   title: 'Docker',
   summary: '앱을 필요한 것과 함께 담아, 어디서나 똑같이 실행하는 방법',
   color: 'var(--blue)',
-  art: () => [put(-34, -36, 12, crate('violet', 30, 40, 38)), put(38, -36, 12, crate('gold', 30, 40, 38)), put(0, 46, 12, crate('blue', 40, 30, 38)), put(0, -36, 50, crate('green', 30, 40, 38))],
+  // 컨테이너를 싣고 가는 고래
+  art: () => [
+    put(-84, 0, 44, box('blue', 14, 36, 12, 9)),
+    put(-72, 0, 14, box('blue', 14, 12, 34, 8)),
+    put(12, 0, 12, box('blue', 70, 38, 40, 20)),
+    onFace(-58, 38, 52, svg('circle', { class: 'eye', cx: 104, cy: 15, r: 4.5 }), svg('path', { class: 'icon', d: 'M90 26q12 9 24 3' })),
+    ...[['violet', -20], ['gold', 16], ['green', 52]].map(([tone, x]) => put(x, 0, 52, crate(tone, 16, 27, 26))),
+    put(16, 0, 78, crate('red', 16, 27, 26)),
+  ],
   lessons: [why, run, build, connect, compose, real],
   soon: [],
 };

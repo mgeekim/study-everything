@@ -61,6 +61,14 @@ header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin
 .subject { display: flex; flex-direction: column; height: 100%; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 0 4px 0 var(--ink); overflow: hidden; text-decoration: none; }
 .art { display: block; width: 100%; background: color-mix(in srgb, var(--accent, var(--rule)) 38%, var(--panel)); }
 .subject .art { height: 210px; border-bottom: 1.5px solid var(--ink); }
+.art .table-head { fill: var(--violet); }
+.art .table-line { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.art .eye { fill: var(--ink); }
+.art .bump { fill: var(--slab); stroke: var(--ink); stroke-width: 2.2; }
+.art .lens circle { fill: var(--ink); }
+.art .lens circle + circle { fill: var(--blue); }
+.art .lens circle + circle + circle { fill: #fff; }
+.art .flash { fill: var(--gold); stroke: var(--ink); stroke-width: 1.6; }
 .art .float { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .subject:hover .float, .subject:focus-visible .float { transform: translateY(-12px); }
 .subject div { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; }

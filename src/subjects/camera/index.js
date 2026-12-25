@@ -1,4 +1,4 @@
-import { box, cylinder, iso, svg } from '../../iso.js';
+import { box, iso, onFace, svg } from '../../iso.js';
 import { aaa } from './aaa.js';
 import { app } from './app.js';
 import { buffer } from './buffer.js';
@@ -18,7 +18,14 @@ export const camera = {
   title: '안드로이드 카메라',
   summary: '앱에서 프레임워크, HAL, 센서까지 사진 한 장이 지나가는 길',
   color: 'var(--green)',
-  art: () => [put(0, 0, 12, box('sand', 62, 62, 22, 12)), put(0, 0, 34, cylinder('blue', 44, 30)), put(0, 0, 64, cylinder('violet', 26, 10))],
+  // 뒷면의 카메라가 보이게 세운 폰
+  art: () => [
+    put(6, 14, 12, box('green', 52, 9, 112, 13)),
+    onFace(-46, 23, 124,
+      svg('rect', { class: 'bump', x: 9, y: 9, width: 70, height: 66, rx: 15 }),
+      ...[[28, 27], [28, 57], [58, 42]].map(([x, y]) => svg('g', { class: 'lens', transform: `translate(${x} ${y})` }, svg('circle', { r: 13 }), svg('circle', { r: 7 }), svg('circle', { r: 2, cx: -2.5, cy: -2.5 }))),
+      svg('circle', { class: 'flash', cx: 59, cy: 20, r: 4 })),
+  ],
   lessons: [map, app, service, request, buffer, hal, hardware, aaa, shot, multi, debug],
   soon: [],
 };
