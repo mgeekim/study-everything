@@ -45,8 +45,8 @@ export const map = {
       cards: [{ title: '미리보기 한 장', cols: ['누가', '하는 일'], lines: timeline([[['HAL', '버퍼에 이미지를 채움'], 2.3], [['카메라 서비스', '번호표를 받아 넘김'], 3.3], [['화면', '버퍼를 읽어 보여 줌'], 4.4]]) }],
     },
     {
-      kind: '개념', short: '프레임워크', title: 'FW는 프레임워크입니다',
-      body: ['카메라 개발에서 <strong>FW</strong>는 앱과 HAL 사이의 <strong>프레임워크</strong>(framework)를 말합니다. 앱이 부르는 Camera2 API와 그 부탁을 받는 카메라 서비스를 함께 이르는 말입니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그리고, 저마다의 이름으로 부릅니다.'],
+      kind: '개념', short: '프레임워크', title: '카메라 FW는 그 일부입니다',
+      body: ['<strong>안드로이드 프레임워크</strong>는 화면, 알림, 위치처럼 앱이 쓰는 기능을 제공하는 부분입니다. 카메라 개발에서 말하는 <strong>FW</strong>는 그중 카메라를 맡은 부분으로, Camera2 API와 카메라 서비스를 함께 이릅니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다.'],
       things: {}, trays: tower('Camera2 API', '서비스'),
       cards: [{ title: 'FW에 드는 것', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
     },
