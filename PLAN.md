@@ -17,10 +17,7 @@
 
 ## 주제나 레슨을 추가하려면
 
-1. `src/subjects/<주제>/index.js`에 `id, title, summary, color, art, lessons, soon`을 적고 `src/subjects/index.js`에 더한다.
-2. 레슨 파일은 `database/why.js`처럼 `id, title, summary, legend, steps`를 내보낸다.
-3. 필요한 물체가 없으면 `src/things.js`에 더한다. `npm test`가 새 레슨의 연결선·점·주소도 검사한다.
-4. 데이터베이스 레슨의 `sql`은 테스트가 SQLite로 실행해, `check`가 있는 카드의 행과 같은지 확인한다. 표는 `trays`(`stack`이면 층으로 쌓음), 표 사이의 선은 `joins`, 여러 물체를 감싸는 점선 구역은 `zones`에 적는다.
+[LESSON_GUIDE.md](LESSON_GUIDE.md)를 따른다. 구성, 애니메이션 시간표와 상태, 무대 배치, 확인할 것이 있다.
 
 ## 데이터베이스 학습 순서 (모두 완료)
 
