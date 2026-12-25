@@ -93,7 +93,7 @@ test('주소가 겹치지 않고, 쓰는 점의 종류가 모두 범례에 있�
   const unique = (ids) => assert.equal(new Set(ids).size, ids.length);
   unique(subjects.map((s) => s.id));
   for (const s of subjects) unique(s.lessons.map((l) => l.id));
-  for (const l of lessons) for (const p of l.steps.flatMap((s) => s.packets ?? [])) assert.ok(l.legend[p.kind], `${l.id} ${p.kind}`);
+  for (const l of lessons) for (const s of l.steps) for (const p of s.packets ?? []) assert.ok((s.legend ?? l.legend)[p.kind], `${l.id} ${p.kind}`);
 });
 
 test('요청 점에는 무엇을 보내는지 이름표가 있다', () => {

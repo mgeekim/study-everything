@@ -48,13 +48,13 @@ export function openLesson(subject, lesson, i, next) {
     index = -1;
     base = `#/${subject.id}/${lesson.id}`;
     $('steps').replaceChildren(...steps.map((s, k) => make('li', {}, make('a', { href: `${base}/${k + 1}` }, make('b', { textContent: k + 1 }), make('span', { textContent: s.short })))));
-    $('legend').replaceChildren(...Object.entries(lesson.legend).flatMap(([kind, text]) => [make('i', { className: kind }), text]));
   }
   after = next;
   i = Math.min(Math.max(i, 0), steps.length - 1);
   if (i === index) return;
   index = i;
   const step = steps[i];
+  $('legend').replaceChildren(...Object.entries(step.legend ?? lesson.legend).flatMap(([kind, text]) => [make('i', { className: kind }), text]));
   $('number').textContent = `${i + 1} / ${steps.length}`;
   $('kind').textContent = $('kind').dataset.kind = step.kind;
   $('term').textContent = step.short;

@@ -13,18 +13,25 @@ export const PREVIEW = {
 };
 // 첫 이미지가 at에 HAL을 떠나 at + 2.1에 받는 곳에 닿는다
 export const frames = (at, count, gap, tag = '', to = 'screen') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', to, t + 1.1, i ? '' : tag)]);
-// 앱의 부탁을 받아 카메라 서비스가 스트림을 만들고 HAL이 준비하면 길이 하나씩 생기고, 이미지가 저마다의 길로 간다. 분석용과 사진용은 앱이 받는다.
+// 앱의 부탁을 받아 카메라 서비스가 스트림을 만들고 HAL이 준비하면 길이 하나씩 생기고, 번호표가 저마다의 길로 간다. 분석용과 사진용은 앱이 받는다.
 // 부탁은 이미지가 아니라 함수 호출이므로 스트림과 다른 선(CALL)으로 가고, 전해지면 그 선은 사라진다.
 const CALL = -48;
 const LANES = { 화면용: ['screen', -16, 3.3], 분석용: ['camapp', 16, 3.6], 사진용: ['camapp', 48, 3.9] }; // 받는 곳, 자리, 길이 생기는 시각
 export const STREAMS = {
+  legend: { ask: '요청', write: '번호표' },
+  // 이미지는 공유 메모리에 그대로 있다. HAL이 채우고(checking), 다 채우면(new) 번호표만 길을 지난다. 1번은 화면이 다 쓴 뒤 다시 채운다.
+  trays: [{ label: '공유 메모리', back: true, at: [-340, -560], lines: [
+    { cells: ['1번'], then: [{ at: 4.2, state: 'checking' }, { at: 4.8, state: 'new' }, { at: 7.4, state: '' }, { at: 7.6, state: 'checking' }, { at: 8.2, state: 'new' }] },
+    { cells: ['2번'], then: [{ at: 5, state: 'checking' }, { at: 5.6, state: 'new' }] },
+    { cells: ['3번'], then: [{ at: 5.8, state: 'checking' }, { at: 6.4, state: 'new' }] },
+  ] }],
   things: PREVIEW.things,
   links: [['camapp', 'service', CALL, [-1, 3.3]], ['service', 'hal', CALL, [-1, 3.3]], ...Object.values(LANES).flatMap(([to, lane, at]) => [['service', 'hal', lane, [at]], ['service', to, to === 'camapp' ? lane : undefined, [at]]])],
   packets: [
     { ...ask('camapp', 'service', 0, '받을 곳 3개'), lane: CALL }, { ...ask('service', 'hal', 2.1, '스트림 3개'), lane: CALL },
-    ...['화면용', '분석용', '화면용', '사진용', '화면용'].flatMap((tag, i) => {
-      const [to, lane] = LANES[tag];
-      return [{ ...image('hal', 'service', 4.2 + i * 0.6, tag), lane }, { ...image('service', to, 5.3 + i * 0.6, tag), ...(to === 'camapp' && { lane }) }];
+    ...[['화면용', 1, 4.8], ['분석용', 2, 5.6], ['사진용', 3, 6.4], ['화면용', 1, 8.2]].flatMap(([name, no, at]) => {
+      const [to, lane] = LANES[name];
+      return [{ ...image('hal', 'service', at, `${name} ${no}번`), lane }, { ...image('service', to, at + 1.1, `${name} ${no}번`), ...(to === 'camapp' && { lane }) }];
     }),
   ],
   notes: [{ on: 'service', at: 1, until: 2.1, text: '스트림 만들기' }, { on: 'hal', at: 3.1, until: 4.2, text: '준비' }],
