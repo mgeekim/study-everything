@@ -31,9 +31,9 @@ export const hal = {
     },
     {
       kind: '개념', short: '요청 받기', title: '받기만 하고 바로 돌아옵니다',
-      body: ['<code>processCaptureRequest</code>는 사진이 다 될 때까지 기다리지 않습니다. 다음 요청을 받을 준비가 되면 돌아가고, 결과는 나중에 따로 보냅니다.', '너무 늦게 돌아가면 프레임이 끊깁니다. 한 프레임 간격 안에 돌아오는 것이 권장됩니다. 30fps라면 <strong>약 33ms</strong>입니다.'],
-      ...LOW, packets: [0, 0.8, 1.6, 2.4].map((t, i) => ask('service', 'hal', t, `${i + 1}번`)).concat([answer('hal', 'service', 3.2, '1번'), answer('hal', 'service', 4, '2번')]),
-      cards: [{ title: 'HAL 안의 요청', lines: [1, 2, 3, 4].map((n, i) => ({ text: `${n}번`, at: 1 + i * 0.8, state: 'checking', note: '처리 중', then: i < 2 ? [{ at: 3.2 + i * 0.8, state: 'new', note: '돌려보냄' }] : [] })) }],
+      body: ['<code>processCaptureRequest</code>는 사진이 다 될 때까지 기다리지 않습니다. 다음 요청을 받을 준비가 되면 돌아가고, 결과는 나중에 따로 보냅니다.', '번호는 보낸 순서이고, 요청 하나가 이미지 한 장면을 맡습니다. 미리보기 중에는 이런 요청이 1초에 30번쯤 이어집니다. 셔터를 누르면 3번처럼 <strong>사진과 화면</strong>을 함께 부탁하는 요청이 끼어듭니다.', '너무 늦게 돌아가면 프레임이 끊깁니다. 한 프레임 간격 안에 돌아오는 것이 권장됩니다. 30fps라면 <strong>약 33ms</strong>입니다.'],
+      ...LOW, packets: [0, 0.8, 1.6, 2.4].map((t, i) => ask('service', 'hal', t, `${i + 1}번 ${i === 2 ? '사진+화면' : '화면'}`)).concat([answer('hal', 'service', 3.2, '1번 화면'), answer('hal', 'service', 4, '2번 화면')]),
+      cards: [{ title: 'HAL 안의 요청', cols: ['번호', '받을 곳'], lines: ['화면', '화면', '사진+화면', '화면'].map((to, i) => ({ cells: [`${i + 1}번`, to], at: 1 + i * 0.8, state: 'checking', note: '처리 중', then: i < 2 ? [{ at: 3.2 + i * 0.8, state: 'new', note: '돌려보냄' }] : [] })) }],
     },
     {
       kind: '개념', short: '결과 보내기', title: '셔터를 알리고, 결과를 돌려줍니다',
