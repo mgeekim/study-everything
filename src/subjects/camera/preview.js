@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { frames as flow, image, legend, PREVIEW, row, still, timeline } from './kit.js';
+import { frames as flow, handles, image, legend, PREVIEW, row, still, timeline } from './kit.js';
 
 // SurfaceView는 바로, TextureView는 앱이 한 번 더 그려서 화면에 닿는다
 const VIEWS = { things: { camapp: [0, 0], service: [0, -290], screen: [-290, -290] }, links: [['camapp', 'service'], ['service', 'screen'], ['screen', 'camapp']] };
@@ -26,7 +26,7 @@ export const preview = {
     },
     {
       kind: '개념', short: '누운 센서', title: '센서는 옆으로 누워 있습니다',
-      body: ['센서는 가로로 긴 모양입니다. 폰에서는 센서의 긴 쪽을 폰의 긴 쪽에 맞추려고 <strong>90도 돌려</strong> 답니다.', '그래서 센서가 내보낸 이미지를 그대로 그리면 옆으로 누워 보입니다. 몇 도 돌아가 있는지는 설명서의 <code>SENSOR_ORIENTATION</code>에 적혀 있습니다.'],
+      body: ['센서는 가로로 긴 모양입니다. 폰에서는 센서의 긴 쪽을 폰의 긴 쪽에 맞추려고 <strong>90도 돌려</strong> 답니다.', '그래서 센서가 내보낸 이미지를 그대로 그리면 옆으로 누워 보입니다. 몇 도 돌아가 있는지는 설명서의 <code>SENSOR_ORIENTATION</code>에 적혀 있습니다. 그림은 센서와 화면 사이의 층을 줄였습니다.'],
       ...row('sensor', 'screen'), packets: [0.2, 1, 1.8, 2.6].map((t) => image('sensor', 'screen', t, t < 0.5 ? '누운 이미지' : '')),
       notes: [{ on: 'screen', at: 1.2, until: 2.3, text: '옆으로 누움', tone: 'bad' }, { on: 'screen', at: 2.4, text: '90도 돌려서 그림' }],
       cards: [{ title: 'SENSOR_ORIENTATION', cols: ['기기', '흔한 값'], lines: still(['폰의 후면', '90'], ['폰의 전면', '270'], ['노트북', '0 또는 180']) }],
@@ -47,7 +47,7 @@ export const preview = {
     {
       kind: '개념', short: '보여 주는 통로', title: '화면에 그리는 통로는 두 가지입니다',
       body: ['<strong>SurfaceView</strong>는 앱의 화면과 별도의 층을 가집니다. 시스템이 이미지를 바로 겹쳐 보여 줘 빠르고 전기를 덜 씁니다.', '<strong>TextureView</strong>는 앱의 화면 안에 그림처럼 그려집니다. 투명하게 하거나 자유롭게 움직이기 쉽지만 한 번 더 그려야 합니다. CameraX의 <code>PreviewView</code>는 상황에 맞게 골라 줍니다.'],
-      ...VIEWS, packets: [...[0, 0.8, 1.6, 2.4].map((t) => image('service', 'screen', t, t ? '' : '바로')), ...[0.4, 2].flatMap((t) => [image('service', 'camapp', t, t < 1 ? '앱을 거쳐' : ''), image('camapp', 'screen', t + 1.2, t < 1 ? '다시 그림' : '')])],
+      ...VIEWS, legend: handles, packets: [...[0, 0.8, 1.6, 2.4].map((t) => image('service', 'screen', t, t ? '' : '바로')), ...[0.4, 2].flatMap((t) => [image('service', 'camapp', t, t < 1 ? '앱을 거쳐' : ''), image('camapp', 'screen', t + 1.2, t < 1 ? '다시 그림' : '')])],
       cards: [{ title: '비교', cols: ['', 'SurfaceView', 'TextureView'], lines: still(['그리는 곳', '별도의 층', '앱의 화면 안'], ['전기', '적게', '더 많이'], ['효과 주기', '제한적', '자유로움']) }],
     },
     {
@@ -59,7 +59,7 @@ export const preview = {
     {
       kind: '개념', short: '플래시', title: '플래시와 손전등은 다르게 켭니다',
       body: ['<strong>플래시</strong>는 사진을 찍는 순간에 맞춰 터집니다. 어두울 때만 켤지, 항상 켤지는 노출 방식(<code>CONTROL_AE_MODE</code>)으로 정합니다.', '<strong>손전등</strong>(torch)은 계속 켜 두는 빛입니다. 카메라를 쓰는 중에는 요청에 적고, 쓰지 않을 때는 카메라를 열지 않고도 <code>setTorchMode</code>로 켤 수 있습니다.'],
-      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '손전등'), ask('service', 'hal', 1.1, 'setTorchMode')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
+      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '손전등 켜기'), ask('service', 'hal', 1.1, '손전등 켜기')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
       cards: [{ title: '빛을 켜는 방법', cols: ['방법', '언제 켜지나'], lines: still(['ON_AUTO_FLASH', '어두울 때, 찍는 순간'], ['ON_ALWAYS_FLASH', '찍는 순간마다'], ['FLASH_MODE_TORCH', '요청이 도는 동안'], ['setTorchMode', '카메라를 안 열고도']) }],
     },
     {
@@ -71,7 +71,7 @@ export const preview = {
     {
       kind: '요약', short: '정리', title: '바르게, 부드럽게 보여 주기',
       body: ['<dl class="terms"><dt>CameraX</dt><dd>쓰임새를 고르면 생명주기까지 맡아 줍니다</dd><dt>회전</dt><dd>센서의 각도와 화면의 각도로 정합니다</dd><dt>비율</dt><dd>늘리지 말고 비우거나 자릅니다</dd><dt>분석</dt><dd>밀리지 않게 최신 한 장만 봅니다</dd><dt>손떨림 보정</dt><dd>렌즈로 막거나 이미지로 맞춥니다</dd></dl>', '이제 앱을 벗어나, 부탁이 실제로 도착하는 카메라 서비스로 내려갑니다.'],
-      ...PREVIEW, packets: [...flow(0, 4, 0.6), ...flow(0.3, 2, 1.2, '', 'camapp')],
+      ...PREVIEW, packets: [...flow(0, 4, 0.6, '화면용'), ...flow(0.9, 2, 1.2, '분석용', 'camapp')],
     },
   ],
 };

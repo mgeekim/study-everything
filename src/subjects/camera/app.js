@@ -18,7 +18,7 @@ export const app = {
     },
     {
       kind: '개념', short: '권한', title: '먼저 사용자에게 허락을 받습니다',
-      body: ['카메라는 민감한 권한입니다. 설정 파일에 적는 것만으로는 부족하고, 실행 중에 <strong>사용자가 허용</strong>해야 합니다.', '허락 없이 열면 거절됩니다. 거절해도 나머지 기능은 쓸 수 있게 만드는 것이 좋습니다.'],
+      body: ['카메라는 민감한 권한입니다. 설정 파일에 적는 것만으로는 부족하고, 실행 중에 <strong>사용자가 허용</strong>해야 합니다.', '허락 없이 열면 <strong>카메라 서비스</strong>가 거절합니다. 사용자가 거절해도 나머지 기능은 쓸 수 있게 만드는 것이 좋습니다.'],
       ...TOP, packets: [ask('camapp', 'fwk', 0, '열기'), ask('fwk', 'service', 1.1, '열기'), answer('service', 'fwk', 2.3, '권한 없음'), answer('fwk', 'camapp', 3.4, '예외')],
       notes: [{ on: 'service', at: 2.2, text: '거절', tone: 'bad' }],
       code: '<uses-permission\n  android:name="android.permission.CAMERA"\n/>',
@@ -33,15 +33,15 @@ export const app = {
     },
     {
       kind: '개념', short: '열기', title: '여는 데는 시간이 걸립니다',
-      body: ['<code>openCamera</code>는 바로 돌아오고, 준비가 끝나면 <code>onOpened</code>로 알려 줍니다. 이런 방식을 <strong>비동기</strong>라고 합니다.', '기다리는 동안 화면이 멈추지 않습니다. 대신 카메라가 필요한 일은 <strong>알림을 받은 뒤</strong>에 시작해야 합니다.'],
-      ...TOP, packets: [ask('camapp', 'fwk', 0, 'openCamera'), ask('fwk', 'service', 1.1, '열기'), answer('service', 'fwk', 3.6), answer('fwk', 'camapp', 4.7, 'onOpened')],
+      body: ['<code>openCamera</code>는 바로 돌아오고, 준비가 끝나면 <code>onOpened</code>로 알려 줍니다. 이런 방식을 <strong>비동기</strong>라고 합니다.', '기다리는 동안 화면이 멈추지 않습니다. 대신 카메라가 필요한 일은 <strong>알림을 받은 뒤</strong>에 시작해야 합니다.', '이 레슨의 그림에서는 카메라 서비스가 다시 HAL에 부탁하는 걸음을 줄였습니다. 뒤의 레슨에서 이어 봅니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, 'openCamera'), ask('fwk', 'service', 1.1, '열기'), answer('service', 'fwk', 3.6, '준비됨'), answer('fwk', 'camapp', 4.7, 'onOpened')],
       notes: [{ on: 'service', at: 2.1, until: 3.6, text: '카메라 준비 중' }],
       code: 'manager.openCamera(id, executor,\n  object : CameraDevice.StateCallback() {\n    override fun onOpened(c: CameraDevice)\n    override fun onDisconnected(c: …)\n    override fun onError(c: …, error: Int)\n  })',
     },
     {
       kind: '개념', short: '세션', title: '이미지를 받을 곳을 미리 정합니다',
-      body: ['이미지가 도착할 곳을 <code>Surface</code>라고 합니다. 화면에 보여 줄 Surface, 사진을 받을 Surface처럼 쓰임마다 하나씩 준비합니다.', '받을 곳의 목록을 알려 주고 카메라가 준비를 마친 상태가 <strong>캡처 세션</strong>입니다. 만든 뒤에는 목록을 마음대로 늘리거나 줄일 수 없어, 바꾸려면 보통 세션을 새로 만듭니다. 시간이 드는 일이니 <strong>쓸 것을 처음에 모두</strong> 넣습니다.'],
-      ...TOP, packets: [ask('camapp', 'fwk', 0, 'Surface 2개'), ask('fwk', 'service', 1.1, 'Surface 2개'), answer('service', 'fwk', 3), answer('fwk', 'camapp', 4.1, 'onConfigured')],
+      body: ['이미지가 도착할 곳을 <code>Surface</code>라고 합니다. 화면에 보여 줄 Surface, 앱이 사진을 꺼내 볼 Surface(<code>ImageReader</code>)처럼 쓰임마다 하나씩 준비합니다.', '받을 곳의 목록을 알려 주고 카메라가 준비를 마친 상태가 <strong>캡처 세션</strong>입니다. 만든 뒤에는 목록을 마음대로 늘리거나 줄일 수 없어, 바꾸려면 보통 세션을 새로 만듭니다. 시간이 드는 일이니 <strong>쓸 것을 처음에 모두</strong> 넣습니다.'],
+      ...TOP, packets: [ask('camapp', 'fwk', 0, 'Surface 2개'), ask('fwk', 'service', 1.1, 'Surface 2개'), answer('service', 'fwk', 3, '준비됨'), answer('fwk', 'camapp', 4.1, 'onConfigured')],
       code: 'device.createCaptureSession(\n  SessionConfiguration(\n    SESSION_REGULAR,\n    listOf(previewOut, jpegOut),\n    executor, callback))',
       cards: [{ title: '세션의 출력', cols: ['쓰임', '받는 곳'], lines: marked([[['미리보기', 'SurfaceView'], 3, '준비됨'], [['사진', 'ImageReader'], 3.2, '준비됨']]) }],
     },
@@ -62,7 +62,7 @@ export const app = {
       kind: '요약', short: '정리', title: '앱이 밟는 순서',
       body: ['<dl class="terms"><dt>고르기</dt><dd>권한을 받고, 설명서를 읽어 카메라를 고릅니다</dd><dt>열기</dt><dd>onOpened를 기다립니다</dd><dt>세션</dt><dd>이미지를 받을 Surface를 모두 정합니다</dd><dt>요청</dt><dd>미리보기는 반복하고, 사진은 한 번 보냅니다</dd><dt>닫기</dt><dd>화면을 떠나면 돌려줍니다</dd></dl>', '다음에는 이미지를 화면에 바르게 보여 줍니다.'],
       ...PREVIEW,
-      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1, '반복 요청'), ...frames(2.3, 4, 0.6)],
+      packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1, '반복 요청'), ...frames(2.3, 4, 0.6, '번호표')],
     },
   ],
 };

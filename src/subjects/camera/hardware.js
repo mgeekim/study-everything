@@ -14,8 +14,8 @@ export const hardware = {
   steps: [
     {
       kind: '개념', short: '드라이버', title: '커널의 드라이버가 부품을 움직입니다',
-      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>(Video4Linux2)가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
-      ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, 'ioctl'), ask('driver', 'sensor', 1.2, '설정'), answer('sensor', 'driver', 2.6), answer('driver', 'hal', 3.7, '완료')],
+      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 이때 부르는 함수가 <code>ioctl</code>입니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>(Video4Linux2)가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
+      ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, '노출 설정'), ask('driver', 'sensor', 1.2, '노출 설정'), answer('sensor', 'driver', 2.6, '완료'), answer('driver', 'hal', 3.7, '완료')],
       cards: [{ title: '어디서 도나', cols: ['이름', '있는 곳'], lines: still(['HAL', '사용자 공간'], ['드라이버', '커널'], ['센서', '하드웨어']) }],
     },
     {
@@ -45,7 +45,7 @@ export const hardware = {
     {
       kind: '개념', short: '펌웨어', title: '부품 안에도 작은 프로그램이 있습니다',
       body: ['<strong>펌웨어</strong>는 부품 안의 작은 프로세서에서 도는 프로그램입니다. 칩에 따라 ISP나 초점 모터, 손떨림 보정 장치에 들어 있습니다.', '드라이버가 켜질 때 펌웨어 파일을 부품에 올려 주는 경우도 있습니다. 드라이버와 펌웨어의 <strong>버전이 맞지 않으면</strong> 카메라가 열리지 않기도 합니다.'],
-      ...row('hal', 'driver', 'isp'), packets: [ask('hal', 'driver', 0, '켜기'), image('driver', 'isp', 1.2, '펌웨어'), answer('isp', 'driver', 3, '준비됨'), answer('driver', 'hal', 4.1)],
+      ...row('hal', 'driver', 'isp'), legend: { ask: '제어', answer: '결과', write: '펌웨어 파일' }, packets: [ask('hal', 'driver', 0, '켜기'), image('driver', 'isp', 1.2, '펌웨어'), answer('isp', 'driver', 3, '준비됨'), answer('driver', 'hal', 4.1, '준비됨')],
       cards: [{ title: '프로그램이 도는 곳', cols: ['이름', '도는 곳'], lines: marked([[['드라이버', '폰의 CPU (커널)'], 1, '', ''], [['펌웨어', '부품 안의 프로세서'], 3, '올라감']]) }],
     },
     {

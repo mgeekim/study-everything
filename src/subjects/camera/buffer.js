@@ -1,7 +1,7 @@
 import { answer, ask } from '../../story.js';
-import { frames, image, legend, marked, PREVIEW, row, STREAMS, timeline } from './kit.js';
+import { frames, handles, image, legend, marked, PREVIEW, row, STREAMS, timeline } from './kit.js';
 
-const FLOW = row('hal', 'service', 'screen');
+const FLOW = { ...row('hal', 'service', 'screen'), legend: handles };
 const pool = (lines, label, gap = 185) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
 
 export const buffer = {
@@ -19,30 +19,36 @@ export const buffer = {
     },
     {
       kind: '해결', short: '번호표만', title: '이미지는 두고 번호표만 넘깁니다',
-      body: ['이미지는 여러 프로세스가 함께 볼 수 있는 <strong>그래픽 버퍼</strong>에 한 번만 씁니다. 층 사이에는 어느 버퍼인지 가리키는 <strong>핸들</strong>만 오갑니다. HAL이 돌려준 핸들은 카메라 서비스가 화면에 넘깁니다.', '이 버퍼를 마련하는 일은 <strong>Gralloc</strong>이 맡습니다. 카메라가 쓰고 화면이 읽는다는 쓰임을 알려 주면, 양쪽 하드웨어가 모두 다룰 수 있는 메모리를 줍니다.'],
+      body: ['이미지는 여러 프로세스가 함께 볼 수 있는 <strong>그래픽 버퍼</strong>에 한 번만 씁니다. 층 사이에는 어느 버퍼인지 가리키는 번호표만 오갑니다. 코드에서는 이 번호표를 <strong>핸들</strong>(handle)이라고 부릅니다. HAL이 돌려준 번호표는 카메라 서비스가 화면에 넘깁니다.', '이 버퍼를 마련하는 일은 <strong>Gralloc</strong>이 맡습니다. 카메라가 쓰고 화면이 읽는다는 쓰임을 알려 주면, 양쪽 하드웨어가 모두 다룰 수 있는 메모리를 줍니다.'],
       ...FLOW, trays: [pool([{ cells: [1], then: [{ at: 0.5, state: 'checking' }, { at: 1.8, state: 'new' }] }], '버퍼 1')], packets: frames(1.8, 1, 1, '1번'),
-      cards: [{ title: '같은 버퍼, 다른 때', cols: ['누가', '하는 일'], lines: marked([[['HAL', '버퍼에 쓰기'], 0.5, '1번'], [['카메라 서비스', '핸들 넘기기'], 2.8, '1번'], [['화면', '버퍼에서 읽기'], 3.9, '1번']]) }],
+      cards: [{ title: '같은 버퍼, 다른 때', cols: ['누가', '하는 일'], lines: marked([[['HAL', '버퍼에 쓰기'], 0.5, '1번'], [['카메라 서비스', '번호표 넘기기'], 2.8, '1번'], [['화면', '버퍼에서 읽기'], 3.9, '1번']]) }],
     },
     {
       kind: '개념', short: 'BufferQueue', title: '버퍼 몇 개를 돌려 씁니다',
-      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 카메라 서비스가 빈 버퍼를 꺼내 HAL에 주고, 다 채우면 화면에 넘기고, 화면이 다 쓰면 돌아옵니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더가 저마다 통로를 가집니다.'],
-      ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.9, state: 'checking' }, { at: 1.2 + i * 0.9, state: 'new' }, { at: 3.8 + i * 0.9, state: '' }] })), '버퍼 3개')],
-      packets: [0, 1, 2].flatMap((i) => frames(1.2 + i * 0.9, 1, 1, `${i + 1}번`)),
-      cards: [{ title: '버퍼의 한 바퀴', cols: ['함수', '뜻'], lines: timeline([[['dequeueBuffer', '빈 것 꺼내기'], 0.3], [['queueBuffer', '채운 것 넘기기'], 2.3], [['acquireBuffer', '받아서 쓰기'], 3.3], [['releaseBuffer', '돌려주기'], 3.8]]) }],
+      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 카메라 서비스가 빈 버퍼를 꺼내 HAL에 주고, 다 채우면 화면에 넘기고, 화면이 다 쓰면 돌아옵니다. 그림은 1번 버퍼의 한 바퀴를 따라갑니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더가 저마다 통로를 가집니다.'],
+      // 빈 버퍼가 가는 길과 채운 버퍼가 오는 길을 나란히 놓는다
+      ...FLOW, links: [['hal', 'service', -20], ['hal', 'service', 20], ['service', 'screen', -20], ['service', 'screen', 20]],
+      trays: [pool([{ cells: [1], then: [{ at: 1.4, state: 'checking' }, { at: 2.6, state: 'new' }, { at: 5.6, state: '' }] }, { cells: [2] }, { cells: [3] }], '버퍼 3개')],
+      packets: [
+        { ...image('service', 'hal', 0.4, '빈 1번'), lane: -20 }, { ...image('hal', 'service', 2.6, '채운 1번'), lane: 20 },
+        { ...image('service', 'screen', 3.8, '채운 1번'), lane: 20 }, { ...image('screen', 'service', 5.6, '빈 1번'), lane: -20 },
+      ],
+      notes: [{ on: 'hal', at: 1.4, until: 2.6, text: '채우는 중' }, { on: 'screen', at: 4.8, until: 5.6, text: '읽는 중' }],
+      cards: [{ title: '버퍼의 한 바퀴', cols: ['함수', '하는 일'], lines: timeline([[['dequeueBuffer', '서비스가 빈 것 꺼내기'], 0.4], [['queueBuffer', '서비스가 채운 것 넣기'], 3.8], [['acquireBuffer', '화면이 받아서 읽기'], 4.8], [['releaseBuffer', '화면이 돌려주기'], 5.6]]) }],
     },
     {
       kind: '개념', short: '펜스', title: '아직 덜 채운 버퍼도 먼저 보냅니다',
-      body: ['HAL은 하드웨어가 버퍼를 다 채우기 전에 결과를 돌려줄 수 있습니다. 대신 “다 되면 알려 줄게”라는 표시인 <strong>펜스</strong>(sync fence)를 붙입니다.', '받는 쪽은 펜스의 신호를 확인한 뒤에 읽습니다. 미리 넘겨 두니 다음 준비를 일찍 시작할 수 있어 <strong>기다리는 시간이 줄어듭니다</strong>.'],
-      ...FLOW, trays: [pool([{ cells: [1], state: 'checking', then: [{ at: 4, state: 'new' }] }], '버퍼 1')], packets: frames(0.4, 1, 1, '버퍼+펜스'),
+      body: ['HAL은 하드웨어가 버퍼를 다 채우기 전에 결과를 돌려줄 수 있습니다. 대신 “다 되면 알려 줄게”라는 표시인 <strong>펜스</strong>(sync fence)를 붙입니다. 음식이 나오기 전에 먼저 받는 진동벨과 비슷합니다.', '받는 쪽은 펜스의 신호를 확인한 뒤에 읽습니다. 미리 넘겨 두니 다음 준비를 일찍 시작할 수 있어 <strong>기다리는 시간이 줄어듭니다</strong>.'],
+      ...FLOW, trays: [pool([{ cells: [1], state: 'checking', then: [{ at: 4, state: 'new' }] }], '버퍼 1')], packets: frames(0.4, 1, 1, '1번+펜스'),
       notes: [{ on: 'screen', at: 2.5, until: 4, text: '신호를 기다림' }, { on: 'screen', at: 4, text: '이제 읽기' }],
-      cards: [{ title: '시간 순서', lines: timeline([['버퍼와 펜스를 넘김', 0.4], ['하드웨어가 계속 채움', 1.4, '', 'checking'], ['펜스 신호', 4, '다 채움'], ['화면이 읽기 시작', 4.3]]) }],
+      cards: [{ title: '시간 순서', lines: timeline([['번호표와 펜스를 넘김', 0.4], ['하드웨어가 계속 채움', 1.4, '', 'checking'], ['펜스 신호', 4, '다 채움'], ['화면이 읽기 시작', 4.3]]) }],
     },
     {
       kind: '문제', short: '돌려주지 않으면', title: '버퍼를 돌려주지 않으면 멈춥니다',
-      body: ['앱이 <code>ImageReader</code>로 받은 이미지를 닫지 않으면 버퍼가 돌아가지 않습니다. 빈 버퍼가 없어지면 카메라는 <strong>더 쓸 곳이 없어 멈춥니다</strong>.', '미리보기가 몇 장 나오다 굳는다면 가장 먼저 의심할 부분입니다. 다 쓴 이미지는 반드시 <code>close()</code>하세요. 처리가 느리다면 <code>acquireLatestImage()</code>로 최신 것만 받습니다.'],
-      ...row('hal', 'service', 'camapp'), trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 2.3 + i * 0.7, state: 'bad' }] })), 'ImageReader')],
-      packets: [...[0, 1, 2].flatMap((i) => frames(0.2 + i * 0.7, 1, 0, `${i + 1}번`, 'camapp')), { ...image('hal', 'service', 4), stop: 0.15 }],
-      notes: [{ on: 'hal', at: 4.2, text: '빈 버퍼가 없음', tone: 'bad' }],
+      body: ['앱이 <code>ImageReader</code>로 받은 이미지를 닫지 않으면 버퍼가 돌아가지 않습니다. 빈 버퍼가 떨어지면 카메라 서비스가 HAL에 건넬 것이 없어 <strong>다음 장을 부탁하지 못하고 멈춥니다</strong>.', '미리보기가 몇 장 나오다 굳는다면 가장 먼저 의심할 부분입니다. 다 쓴 이미지는 반드시 <code>close()</code>하세요. 처리가 느리다면 <code>acquireLatestImage()</code>로 최신 것만 받습니다.'],
+      ...row('hal', 'service', 'camapp'), legend: handles, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 2.3 + i * 0.7, state: 'bad' }] })), 'ImageReader')],
+      packets: [0, 1, 2].flatMap((i) => frames(0.2 + i * 0.7, 1, 0, `${i + 1}번`, 'camapp')),
+      notes: [{ on: 'service', at: 4.2, text: '빈 버퍼가 없음', tone: 'bad' }],
       code: 'val image = reader.acquireLatestImage()\nimage?.use {   // 끝나면 close()\n  analyze(it)\n}',
       cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 2.3, '앱이 쥐고 있음', 'bad'], ['2번', 3, '앱이 쥐고 있음', 'bad'], ['3번', 3.7, '앱이 쥐고 있음', 'bad']]) }],
     },
@@ -82,14 +88,15 @@ export const buffer = {
         '식당에 비유하면 요청은 주문, 버퍼는 접시입니다. 주문이 여덟 개 밀렸다고 접시 여덟 개를 미리 꺼내 두면 자리만 차지합니다. <strong>지금 음식을 담을 두 개</strong>만 꺼내면 됩니다.',
         'Android 10부터 이 방식을 지원하는 폰이 있습니다. HAL은 요청만 먼저 받아 두고, 담을 때가 되면 카메라 서비스에 “빈 버퍼를 주세요”라고 부탁합니다(<code>requestStreamBuffers</code>). 큰 이미지는 버퍼 하나가 수십 MB라서, 고급 폰에서는 수백 MB까지 아낄 수 있습니다.',
       ],
-      things: {}, trays: [{ label: '줄 선 요청', at: [0, 0], lines: Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], then: [{ at: 0.8, state: i < 2 ? 'new' : 'passed' }] })) }],
-      cards: [{ title: '요청 8개에 꺼내 둔 버퍼 (예)', cols: ['방식', '버퍼'], lines: timeline([[['요청마다 미리', '8개'], 0.4, '6개는 빈 채로 대기', 'bad'], [['필요할 때 받기', '2개'], 1.2, '담는 중인 것만']]) }],
+      ...row('service', 'hal'), legend: handles, trays: [{ label: '줄 선 요청', back: true, at: [-619, -280], lines: Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], at: 1, then: [{ at: 2.4, state: i < 2 ? 'checking' : 'passed' }, ...(i < 2 ? [{ at: 4.8, state: 'new' }] : [])] })) }],
+      packets: [ask('service', 'hal', 0, '요청 1~8번'), ask('hal', 'service', 2.4, '빈 버퍼 2개?'), image('service', 'hal', 3.8, '빈 버퍼 2개')],
+      cards: [{ title: '요청 8개에 꺼내 둔 버퍼 (예)', cols: ['방식', '버퍼'], lines: timeline([[['요청마다 미리', '8개'], 1, '6개는 빈 채로 대기', 'bad'], [['필요할 때 받기', '2개'], 4.8, '담는 중인 것만']]) }],
     },
     {
       kind: '요약', short: '정리', title: '큰 것은 두고, 가리키기만 합니다',
-      body: ['<dl class="terms"><dt>버퍼와 핸들</dt><dd>이미지는 한 곳에 두고 번호표만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>무엇을 어떤 크기로 함께 받을지 정한 것</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
+      body: ['<dl class="terms"><dt>버퍼와 번호표</dt><dd>이미지는 두고 번호표(핸들)만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>무엇을 어떤 크기로 함께 받을지 정한 것</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
       ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 3.6 + i * 0.6, state: '' }] })), '버퍼 3개')],
-      packets: frames(1, 3, 0.6),
+      packets: [0, 1, 2].flatMap((i) => frames(1 + i * 0.6, 1, 0, `${i + 1}번`)),
     },
   ],
 };

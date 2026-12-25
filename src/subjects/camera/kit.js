@@ -4,15 +4,18 @@ import { ask, send } from '../../story.js';
 export { fork, marked, row, still, timeline } from '../kit.js';
 
 export const legend = { ask: '요청', answer: '결과', write: '이미지' };
+// 이미지는 공유 메모리에 두고 번호표만 옮기는 그림
+export const handles = { ...legend, write: '번호표' };
 export const image = (from, to, at, tag) => send(from, to, at, 'write', { tag });
 
 // 요청은 층을 따라 내려가고, HAL이 채운 버퍼는 카메라 서비스가 받아 화면에 넘긴다
 export const PREVIEW = {
+  legend: handles,
   things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], screen: [-290, -280] },
   links: [['camapp', 'service'], ['service', 'hal'], ['service', 'screen']],
 };
-// 첫 이미지가 at에 HAL을 떠나 at + 2.1에 받는 곳에 닿는다
-export const frames = (at, count, gap, tag = '', to = 'screen') => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [image('hal', 'service', t, i ? '' : tag), image('service', to, t + 1.1, i ? '' : tag)]);
+// 첫 번호표가 at에 HAL을 떠나 at + 2.1에 받는 곳에 닿는다. lane은 HAL과 서비스 사이에서 스트림마다 다른 길을 쓸 때 적는다
+export const frames = (at, count, gap, tag = '', to = 'screen', lane) => Array.from({ length: count }, (_, i) => at + i * gap).flatMap((t, i) => [{ ...image('hal', 'service', t, i ? '' : tag), lane }, image('service', to, t + 1.1, i ? '' : tag)]);
 // 앱의 부탁을 받아 카메라 서비스가 스트림을 만들고 HAL이 준비하면 길이 하나씩 생기고, 번호표가 저마다의 길로 간다. 분석용과 사진용은 앱이 받는다.
 // 부탁은 이미지가 아니라 함수 호출이므로 스트림과 다른 선(CALL)으로 가고, 전해지면 그 선은 사라진다.
 const CALL = -48;

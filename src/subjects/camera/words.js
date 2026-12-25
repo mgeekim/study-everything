@@ -57,7 +57,7 @@ export const words = {
     {
       kind: '개념', short: '메타데이터', title: '이미지에 딸린 정보입니다',
       body: ['<strong>메타데이터</strong>는 데이터를 설명하는 데이터입니다. 카메라에서는 노출 시간, 감도, 초점 상태처럼 이미지가 아닌 <strong>설정과 결과의 값</strong>을 말합니다.', '이미지보다 훨씬 작고 다른 길로 오갑니다. 요청에 담겨 내려가고, 결과에 담겨 올라옵니다.'],
-      ...PREVIEW, packets: [ask('camapp', 'service', 0, '설정'), ask('service', 'hal', 1.1, '설정'), answer('hal', 'service', 2.5, '결과'), answer('service', 'camapp', 3.6, '결과'), image('hal', 'service', 3.9, '이미지'), image('service', 'screen', 5, '이미지')],
+      ...PREVIEW, packets: [ask('camapp', 'service', 0, '설정'), ask('service', 'hal', 1.1, '설정'), answer('hal', 'service', 2.5, '결과'), answer('service', 'camapp', 3.6, '결과'), image('hal', 'service', 3.9, '번호표'), image('service', 'screen', 5, '번호표')],
       cards: [{ title: '한 장의 메타데이터 (예)', cols: ['키', '요청', '결과'], lines: [{ cells: ['노출 시간', '자동', ''], then: [{ at: 4.6, state: 'new', cells: ['노출 시간', '자동', '20ms'] }] }, { cells: ['감도', '자동', ''], then: [{ at: 4.6, state: 'new', cells: ['감도', '자동', '200'] }] }] }],
     },
     {

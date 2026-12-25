@@ -32,7 +32,7 @@ export const bringup = {
     {
       kind: '개념', short: '장치 파일', title: '커널은 부품을 파일로 보여 줍니다',
       body: ['리눅스에서는 부품도 파일처럼 엽니다. V4L2를 쓰는 카메라는 <code>/dev/video0</code>, <code>/dev/v4l-subdev0</code> 같은 <strong>장치 파일</strong>로 나타납니다.', '센서, 수신부, ISP가 어떻게 이어지는지는 <strong>미디어 그래프</strong>로 알 수 있습니다. HAL은 이 파일들을 열어 설정하고 이미지를 받습니다. 이름과 구성은 칩마다 다릅니다.'],
-      ...row('hal', 'file', 'driver'), labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('file', 'driver', 1.1, '열기'), ask('hal', 'file', 2.6, 'ioctl'), ask('file', 'driver', 3.7, 'ioctl')],
+      ...row('hal', 'file', 'driver'), labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('file', 'driver', 1.1, '열기'), ask('hal', 'file', 2.6, '설정'), ask('file', 'driver', 3.7, '설정')],
       cards: [{ title: '장치 파일의 예', cols: ['파일', '가리키는 것'], lines: still(['/dev/media0', '연결 그래프'], ['/dev/v4l-subdev0', '센서 같은 부품'], ['/dev/video0', '이미지가 나오는 곳']) }],
     },
     {
@@ -44,8 +44,8 @@ export const bringup = {
     },
     {
       kind: '개념', short: 'HAL 등록', title: '무엇을 제공하는지 신고합니다',
-      body: ['제조사 쪽은 자기가 제공하는 HAL과 버전을 <strong>매니페스트</strong>에 적습니다. 안드로이드 쪽은 필요한 것을 적어 두고, 둘이 맞는지 견줍니다. 이 틀이 <strong>VINTF</strong>입니다.', '덕분에 안드로이드만 새 버전으로 바꿔도 되는지 미리 알 수 있습니다. 켜진 HAL은 이름으로 서비스를 찾아 주는 서비스 관리자에 같은 이름으로 자기를 등록합니다.'],
-      ...row('file', 'hal'), labels: { file: '매니페스트' }, packets: [image('file', 'hal', 0.3, '이름, 버전')],
+      body: ['제조사 쪽은 자기가 제공하는 HAL과 버전을 <strong>매니페스트</strong>에 적습니다. 안드로이드 쪽은 필요한 것을 적어 두고, 둘이 맞는지 견줍니다. 이 틀이 <strong>VINTF</strong>입니다.', '덕분에 안드로이드만 새 버전으로 바꿔도 되는지 미리 알 수 있습니다. 켜진 HAL은 이름으로 서비스를 찾아 주는 <strong>서비스 관리자</strong>에 자기를 등록합니다. 서비스 관리자는 매니페스트에 적힌 이름인지 확인하고 받아 줍니다.'],
+      ...row('hal', 'registry', 'file'), labels: { file: '매니페스트' }, packets: [ask('hal', 'registry', 0.3, '이름 등록'), ask('registry', 'file', 1.5, '적힌 이름?'), answer('file', 'registry', 2.7, '있음'), answer('registry', 'hal', 3.9, '등록됨')],
       code: '<hal format="aidl">\n  <name>\n    android.hardware.camera.provider\n  </name>\n  <version>3</version>\n  <fqname>\n    ICameraProvider/internal/0\n  </fqname>\n</hal>',
     },
     {
@@ -57,8 +57,8 @@ export const bringup = {
     },
     {
       kind: '개념', short: '목록에 오르기', title: '서비스가 찾아내 목록에 올립니다',
-      body: ['카메라 서비스는 등록된 <code>ICameraProvider</code>를 찾아 카메라 ID와 설명서를 받아 둡니다. 나중에 등록되는 것도 알림을 받아 더합니다.', '이제 앱의 <code>cameraIdList</code>에 새 카메라가 보입니다. USB 카메라처럼 <strong>꽂고 뺄 수 있는</strong> 카메라도 같은 방식으로 나타났다 사라질 수 있습니다.'],
-      ...row('camapp', 'service', 'hal'), zones: [process('cameraserver', 1), process('HAL 프로세스', 2)], packets: [ask('service', 'hal', 0, '목록?'), answer('hal', 'service', 1.2, 'ID, 설명서'), ask('camapp', 'service', 2.6, '목록?'), answer('service', 'camapp', 3.8, '0, 1')],
+      body: ['카메라 서비스는 등록된 <code>ICameraProvider</code>를 찾아 어떤 카메라가 있는지 묻고, 답으로 온 카메라 ID와 설명서를 기억해 둡니다. 나중에 등록되는 것도 알림을 받아 더합니다.', '이제 앱의 <code>cameraIdList</code>에 새 카메라가 보입니다. USB 카메라처럼 <strong>꽂고 뺄 수 있는</strong> 카메라도 같은 방식으로 나타났다 사라질 수 있습니다.'],
+      ...row('camapp', 'service', 'hal'), zones: [process('cameraserver', 1), process('HAL 프로세스', 2)], packets: [ask('service', 'hal', 0, '어떤 카메라가 있나요?'), answer('hal', 'service', 1.2, 'ID, 설명서'), ask('camapp', 'service', 2.6, '어떤 카메라가 있나요?'), answer('service', 'camapp', 3.8, '0번, 1번')],
       cards: [{ title: '카메라 목록', cols: ['ID', '방향'], lines: timeline([[['0', '후면'], 2.2], [['1', '전면'], 2.4]]) }],
     },
     {

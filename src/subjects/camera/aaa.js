@@ -13,7 +13,7 @@ export const aaa = {
     {
       kind: '개념', short: '세 가지 자동', title: '셔터를 누르기 전에 이미 일하고 있습니다',
       body: ['사진이 또렷하고, 알맞게 밝고, 색이 자연스러우려면 세 가지를 맞춰야 합니다. 이름이 모두 A(Auto)로 시작해 <strong>3A</strong>라고 부릅니다.', '3A 계산은 HAL 쪽이 맡습니다. 앱은 방법을 고르거나 “여기에 맞춰 줘”라고 부탁하고, <strong>지금 상태</strong>를 결과로 받습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '자동으로'), ask('service', 'hal', 1.1, '자동으로'), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6)],
+      ...LINE, packets: [ask('camapp', 'service', 0, '3A 자동'), ask('service', 'hal', 1.1, '3A 자동'), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6, '3A 상태')],
       cards: [{ title: '3A', cols: ['이름', '맞추는 것', '움직이는 것'], lines: still(['AF', '초점', '렌즈 위치'], ['AE', '밝기', '노출, 감도'], ['AWB', '색', '색 보정값']) }],
     },
     {
@@ -25,21 +25,21 @@ export const aaa = {
     {
       kind: '개념', short: 'AE', title: '노출: 빛을 얼마나 모을까',
       body: ['밝게 하는 방법은 둘입니다. <strong>오래 모으면</strong> 움직임이 흐려지고, <strong>신호를 키우면</strong>(감도) 잡음이 늘어납니다. AE는 둘 사이에서 균형을 잡습니다.', '맞추는 동안은 <code>SEARCHING</code>, 알맞은 값을 찾으면 <code>CONVERGED</code>입니다. 한 번에 바꾸지 않고 나눠 가는 것은 화면이 번쩍이지 않게 하기 위해서입니다.'],
-      ...LOOP, packets: [0, 1.6, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '더 밝게'), image('sensor', 'isp', d + 0.9), answer('isp', 'hal', d + 1.9)]),
-      cards: [{ title: '어두운 방에 들어갔을 때 (예)', cols: ['노출', '감도', '상태'], lines: timeline([[['10ms', '100', 'SEARCHING'], 0.2, '어두움', 'checking'], [['20ms', '200', 'SEARCHING'], 1.8, '조금 밝음', 'checking'], [['33ms', '400', 'CONVERGED'], 3.4, '알맞음']]) }],
+      ...LOOP, packets: [0, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '더 밝게'), image('sensor', 'isp', d + 1, 'RAW'), answer('isp', 'hal', d + 2, '밝기 통계')]),
+      cards: [{ title: '어두운 방에 들어갔을 때 (예)', cols: ['노출', '감도', '상태'], lines: timeline([[['10ms', '100', 'SEARCHING'], 0.2, '어두움', 'checking'], [['20ms', '200', 'SEARCHING'], 3, '조금 밝음', 'checking'], [['33ms', '400', 'CONVERGED'], 6.2, '알맞음']]) }],
     },
     {
       kind: '개념', short: 'AF', title: '초점: 렌즈를 어디에 둘까',
       body: ['화면을 누르면 앱은 그 위치와 함께 <strong>초점 시작 신호</strong>를 보냅니다. 렌즈가 움직이며 가장 또렷한 곳을 찾습니다.', '찾으면 <code>FOCUSED_LOCKED</code>, 못 찾으면 <code>NOT_FOCUSED_LOCKED</code>가 됩니다. 실패해도 끝은 납니다. 앱은 <strong>두 경우를 모두</strong> 기다려야 멈추지 않습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '여기에 초점'), ask('service', 'hal', 1.1, 'START'), answer('hal', 'service', 2.6, '찾는 중'), answer('service', 'camapp', 3.6), answer('hal', 'service', 4.6, '맞음'), answer('service', 'camapp', 5.6)],
+      ...LINE, packets: [ask('camapp', 'service', 0, '여기에 초점'), ask('service', 'hal', 1.1, '여기에 초점'), answer('hal', 'service', 2.6, '찾는 중'), answer('service', 'camapp', 3.6, '찾는 중'), answer('hal', 'service', 4.6, '맞음'), answer('service', 'camapp', 5.6, '맞음')],
       code: 'r.set(CONTROL_AF_REGIONS, touched)\nr.set(CONTROL_AF_TRIGGER,\n  CONTROL_AF_TRIGGER_START)',
       cards: [{ title: 'AF 상태', lines: timeline([['INACTIVE', 0, '쉬는 중', ''], ['ACTIVE_SCAN', 2.2, '찾는 중', 'checking'], ['FOCUSED_LOCKED', 4.5, '맞고 고정됨']]) }],
     },
     {
       kind: '개념', short: 'AWB', title: '색: 흰 종이는 희게',
-      body: ['전구 아래의 흰 종이는 실제로 노르스름합니다. 사람은 알아서 희게 느끼지만 센서는 본 대로 기록합니다.', '<strong>AWB</strong>(자동 화이트 밸런스)는 조명의 색을 짐작해 빨강과 파랑의 세기를 조절합니다. 한 가지 색이 화면을 가득 채우면 짐작이 빗나가기도 합니다.'],
-      ...LOOP, packets: [image('sensor', 'isp', 0, '노르스름'), answer('isp', 'hal', 1.6, '색 통계')],
-      cards: [{ title: '흰 종이의 색 (예)', cols: ['', '빨강', '초록', '파랑'], lines: timeline([[['보정 전', '220', '200', '140'], 1, '노란빛', 'checking'], [['보정 후', '200', '200', '200'], 3, '흰색']]) }],
+      body: ['전구 아래의 흰 종이는 실제로 노르스름합니다. 사람은 알아서 희게 느끼지만 센서는 본 대로 기록합니다.', '<strong>AWB</strong>(자동 화이트 밸런스)는 조명의 색을 짐작해 빨강과 파랑의 세기를 조절합니다. 3A가 보정값을 정하면 ISP가 이미지에 적용합니다. 한 가지 색이 화면을 가득 채우면 짐작이 빗나가기도 합니다.'],
+      ...LOOP, packets: [image('sensor', 'isp', 0, '노르스름'), answer('isp', 'hal', 1.2, '색 통계'), ask('hal', 'isp', 2.8, '색 보정값')],
+      cards: [{ title: '흰 종이의 색 (예)', cols: ['', '빨강', '초록', '파랑'], lines: timeline([[['보정 전', '220', '200', '140'], 1, '노란빛', 'checking'], [['보정 후', '200', '200', '200'], 3.8, '흰색']]) }],
     },
     {
       kind: '문제', short: '트리거 함정', title: '시작 신호는 한 번만 보냅니다',
@@ -50,13 +50,13 @@ export const aaa = {
     {
       kind: '해결', short: '찍기 직전', title: '사진을 찍기 전에 한 번 더 잽니다',
       body: ['플래시를 쓰면 밝기와 색이 완전히 달라집니다. 그래서 찍기 직전에 <strong>사전 측정</strong>(precapture)을 합니다. 플래시를 미리 켜 보며 노출을 정하기도 합니다.', '초점을 고정하고, 사전 측정을 시작하고, 끝났다는 상태를 본 뒤 사진을 요청하는 것이 기본 순서입니다. CameraX는 이 순서를 대신해 줍니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1, '초점 고정'), ask('camapp', 'service', 2.4, '사전 측정'), ask('service', 'hal', 3.5, '사전 측정'), answer('hal', 'service', 4.8, '준비됨'), answer('service', 'camapp', 5.9), ask('camapp', 'service', 7.1, '사진')],
-      cards: [{ title: '사진 찍는 순서', lines: marked([['초점 고정', 2.1, '완료'], ['사전 측정', 4.5, '완료'], ['노출이 정해졌는지 확인', 6.9, '확인'], ['사진 요청', 7.1, '보냄']]) }],
+      ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1, '초점 고정'), ask('camapp', 'service', 2.3, '사전 측정'), ask('service', 'hal', 3.4, '사전 측정'), answer('hal', 'service', 4.7, '준비됨'), answer('service', 'camapp', 5.8, '준비됨'), ask('camapp', 'service', 7, '사진 요청'), ask('service', 'hal', 8.1, '사진 요청')],
+      cards: [{ title: '사진 찍는 순서', lines: marked([['초점 고정', 2.1, '완료'], ['사전 측정', 4.7, '완료'], ['노출이 정해졌는지 확인', 6.8, '확인'], ['사진 요청', 9.1, '전달됨']]) }],
     },
     {
       kind: '요약', short: '정리', title: '쉬지 않고 도는 고리',
       body: ['<dl class="terms"><dt>AF</dt><dd>렌즈를 움직여 초점을 맞춥니다</dd><dt>AE</dt><dd>노출 시간과 감도로 밝기를 맞춥니다</dd><dt>AWB</dt><dd>조명의 색을 짐작해 되돌립니다</dd><dt>트리거와 상태</dt><dd>신호는 한 번 보내고, 상태를 보며 기다립니다</dd></dl>', '이제 준비가 끝났습니다. 셔터를 눌러 봅시다.'],
-      ...LOOP, packets: [0, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '새 설정'), image('sensor', 'isp', d + 1), answer('isp', 'hal', d + 2)]),
+      ...LOOP, packets: [0, 3.2].flatMap((d) => [ask('hal', 'sensor', d, '새 설정'), image('sensor', 'isp', d + 1, 'RAW'), answer('isp', 'hal', d + 2, '통계')]),
     },
   ],
 };

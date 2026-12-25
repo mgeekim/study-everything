@@ -45,7 +45,7 @@ export const photo = {
     },
     {
       kind: '개념', short: '이미지 형식', title: 'RAW, YUV, JPEG',
-      body: ['<strong>RAW</strong>는 센서가 잰 그대로의 값입니다. <strong>YUV</strong>는 밝기와 색을 나눠 적은 이미지로, 화면과 동영상에 씁니다. <strong>JPEG</strong>은 작게 압축한 사진 파일입니다.', '코드에서 만나는 <code>PRIVATE</code>(PRIV)은 앱이 속을 읽을 수 없는 형식입니다. 그림은 형식이 바뀌는 순서만 보이고, 사이의 층은 줄였습니다.'],
+      body: ['<strong>RAW</strong>는 센서가 잰 그대로의 값입니다. <strong>YUV</strong>는 밝기와 색을 나눠 적은 이미지로, 화면과 동영상에 씁니다. <strong>JPEG</strong>은 작게 압축한 사진 파일입니다.', '코드에서 만나는 <code>PRIVATE</code>(PRIV)은 앱이 속을 읽을 수 없는 형식입니다. 그림의 <strong>ISP</strong>는 센서가 잰 값을 보기 좋은 이미지로 바꾸는 처리 회로입니다. 형식이 바뀌는 순서만 보이고, 사이의 층은 줄였습니다.'],
       ...row('sensor', 'isp', 'codec'), packets: [image('sensor', 'isp', 0.3, 'RAW'), image('isp', 'codec', 1.7, 'YUV')],
       cards: [{ title: '형식', cols: ['이름', '쓰임'], lines: timeline([[['RAW', '직접 보정할 사진'], 1.3], [['YUV', '화면, 분석, 동영상'], 2.7], [['JPEG', '저장하고 보내기'], 3.3], [['PRIVATE', '미리보기, 녹화'], 3.7]]) }],
     },

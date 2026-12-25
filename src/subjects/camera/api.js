@@ -16,7 +16,7 @@ export const api = {
     {
       kind: '개념', short: '함수의 모음', title: '앱이 카메라에 말을 거는 창구입니다',
       body: ['<strong>API</strong>는 다른 프로그램의 기능을 쓰라고 내놓은 함수와 약속입니다. <strong>Camera2 API</strong>는 안드로이드가 카메라를 쓰라고 앱에 내놓은 것입니다.', '코드는 앱 프로세스 안에서 돕니다. 앱이 함수를 부르면 Camera2 API가 <strong>카메라 서비스</strong>에 부탁을 전하고, 답을 받아 돌려줍니다.'],
-      ...LINE, packets: [ask('camapp', 'fwk', 0, '함수 호출'), ask('fwk', 'service', 1.2, 'Binder'), answer('service', 'fwk', 2.6), answer('fwk', 'camapp', 3.8, '답')],
+      ...LINE, packets: [ask('camapp', 'fwk', 0, '함수 호출'), ask('fwk', 'service', 1.2, '부탁 전달'), answer('service', 'fwk', 2.6, '답'), answer('fwk', 'camapp', 3.8, '답')],
       cards: [{ title: 'Camera2 API', cols: ['항목', '내용'], lines: still(['패키지', 'android.hardware.camera2'], ['나온 때', 'Android 5.0 (API 21)'], ['쓰는 언어', 'Kotlin, Java'], ['도는 곳', '앱 프로세스 안']) }],
     },
     {
@@ -54,7 +54,7 @@ export const api = {
     {
       kind: '요약', short: '정리', title: '요청을 보내고 결과를 받는 창구',
       body: ['<dl class="terms"><dt>Camera2 API</dt><dd>앱이 카메라를 쓰려고 부르는 함수의 모음</dd><dt>요청과 결과</dt><dd>설정을 적은 요청을 보내고, 짝이 되는 결과를 받습니다</dd><dt>여섯 객체</dt><dd>찾기, 읽기, 열기, 묶기, 요청, 결과</dd><dt>콜백</dt><dd>일이 되면 앱의 함수를 불러 알립니다</dd></dl>', '이제 이 API로 앱에서 카메라를 열어 봅니다.'],
-      ...LINE, packets: [ask('camapp', 'fwk', 0, '요청'), ask('fwk', 'service', 1.2, '요청'), answer('service', 'fwk', 2.6), answer('fwk', 'camapp', 3.8, '결과')],
+      ...LINE, packets: [ask('camapp', 'fwk', 0, '요청'), ask('fwk', 'service', 1.2, '요청'), answer('service', 'fwk', 2.6, '결과'), answer('fwk', 'camapp', 3.8, '결과')],
     },
   ],
 };

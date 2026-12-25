@@ -11,7 +11,7 @@ export const multi = {
   steps: [
     {
       kind: '문제', short: '렌즈마다 하나씩', title: '줌을 하면 화면이 끊깁니다',
-      body: ['뒷면에 초광각, 광각, 망원 렌즈가 있습니다. 저마다 센서도 따로 있는 <strong>별개의 카메라</strong>입니다.', '앱이 줌을 할 때마다 한 카메라를 닫고 다른 카메라를 열면, 그사이 화면이 끊깁니다. 색과 밝기도 갑자기 달라집니다.'],
+      body: ['뒷면에 초광각, 광각, 망원 렌즈가 있습니다. 저마다 센서도 따로 있는 <strong>별개의 카메라</strong>입니다.', '앱이 줌을 할 때마다 한 카메라를 닫고 다른 카메라를 열면, 그사이 화면이 끊깁니다. 색과 밝기도 갑자기 달라집니다. 그림은 앱과 센서 사이의 층을 줄였습니다.'],
       ...fork('camapp', 'sensorB', 'sensorC'), labels: { sensorB: '광각', sensorC: '망원' }, packets: [ask('camapp', 'sensorB', 0.2, '닫기'), ask('camapp', 'sensorC', 1.8, '열기')], off: { sensorB: 1.2, sensorC: [-9, 3.6] },
       notes: [{ on: 'camapp', at: 1.2, until: 3.6, text: '화면이 끊김', tone: 'bad' }],
       cards: [{ title: '줌을 하는 동안', lines: marked([['광각 닫기', 1.2, '화면 멈춤', 'bad'], ['망원 열기', 2.8, '기다림', 'checking'], ['망원 첫 화면', 3.6, '색이 달라짐', 'checking']]) }],

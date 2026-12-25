@@ -99,3 +99,16 @@ test('주소가 겹치지 않고, 쓰는 점의 종류가 모두 범례에 있�
 test('요청 점에는 무엇을 보내는지 이름표가 있다', () => {
   for (const l of lessons) for (const s of l.steps) for (const p of s.packets ?? []) if (p.kind === 'ask') assert.ok(p.tag, `${l.id} ${s.short} ${p.from}→${p.to}`);
 });
+
+test('카메라 레슨의 답에는 무엇을 돌려주는지 이름표가 있다', () => {
+  for (const l of subjects.find((s) => s.id === 'camera').lessons) for (const s of l.steps) for (const p of s.packets ?? []) if (p.kind === 'answer') assert.ok(p.tag, `${l.id} ${s.short} ${p.from}→${p.to}`);
+});
+
+test('카메라 레슨의 꺼진 물체에서는 점이 출발하지 않는다', () => {
+  for (const { short, packets = [], off = {} } of subjects.find((s) => s.id === 'camera').lessons.flatMap((l) => l.steps)) {
+    for (const p of packets) {
+      const [from = Infinity, until = Infinity] = [off[p.from] ?? []].flat();
+      assert.ok(p.at < from || p.at >= until, `${short} ${p.from}→${p.to}`);
+    }
+  }
+});

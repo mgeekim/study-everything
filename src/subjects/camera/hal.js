@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { fork, image, legend, marked, process, row, still, timeline, tower } from './kit.js';
+import { fork, handles, image, legend, marked, process, row, still, timeline, tower } from './kit.js';
 
 const LOW = { ...row('service', 'hal'), zones: [process('cameraserver', 0), process('HAL 프로세스', 1)] };
 
@@ -12,22 +12,22 @@ export const hal = {
     {
       kind: '개념', short: '공통 약속', title: '안은 달라도 겉은 같습니다',
       body: ['<strong>HAL</strong>(하드웨어 추상화 계층)은 안드로이드가 정한 함수 목록을 제조사가 자기 하드웨어에 맞게 채운 것입니다.', '카메라 서비스는 어느 회사의 폰이든 <strong>같은 함수</strong>를 부릅니다. 그 안에서 어떤 센서를 어떻게 움직일지는 HAL만 압니다.'],
-      ...fork('service', 'hal', 'halB'), packets: [ask('service', 'hal', 0.2, '한 장'), ask('service', 'halB', 0.2, '한 장'), answer('hal', 'service', 1.8), answer('halB', 'service', 2.1)],
+      ...fork('service', 'hal', 'halB'), packets: [ask('service', 'hal', 0.2, '한 장'), ask('service', 'halB', 0.2, '한 장'), answer('hal', 'service', 1.8, '결과'), answer('halB', 'service', 2.1, '결과')],
       notes: [{ on: 'hal', at: 1.2, text: 'A사의 방법' }, { on: 'halB', at: 1.2, text: 'B사의 방법' }],
       cards: [{ title: '같은 것과 다른 것', cols: ['', '제조사마다'], lines: still(['부르는 함수', '같음'], ['안쪽 구현', '다름'], ['화질 처리', '다름']) }],
     },
     {
       kind: '개념', short: '세 인터페이스', title: '찾고, 열고, 찍는 창구',
-      body: ['카메라 서비스는 이 폰에 어떤 카메라가 있는지 처음에는 모릅니다. 그래서 HAL에 묻고, 받은 <strong>카메라 목록</strong>을 기억해 둡니다.', 'HAL은 세 단계의 창구를 줍니다. <code>Provider</code>는 어떤 카메라가 있는지 답하고, <code>Device</code>는 카메라 한 대를, <code>Session</code>은 열려 있는 카메라를 나타냅니다.', '결과는 반대 방향의 <code>ICameraDeviceCallback</code>으로 돌아옵니다. AOSP의 <code>hardware/interfaces/camera</code>에 정의되어 있습니다.'],
-      ...LOW, packets: [ask('service', 'hal', 0, '어떤 카메라가 있나요?'), answer('hal', 'service', 1.2, '0번, 1번'), ask('service', 'hal', 2.6, '0번 열기'), ask('service', 'hal', 3.8, '요청'), answer('hal', 'service', 5.2, '결과')],
-      cards: [{ title: 'HAL 인터페이스', cols: ['이름', '하는 일'], lines: timeline([[['ICameraProvider', '목록 답하기'], 1], [['ICameraDevice', '열기'], 3.6], [['ICameraDeviceSession', '설정, 촬영'], 4.8], [['ICameraDeviceCallback', '결과 알림'], 6.2]]) }],
+      body: ['카메라 서비스는 이 폰에 어떤 카메라가 있는지 처음에는 모릅니다. 그래서 HAL에 묻고, 받은 <strong>카메라 목록</strong>을 기억해 둡니다.', 'HAL은 세 단계의 창구를 줍니다. <code>Provider</code>는 어떤 카메라가 있는지 답하고, <code>Device</code>는 카메라 한 대를, <code>Session</code>은 열려 있는 카메라를 나타냅니다. 카메라를 열면 HAL이 Session을 돌려주고, 촬영은 그 Session에 부탁합니다.', '결과는 반대 방향의 <code>ICameraDeviceCallback</code>으로 돌아옵니다. AOSP의 <code>hardware/interfaces/camera</code>에 정의되어 있습니다.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '어떤 카메라가 있나요?'), answer('hal', 'service', 1.2, '0번, 1번'), ask('service', 'hal', 2.6, '0번 열기'), answer('hal', 'service', 3.8, '0번 세션'), ask('service', 'hal', 5.2, '촬영 요청'), answer('hal', 'service', 6.4, '결과')],
+      cards: [{ title: 'HAL 인터페이스', cols: ['이름', '하는 일'], lines: timeline([[['ICameraProvider', '목록 답하기'], 1], [['ICameraDevice', '열기'], 3.6], [['ICameraDeviceSession', '설정, 촬영'], 4.8], [['ICameraDeviceCallback', '결과 알림'], 7.4]]) }],
     },
     {
       kind: '개념', short: '스트림 설정', title: 'configureStreams로 길을 닦습니다',
-      body: ['세션을 만들면 서비스가 출력 목록을 HAL에 넘깁니다. HAL은 센서 모드와 처리 파이프라인을 정하고, <strong>버퍼가 몇 개 필요한지</strong> 답합니다.', '둘을 다시 설정하는 무거운 일입니다. 약속에는 500ms 안에 끝내는 것이 좋고, 1초는 넘기지 말라고 적혀 있습니다. 모드를 바꿀 때 화면이 잠깐 멈추는 이유입니다.'],
-      ...LOW, packets: [ask('service', 'hal', 0, '스트림 2개'), answer('hal', 'service', 3, '버퍼 수')],
+      body: ['세션을 만들면 카메라 서비스가 스트림 목록을 HAL에 넘깁니다. HAL은 센서 모드와 처리 파이프라인을 정하고, <strong>버퍼가 몇 개 필요한지</strong> 답합니다.', '둘을 다시 설정하는 무거운 일입니다. 약속에는 500ms 안에 끝내는 것이 좋고, 1초는 넘기지 말라고 적혀 있습니다. 모드를 바꿀 때 화면이 잠깐 멈추는 이유입니다.'],
+      ...LOW, packets: [ask('service', 'hal', 0, '화면용, 사진용'), answer('hal', 'service', 3, '버퍼 수')],
       notes: [{ on: 'hal', at: 1, until: 3, text: '다시 설정하는 중' }],
-      cards: [{ title: '스트림별 답의 예', cols: ['스트림', '최대 버퍼'], lines: marked([[['미리보기 1920×1080', '4'], 4, '정해짐'], [['사진 4000×3000', '2'], 4.2, '정해짐']]) }],
+      cards: [{ title: '스트림별 답의 예', cols: ['스트림', '최대 버퍼'], lines: marked([[['화면용 1920×1080', '4'], 4, '정해짐'], [['사진용 4000×3000', '2'], 4.2, '정해짐']]) }],
     },
     {
       kind: '개념', short: '요청 받기', title: '받기만 하고 바로 돌아옵니다',
@@ -44,7 +44,7 @@ export const hal = {
         '촬영에 실패해도 번호표는 꼭 돌려줍니다. 그래야 그 버퍼를 다음 장에 다시 쓸 수 있습니다.',
       ],
       // 요청이 간 길이 사라지면 받는 길 셋(알림, 화면, 사진)이 나타난다. 알림과 이미지는 서로 섞여서 온다.
-      ...LOW, legend: { ...legend, write: '번호표' }, links: [['service', 'hal', 0, [-1, 2.4]], ...[-40, 0, 40].map((lane, i) => ['service', 'hal', lane, [2.6 + i * 0.2]])],
+      ...LOW, legend: handles, links: [['service', 'hal', 0, [-1, 2.4]], ...[-40, 0, 40].map((lane, i) => ['service', 'hal', lane, [2.6 + i * 0.2]])],
       packets: [
         { ...ask('service', 'hal', 0, '5번 사진+화면'), lane: 0 }, { ...ask('service', 'hal', 1, '6번 화면'), lane: 0 },
         { ...answer('hal', 'service', 3.5, '5번 셔터'), lane: -40 }, { ...image('hal', 'service', 4.6, '5번 화면'), lane: 0 },
@@ -78,7 +78,7 @@ export const hal = {
     {
       kind: '요약', short: '정리', title: '약속을 지키는 통역사',
       body: ['<dl class="terms"><dt>Provider, Device, Session</dt><dd>찾고, 열고, 찍는 세 창구</dd><dt>configureStreams</dt><dd>출력에 맞춰 길을 닦는 무거운 일</dd><dt>processCaptureRequest</dt><dd>빨리 받고, 결과는 나중에 보냅니다</dd><dt>processCaptureResult</dt><dd>스트림마다 순서를 지켜 돌려줍니다</dd></dl>', '다음에는 Camera2 API와 HAL의 안쪽을 한 번 더 들여다봅니다.'],
-      ...row('service', 'hal', 'driver'), packets: [ask('service', 'hal', 0, '촬영 요청'), ask('hal', 'driver', 1.1, '설정'), answer('driver', 'hal', 2.3), answer('hal', 'service', 3.4)],
+      ...row('service', 'hal', 'driver'), packets: [ask('service', 'hal', 0, '촬영 요청'), ask('hal', 'driver', 1.1, '설정'), answer('driver', 'hal', 2.3, '완료'), answer('hal', 'service', 3.4, '결과')],
     },
   ],
 };
