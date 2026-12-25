@@ -26,7 +26,7 @@ export const request = {
     },
     {
       kind: '개념', short: '겹쳐서 처리', title: '앞 장이 끝나기 전에 다음 장을 시작합니다',
-      body: ['한 장은 노출, 읽기, 처리를 거치느라 여러 프레임만큼 걸립니다. 다 끝난 뒤에 다음 장을 시작하면 미리보기가 뚝뚝 끊깁니다.', '그래서 공장의 컨베이어처럼 <strong>여러 장을 겹쳐</strong> 처리합니다. 한 장이 오래 걸려도 1초에 30장이 나올 수 있습니다. 대신 순서는 지킵니다.'],
+      body: ['한 장은 노출, 읽기, 처리를 거치느라 여러 프레임만큼 걸립니다. 다 끝난 뒤에 다음 장을 시작하면 미리보기가 뚝뚝 끊깁니다.', '그래서 공장의 컨베이어처럼 <strong>여러 장을 겹쳐</strong> 처리합니다. 이것이 <strong>요청 파이프라인</strong>입니다. 한 장이 오래 걸려도 1초에 30장이 나올 수 있습니다. 대신 순서는 지킵니다.'],
       things: {}, trays: [{ label: '처리 중인 요청', at: [0, 0], lines: frames.map((n, i) => ({ cells: [n], then: flow(i) })) }],
       cards: [{ title: '요청의 상태', cols: ['요청', ''], lines: frames.map((n, i) => ({ cells: [`${n}번`, ''], then: flow(i) })) }],
     },
@@ -58,7 +58,7 @@ export const request = {
     },
     {
       kind: '요약', short: '정리', title: '흐르는 주문서',
-      body: ['<dl class="terms"><dt>요청</dt><dd>한 장의 설정과 받을 곳을 담은 주문서</dd><dt>파이프라인</dt><dd>여러 장을 겹쳐, 순서대로 처리합니다</dd><dt>결과</dt><dd>셔터 알림, 결과 정보, 이미지가 나눠 옵니다</dd><dt>짝 맞추기</dt><dd>순서가 아니라 촬영 시각으로 맞춥니다</dd></dl>', '결과 정보와 따로 움직이는 이미지는 어떤 길로 갈까요? 다음 레슨의 주제입니다.'],
+      body: ['<dl class="terms"><dt>요청</dt><dd>한 장의 설정과 받을 곳을 담은 주문서</dd><dt>요청 파이프라인</dt><dd>여러 장을 겹쳐, 순서대로 처리합니다</dd><dt>결과</dt><dd>셔터 알림, 결과 정보, 이미지가 나눠 옵니다</dd><dt>짝 맞추기</dt><dd>순서가 아니라 촬영 시각으로 맞춥니다</dd></dl>', '결과 정보와 따로 움직이는 이미지는 어떤 길로 갈까요? 다음 레슨의 주제입니다.'],
       ...LINE, packets: [0, 0.7, 1.4].flatMap((d) => [ask('camapp', 'service', d), ask('service', 'hal', d + 1.1), answer('hal', 'service', d + 3), answer('service', 'camapp', d + 4.1)]),
     },
   ],
