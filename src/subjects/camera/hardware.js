@@ -56,7 +56,7 @@ export const hardware = {
     },
     {
       kind: '요약', short: '정리', title: '빛에서 사진까지',
-      body: ['<dl class="terms"><dt>드라이버</dt><dd>커널에서 부품을 켜고 제어합니다</dd><dt>센서</dt><dd>빛을 재서 한 색씩 RAW로 내보냅니다</dd><dt>ISP</dt><dd>RAW를 실시간으로 사진으로 바꿉니다</dd><dt>펌웨어</dt><dd>부품 안에서 도는 프로그램입니다</dd></dl>', '그런데 노출과 초점은 누가 정할까요? 다음 레슨의 3A가 답입니다.'],
+      body: ['<dl class="terms"><dt>드라이버</dt><dd>커널에서 부품을 켜고 제어합니다</dd><dt>센서</dt><dd>빛을 재서 한 색씩 RAW로 내보냅니다</dd><dt>ISP</dt><dd>RAW를 실시간으로 사진으로 바꿉니다</dd><dt>펌웨어</dt><dd>부품 안에서 도는 프로그램입니다</dd></dl>', '이 부품들이 어떻게 안드로이드의 카메라 목록에 오르는지 다음 레슨에서 이어 봅니다.'],
       ...PARTS, packets: [ask('driver', 'sensor', 0, '노출 시작'), ...[1.2, 1.7, 2.2, 2.7].map((t) => image('sensor', 'isp', t, t === 1.2 ? 'RAW' : ''))],
     },
   ],

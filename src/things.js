@@ -27,6 +27,7 @@ export const THINGS = {
   sensor: lens('이미지 센서'),
   screen: { label: ['화면', -132], front: 66, back: 110, size: [95, 190, 60], draw: () => [put(0, 0, 0, box('sand', 48, 26, 8, 8)), put(0, 0, 8, box('blue', 52, 6, 82, 7))] },
   codec: part('sand', '인코더'),
+  init: part('gold', 'init', gear),
   driver: part('sand', '드라이버', server),
   halB: part('green', 'HAL', gear),
   hal: part('green', 'HAL', gear),
