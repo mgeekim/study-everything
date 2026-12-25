@@ -1,7 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { fork, frames, LAYERS, legend, marked, PREVIEW, process, row, still, timeline, tower } from './kit.js';
 
-const JOB = { 앱: '화면과 버튼', 'Camera2 API': '앱이 부르는 함수', 서비스: '검사하고 나눠 주기', HAL: '제조사가 채우는 부분', 커널: '하드웨어를 직접 제어', 하드웨어: '렌즈, 센서, ISP' };
+const JOB = { 앱: '화면과 버튼', 'Camera2 API': '앱이 부르는 함수', 서비스: '검사하고 나눠 주기', HAL: '제조사가 채우는 부분', 커널: '드라이버로 부품 제어', 하드웨어: '렌즈, 센서, ISP' };
 const PATH = row('camapp', 'service', 'hal', 'sensor');
 
 export const map = {
@@ -52,7 +52,7 @@ export const map = {
     },
     {
       kind: '요약', short: '정리', title: '카메라 시스템의 지도',
-      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>프레임워크(FW)</dt><dd>Camera2 API와 카메라 서비스. 부탁을 받아 검사하고 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '이제 맨 위의 앱부터 한 층씩 내려갑니다.'],
+      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>프레임워크(FW)</dt><dd>Camera2 API와 카메라 서비스. 부탁을 받아 검사하고 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '층을 하나씩 보기 전에, 자주 나오는 용어부터 익힙니다.'],
       ...PATH, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2), answer('sensor', 'hal', 3.4), answer('hal', 'service', 4.5), answer('service', 'camapp', 5.6)],
     },
   ],

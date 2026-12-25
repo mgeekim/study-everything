@@ -50,13 +50,13 @@ export const hal = {
     },
     {
       kind: '개념', short: '바뀌어 온 길', title: '업데이트를 쉽게 하려고 바뀌어 왔습니다',
-      body: ['예전에는 안드로이드와 HAL이 한 덩어리에 가까워, 새 버전을 올리려면 HAL도 함께 고쳐야 했습니다.', 'Android 8.0의 <strong>Treble</strong>이 둘을 나누고 안정된 약속(HIDL)을 두었습니다. Android 13부터는 <strong>AIDL</strong>로 새 기능을 추가합니다. 코드에서 HIDL과 AIDL이 함께 보이는 이유입니다.'],
+      body: ['예전에는 안드로이드와 HAL이 한 덩어리에 가까워, 새 버전을 올리려면 HAL도 함께 고쳐야 했습니다.', 'Android 8.0의 <strong>Treble</strong>이 둘을 나누고 안정된 약속을 HIDL이라는 언어로 적었습니다. Android 13부터는 <strong>AIDL</strong>로 새 기능을 추가합니다. 코드에서 HIDL과 AIDL이 함께 보이는 이유입니다.'],
       things: {}, trays: tower('HAL'),
       cards: [{ title: '카메라 HAL의 약속', cols: ['버전', '방식'], lines: timeline([[['7.0 이하', '한 프로세스에서 직접'], 0.5, '', ''], [['8.0부터', 'HIDL, 프로세스 분리'], 1.2, '', 'checking'], [['13부터', 'AIDL'], 1.9, '지금']]) }],
     },
     {
       kind: '개념', short: '기기 등급', title: '할 수 있는 만큼 등급을 밝힙니다',
-      body: ['HAL은 자기가 어디까지 지원하는지 <strong>하드웨어 등급</strong>으로 알립니다. 등급이 높을수록 노출, 초점 등을 더 세밀하게 다룰 수 있습니다.', '등급이 낮아도 어떤 기능은 따로 지원할 수 있습니다. 앱은 등급만 보지 말고 필요한 <strong>기능이 있는지</strong> 확인하는 것이 좋습니다.'],
+      body: ['HAL은 자기가 어디까지 지원하는지 <strong>하드웨어 등급</strong>으로 알립니다. 등급이 높을수록 노출, 초점 등을 더 세밀하게 다룰 수 있습니다.', '등급이 낮아도 어떤 기능은 따로 지원할 수 있습니다. 재처리는 찍어 둔 이미지를 HAL에 다시 넣어 다듬는 일입니다. 앱은 등급만 보지 말고 필요한 <strong>기능이 있는지</strong> 확인하는 것이 좋습니다.'],
       ...row('camapp', 'service', 'hal'), packets: [ask('service', 'hal', 0, '설명서?'), answer('hal', 'service', 1.1, 'FULL'), ask('camapp', 'service', 2.5, '등급?'), answer('service', 'camapp', 3.6, 'FULL')],
       cards: [{ title: '하드웨어 등급', cols: ['등급', '뜻'], lines: timeline([[['LEGACY', '옛 기기 호환'], 0.4, '', ''], [['LIMITED', '기본 + 일부 기능'], 0.7, '', ''], [['FULL', '장마다 수동 조절'], 1, '', ''], [['LEVEL_3', 'FULL + RAW, 재처리'], 1.3, '', '']]).map((l, i) => (i === 2 ? { ...l, then: [{ at: 4.6, state: 'new', note: '이 폰' }] } : l)) }],
     },

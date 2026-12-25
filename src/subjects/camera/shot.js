@@ -40,7 +40,7 @@ export const shot = {
     },
     {
       kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',
-      body: ['녹화할 때는 화면용과 별도로 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼는 카메라 서비스를 거쳐 인코더로 넘어가 압축되므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
+      body: ['녹화할 때는 화면용과 별도로, 이미지를 동영상으로 압축하는 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 채운 버퍼는 카메라 서비스를 거쳐 인코더로 넘어가 압축되므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
       things: { screen: [0, 0], service: [0, -280], hal: [0, -560], codec: [-290, -280] }, links: [['screen', 'service'], ['service', 'hal'], ['service', 'codec']], packets: [...frames(0, 4, 0.8, '미리보기'), ...frames(0.4, 4, 0.8, '녹화', 'codec')],
       code: 'r = device.createCaptureRequest(\n  TEMPLATE_RECORD)\nr.addTarget(previewSurface)\nr.addTarget(encoderSurface)\nr.set(CONTROL_AE_TARGET_FPS_RANGE,\n  Range(30, 30))',
     },

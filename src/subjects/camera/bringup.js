@@ -44,7 +44,7 @@ export const bringup = {
     },
     {
       kind: '개념', short: 'HAL 등록', title: '무엇을 제공하는지 신고합니다',
-      body: ['제조사 쪽은 자기가 제공하는 HAL과 버전을 <strong>매니페스트</strong>에 적습니다. 안드로이드 쪽은 필요한 것을 적어 두고, 둘이 맞는지 견줍니다. 이 틀이 <strong>VINTF</strong>입니다.', '덕분에 안드로이드만 새 버전으로 바꿔도 되는지 미리 알 수 있습니다. 켜진 HAL은 서비스 관리자에 같은 이름으로 자기를 등록합니다.'],
+      body: ['제조사 쪽은 자기가 제공하는 HAL과 버전을 <strong>매니페스트</strong>에 적습니다. 안드로이드 쪽은 필요한 것을 적어 두고, 둘이 맞는지 견줍니다. 이 틀이 <strong>VINTF</strong>입니다.', '덕분에 안드로이드만 새 버전으로 바꿔도 되는지 미리 알 수 있습니다. 켜진 HAL은 이름으로 서비스를 찾아 주는 서비스 관리자에 같은 이름으로 자기를 등록합니다.'],
       ...row('file', 'hal'), labels: { file: '매니페스트' }, packets: [image('file', 'hal', 0.3, '이름, 버전')],
       code: '<hal format="aidl">\n  <name>\n    android.hardware.camera.provider\n  </name>\n  <version>3</version>\n  <fqname>\n    ICameraProvider/internal/0\n  </fqname>\n</hal>',
     },

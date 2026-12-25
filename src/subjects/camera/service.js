@@ -10,14 +10,20 @@ export const service = {
   legend,
   steps: [
     {
+      kind: '개념', short: '카메라 서비스', title: '모든 앱의 부탁을 받는 한 곳입니다',
+      body: ['<strong>카메라 서비스</strong>는 폰의 카메라를 도맡아 관리하는 프로그램입니다. 폰이 켜질 때 함께 시작되고, <code>cameraserver</code>라는 프로세스에서 돕니다.', 'Camera2 API는 앱마다 있지만 카메라 서비스는 <strong>폰에 하나</strong>입니다. 모든 앱의 부탁이 모이므로 검사하고, 순서를 정하고, HAL에 전할 수 있습니다.'],
+      ...fork('service', 'camapp', 'phone'), packets: [ask('camapp', 'service', 0.2, '부탁'), ask('phone', 'service', 0.7, '부탁')],
+      cards: [{ title: '카메라 서비스가 하는 일', lines: timeline([['권한과 앱의 상태 검사', 1.4], ['누가 쓸지 정하기', 1.9], ['요청을 줄 세워 HAL에 보내기', 2.4], ['결과와 버퍼를 돌려주기', 2.9]]) }],
+    },
+    {
       kind: '개념', short: 'Binder', title: '프로세스 사이를 Binder로 건넙니다',
       body: ['앱에서 <code>openCamera</code>를 부르면 실제 일은 다른 프로세스인 <code>cameraserver</code>에서 일어납니다. 프로세스끼리는 메모리를 함부로 볼 수 없습니다.', '<strong>Binder</strong>는 다른 프로세스의 함수를 내 함수처럼 부르게 해 주는 안드로이드의 통로입니다. 부른 쪽이 누구인지도 함께 전해져, 받는 쪽이 <strong>권한을 확인</strong>할 수 있습니다.'],
       ...row('fwk', 'service'), zones: [process('앱 프로세스', 0), process('cameraserver', 1)], packets: [ask('fwk', 'service', 0.3, 'Binder 호출'), answer('service', 'fwk', 2, '응답')],
-      cards: [{ title: '함께 전해지는 것', lines: timeline([['부르는 함수와 값', 1.3], ['부른 앱의 UID', 1.6, '권한 확인용']]) }],
+      cards: [{ title: '함께 전해지는 것', lines: timeline([['부르는 함수와 값', 1.3], ['부른 앱의 번호(UID)', 1.6, '권한 확인용']]) }],
     },
     {
       kind: '개념', short: '네 가지 약속', title: '오가는 말은 AIDL에 적혀 있습니다',
-      body: ['두 프로세스가 주고받을 함수 목록은 <strong>AIDL</strong> 파일로 정합니다. 카메라에는 크게 네 가지가 있습니다.', '두 개는 앱 쪽에서 서비스를 부를 때, 두 개는 서비스가 앱 쪽에 알려 줄 때 씁니다. AOSP의 <code>frameworks/av/camera/aidl</code>에서 직접 볼 수 있습니다.'],
+      body: ['두 프로세스가 주고받을 함수 목록은 <strong>AIDL</strong>(안드로이드 인터페이스 정의 언어) 파일로 정합니다. 카메라에는 크게 네 가지가 있습니다.', '두 개는 앱 쪽에서 서비스를 부를 때, 두 개는 서비스가 앱 쪽에 알려 줄 때 씁니다. AOSP의 <code>frameworks/av/camera/aidl</code>에서 직접 볼 수 있습니다.'],
       ...row('fwk', 'service'), packets: [ask('fwk', 'service', 0.2), answer('service', 'fwk', 2)],
       cards: [{ title: '네 가지 인터페이스', cols: ['이름', '쓰임'], lines: timeline([[['ICameraService', '목록, 열기'], 0.6], [['ICameraDeviceUser', '요청 보내기'], 1.1], [['ICameraServiceListener', '상태 변화'], 2.4], [['ICameraDeviceCallbacks', '촬영 결과'], 2.9]]) }],
     },

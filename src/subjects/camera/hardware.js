@@ -14,7 +14,7 @@ export const hardware = {
   steps: [
     {
       kind: '개념', short: '드라이버', title: '커널의 드라이버가 부품을 움직입니다',
-      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
+      body: ['HAL은 하드웨어를 직접 만지지 않고 커널의 <strong>드라이버</strong>에 부탁합니다. 드라이버는 전원, 신호, 메모리를 다룰 권한이 있습니다.', '리눅스에는 카메라용 공통 틀인 <strong>V4L2</strong>(Video4Linux2)가 있어 많은 드라이버가 이를 바탕으로 합니다. 세부 구조는 칩 회사마다 다릅니다. 다른 그림에서는 드라이버를 줄이고 HAL과 부품을 바로 잇기도 합니다.'],
       ...row('hal', 'driver', 'sensor'), packets: [ask('hal', 'driver', 0, 'ioctl'), ask('driver', 'sensor', 1.2, '설정'), answer('sensor', 'driver', 2.6), answer('driver', 'hal', 3.7, '완료')],
       cards: [{ title: '어디서 도나', cols: ['이름', '있는 곳'], lines: still(['HAL', '사용자 공간'], ['드라이버', '커널'], ['센서', '하드웨어']) }],
     },
@@ -50,7 +50,7 @@ export const hardware = {
     },
     {
       kind: '개념', short: '켜는 순서', title: '켜는 순서를 지켜야 깨어납니다',
-      body: ['센서는 전원만 넣는다고 바로 찍지 못합니다. 전원, 기준 신호, 초기화를 <strong>정해진 순서와 간격</strong>으로 넣어야 합니다. 값은 센서의 설명서에 있습니다.', '드라이버는 먼저 센서의 번호를 읽어 <strong>맞는 부품인지</strong> 확인합니다. 여기서 막히면 카메라가 목록에 나타나지 않을 수 있습니다.'],
+      body: ['센서는 전원만 넣는다고 바로 찍지 못합니다. 전원, 박자를 맞추는 신호(클럭), 초기화를 <strong>정해진 순서와 간격</strong>으로 넣어야 합니다. 값은 센서의 설명서에 있습니다.', '드라이버는 먼저 센서의 번호를 읽어 <strong>맞는 부품인지</strong> 확인합니다. 여기서 막히면 카메라가 목록에 나타나지 않을 수 있습니다.'],
       ...row('driver', 'sensor'), packets: [ask('driver', 'sensor', 0, '전원'), ask('driver', 'sensor', 0.9, '클럭'), ask('driver', 'sensor', 1.8, '번호?'), answer('sensor', 'driver', 3, '번호'), ask('driver', 'sensor', 4.2, '시작')],
       cards: [{ title: '센서 깨우기 (흔한 예)', lines: timeline([['전원 넣기', 1], ['클럭 넣고 리셋 풀기', 1.9], ['센서 번호 확인', 4], ['설정값 보내기', 4.6], ['이미지 내보내기 시작', 5.2]]) }],
     },

@@ -11,7 +11,7 @@ export const buffer = {
   steps: [
     {
       kind: '문제', short: '너무 큰 이미지', title: '이미지를 복사하면 감당할 수 없습니다',
-      body: ['4000×3000 이미지 한 장은 흔한 YUV 형식으로 약 18MB입니다. 1초에 30장이면 540MB입니다.', '층을 지날 때마다 복사한다면 그 몇 배를 옮겨야 합니다. 느려지고, 뜨거워지고, 배터리가 줄어듭니다.'],
+      body: ['4000×3000 이미지 한 장은 화면에 흔히 쓰는 YUV 형식으로 약 18MB입니다. 1초에 30장이면 540MB입니다.', '층을 지날 때마다 복사한다면 그 몇 배를 옮겨야 합니다. 느려지고, 뜨거워지고, 배터리가 줄어듭니다.'],
       ...row('hal', 'service', 'camapp'), packets: [0, 0.5, 1, 1.5].flatMap((t) => [image('hal', 'service', t, t ? '' : '18MB'), image('service', 'camapp', t + 1.1, t ? '' : '18MB')]),
       notes: [{ on: 'service', at: 2.4, text: '복사가 밀림', tone: 'bad' }],
       cards: [{ title: '4000×3000 YUV', cols: ['', '크기'], lines: timeline([[['한 장', '18MB'], 0.6, '', ''], [['1초 (30장)', '540MB'], 1.4, '', 'checking'], [['두 번 복사', '1,080MB'], 2.4, '너무 많음', 'bad']]) }],

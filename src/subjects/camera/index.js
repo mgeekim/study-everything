@@ -1,5 +1,6 @@
 import { box, iso, onFace, svg } from '../../iso.js';
 import { aaa } from './aaa.js';
+import { api } from './api.js';
 import { app } from './app.js';
 import { bringup } from './bringup.js';
 import { buffer } from './buffer.js';
@@ -9,10 +10,12 @@ import { hardware } from './hardware.js';
 import { inside } from './inside.js';
 import { map } from './map.js';
 import { multi } from './multi.js';
+import { photo } from './photo.js';
 import { preview } from './preview.js';
 import { request } from './request.js';
 import { service } from './service.js';
 import { shot } from './shot.js';
+import { words } from './words.js';
 
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
@@ -29,6 +32,6 @@ export const camera = {
       ...[[28, 27], [28, 57], [58, 42]].map(([x, y]) => svg('g', { class: 'lens', transform: `translate(${x} ${y})` }, svg('circle', { r: 13 }), svg('circle', { r: 7 }), svg('circle', { r: 2, cx: -2.5, cy: -2.5 }))),
       svg('circle', { class: 'flash', cx: 59, cy: 20, r: 4 })),
   ],
-  lessons: [map, app, preview, service, request, buffer, hal, inside, hardware, bringup, aaa, shot, multi, debug],
+  lessons: [map, photo, words, api, app, preview, service, request, buffer, hal, inside, hardware, bringup, aaa, shot, multi, debug],
   soon: [],
 };
