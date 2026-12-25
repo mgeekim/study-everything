@@ -79,6 +79,14 @@ header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin
 .art .lens circle { fill: var(--edge); }
 .art .lens circle + circle { fill: var(--blue); }
 .art .lens circle + circle + circle { fill: #fff; }
+.art .glass { fill: #fff; stroke: var(--edge); stroke-width: 1.8; }
+.art .app-icon { stroke: var(--edge); stroke-width: 1.6; }
+.app-icon.blue { fill: var(--blue); }
+.app-icon.green { fill: var(--green); }
+.app-icon.gold { fill: var(--gold); }
+.app-icon.red { fill: var(--red); }
+.app-icon.violet { fill: var(--violet); }
+.app-icon.orange { fill: var(--orange); }
 .art .flash { fill: var(--gold); stroke: var(--edge); stroke-width: 1.6; }
 .art .float { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .subject:hover .float, .subject:focus-visible .float { transform: translateY(-12px); }
