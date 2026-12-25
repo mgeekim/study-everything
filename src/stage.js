@@ -18,6 +18,8 @@ const tileAt = ({ at: [x, y], stack }, i) => (stack ? [x, y, i * LAYER] : [x + i
 // 점선 판의 네 변 [왼쪽 x, 뒤 y, 오른쪽 x, 앞 y]
 const frame = ({ at: [x, y], stack, lines, slots = 0 }) => (stack ? [x - 76, y - 76, x + 76, y + 76] : [x - 44, y - 46, x + (Math.max(lines.length, slots) - 1) * GAP + 44, y + 46]);
 const framesOf = (step) => [...(step.trays ?? []).map((tray) => ({ ...tray, frame: frame(tray) })), ...(step.zones ?? []).map((z) => ({ ...z, frame: z.at }))];
+// side: 이름을 구역의 오른쪽 변을 따라 적는다. 앞뒤로 지나는 연결선과 겹치지 않는다.
+const titled = (area) => svg('text', { transform: area.side ? `matrix(.866 -.5 .866 .5 ${iso(area.frame[2] + 24, area.frame[3] - 6)})` : `matrix(.866 .5 -.866 .5 ${nameAt(area)})` }, area.label);
 const nameAt = ({ frame: [x0, y0, , y1], back }) => iso(x0 + 10, back ? y0 - 38 : y1 + 22); // back: 이름을 표 뒤쪽에 적는다
 
 export function createStage(root, cards, onTime) {
@@ -65,8 +67,8 @@ export function createStage(root, cards, onTime) {
       }
     }
     for (const area of framesOf(step)) {
-      const [x, y] = nameAt(area);
-      ends.push([x - 16, y - 16, x + 125, y + 80]);
+      const [x, y] = area.side ? iso(area.frame[2] + 24, area.frame[3] - 6) : nameAt(area);
+      ends.push(area.side ? [x - 16, y - 80, x + 135, y + 12] : [x - 16, y - 16, x + 125, y + 80]);
     }
     for (const { at: [x0, y0, x1, y1] } of step.zones ?? []) {
       for (const k of [0, 0.25, 0.5, 0.75, 1]) {
@@ -120,12 +122,12 @@ export function createStage(root, cards, onTime) {
     const key = areas.map((x) => [x.label, x.frame]).join();
     traysFresh = key !== trayKey;
     trayKey = key;
-    plates.replaceChildren(...areas.map((x) => g('zone', plate('', ...x.frame, 14), svg('text', { transform: `matrix(.866 .5 -.866 .5 ${nameAt(x)})` }, x.label))));
+    plates.replaceChildren(...areas.map((x) => g('zone', plate('', ...x.frame, 14), titled(x))));
     tiles.replaceChildren(...trays.flatMap((x) => x.lines.map((line) => {
       const text = line.tile ?? line.cells[0];
       return x.stack
         ? g('tile', box('violet', 60, 60, LAYER, 8), svg('text', { transform: `matrix(.866 .5 0 1 ${iso(0, 60, LAYER / 2 - 5)})` }, text)) // 이름은 앞면에 적는다
-        : g('tile', box('violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, text));
+        : g('tile', box(line.tone ?? 'violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, text));
     })));
     joins.replaceChildren(...(step.joins ?? []).map(({ from, to }) => {
       const [a, b] = [tileAt(trays[from[0]], from[1]), tileAt(trays[to[0]], to[1])];

@@ -7,6 +7,9 @@ const gear = () => svg('path', { class: 'icon', d: 'M-13-80h26M-13-71h26M-13-62h
 const rack = () => svg('path', { class: 'icon', d: [0, 1, 2].map((i) => `M${iso(-32, 46, 54 - i * 18)}L${iso(12, 46, 54 - i * 18)}M${iso(26, 46, 54 - i * 18)}l.1 0`).join('') });
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const cargo = (tone) => ({ label: ['컨테이너', -132], front: 68, back: 116, size: [95, 190, 60], draw: () => [crate(tone, 44, 54, 62)] });
+const part = (tone, title, icon = () => '') => ({ front: 68, back: 118, size: [100, 160, 60], draw: () => [box(tone, 56, 56, 66, 14), icon(), name(-32, title)] });
+const aperture = () => svg('path', { class: 'icon', d: 'M-16-82h7l4-5h10l4 5h7v19h-32zM6-72.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0' });
+const lens = (title) => ({ label: [title, -132], front: 62, back: 100, size: [95, 190, 60], draw: () => [box('sand', 50, 50, 18, 10), put(0, 0, 18, cylinder('blue', 32, 24)), put(0, 0, 42, cylinder('violet', 19, 8))] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
 
 // front/back: 물체 중심에서 연결선 끝까지의 거리. 뒤로 가는 선은 물체에 가려지므로 더 멀리서 시작한다.
@@ -17,6 +20,20 @@ export const THINGS = {
   file: { label: ['orders.txt', -132], front: 24, back: 60, size: [70, 225, 30], draw: () => [paper(44, 88)] },
   volume: { label: ['볼륨', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('green', 44, 74)] },
   store: cargo('violet'), // DB가 든 컨테이너
+  // 안드로이드 카메라: 하드웨어가 뒤, 앱이 앞
+  sensorC: lens('이미지 센서'),
+  sensorB: lens('이미지 센서'),
+  isp: { label: ['ISP', -132], front: 66, back: 104, size: [95, 190, 60], draw: () => [box('sand', 54, 54, 12, 6), put(0, 0, 12, box('gold', 36, 36, 18, 6))] },
+  sensor: lens('이미지 센서'),
+  screen: { label: ['화면', -132], front: 66, back: 110, size: [95, 190, 60], draw: () => [put(0, 0, 0, box('sand', 48, 26, 8, 8)), put(0, 0, 8, box('blue', 52, 6, 82, 7))] },
+  codec: part('sand', '인코더'),
+  driver: part('sand', '드라이버', server),
+  halB: part('green', 'HAL', gear),
+  hal: part('green', 'HAL', gear),
+  service: part('gold', '카메라 서비스', gear),
+  fwk: part('violet', '프레임워크', server),
+  phone: part('red', '통화 앱', server),
+  camapp: part('blue', '카메라 앱', aperture),
   hub: { label: ['레지스트리', -132], front: 74, back: 116, size: [105, 160, 70], draw: () => [box('sand', 60, 60, 26, 10), put(-28, -22, 26, crate('violet', 20, 26, 28)), put(26, -22, 26, crate('gold', 20, 26, 28)), put(0, 34, 26, crate('blue', 26, 20, 28))] },
   shop: cargo('blue'),
   spare: cargo('blue'),

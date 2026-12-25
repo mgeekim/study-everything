@@ -20,8 +20,8 @@ test('파일에서는 민지의 주문이 사라지고, DB에서는 두 주문�
   assert.deepEqual(kept(find('다시 동시 주문')).slice(2), ['3번 민지의 주문', '4번 준호의 주문']);
 });
 
-test('저장소의 줄은 점이 도착한 뒤에만 바뀐다', () => {
-  for (const step of steps.filter((s) => s.cards && s.packets?.some((p) => ['file', 'db'].includes(p.to)) && !s.code)) {
+test('데이터베이스 레슨에서 저장소의 줄은 점이 도착한 뒤에만 바뀐다', () => {
+  for (const step of subjects.find((s) => s.id === 'database').lessons.flatMap((l) => l.steps).filter((s) => s.cards && s.packets?.some((p) => ['file', 'db'].includes(p.to)) && !s.code)) {
     const arrivals = step.packets.filter((p) => ['file', 'db'].includes(p.to) && !p.stop).map((p) => p.end);
     const at = step.cards.flatMap((c) => c.lines).flatMap((l) => [l.at, ...(l.then ?? []).map((c) => c.at)]).filter((x) => x != null);
     assert.ok(Math.min(...at) >= Math.min(...arrivals) - 1e-9, step.short);

@@ -188,6 +188,7 @@ article { padding: 18px 20px; }
 .pill.small .lip { display: none; }
 .pill.bad rect:not(.lip) { fill: var(--bad); }
 #stage .pill.bad text { fill: var(--bad-ink); }
+.solid.red { --tone: var(--red); }
 .solid.gold { --tone: var(--gold); }
 .solid.paper { --tone: var(--paper); }
 .solid.paper .top { fill: #fff; }
