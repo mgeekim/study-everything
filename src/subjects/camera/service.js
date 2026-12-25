@@ -11,7 +11,7 @@ export const service = {
   steps: [
     {
       kind: '개념', short: '카메라 서비스', title: '모든 앱의 부탁을 받는 한 곳입니다',
-      body: ['<strong>카메라 서비스</strong>는 폰의 카메라를 도맡아 관리하는 프로그램입니다. 폰이 켜질 때 함께 시작되고, <code>cameraserver</code>라는 프로세스에서 돕니다.', 'Camera2 API는 앱마다 있지만 카메라 서비스는 <strong>폰에 하나</strong>입니다. 모든 앱의 부탁이 모이므로 검사하고, 순서를 정하고, HAL에 전할 수 있습니다.'],
+      body: ['<strong>카메라 서비스</strong>는 폰의 카메라를 도맡아 관리하는 프로그램입니다. 폰이 켜질 때 함께 시작되고, <code>cameraserver</code>라는 프로세스에서 돕니다.', 'Camera2 API와 카메라 서비스는 모두 프레임워크입니다. Camera2 API는 호출한 앱의 프로세스 안에서 돌고, 카메라 서비스는 별도 프로세스에서 <strong>폰에 하나만</strong> 돕니다. 모든 앱의 부탁이 모이므로 검사하고, 순서를 정하고, HAL에 전할 수 있습니다.'],
       ...fork('service', 'camapp', 'phone'), packets: [ask('camapp', 'service', 0.2, '부탁'), ask('phone', 'service', 0.7, '부탁')],
       cards: [{ title: '카메라 서비스가 하는 일', lines: timeline([['권한과 앱의 상태 검사', 1.4], ['누가 쓸지 정하기', 1.9], ['요청을 줄 세워 HAL에 보내기', 2.4], ['결과와 버퍼를 돌려주기', 2.9]]) }],
     },
