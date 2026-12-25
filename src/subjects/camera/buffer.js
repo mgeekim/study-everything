@@ -1,3 +1,4 @@
+import { answer, ask } from '../../story.js';
 import { frames, image, legend, marked, PREVIEW, row, STREAMS, timeline } from './kit.js';
 
 const FLOW = row('hal', 'service', 'screen');
@@ -46,20 +47,33 @@ export const buffer = {
       cards: [{ title: 'ImageReader (최대 3장)', lines: marked([['1번', 2.3, '앱이 쥐고 있음', 'bad'], ['2번', 3, '앱이 쥐고 있음', 'bad'], ['3번', 3.7, '앱이 쥐고 있음', 'bad']]) }],
     },
     {
-      kind: '개념', short: '스트림 조합', title: '무엇을 함께 받을지 정한 목록입니다',
+      kind: '개념', short: '스트림 만들기', title: '받을 곳마다 길을 하나씩 만듭니다',
       body: [
-        '카메라 앱은 같은 장면을 여러 곳에 씁니다. 화면에는 작은 이미지를 계속 보여 주고, 사진은 큰 이미지로 저장합니다. 받을 곳마다 길이 하나씩 있고, 이 길이 스트림입니다. 화면용은 화면으로 가고, 분석용과 사진용은 앱이 받습니다.',
-        '앱은 촬영하기 전에 “화면, QR 분석, 사진으로 보내 줘”라고 <strong>받을 곳의 목록을 한꺼번에</strong> 알려 줍니다. 이것이 여러 스트림을 한 세션으로 묶는다는 뜻입니다. 이미지를 하나로 합치는 것이 아닙니다. 목록에 적은 크기와 형식의 짝이 <strong>스트림 조합</strong>입니다.',
-        '목록을 받으면 <strong>카메라 서비스가 받을 곳마다 스트림을 하나씩 만들고</strong>, HAL이 그에 맞춰 준비합니다. 그림에서는 부탁이 간 길을 지우고 새로 생긴 스트림의 길만 남겼습니다.',
-        '스트림은 <strong>HAL에서 카메라 서비스를 거쳐 받을 곳까지</strong> 이어집니다. 이 길로 가는 것은 이미지가 아니라 <strong>번호표</strong>입니다. 이미지는 공유 메모리에 그대로 있고, 받은 쪽이 번호표를 보고 찾아가 읽습니다.',
+        '카메라 앱은 같은 장면을 여러 곳에 씁니다. 화면에는 작은 이미지를 계속 보여 주고, 사진은 큰 이미지로 저장합니다. 받을 곳마다 길이 하나씩 있고, 이 길이 <strong>스트림</strong>입니다.',
+        '앱은 촬영하기 전에 “화면, QR 분석, 사진으로 보내 줘”라고 받을 곳의 목록을 한꺼번에 알려 줍니다. 이것이 여러 스트림을 <strong>한 세션으로 묶는다</strong>는 뜻입니다. 이미지를 하나로 합치는 것이 아닙니다.',
+        '목록을 받으면 카메라 서비스가 스트림을 하나씩 만들고, HAL이 그에 맞춰 준비합니다. 스트림은 HAL에서 카메라 서비스를 거쳐 받을 곳까지 이어집니다.',
+        '이 길로 가는 것은 이미지가 아니라 <strong>번호표</strong>입니다. 이미지는 공유 메모리에 그대로 있고, 받은 쪽이 번호표를 보고 찾아가 읽습니다.',
+      ],
+      ...STREAMS,
+      cards: [{ title: '앱이 알려 준 목록', cols: ['받을 곳', '크기', '언제'], lines: [[['화면', '작게', '계속'], 3.3, 6.9, '1번 받음'], [['QR 분석', '작게', '계속'], 3.6, 7.7, '2번 받음'], [['사진', '크게', '누를 때만'], 3.9, 8.5, '3번 받음']].map(([cells, ready, got, note]) => ({ cells, then: [{ at: ready, state: 'checking', note: '길 준비됨' }, { at: got, state: 'new', note }] })) }],
+    },
+    {
+      kind: '개념', short: '스트림 조합', title: '함께 받을 스트림의 크기와 형식입니다',
+      body: [
+        '<strong>스트림 조합</strong>은 한 세션에서 함께 받을 스트림들의 크기와 형식을 모은 것입니다. “화면은 작게, 분석도 작게, 사진은 크게”가 조합 하나입니다.',
         '모두 크게 받을 수는 없습니다. 주방의 불이 세 개뿐이면 큰 냄비를 여러 개 한꺼번에 올릴 수 없는 것과 같습니다. 카메라도 센서와 처리 회로, 메모리를 모든 스트림이 나눠 씁니다.',
         '그래서 안드로이드는 폰의 등급마다 <strong>반드시 되는 조합</strong>을 표로 정해 두었습니다. 표에 없는 조합은 “이것도 되나요?”라고 먼저 물어보고(<code>isSessionConfigurationSupported</code>), 안 되면 크기를 줄이거나 하나를 뺍니다.',
       ],
-      ...STREAMS,
-      cards: [
-        { title: '앱이 알려 준 목록', cols: ['받을 곳', '크기', '언제'], lines: [[['화면', '작게', '계속'], 3.3, 6.9, '1번 받음'], [['QR 분석', '작게', '계속'], 3.6, 7.7, '2번 받음'], [['사진', '크게', '누를 때만'], 3.9, 8.5, '3번 받음']].map(([cells, ready, got, note]) => ({ cells, then: [{ at: ready, state: 'checking', note: '길 준비됨' }, { at: got, state: 'new', note }] })) },
-        { title: '다른 조합이라면 (예)', cols: ['화면', '분석', '사진'], lines: [{ cells: ['크게', '크게', '크게'], state: 'bad', note: '안 됨' }] },
+      ...row('camapp', 'service', 'hal'),
+      packets: [
+        ask('camapp', 'service', 0, '모두 크게?'), ask('service', 'hal', 1.1, '모두 크게?'), answer('hal', 'service', 2.6, '안 됨'), answer('service', 'camapp', 3.7, '안 됨'),
+        ask('camapp', 'service', 5.6, '사진만 크게?'), ask('service', 'hal', 6.7, '사진만 크게?'), answer('hal', 'service', 8.2, '됨'), answer('service', 'camapp', 9.3, '됨'),
       ],
+      notes: [{ on: 'camapp', at: 4.7, until: 5.6, text: '크기 줄이기' }],
+      cards: [{ title: '어떤 폰의 예', cols: ['화면', '분석', '사진'], lines: [
+        { cells: ['크게', '크게', '크게'], then: [{ at: 4.7, state: 'bad', note: '안 됨' }] },
+        { cells: ['작게', '작게', '크게'], at: 5.6, then: [{ at: 10.3, state: 'new', note: '됨' }] },
+      ] }],
     },
     {
       kind: '해결', short: '필요할 때 받기', title: '버퍼는 필요한 순간에 받습니다',
