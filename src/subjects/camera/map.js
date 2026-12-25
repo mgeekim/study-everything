@@ -1,13 +1,13 @@
 import { answer, ask } from '../../story.js';
 import { fork, frames, LAYERS, legend, marked, PREVIEW, process, row, still, timeline, tower } from './kit.js';
 
-const JOB = { 앱: '화면과 버튼', 프레임워크: '앱이 부르는 카메라 API', 서비스: '검사하고 나눠 주기', HAL: '제조사가 채우는 부분', 커널: '하드웨어를 직접 제어', 하드웨어: '렌즈, 센서, ISP' };
+const JOB = { 앱: '화면과 버튼', 'Camera2 API': '앱이 부르는 함수', 서비스: '검사하고 나눠 주기', HAL: '제조사가 채우는 부분', 커널: '하드웨어를 직접 제어', 하드웨어: '렌즈, 센서, ISP' };
 const PATH = row('camapp', 'service', 'hal', 'sensor');
 
 export const map = {
   id: 'map',
   title: '한눈에 보는 카메라 시스템',
-  summary: '앱, 프레임워크, 서비스, HAL, 하드웨어가 하는 일',
+  summary: '앱, Camera2 API, 카메라 서비스, HAL, 하드웨어가 하는 일',
   legend,
   steps: [
     {
@@ -26,10 +26,10 @@ export const map = {
     },
     {
       kind: '개념', short: '어디서 실행되나', title: '층마다 사는 곳이 다릅니다',
-      body: ['앱과 프레임워크 API는 앱 프로세스에서, 카메라 서비스는 <code>cameraserver</code>라는 별도 프로세스에서 실행됩니다. HAL도 보통 또 다른 프로세스입니다.', '프로세스가 나뉘어 있어 한 곳이 죽어도 나머지가 함께 죽지 않고, <strong>각자 필요한 권한만</strong> 가집니다. 드라이버는 커널 안에서 돕니다.'],
+      body: ['앱과 Camera2 API는 앱 프로세스에서, 카메라 서비스는 <code>cameraserver</code>라는 별도 프로세스에서 실행됩니다. HAL도 보통 또 다른 프로세스입니다.', '프로세스가 나뉘어 있어 한 곳이 죽어도 나머지가 함께 죽지 않고, <strong>각자 필요한 권한만</strong> 가집니다. 드라이버는 커널 안에서 돕니다.'],
       ...PATH, zones: [process('앱 프로세스', 0), process('cameraserver', 1), process('HAL 프로세스', 2)],
       packets: [ask('camapp', 'service', 0.3), ask('service', 'hal', 1.5), ask('hal', 'sensor', 2.7)],
-      cards: [{ title: '누가 만드나', cols: ['층', '만드는 곳'], lines: still(['앱', '앱 개발자'], ['프레임워크, 서비스', '안드로이드'], ['HAL, 드라이버', '제조사와 칩 회사']) }],
+      cards: [{ title: '누가 만드나', cols: ['층', '만드는 곳'], lines: still(['앱', '앱 개발자'], ['Camera2 API, 서비스', '안드로이드'], ['HAL, 드라이버', '제조사와 칩 회사']) }],
     },
     {
       kind: '개념', short: '요청과 결과', title: '요청이 내려가고 결과가 올라옵니다',
@@ -39,20 +39,20 @@ export const map = {
     },
     {
       kind: '개념', short: '이미지의 길', title: '이미지는 앱을 거치지 않아도 됩니다',
-      body: ['미리보기를 1초에 30장씩 층마다 복사하면 너무 느립니다. 큰 이미지는 <strong>공유 메모리(버퍼)</strong>에 그대로 두고, “몇 번 버퍼인지” 적은 <strong>번호표</strong>만 넘깁니다.', 'HAL이 버퍼를 채우면 번호표는 카메라 서비스로 돌아오고, 서비스가 화면에 넘깁니다. 다른 레슨의 그림에서는 이 걸음을 줄여 HAL과 화면을 바로 잇기도 합니다.'],
+      body: ['미리보기를 1초에 30장씩 층마다 복사하면 너무 느립니다. 큰 이미지는 <strong>공유 메모리(버퍼)</strong>에 그대로 두고, “몇 번 버퍼인지” 적은 <strong>번호표</strong>만 넘깁니다.', 'HAL이 버퍼를 채우면 번호표는 카메라 서비스로 돌아오고, 서비스가 화면에 넘깁니다. 센서와 화면을 바로 이은 그림은 이 걸음을 줄인 것입니다.'],
       ...PREVIEW,
       packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1), ...frames(2.3, 3, 0.8, '번호표')],
       cards: [{ title: '미리보기 한 장', cols: ['누가', '하는 일'], lines: timeline([[['HAL', '버퍼에 이미지를 채움'], 2.3], [['카메라 서비스', '번호표를 받아 넘김'], 3.3], [['화면', '버퍼를 읽어 보여 줌'], 4.4]]) }],
     },
     {
       kind: '개념', short: '프레임워크', title: 'FW는 프레임워크입니다',
-      body: ['카메라 개발에서 <strong>FW</strong>는 앱과 HAL 사이의 <strong>프레임워크</strong>(framework)를 말합니다. 앱이 부르는 Camera2 API와 그 부탁을 받는 카메라 서비스를 함께 이르는 말입니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다.'],
-      things: {}, trays: tower('프레임워크', '서비스'),
+      body: ['카메라 개발에서 <strong>FW</strong>는 앱과 HAL 사이의 <strong>프레임워크</strong>(framework)를 말합니다. 앱이 부르는 Camera2 API와 그 부탁을 받는 카메라 서비스를 함께 이르는 말입니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그리고, 저마다의 이름으로 부릅니다.'],
+      things: {}, trays: tower('Camera2 API', '서비스'),
       cards: [{ title: 'FW에 드는 것', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
     },
     {
       kind: '요약', short: '정리', title: '카메라 시스템의 지도',
-      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>프레임워크와 서비스</dt><dd>공통 API를 주고, 검사하고, 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '이제 맨 위의 앱부터 한 층씩 내려갑니다.'],
+      body: ['<dl class="terms"><dt>앱</dt><dd>무엇을 찍고 어디로 보낼지 정합니다</dd><dt>프레임워크(FW)</dt><dd>Camera2 API와 카메라 서비스. 부탁을 받아 검사하고 순서를 정합니다</dd><dt>HAL</dt><dd>공통 요청을 제조사의 하드웨어에 맞게 옮깁니다</dd><dt>커널과 하드웨어</dt><dd>실제로 빛을 받아 이미지를 만듭니다</dd></dl>', '이제 맨 위의 앱부터 한 층씩 내려갑니다.'],
       ...PATH, packets: [ask('camapp', 'service', 0), ask('service', 'hal', 1.1), ask('hal', 'sensor', 2.2), answer('sensor', 'hal', 3.4), answer('hal', 'service', 4.5), answer('service', 'camapp', 5.6)],
     },
   ],

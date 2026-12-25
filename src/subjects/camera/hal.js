@@ -62,7 +62,7 @@ export const hal = {
     },
     {
       kind: '요약', short: '정리', title: '약속을 지키는 통역사',
-      body: ['<dl class="terms"><dt>Provider, Device, Session</dt><dd>찾고, 열고, 찍는 세 창구</dd><dt>configureStreams</dt><dd>출력에 맞춰 길을 닦는 무거운 일</dd><dt>processCaptureRequest</dt><dd>빨리 받고, 결과는 나중에 보냅니다</dd><dt>processCaptureResult</dt><dd>스트림마다 순서를 지켜 돌려줍니다</dd></dl>', '다음에는 프레임워크와 HAL의 안쪽을 한 번 더 들여다봅니다.'],
+      body: ['<dl class="terms"><dt>Provider, Device, Session</dt><dd>찾고, 열고, 찍는 세 창구</dd><dt>configureStreams</dt><dd>출력에 맞춰 길을 닦는 무거운 일</dd><dt>processCaptureRequest</dt><dd>빨리 받고, 결과는 나중에 보냅니다</dd><dt>processCaptureResult</dt><dd>스트림마다 순서를 지켜 돌려줍니다</dd></dl>', '다음에는 Camera2 API와 HAL의 안쪽을 한 번 더 들여다봅니다.'],
       ...row('service', 'hal', 'driver'), packets: [ask('service', 'hal', 0), ask('hal', 'driver', 1.1), answer('driver', 'hal', 2.3), answer('hal', 'service', 3.4)],
     },
   ],

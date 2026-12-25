@@ -5,7 +5,7 @@ const MID = { ...row('fwk', 'service', 'hal'), zones: [process('앱 프로세스
 
 export const service = {
   id: 'service',
-  title: '프레임워크와 서비스',
+  title: 'Camera2 API와 서비스',
   summary: 'Binder로 건너가, 검사하고, 누가 쓸지 정합니다',
   legend,
   steps: [
@@ -23,7 +23,7 @@ export const service = {
     },
     {
       kind: '개념', short: '여는 과정', title: 'openCamera를 따라가 봅니다',
-      body: ['프레임워크는 <code>connectDevice</code>로 서비스에 부탁합니다. 서비스는 검사한 뒤 HAL에 <code>open</code>을 부릅니다.', '성공하면 서비스는 이 앱만 쓰는 창구인 <code>ICameraDeviceUser</code>를 돌려줍니다. 앱의 <code>CameraDevice</code>는 <strong>이 창구를 감싼 것</strong>입니다.'],
+      body: ['Camera2 API는 <code>connectDevice</code>로 서비스에 부탁합니다. 서비스는 검사한 뒤 HAL에 <code>open</code>을 부릅니다.', '성공하면 서비스는 이 앱만 쓰는 창구인 <code>ICameraDeviceUser</code>를 돌려줍니다. 앱의 <code>CameraDevice</code>는 <strong>이 창구를 감싼 것</strong>입니다.'],
       ...MID, packets: [ask('fwk', 'service', 0, 'connectDevice'), ask('service', 'hal', 1.6, 'open'), answer('hal', 'service', 3.2, '세션'), answer('service', 'fwk', 4.4, '창구')],
       cards: [{ title: '이름이 바뀌며 내려갑니다', cols: ['층', '함수'], lines: timeline([[['앱', 'openCamera'], 0], [['서비스', 'connectDevice'], 1], [['HAL', 'open'], 2.6], [['앱', 'onOpened'], 5.4]]) }],
     },

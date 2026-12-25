@@ -14,7 +14,7 @@ export const preview = {
     {
       kind: '개념', short: '네 가지 쓰임새', title: 'CameraX는 쓰임새로 말합니다',
       body: ['Camera2가 “Surface와 요청”으로 말한다면, CameraX는 <strong>쓰임새</strong>(use case)로 말합니다. 보여 주기, 찍기, 분석하기, 녹화하기입니다.', '필요한 것을 골라 묶으면 CameraX가 알맞은 크기와 스트림을 정하고, 앞 레슨의 열기와 세션 만들기를 대신합니다.'],
-      ...row('camapp', 'fwk'), packets: [ask('camapp', 'fwk', 0, '쓰임새'), answer('fwk', 'camapp', 2, '준비됨')],
+      ...row('camapp', 'registry', 'fwk'), labels: { registry: 'CameraX' }, packets: [ask('camapp', 'registry', 0, '쓰임새'), ask('registry', 'fwk', 1.2, '열기, 세션'), answer('fwk', 'registry', 2.6, '준비됨'), answer('registry', 'camapp', 3.8, '준비됨')],
       code: 'provider.bindToLifecycle(\n  owner, cameraSelector,\n  preview, imageCapture, imageAnalysis\n)',
       cards: [{ title: 'CameraX의 쓰임새', cols: ['이름', '하는 일'], lines: timeline([[['Preview', '화면에 보여 주기'], 0.4], [['ImageCapture', '사진 찍기'], 0.8], [['ImageAnalysis', '이미지를 코드로 읽기'], 1.2], [['VideoCapture', '녹화하기'], 1.6]]) }],
     },

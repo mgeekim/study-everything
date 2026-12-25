@@ -16,6 +16,6 @@ export const frames = (at, count, gap, tag = '', to = 'screen') => Array.from({ 
 // row의 from번째부터 to번째까지를 감싸는 프로세스 구역
 export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
 
-export const LAYERS = ['하드웨어', '커널', 'HAL', '서비스', '프레임워크', '앱'];
+export const LAYERS = ['하드웨어', '커널', 'HAL', '서비스', 'Camera2 API', '앱'];
 // 카메라 시스템의 층. 지금 다루는 층만 색을 바꾼다.
 export const tower = (...now) => [{ label: '카메라 시스템', at: [0, 0], stack: true, lines: LAYERS.map((name) => ({ cells: [name], state: now.includes(name) ? 'new' : '' })) }];

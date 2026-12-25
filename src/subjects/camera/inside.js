@@ -7,13 +7,13 @@ const chain = (label, names, y, at, more) => ({ label, at: [0, y], lines: names.
 
 export const inside = {
   id: 'inside',
-  title: '프레임워크와 HAL 속',
+  title: 'Camera2 API와 HAL 속',
   summary: '메타데이터, 제조사 태그, HAL의 처리 단계, 튜닝과 발열',
   legend,
   steps: [
     {
-      kind: '개념', short: '프레임워크 안', title: '앱이 만지는 객체 뒤에 구현이 있습니다',
-      body: ['앱이 쓰는 <code>CameraDevice</code>는 약속만 적힌 껍데기입니다. 실제 일은 <code>CameraDeviceImpl</code>이 하고, 이것이 Binder 창구인 <code>ICameraDeviceUser</code>를 쥐고 있습니다.', '프레임워크는 서비스에서 온 알림을 받아 <strong>앱이 정한 스레드</strong>에서 콜백을 불러 줍니다. 반복 요청이 언제 끝났는지, 어느 결과가 어느 요청의 것인지도 여기서 챙깁니다.'],
+      kind: '개념', short: 'API 안쪽', title: '앱이 만지는 객체 뒤에 구현이 있습니다',
+      body: ['앱이 쓰는 <code>CameraDevice</code>는 약속만 적힌 껍데기입니다. 실제 일은 <code>CameraDeviceImpl</code>이 하고, 이것이 Binder 창구인 <code>ICameraDeviceUser</code>를 쥐고 있습니다.', 'Camera2 API는 서비스에서 온 알림을 받아 <strong>앱이 정한 스레드</strong>에서 콜백을 불러 줍니다. 반복 요청이 언제 끝났는지, 어느 결과가 어느 요청의 것인지도 여기서 챙깁니다.'],
       things: {}, trays: layers('앱 프로세스 안', ['Binder', 'Impl', 'Session', 'Device', 'Manager']),
       cards: [{ title: 'android.hardware.camera2', cols: ['이름', '하는 일'], lines: timeline([[['CameraManager', '목록, 열기'], 0.4], [['CameraDevice', '열린 카메라'], 0.9], [['CameraCaptureSession', '출력 묶음, 요청'], 1.4], [['…Impl', '실제 구현'], 1.9], [['ICameraDeviceUser', '서비스로 가는 창구'], 2.4]]) }],
     },
@@ -25,7 +25,7 @@ export const inside = {
     },
     {
       kind: '개념', short: '제조사 태그', title: '제조사는 자기만의 키를 더합니다',
-      body: ['안드로이드가 정한 키로 표현하지 못하는 기능이 있습니다. 제조사는 <strong>벤더 태그</strong>(vendor tag)라는 자기만의 키를 더합니다. 겹치지 않게 번호의 범위도 따로 둡니다.', 'HAL이 <code>getVendorTags</code>로 이름과 타입을 알려 주면, 서비스와 프레임워크가 뜻을 몰라도 그대로 전달합니다. 기본 카메라 앱의 특별한 기능이 이렇게 동작하기도 합니다. 다른 폰에는 없는 키이므로 <strong>있는지 먼저 확인</strong>합니다.'],
+      body: ['안드로이드가 정한 키로 표현하지 못하는 기능이 있습니다. 제조사는 <strong>벤더 태그</strong>(vendor tag)라는 자기만의 키를 더합니다. 겹치지 않게 번호의 범위도 따로 둡니다.', 'HAL이 <code>getVendorTags</code>로 이름과 타입을 알려 주면, 서비스와 Camera2 API가 뜻을 몰라도 그대로 전달합니다. 기본 카메라 앱의 특별한 기능이 이렇게 동작하기도 합니다. 다른 폰에는 없는 키이므로 <strong>있는지 먼저 확인</strong>합니다.'],
       ...row('camapp', 'service', 'hal'), packets: [ask('service', 'hal', 0, '태그 목록?'), answer('hal', 'service', 1.2, '이름, 타입'), ask('camapp', 'service', 2.8, '벤더 태그'), ask('service', 'hal', 3.9, '그대로')],
       cards: [{ title: '키의 두 종류', cols: ['이름', '정한 곳'], lines: still(['android.control.afMode', '안드로이드'], ['com.example.superNight', '제조사']) }],
     },

@@ -12,7 +12,7 @@ export const app = {
     {
       kind: '개념', short: '두 가지 API', title: 'CameraX로 시작하고, 필요하면 Camera2로',
       body: ['<strong>Camera2</strong>는 프레임워크가 주는 기본 API입니다. 세밀하게 조절할 수 있지만 직접 챙길 것이 많습니다.', '<strong>CameraX</strong>는 Camera2 위에 만든 라이브러리입니다. “미리보기”, “사진”처럼 쓰임새만 고르면 나머지를 맡아 줍니다. 새 앱에는 CameraX가 권장됩니다.', '이 주제는 속을 보는 것이 목적이라, 이제부터 Camera2로 설명합니다.'],
-      ...row('camapp', 'fwk'), packets: [ask('camapp', 'fwk', 0, 'CameraX'), ask('camapp', 'fwk', 1.4, 'Camera2')],
+      ...row('camapp', 'registry', 'fwk'), labels: { registry: 'CameraX' }, packets: [ask('camapp', 'registry', 0, '쓰임새'), ask('registry', 'fwk', 1.2, '세부 설정')],
       code: 'provider.bindToLifecycle(\n  owner,\n  CameraSelector.DEFAULT_BACK_CAMERA,\n  preview, imageCapture\n)',
       cards: [{ title: '비교', cols: ['', 'CameraX', 'Camera2'], lines: still(['수명 관리', '맡아 줌', '직접'], ['기기별 차이', '많이 줄여 줌', '직접'], ['세부 조절', '일부', '모두']) }],
     },

@@ -37,7 +37,7 @@ export const THINGS = {
   halB: part('green', 'HAL', gear),
   hal: part('green', 'HAL', gear),
   service: part('gold', '카메라 서비스', gear),
-  fwk: part('violet', '프레임워크', server),
+  fwk: part('violet', 'Camera2 API', server),
   // 안드로이드 시스템
   kernel: part('sand', '커널', gear),
   registry: tower('서비스 관리자', 'gold', gear),
