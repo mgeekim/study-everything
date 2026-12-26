@@ -8,10 +8,11 @@ import { database } from './database/index.js';
 import { docker } from './docker/index.js';
 import { git } from './git/index.js';
 import { kubernetes } from './kubernetes/index.js';
+import { llmWiki } from './llm-wiki/index.js';
 import { network } from './network/index.js';
 import { orm } from './orm/index.js';
 import { os } from './os/index.js';
 import { security } from './security/index.js';
 import { system } from './system/index.js';
 
-export const subjects = [git, os, database, orm, network, security, docker, kubernetes, system, android, androidApp, camera, cameraDev, cameraUse];
+export const subjects = [git, os, database, orm, network, security, docker, kubernetes, system, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
