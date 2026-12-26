@@ -41,7 +41,7 @@ export const http = {
     },
     {
       kind: '개념', short: 'API', title: '화면 대신 데이터만 주고받습니다',
-      body: ['화면을 통째로 받지 않고 필요한 값만 받을 수도 있습니다. 프로그램끼리 부탁하는 창구가 <strong>API</strong>이고, 값은 흔히 <strong>JSON</strong>으로 적습니다.', '경로를 물건 이름으로, 할 일을 메서드로 나타내는 방식을 많이 쓰고 <strong>REST</strong>라고 부릅니다. 같은 API를 웹과 휴대폰 앱이 함께 씁니다.'],
+      body: ['화면을 통째로 받지 않고 필요한 값만 받을 수도 있습니다. 프로그램끼리 부탁하는 창구가 <strong>API</strong>이고, 값은 흔히 <strong>JSON</strong>으로 적습니다. <code>{"title": "별"}</code>처럼 이름과 값을 짝지어 적는 글입니다.', '경로를 물건 이름으로, 할 일을 메서드로 나타내는 방식을 많이 쓰고 <strong>REST</strong>라고 부릅니다. <code>GET /books/1</code>이면 “1번 책을 보여 줘”입니다. 같은 API를 웹과 휴대폰 앱이 함께 씁니다.'],
       things: { server: [0, 0], laptop: [0, 290], screen: [-290, 0] }, links: [['laptop', 'server'], ['screen', 'server']], labels: { laptop: '웹', screen: '휴대폰 앱' },
       packets: [ask('laptop', 'server', 0, '3번 책'), ask('screen', 'server', 0.5, '3번 책'), answer('server', 'laptop', 1.8, 'JSON'), answer('server', 'screen', 2.3, 'JSON')],
       code: 'GET /api/books/3\n\n{ "id": 3, "title": "별을 읽는 법" }',

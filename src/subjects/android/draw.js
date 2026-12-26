@@ -31,7 +31,7 @@ export const draw = {
     },
     {
       kind: '개념', short: 'RenderThread', title: '색칠은 GPU에 맡깁니다',
-      body: ['메인 스레드는 “여기에 네모, 저기에 글자”라는 <strong>목록</strong>만 만듭니다. 이 목록을 <strong>RenderThread</strong>가 받아 GPU에 실제로 그리라고 시킵니다.', '색칠하는 동안 메인 스레드는 다음 일을 할 수 있습니다. 완성된 그림은 화면 크기의 메모리인 버퍼에 담깁니다.'],
+      body: ['메인 스레드는 “여기에 네모, 저기에 글자”라는 <strong>목록</strong>만 만듭니다. 이 목록을 그리기만 맡은 다른 스레드인 <strong>RenderThread</strong>가 받아, 그림을 빨리 그리는 장치인 GPU에 실제로 그리라고 시킵니다.', '색칠하는 동안 메인 스레드는 다음 일을 할 수 있습니다. 완성된 그림은 화면 크기의 메모리인 버퍼에 담깁니다.'],
       ...row('photos', 'server', 'isp'), labels: { server: 'RenderThread', isp: 'GPU' }, packets: [data('photos', 'server', 0.2, '목록'), ask('server', 'isp', 1.5, '그리기'), data('isp', 'server', 3.1, '버퍼')],
       cards: [{ title: '그리는 목록 (예)', lines: timeline([['배경을 흰색으로', 1.2], ['사진을 (0, 80)에', 1.5], ['글자 “바다”를 아래에', 1.8]]) }],
     },

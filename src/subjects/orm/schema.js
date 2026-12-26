@@ -13,7 +13,7 @@ export const schema = {
   steps: [
     {
       kind: '개념', short: 'Prisma 설치', title: '명령 하나가 파일을 만들어 줍니다',
-      body: ['프로젝트 폴더에서 두 줄을 실행하고 PostgreSQL을 고릅니다. <code>orm init</code>이 필요한 꾸러미를 설치하고 <strong>시작 파일을 만들어</strong> 줍니다.', 'Prisma 8에는 Node.js 22.18 이상 같은 최신 버전이 필요합니다. 이미 Prisma 7을 쓰는 프로젝트에서 이 명령을 그대로 따라 하면 버전이 섞입니다. 그때는 <code>prisma@7</code>로 고정하거나 공식 이전 안내를 따릅니다.'],
+      body: ['프로젝트 폴더에서 두 줄을 실행하고 PostgreSQL을 고릅니다. <code>orm init</code>이 필요한 꾸러미(남이 만들어 둔 코드 묶음)를 설치하고 <strong>시작 파일을 만들어</strong> 줍니다.', 'Prisma 8에는 Node.js 22.18 이상 같은 최신 버전이 필요합니다. 이미 Prisma 7을 쓰는 프로젝트에서 이 명령을 그대로 따라 하면 버전이 섞입니다. 그때는 <code>prisma@7</code>로 고정하거나 공식 이전 안내를 따릅니다.'],
       ...INSTALL, packets: [file('laptop', 'file', 0.2, '설정'), file('laptop', 'file', 0.8, '스키마'), file('laptop', 'file', 1.4, '연결')],
       code: 'npm install --save-dev prisma\nnpx prisma orm init --write-env',
       cards: [{ title: '생기는 파일', cols: ['파일', '담는 것'], lines: timeline([[['prisma.config.ts', '설정'], 1.2], [['contract.prisma', '스키마'], 1.8], [['db.ts', '연결'], 2.4]]) }],

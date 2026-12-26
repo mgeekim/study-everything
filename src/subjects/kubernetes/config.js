@@ -42,7 +42,7 @@ export const config = {
     },
     {
       kind: '해결', short: '볼륨 요청', title: '“10GB 주세요”라고 적습니다',
-      body: ['<strong>PVC</strong>(PersistentVolumeClaim)는 저장 공간을 달라는 요청서입니다. 크기와 쓰는 방법만 적으면, 클러스터가 알맞은 디스크를 마련해 <strong>PV</strong>(PersistentVolume)로 이어 줍니다.', '어떤 디스크를 만들지는 <strong>스토리지클래스</strong>가 정합니다. 그래서 파드의 YAML에는 특정 클라우드의 디스크 이름이 들어가지 않습니다.'],
+      body: ['<strong>PVC</strong>(PersistentVolumeClaim)는 저장 공간을 달라는 요청서입니다. 크기와 쓰는 방법만 적으면, 클러스터가 알맞은 디스크를 마련해 <strong>PV</strong>(PersistentVolume)로 이어 줍니다.', '빠른 것, 값싼 것처럼 디스크의 종류를 적어 둔 설정을 <strong>스토리지클래스</strong>라고 하고, 어떤 디스크를 만들지는 여기서 정합니다. 그래서 파드의 YAML에는 특정 클라우드의 디스크 이름이 들어가지 않습니다.'],
       ...CLAIM, off: { volume: [-9, 1.8] }, packets: [ask('pod', 'volume', 2.8, '주문 저장'), answer('volume', 'pod', 4, '저장됨')],
       code: 'kind: PersistentVolumeClaim\nmetadata:\n  name: orders\nspec:\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests:\n      storage: 10Gi',
       cards: [{ title: 'orders 요청서', cols: ['차례', '상태'], lines: timeline([[['PVC를 적음', 'Pending'], 0.4, '', 'checking'], [['디스크를 만듦', 'PV 10Gi'], 1.4], [['둘을 이음', 'Bound'], 1.8]]) }],

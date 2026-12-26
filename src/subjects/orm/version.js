@@ -12,7 +12,7 @@ export const version = {
   steps: [
     {
       kind: '개념', short: '함께 커밋', title: '스키마와 마이그레이션은 한 묶음입니다',
-      body: ['표를 바꾸는 작업은 <strong>스키마, 마이그레이션 폴더, 그것을 쓰는 코드</strong>를 한 커밋이나 한 풀 리퀘스트에 담습니다. 하나라도 빠지면 다른 사람의 컴퓨터에서 돌아가지 않습니다.', '도구가 만든 파일도 올립니다. Prisma의 <code>contract.json</code>과 <code>contract.d.ts</code>, Drizzle의 <code>meta</code> 폴더입니다. 다음 마이그레이션을 만들 때 견줄 지난 모양이 여기에 있습니다.'],
+      body: ['표를 바꾸는 작업은 <strong>스키마, 마이그레이션 폴더, 그것을 쓰는 코드</strong>를 한 커밋이나 한 풀 리퀘스트(합쳐도 되는지 동료에게 묻는 요청)에 담습니다. 하나라도 빠지면 다른 사람의 컴퓨터에서 돌아가지 않습니다.', '도구가 만든 파일도 올립니다. Prisma의 <code>contract.json</code>과 <code>contract.d.ts</code>, Drizzle의 <code>meta</code> 폴더입니다. 다음 마이그레이션을 만들 때 견줄 지난 모양이 여기에 있습니다.'],
       ...row('laptop', 'hub'), labels: { hub: 'Git 저장소' }, packets: [file('laptop', 'hub', 0.2, '스키마'), file('laptop', 'hub', 0.9, 'SQL'), file('laptop', 'hub', 1.6, '코드')],
       code: 'git add src migrations  # Prisma\ngit add src drizzle     # Drizzle\ngit commit -m "Add book stock"',
       cards: [{ title: 'Git에 올리나요?', lines: marked([['스키마 파일', 1.2, '올림'], ['마이그레이션 폴더 전체', 1.9, '올림'], ['표를 쓰는 코드', 2.6, '올림'], ['.env', 3.1, '올리지 않음', 'bad']]) }],
@@ -52,7 +52,7 @@ export const version = {
     },
     {
       kind: '개념', short: '배포 순서', title: '표를 먼저, 새 앱을 나중에',
-      body: ['새 앱은 새 열을 찾습니다. 그래서 배포할 때는 <strong>운영 DB에 먼저 적용</strong>하고, 성공하면 새 앱을 올립니다. 실패하면 앱을 올리지 않고 멈춥니다. 열을 지울 때는 반대로, 쓰지 않는 앱을 먼저 올립니다.', '적용은 배포 도구가 <strong>한 곳에서 한 번</strong> 합니다. 앱이 켜질 때마다 적용하게 하면 서버 여러 대가 동시에 바꾸려 들 수 있습니다. 표를 바꿀 권한은 배포 도구에만 주고, 앱에는 읽고 쓰는 권한만 주면 더 안전합니다.'],
+      body: ['새 앱은 새 열을 찾습니다. 그래서 배포할 때는 <strong>운영 DB에 먼저 적용</strong>하고, 성공하면 새 앱을 올립니다. 실패하면 앱을 올리지 않고 멈춥니다. 열을 지울 때는 반대로, 쓰지 않는 앱을 먼저 올립니다.', '적용은 앱을 서버에 올리는 배포 도구가 <strong>한 곳에서 한 번</strong> 합니다. 앱이 켜질 때마다 적용하게 하면 서버 여러 대가 동시에 바꾸려 들 수 있습니다. 표를 바꿀 권한은 배포 도구에만 주고, 앱에는 읽고 쓰는 권한만 주면 더 안전합니다.'],
       ...DEPLOY, packets: [file('hub', 'server', 0, '코드, SQL'), file('server', 'docs', 2.2, '남은 SQL'), answer('docs', 'server', 3.6, '됨')],
       notes: [{ on: 'server', at: 1, until: 2.1, text: '시험하기' }],
       cards: [{ title: '배포할 때', cols: ['순서', '할 일'], lines: timeline([[['1', '시험과 타입 검사'], 1], [['2', '운영 DB에 적용'], 3.2], [['3', '새 앱 올리기'], 4.8]]) }],

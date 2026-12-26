@@ -44,7 +44,7 @@ export const fail = {
     },
     {
       kind: '개념', short: '처리율 제한', title: '한 사람이 다 쓰지 못하게',
-      body: ['누군가 프로그램으로 1초에 천 번 요청하면 다른 손님이 못 씁니다. <strong>처리율 제한</strong>은 사람마다 1분에 몇 번까지로 정하고, 넘으면 <code>429</code>로 거절합니다.', '흔한 방법이 <strong>토큰 버킷</strong>입니다. 통에 토큰이 일정하게 채워지고, 요청마다 하나씩 씁니다. 통이 비면 기다립니다.'],
+      body: ['누군가 프로그램으로 1초에 천 번 요청하면 다른 손님이 못 씁니다. <strong>처리율 제한</strong>은 사람마다 1분에 몇 번까지로 정하고, 넘으면 “요청이 너무 많다”는 번호인 <code>429</code>로 거절합니다.', '흔한 방법이 <strong>토큰 버킷</strong>입니다. 통에 토큰이 일정하게 채워지고, 요청마다 하나씩 씁니다. 통이 비면 기다립니다.'],
       ...row('customer', 'balancer'), things: { customer: [0, 0], balancer: [0, -310] }, labels: { balancer: 'API 게이트웨이' }, packets: [0, 1, 2, 3].map((i) => ask('customer', 'balancer', i * 0.5, `${i + 1}`)).concat([answer('balancer', 'customer', 2.8, '429')]),
       trays: [{ label: '토큰', at: [-330, -330], lines: [1, 2, 3].map((n, i) => ({ cells: [n], state: 'new', then: [{ at: 1 + i * 0.5, state: 'passed' }] })) }],
       cards: [{ title: '토큰 세 개일 때', cols: ['요청', '결과'], lines: timeline([[['1', '받음'], 1], [['2', '받음'], 1.5], [['3', '받음'], 2], [['4', '429'], 2.5, '토큰 없음', 'bad']]) }],

@@ -19,7 +19,7 @@ export const inside = {
     },
     {
       kind: '개념', short: 'etcd', title: '클러스터의 기억을 맡습니다',
-      body: ['<strong>etcd</strong>는 클러스터의 모든 상태를 적어 두는 저장소입니다. 원하는 상태도, 지금 상태도 여기에 있습니다. <strong>API 서버만</strong> 읽고 씁니다.', 'etcd를 잃으면 무엇을 켜 두어야 하는지도 잃습니다. 그래서 운영할 때는 보통 3대나 5대로 복제하고, 따로 백업합니다.'],
+      body: ['<strong>etcd</strong>는 클러스터의 모든 상태를 적어 두는 저장소입니다. 원하는 상태도, 지금 상태도 여기에 있습니다. <strong>API 서버만</strong> 읽고 씁니다.', 'etcd를 잃으면 무엇을 켜 두어야 하는지도 잃습니다. 그래서 운영할 때는 보통 3대나 5대로 복제합니다. 절반이 넘게 살아 있어야 일할 수 있어서 홀수로 둡니다. 3대면 1대가 멈춰도 괜찮습니다. 백업도 따로 합니다.'],
       ...row('api', 'etcd'), packets: [ask('api', 'etcd', 0.2, '서점 앱 2개'), answer('etcd', 'api', 1.4, '저장됨'), ask('api', 'etcd', 3, '서점 앱?'), answer('etcd', 'api', 4.2, '2개')],
       cards: [{ title: 'etcd에 적힌 것 (간단히)', cols: ['이름', '값'], lines: [{ cells: ['노드', 'A, B'] }, { cells: ['서점 앱의 수', '2'], at: 1.2, state: 'new', note: '적음' }] }],
     },

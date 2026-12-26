@@ -18,7 +18,7 @@ export const talk = {
     },
     {
       kind: '개념', short: '세 개의 길', title: '모두 세 길을 갖고 태어납니다',
-      body: ['프로세스는 보통 열린 파일 셋을 갖고 시작합니다. 0번 <strong>표준 입력</strong>, 1번 <strong>표준 출력</strong>, 2번 <strong>표준 오류</strong>입니다.', '프로그램은 1번에 쓸 뿐, 그것이 화면인지 파일인지 모릅니다. <code>&gt;</code>를 쓰면 셸이 1번을 파일로 바꿔 끼웁니다.'],
+      body: ['프로세스는 보통 열린 파일 셋을 갖고 시작합니다. 0번은 글을 받는 <strong>표준 입력</strong>, 1번은 결과를 내보내는 <strong>표준 출력</strong>, 2번은 문제를 알리는 <strong>표준 오류</strong>입니다.', '프로그램은 1번에 쓸 뿐, 그것이 화면인지 파일인지 모릅니다. <code>&gt;</code>를 쓰면 셸이 1번을 파일로 바꿔 끼웁니다. <code>ls &gt; list.txt</code>라고 치면 파일 목록이 화면 대신 <code>list.txt</code>에 적힙니다.'],
       ...CALL, labels: { music: 'ls', disk: '목록.txt' }, packets: [data('music', 'kernel', 0.2, '1번'), data('kernel', 'disk', 1.4, '글자')], code: 'ls > 목록.txt',
       cards: [{ title: 'ls의 번호표', cols: ['번호', '이어진 곳'], lines: [{ cells: ['0', '키보드'] }, { cells: ['1', '목록.txt'], then: [{ at: 0.2, state: 'new', note: '바꿔 끼움' }] }, { cells: ['2', '화면'] }] }],
     },
@@ -36,7 +36,7 @@ export const talk = {
     },
     {
       kind: '개념', short: '공유 메모리', title: '같은 칸을 함께 봅니다',
-      body: ['커널에 부탁해 두 프로세스의 표가 <strong>같은 메모리 칸</strong>을 가리키게 합니다. 한 번 이어 두면 커널을 거치지 않아 가장 빠릅니다.', '큰 이미지나 소리를 주고받을 때 좋습니다. 대신 스레드처럼 <strong>경쟁 상태</strong>가 생기니 잠금이 필요합니다.'],
+      body: ['커널에 부탁해 두 프로세스의 페이지 테이블이 <strong>같은 메모리 칸</strong>을 가리키게 합니다. 한 번 이어 두면 커널을 거치지 않아 가장 빠릅니다.', '큰 이미지나 소리를 주고받을 때 좋습니다. 대신 스레드처럼 <strong>경쟁 상태</strong>가 생기니 잠금이 필요합니다.'],
       ...MEMORY, labels: { ram: '함께 쓰는 칸' }, packets: [data('music', 'ram', 0.2, '소리'), data('ram', 'browser', 1.6, '소리')],
       cards: [{ title: '복사한 횟수', cols: ['방법', '복사'], lines: timeline([[['파이프', '두 번 (넣고, 꺼내고)'], 0.6, '', ''], [['공유 메모리', '없음'], 2.6, '빠름']]) }],
     },

@@ -52,7 +52,7 @@ export const file = {
     },
     {
       kind: '개념', short: '권한', title: '누가 무엇을 할 수 있는지 적습니다',
-      body: ['리눅스는 파일마다 <strong>주인, 그룹, 나머지</strong>에게 읽기(r), 쓰기(w), 실행(x)을 따로 허락합니다. 커널은 파일을 <strong>열 때</strong> 이것을 살핍니다.', '<code>rw-r--r--</code>는 주인만 고칠 수 있고 모두 읽을 수 있다는 뜻입니다. 숫자로는 644라고 씁니다.'],
+      body: ['리눅스는 파일마다 <strong>주인, 그룹, 나머지</strong>에게 읽기(r), 쓰기(w), 실행(x)을 따로 허락합니다. 커널은 파일을 <strong>열 때</strong> 이것을 살핍니다.', '<code>rw-r--r--</code>는 세 글자씩 끊어 읽습니다. 주인은 읽고 쓰고, 그룹과 나머지는 읽기만 합니다. 숫자로는 644입니다. 읽기 4, 쓰기 2, 실행 1을 더해서 주인은 4+2로 6, 나머지는 4가 됩니다.'],
       ...TWO, labels: { music: '민지의 앱', browser: '준호의 앱' }, packets: [ask('music', 'kernel', 0, '쓰기'), ask('browser', 'kernel', 1.4, '쓰기'), answer('kernel', 'browser', 2.8, '거절')],
       cards: [{ title: '노래.mp3 (주인 민지)', cols: ['누구', '권한'], lines: [{ cells: ['주인', 'rw-'], then: [{ at: 1, state: 'new', note: '민지: 됨' }] }, { cells: ['그룹', 'r--'] }, { cells: ['나머지', 'r--'], then: [{ at: 2.4, state: 'bad', note: '준호: 안 됨' }] }] }],
     },

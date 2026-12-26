@@ -24,7 +24,7 @@ export const buffer = {
     },
     {
       kind: '개념', short: 'BufferQueue', title: '버퍼 몇 개를 돌려 씁니다',
-      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 카메라 서비스가 빈 버퍼를 꺼내 HAL에 주고, 다 채우면 화면에 넘기고, 화면이 다 쓰면 돌아옵니다. 그림은 1번 버퍼의 한 바퀴를 따라갑니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더가 저마다 통로를 가집니다.'],
+      body: ['<strong>BufferQueue</strong>는 채우는 쪽과 쓰는 쪽 사이의 순환 통로입니다. 카메라 서비스가 빈 버퍼를 꺼내 HAL에 주고, 다 채우면 화면에 넘기고, 화면이 다 쓰면 돌아옵니다. 그림은 1번 버퍼의 한 바퀴를 따라갑니다.', '앱이 준비하는 <code>Surface</code>는 이 통로의 <strong>넣는 쪽 입구</strong>입니다. 미리보기 화면, 사진용 ImageReader, 동영상 인코더(이미지를 동영상으로 압축하는 장치)가 저마다 통로를 가집니다.'],
       // 빈 버퍼가 가는 길과 채운 버퍼가 오는 길을 나란히 놓는다
       ...FLOW, links: [['hal', 'service', -20], ['hal', 'service', 20], ['service', 'screen', -20], ['service', 'screen', 20]],
       trays: [pool([{ cells: [1], then: [{ at: 1.4, state: 'checking' }, { at: 2.6, state: 'new' }, { at: 5.6, state: '' }] }, { cells: [2] }, { cells: [3] }], '버퍼 3개')],

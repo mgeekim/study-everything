@@ -12,7 +12,7 @@ export const commit = {
   steps: [
     {
       kind: '개념', short: '세 곳', title: '커밋까지 세 곳을 지납니다',
-      body: ['파일은 <strong>작업 폴더</strong>에서 고칩니다. 커밋할 것만 골라 <strong>스테이지</strong>에 올리고, 커밋하면 <strong>저장소</strong>에 남습니다.', '택배로 치면 책상, 상자, 창고입니다. 상자에 담은 것만 창고로 갑니다.'],
+      body: ['파일은 <strong>작업 폴더</strong>에서 고칩니다. 그중 커밋할 것만 골라 <strong>스테이지</strong>에 올립니다. 스테이지는 다음 커밋에 넣을 것을 모아 두는 자리입니다. 커밋하면 <strong>저장소</strong>에 남습니다.', '택배로 치면 책상, 상자, 창고입니다. 상자에 담은 것만 창고로 갑니다.'],
       ...AREAS, packets: [push('file', 'stage', 0.2, 'add'), push('stage', 'db', 1.6, 'commit')],
       cards: [{ title: '옮기는 명령', cols: ['어디서 어디로', '명령'], lines: timeline([[['작업 폴더 → 스테이지', 'git add'], 1.2], [['스테이지 → 저장소', 'git commit'], 2.6]]) }],
     },
@@ -30,7 +30,7 @@ export const commit = {
     },
     {
       kind: '개념', short: 'status', title: '지금 어디에 무엇이 있는지 묻기',
-      body: ['<code>git status</code>는 세 곳을 견주어 무엇이 다른지 알려 줍니다. 헷갈리면 <strong>먼저 이것부터</strong> 봅니다.', '짧게 보면 두 글자로 나옵니다. 왼쪽 칸은 스테이지, 오른쪽 칸은 작업 폴더의 변화입니다.'],
+      body: ['<code>git status</code>는 세 곳을 견주어 무엇이 다른지 알려 줍니다. 헷갈리면 <strong>먼저 이것부터</strong> 봅니다.', '짧게 보면 파일마다 두 칸으로 나옵니다. M은 고쳤다는 뜻입니다. 왼쪽 칸의 M은 스테이지에 이미 담은 변화이고, 오른쪽 칸의 M은 작업 폴더에서 고치기만 한 변화입니다. 카드의 <code>_</code>는 빈칸입니다.'],
       ...AREAS, packets: [ask('file', 'stage', 0, '다른가?'), ask('stage', 'db', 0, '다른가?')], code: 'git status --short',
       cards: [{ title: '나온 결과', cols: ['표시', '파일', '뜻'], lines: timeline([[['M_', 'cart.js', '담았음'], 1.2], [['_M', 'about.js', '고쳤지만 안 담음'], 1.8, '', 'checking'], [['??', 'memo.txt', 'Git이 모르는 새 파일'], 2.4, '', 'passed']]) }],
     },
@@ -49,13 +49,13 @@ export const commit = {
     },
     {
       kind: '개념', short: '.gitignore', title: '담지 말아야 할 것도 있습니다',
-      body: ['비밀번호가 든 파일, 다시 만들 수 있는 폴더는 저장소에 넣지 않습니다. <code>.gitignore</code>에 적으면 Git이 <strong>못 본 척</strong>합니다.', '한 번 커밋한 비밀은 지워도 기록에 남습니다. 이미 올렸다면 지우기보다 <strong>비밀번호를 바꾸는 것</strong>이 먼저입니다.'],
+      body: ['비밀번호가 든 파일, 명령으로 다시 만들 수 있는 폴더(예: <code>node_modules</code>)는 저장소에 넣지 않습니다. <code>.gitignore</code>에 적으면 Git이 <strong>못 본 척</strong>합니다.', '한 번 커밋한 비밀은 지워도 기록에 남습니다. 이미 올렸다면 지우기보다 <strong>비밀번호를 바꾸는 것</strong>이 먼저입니다.'],
       ...AREAS, packets: [push('file', 'stage', 0.4, 'cart.js'), { ...push('file', 'stage', 1, '.env'), stop: 0.4 }], code: '# .gitignore\n.env\nnode_modules/',
       cards: [{ title: 'git add .', cols: ['이름', '결과'], lines: timeline([[['cart.js', '스테이지'], 1.4, '담음'], [['.env', '작업 폴더'], 1.8, '못 본 척', 'passed'], [['node_modules/', '작업 폴더'], 2.2, '못 본 척', 'passed']]) }],
     },
     {
       kind: '개념', short: 'log', title: '쌓인 기록을 거슬러 읽습니다',
-      body: ['<code>git log</code>는 지금 커밋에서 부모를 따라 <strong>과거로</strong> 내려가며 보여 줍니다. 그래서 가장 최근 것이 맨 위에 나옵니다.', '한 줄이 언제 왜 바뀌었는지 궁금하면 <code>git blame</code>으로 줄마다 마지막 커밋을 봅니다.'],
+      body: ['<code>git log</code>는 지금 커밋에서 부모(바로 앞 커밋)를 따라 <strong>과거로</strong> 내려가며 보여 줍니다. 그래서 가장 최근 것이 맨 위에 나옵니다.', '한 줄이 언제 왜 바뀌었는지 궁금하면 <code>git blame</code>으로 줄마다 마지막 커밋을 봅니다.'],
       things: {}, trays: [main(['A', 'B', 'C'].map((id, i) => ({ ...node(id), then: [{ at: 1.6 - i * 0.6, state: 'checking' }, { at: 2.2 - i * 0.6, state: 'new' }] })))], code: 'git log --oneline',
       cards: [{ title: '나온 결과', cols: ['커밋', '메시지'], lines: timeline([[['C', '장바구니 추가'], 0.4], [['B', '책 목록 추가'], 1], [['A', '첫 화면 만들기'], 1.6]]) }],
     },

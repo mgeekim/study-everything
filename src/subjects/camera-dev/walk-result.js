@@ -24,7 +24,7 @@ export const walkResult = {
     },
     {
       kind: '개념', short: '셔터의 길', title: '셔터는 줄을 서지 않고 바로 갑니다',
-      body: ['셔터 알림은 <code>notifyShutter</code>가 받습니다. 처리 중 목록에서 같은 <strong>프레임 번호</strong>를 찾아 <code>shutterTimestamp</code>에 시각을 적습니다. 번호가 차례대로 오지 않으면 HAL의 잘못으로 보고 오류를 냅니다.', '그리고 바로 <code>CameraDeviceClient::notifyShutter</code>를 거쳐 앱의 <code>onCaptureStarted</code>를 부릅니다. 이어서 <strong>먼저 와서 기다리던</strong> 결과 정보와 버퍼도 내보냅니다. “셔터 먼저”라는 약속을 지키는 코드가 이 함수입니다.'],
+      body: ['셔터 알림은 <code>notifyShutter</code>가 받습니다. 처리 중 목록에서 같은 <strong>프레임 번호</strong>(몇 번째 요청인지)를 찾아 <code>shutterTimestamp</code>에 시각을 적습니다. 번호가 차례대로 오지 않으면 HAL의 잘못으로 보고 오류를 냅니다.', '그리고 바로 <code>CameraDeviceClient::notifyShutter</code>를 거쳐 앱의 <code>onCaptureStarted</code>를 부릅니다. 이어서 <strong>먼저 와서 기다리던</strong> 결과 정보와 버퍼도 내보냅니다. “셔터 먼저”라는 약속을 지키는 코드가 이 함수입니다.'],
       ...DEVICE, packets: [sent, answer('hal', 'scheduler', 1.4, '셔터'), answer('scheduler', 'controller', 3.2, '셔터'), answer('controller', 'camapp', 4.4, '셔터')], notes: [{ on: 'scheduler', at: 2.4, until: 3.1, text: '시각 적기' }],
       cards: [{ title: '7번 장의 InFlightRequest', cols: ['칸', '값'], lines: [{ cells: ['shutterTimestamp', '0'], at: 1, then: [{ at: 2.4, state: 'new', cells: ['shutterTimestamp', '촬영 시각'] }] }, { cells: ['haveResultMetadata', 'false'], at: 1 }, { cells: ['numBuffersLeft', '1'], at: 1 }] }],
     },

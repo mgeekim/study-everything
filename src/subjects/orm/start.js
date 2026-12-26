@@ -55,7 +55,7 @@ export const start = {
     },
     {
       kind: '개념', short: '접속 주소', title: '주소는 코드가 아니라 환경 변수에',
-      body: ['DB에 접속하려면 어디의 어떤 DB인지, 누구인지, 암호가 무엇인지가 필요합니다. 이것을 한 줄로 적은 것이 <strong>접속 주소</strong>이고, 보통 <code>DATABASE_URL</code>이라는 이름의 환경 변수에 둡니다.', '내 컴퓨터에서는 <code>.env</code> 파일에 적습니다. 암호가 들어 있으니 Git에 올리지 않고, 빈 틀만 <code>.env.example</code>로 올립니다. 코드는 이름만 읽으므로, 같은 코드가 내 컴퓨터에서는 내 DB에, 운영 서버에서는 운영 DB에 붙습니다.'],
+      body: ['DB에 접속하려면 어디의 어떤 DB인지, 누구인지, 암호가 무엇인지가 필요합니다. 이것을 한 줄로 적은 것이 <strong>접속 주소</strong>이고, 보통 <code>DATABASE_URL</code>이라는 이름의 <strong>환경 변수</strong>에 둡니다. 환경 변수는 프로그램을 켤 때 코드 밖에서 건네주는 값입니다.', '내 컴퓨터에서는 <code>.env</code> 파일에 적습니다. 암호가 들어 있으니 Git에 올리지 않고, 빈 틀만 <code>.env.example</code>로 올립니다. 코드는 이름만 읽으므로, 같은 코드가 내 컴퓨터에서는 내 DB에, 운영 서버에서는 운영 DB에 붙습니다.'],
       ...SQL, packets: [ask('app', 'db', 0, '주소, 암호'), answer('db', 'app', 1.4, '연결됨')],
       code: '# .env\nDATABASE_URL="postgresql://\n  사용자:암호@localhost:5432/shop"\n# 실제로는 한 줄로 이어 적습니다',
       cards: [{ title: 'Git에 올리나요?', lines: marked([['.env', 1.2, '올리지 않음', 'bad'], ['.env.example', 2, '올림'], ['.gitignore', 2.8, '.env를 적어 올림']]) }],

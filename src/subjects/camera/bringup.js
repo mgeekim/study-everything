@@ -25,13 +25,13 @@ export const bringup = {
     },
     {
       kind: '개념', short: '드라이버 짝짓기', title: '이름이 맞는 드라이버가 나섭니다',
-      body: ['드라이버는 자기가 다룰 수 있는 부품의 이름을 갖고 있습니다. 커널은 장치 트리의 <code>compatible</code>과 견주어 <strong>짝이 맞는 드라이버</strong>의 <code>probe</code>를 부릅니다.', '드라이버는 전원을 넣고 센서의 번호를 읽어 진짜 그 부품인지 확인합니다. 확인되면 커널에 “쓸 준비가 됐다”고 등록합니다.'],
+      body: ['드라이버는 자기가 다룰 수 있는 부품의 이름을 갖고 있습니다. 커널은 장치 트리에 적힌 부품 이름(<code>compatible</code>)과 견주어, <strong>짝이 맞는 드라이버</strong>의 <code>probe</code>를 부릅니다. <code>probe</code>는 부품이 정말 있는지 살펴보고 준비하는 함수입니다.', '드라이버는 전원을 넣고 센서의 번호를 읽어 진짜 그 부품인지 확인합니다. 확인되면 커널에 “쓸 준비가 됐다”고 등록합니다.'],
       ...row('driver', 'sensor'), packets: [ask('driver', 'sensor', 1.4, '번호?'), answer('sensor', 'driver', 2.6, '번호')], notes: [{ on: 'driver', at: 0.4, until: 1.4, text: '이름이 같음' }, { on: 'driver', at: 3.6, text: '등록' }],
       cards: [{ title: 'probe가 하는 일', lines: timeline([['장치 트리의 정보 읽기', 0.4], ['전원과 클럭 켜기', 1.2], ['센서 번호 확인', 3.6, '맞음'], ['커널에 등록', 4]]) }],
     },
     {
       kind: '개념', short: '장치 파일', title: '커널은 부품을 파일로 보여 줍니다',
-      body: ['리눅스에서는 부품도 파일처럼 엽니다. V4L2를 쓰는 카메라는 <code>/dev/video0</code>, <code>/dev/v4l-subdev0</code> 같은 <strong>장치 파일</strong>로 나타납니다.', '센서, 수신부, ISP가 어떻게 이어지는지는 <strong>미디어 그래프</strong>로 알 수 있습니다. HAL은 이 파일들을 열어 설정하고 이미지를 받습니다. 이름과 구성은 칩마다 다릅니다.'],
+      body: ['리눅스에서는 부품도 파일처럼 엽니다. V4L2를 쓰는 카메라는 <code>/dev/video0</code>, <code>/dev/v4l-subdev0</code> 같은 <strong>장치 파일</strong>로 나타납니다.', '센서, 센서의 이미지를 받는 회로(수신부), ISP가 어떻게 이어지는지는 그 연결을 적은 지도인 <strong>미디어 그래프</strong>로 알 수 있습니다. HAL은 이 파일들을 열어 설정하고 이미지를 받습니다. 이름과 구성은 칩마다 다릅니다.'],
       ...row('hal', 'file', 'driver'), labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('file', 'driver', 1.1, '열기'), ask('hal', 'file', 2.6, '설정'), ask('file', 'driver', 3.7, '설정')],
       cards: [{ title: '장치 파일의 예', cols: ['파일', '가리키는 것'], lines: still(['/dev/media0', '연결 그래프'], ['/dev/v4l-subdev0', '센서 같은 부품'], ['/dev/video0', '이미지가 나오는 곳']) }],
     },

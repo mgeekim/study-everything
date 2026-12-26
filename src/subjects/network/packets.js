@@ -47,7 +47,7 @@ export const packets = {
     },
     {
       kind: '개념', short: '속도 맞추기', title: '받을 수 있는 만큼만 보냅니다',
-      body: ['확인을 하나씩 기다리면 느립니다. 그래서 여러 조각을 한꺼번에 보내되, 받는 쪽이 <strong>감당할 양</strong>을 넘기지 않습니다.', '길이 붐비는지도 살핍니다. 조금씩 늘려 보내다가 잃어버리는 조각이 생기면 줄입니다. 앞의 것이 <strong>흐름 제어</strong>, 뒤의 것이 <strong>혼잡 제어</strong>입니다.'],
+      body: ['확인을 하나씩 기다리면 느립니다. 그래서 여러 조각을 한꺼번에 보내되, 받는 쪽이 <strong>감당할 양</strong>을 넘기지 않습니다.', '길이 붐비는지도 살핍니다. 조금씩 늘려 보내다가 잃어버리는 조각이 생기면 줄입니다. 받는 쪽의 형편에 맞추는 것이 <strong>흐름 제어</strong>, 길의 형편에 맞추는 것이 <strong>혼잡 제어</strong>입니다.'],
       ...DIRECT, packets: [packet('server', 'laptop', 0), answer('laptop', 'server', 1.2, 'ACK'), ...[0, 1].map((i) => packet('server', 'laptop', 2.4 + i * 0.25)), answer('laptop', 'server', 3.9, 'ACK'), ...[0, 1, 2, 3].map((i) => packet('server', 'laptop', 5.1 + i * 0.25))],
       cards: [{ title: '한 번에 보내는 양 (예)', cols: ['차례', '조각'], lines: timeline([[['첫 번째', '1개'], 1], [['두 번째', '2개'], 3.65], [['세 번째', '4개'], 6.85, '늘어남']]) }],
     },

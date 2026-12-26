@@ -48,7 +48,7 @@ export const inside = {
     },
     {
       kind: '개념', short: 'HEAD', title: '지금 내가 있는 곳',
-      body: ['<strong>HEAD</strong>는 “나는 지금 여기”라는 표시입니다. 보통 브랜치 이름을 가리키고, 커밋하면 <strong>그 브랜치가</strong> 앞으로 나아갑니다.', '브랜치가 아닌 커밋을 직접 보면 detached HEAD입니다. 여기서 만든 커밋은 이름표가 없어 잃어버리기 쉬우니 브랜치를 만들어 둡니다.'],
+      body: ['<strong>HEAD</strong>는 “나는 지금 여기”라는 표시입니다. 보통 브랜치 이름을 가리키고, 커밋하면 <strong>그 브랜치가</strong> 앞으로 나아갑니다.', '브랜치 대신 옛 커밋 하나로 바로 옮겨 가면 HEAD가 브랜치에서 떨어집니다. 이것을 detached HEAD라고 합니다. 여기서 만든 커밋은 이름표가 없어 잃어버리기 쉬우니 브랜치를 만들어 둡니다.'],
       ...HEAD,
       code: '$ cat .git/HEAD\nref: refs/heads/main',
       cards: [{ title: '따라가기', lines: timeline([['HEAD → main', 0.6], ['main → C', 1.1], ['C → B → A', 1.6]]) }],

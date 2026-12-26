@@ -42,7 +42,7 @@ export const debug = {
     },
     {
       kind: '개념', short: '느린 시작', title: '첫 화면까지의 시간을 나눠 잽니다',
-      body: ['“카메라가 늦게 켜져요”를 고치려면 먼저 나눠야 합니다. 열기, 스트림 설정, 첫 이미지 중 <strong>어디가 긴지</strong>에 따라 고칠 층이 다릅니다.', '<strong>Perfetto</strong>로 기록하면 앱, 서비스, HAL이 한 시간 축에 나란히 보입니다. 앱에서는 화면 준비와 카메라 열기를 동시에 시작하면 줄일 수 있습니다.'],
+      body: ['“카메라가 늦게 켜져요”를 고치려면 먼저 나눠야 합니다. 열기, 스트림 설정, 첫 이미지 중 <strong>어디가 긴지</strong>에 따라 고칠 층이 다릅니다.', '<strong>Perfetto</strong>는 폰이 언제 무슨 일을 했는지 기록하는 도구입니다. 앱, 서비스, HAL이 한 일을 한 시간 축에 나란히 보여 줍니다. 앱에서는 화면 준비와 카메라 열기를 동시에 시작하면 기다리는 시간을 줄일 수 있습니다.'],
       ...PATH, legend: mixed, packets: [...press(0, '열기'), ask('hal', 'sensor', 2.2, '센서 켜기'), image('sensor', 'hal', 3.6, '첫 장'), image('hal', 'service', 4.7, '번호표'), image('service', 'camapp', 5.8, '번호표')],
       cards: [{ title: '시작 시간 (가상의 예)', cols: ['구간', '시간'], lines: timeline([[['열기', '180ms'], 2.1], [['스트림 설정', '240ms'], 3.2, '가장 김', 'checking'], [['첫 이미지까지', '120ms'], 6.8]]) }],
     },

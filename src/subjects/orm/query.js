@@ -62,7 +62,7 @@ export const query = {
     },
     {
       kind: '개념', short: '서버의 문지기', title: '받은 값은 살피고, 필요한 열만 줍니다',
-      body: ['브라우저가 보낸 값은 누구나 바꿔 보낼 수 있습니다. 타입스크립트의 타입은 <strong>실행할 때 사라지므로</strong> 그 값을 막지 못합니다. DB에 넘기기 전에 서버에서 모양과 권한을 확인합니다.', '돌려줄 때도 조심합니다. 손님 정보를 통째로 보내면 화면에 안 보여도 암호 해시나 전화번호가 브라우저까지 갑니다. Prisma는 <code>.select("id", "name")</code>, Drizzle은 <code>columns</code>나 <code>select({ … })</code>로 필요한 열만 고릅니다.'],
+      body: ['브라우저가 보낸 값은 누구나 바꿔 보낼 수 있습니다. 타입스크립트의 타입은 <strong>실행할 때 사라지므로</strong> 그 값을 막지 못합니다. DB에 넘기기 전에 서버에서 모양과 권한을 확인합니다.', '돌려줄 때도 조심합니다. 손님 정보를 통째로 보내면 화면에 안 보여도 암호 해시(암호를 되돌리기 어렵게 바꿔 둔 값)나 전화번호가 브라우저까지 갑니다. Prisma는 <code>.select("id", "name")</code>, Drizzle은 <code>columns</code>나 <code>select({ … })</code>로 필요한 열만 고릅니다.'],
       ...SITE, packets: [ask('browser', 'app', 0, '내 정보'), ...talk(1.9, 'id, name'), answer('app', 'browser', 6.6, 'id, name')],
       notes: [{ on: 'app', at: 1, until: 1.9, text: '확인하기' }],
       cards: [{ title: '손님 정보', cols: ['열', '브라우저로'], lines: marked([[['name', '보냄'], 6.5, '필요함'], [['phone', '안 보냄'], 6.7, '남겨 둠', 'passed'], [['password_hash', '안 보냄'], 6.9, '남겨 둠', 'passed']]) }],

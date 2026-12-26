@@ -29,7 +29,7 @@ export const undo = {
     },
     {
       kind: '개념', short: 'reset', title: '이름표를 과거로 옮깁니다',
-      body: ['<code>git reset</code>은 브랜치 이름표를 앞의 커밋으로 옮깁니다. C에 담았던 내용을 어떻게 할지는 고릅니다.', '<code>--soft</code>는 담아 둔 채로, 그냥 쓰면 작업 폴더에만 남기고, <code>--hard</code>는 <strong>작업 폴더까지 되돌립니다</strong>. 이때는 커밋하지 않은 것도 사라집니다.'],
+      body: ['<code>git reset</code>은 브랜치 이름표를 앞의 커밋으로 옮깁니다. C에 담았던 내용을 어떻게 할지는 고릅니다.', '<code>--soft</code>를 붙이면 스테이지에 담아 둔 채로 남깁니다. 그냥 쓰면 작업 폴더에만 남깁니다. <code>--hard</code>는 <strong>작업 폴더까지 되돌립니다</strong>. 이때는 커밋하지 않은 것도 사라집니다.'],
       things: {}, trays: [main([commit('A'), then('B', { at: 1, state: 'new' }), then('C', { at: 0.6, state: 'passed' })])], code: 'git reset HEAD~1',
       cards: [{ title: 'C의 내용이 남는 곳', cols: ['', '스테이지', '작업 폴더'], lines: timeline([[['--soft', '남음', '남음'], 1.2], [['(그냥)', '-', '남음'], 1.7], [['--hard', '-', '-'], 2.2, '조심', 'bad']]) }],
     },

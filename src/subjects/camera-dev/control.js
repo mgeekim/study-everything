@@ -17,7 +17,7 @@ export const control = {
   steps: [
     {
       kind: '개념', short: '능력 묻기', title: '할 수 있는지 먼저 묻습니다',
-      body: ['노출을 직접 정하거나 가공 전 이미지를 받는 일은 모든 카메라가 하지는 못합니다. 앱은 카메라를 열기 전에 <strong>능력표</strong>(<code>CameraCharacteristics</code>)를 읽어 할 수 있는 일을 확인합니다.', '폰 이름으로 짐작하면 안 됩니다. 같은 폰에서도 뒤 카메라는 되고 앞 카메라는 안 될 수 있습니다. 능력이 없으면 그 기능의 <strong>버튼을 숨기는 것</strong>이 좋습니다.'],
+      body: ['노출을 직접 정하거나 가공 전 이미지를 받는 일은 모든 카메라가 하지는 못합니다. 앱은 카메라를 열기 전에 <strong>능력표</strong>(<code>CameraCharacteristics</code>)를 읽어 할 수 있는 일을 확인합니다. 기본 주제에서 카메라의 “설명서”라고 부른 것입니다.', '폰 이름으로 짐작하면 안 됩니다. 같은 폰에서도 뒤 카메라는 되고 앞 카메라는 안 될 수 있습니다. 능력이 없으면 그 기능의 <strong>버튼을 숨기는 것</strong>이 좋습니다.'],
       ...PAIR, packets: [ask('camapp', 'service', 0, '능력표?'), answer('service', 'camapp', 1.4, '능력표')],
       cards: [{ title: '능력과 하는 일', cols: ['이름', '할 수 있는 일'], lines: timeline([[['MANUAL_SENSOR', '노출 직접 조절'], 2.4], [['RAW', '가공 전 이미지'], 2.8], [['BURST_CAPTURE', '빠른 연속 촬영'], 3.2]]) }],
     },

@@ -24,7 +24,7 @@ export const thread = {
     },
     {
       kind: '개념', short: '메시지 큐', title: '할 일은 줄을 섭니다',
-      body: ['일감은 <strong>메시지 큐</strong>에 차례로 들어갑니다. <strong>Looper</strong>는 맨 앞의 것을 꺼내 끝까지 한 다음, 다음 것을 꺼내는 일을 앱이 끝날 때까지 되풀이합니다.', '한 번에 하나씩, 중간에 끼어들지 않습니다. 하나하나가 짧으면 모두가 금방 처리됩니다.'],
+      body: ['일감은 <strong>메시지 큐</strong>에 차례로 들어갑니다. 일감을 꺼내는 일은 <strong>Looper</strong>가 맡습니다. 맨 앞의 것을 꺼내 끝까지 한 다음, 다음 것을 꺼내는 일을 앱이 끝날 때까지 되풀이합니다.', '한 번에 하나씩, 중간에 끼어들지 않습니다. 하나하나가 짧으면 모두가 금방 처리됩니다.'],
       things: {}, trays: [{ label: '메시지 큐', at: [0, 0], lines: turn(FAST, 3.2) }],
       cards: [{ title: 'Looper가 꺼낸 일', cols: ['일감', '길이'], lines: doing(JOBS, FAST, 3.2) }],
     },

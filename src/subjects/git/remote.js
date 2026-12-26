@@ -36,7 +36,7 @@ export const remote = {
     },
     {
       kind: '문제', short: '거절된 push', title: '원격에 내가 모르는 커밋이 있습니다',
-      body: ['준호가 먼저 D를 올렸습니다. 민지가 C를 올리려 하면 원격은 <strong>거절합니다</strong>. 그대로 받으면 D가 이름표를 잃기 때문입니다.', '앞에서 본 “덮어쓰기”를 막아 주는 장치입니다. <code>--force</code>로 밀어붙이면 준호의 일이 사라집니다.'],
+      body: ['준호가 먼저 D를 올렸습니다. 민지가 C를 올리려 하면 원격은 <strong>거절합니다</strong>. 그대로 받으면 원격의 main이 C로 옮겨 가고, D를 가리키는 이름표가 없어지기 때문입니다. 준호의 커밋이 기록에서 보이지 않게 됩니다.', '앞에서 본 “덮어쓰기”를 막아 주는 장치입니다. <code>--force</code>로 밀어붙이면 준호의 일이 사라집니다.'],
       ...TEAM, packets: [push('laptopB', 'server', 0, 'D'), push('laptop', 'server', 1.4, 'C'), answer('server', 'laptop', 2.8, '거절')],
       cards: state([{ cells: ['원격', 'A B'], then: [{ at: 1, state: 'new', cells: ['원격', 'A B D'], note: '준호' }] }, { cells: ['민지', 'A B C'], then: [{ at: 2.4, state: 'bad', note: 'D가 없음' }] }]),
     },
@@ -54,7 +54,7 @@ export const remote = {
     },
     {
       kind: '개념', short: 'fork', title: '권한이 없으면 내 것으로 복사합니다',
-      body: ['남의 공개 저장소에는 바로 올릴 수 없습니다. 서비스에서 <strong>내 계정으로 복사</strong>한 것이 fork입니다. 여기에는 마음껏 올립니다.', '고친 뒤 원래 저장소에 풀 리퀘스트를 보냅니다. 오픈 소스는 이렇게 모르는 사람끼리 함께 만듭니다.'],
+      body: ['남의 공개 저장소에는 바로 올릴 수 없습니다. 서비스에서 <strong>내 계정으로 복사</strong>한 것이 fork입니다. 여기에는 마음껏 올립니다.', '고친 뒤 원래 저장소에 풀 리퀘스트를 보냅니다. 누구나 보고 고칠 수 있게 코드를 공개한 오픈 소스는 이렇게 모르는 사람끼리 함께 만듭니다.'],
       things: { laptop: [0, 0], serverB: [-290, 0], server: [-290, -290] }, links: [['laptop', 'serverB'], ['serverB', 'server']], labels: { laptop: '내 컴퓨터', serverB: '내 fork', server: '원래 저장소' }, packets: [push('server', 'serverB', 0, 'fork'), push('serverB', 'laptop', 1.2, 'clone'), push('laptop', 'serverB', 2.8, 'push'), ask('serverB', 'server', 4, 'PR')],
       cards: [{ title: '순서', lines: timeline([['fork로 복사', 1], ['clone으로 받기', 2.2], ['고쳐서 push', 3.8], ['원래 저장소에 PR', 5]]) }],
     },

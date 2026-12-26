@@ -29,7 +29,7 @@ export const why = {
     },
     {
       kind: '개념', short: '되돌아가기', title: '언제든 그때로 돌아갑니다',
-      body: ['커밋이 있으면 과거의 어느 순간이든 꺼내 볼 수 있습니다. 장바구니를 만들다 망쳐도 B로 돌아가 다시 시작하면 됩니다.', '그래서 <strong>마음 놓고 실험</strong>할 수 있습니다. 다만 커밋하지 않은 것은 Git도 모릅니다.'],
+      body: ['커밋이 있으면 과거의 어느 순간이든 꺼내 볼 수 있습니다. 장바구니를 만들다 망쳐도 그 전에 남긴 커밋 B로 돌아가 다시 시작하면 됩니다.', '그래서 <strong>마음 놓고 실험</strong>할 수 있습니다. 다만 커밋하지 않은 것은 Git도 모릅니다.'],
       things: {}, trays: [main([commit('A'), { ...commit('B'), then: [{ at: 1, state: 'checking' }, { at: 2, state: 'new' }] }, { ...commit('C'), then: [{ at: 1, state: 'passed' }] }])],
       cards: [{ title: '작업 폴더의 모습', cols: ['', '보이는 것'], lines: [{ cells: ['커밋 C', '장바구니까지'], then: [{ at: 1, state: 'passed', note: '' }] }, { cells: ['커밋 B', '책 목록까지'], then: [{ at: 1, state: 'checking', note: '꺼내는 중' }, { at: 2, state: 'new', note: '지금 모습' }] }] }],
     },

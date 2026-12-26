@@ -26,7 +26,7 @@ export const real = {
     },
     {
       kind: '문제', short: '비밀번호', title: '비밀번호를 코드에 적지 않습니다',
-      body: ['DB에 연결하려면 주소와 비밀번호가 필요합니다. 코드에 그대로 적으면 저장소를 볼 수 있는 <strong>모든 사람이 비밀번호를 알게 됩니다</strong>.', '그래서 값은 서버의 <strong>환경 변수</strong>에 두고, 코드에서는 이름으로만 읽습니다. 실수로 올렸다면 지우는 것으로는 부족합니다. 비밀번호를 바꿔야 합니다.'],
+      body: ['DB에 연결하려면 주소와 비밀번호가 필요합니다. 코드에 그대로 적으면 저장소를 볼 수 있는 <strong>모든 사람이 비밀번호를 알게 됩니다</strong>.', '그래서 값은 서버의 <strong>환경 변수</strong>에 둡니다. 프로그램을 켤 때 코드 밖에서 건네주는, 이름 붙은 값입니다. 코드에는 이름만 적습니다. 실수로 올렸다면 지우는 것으로는 부족합니다. 비밀번호를 바꿔야 합니다.'],
       things: { app: [0, 0], db: [0, -280] }, links: [['app', 'db']], packets: [ask('app', 'db', 0.4, '연결'), answer('db', 'app', 1.8, '허용')],
       code: 'const db = connect(\n  process.env.DATABASE_URL\n);',
       cards: [{ title: '어디에 둘까요?', lines: [{ text: '코드 파일', then: [{ at: 0.6, state: 'bad', note: '노출됨' }] }, { text: '브라우저로 보내는 코드', then: [{ at: 1.2, state: 'bad', note: '노출됨' }] }, { text: '서버의 환경 변수', then: [{ at: 1.8, state: 'new', note: '여기' }] }] }],

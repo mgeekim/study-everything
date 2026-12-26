@@ -19,7 +19,7 @@ export const caching = {
     },
     {
       kind: '해결', short: '캐시', title: '없으면 찾아서 담아 둡니다',
-      body: ['<strong>캐시</strong>는 자주 쓰는 답을 메모리에 두는 저장소입니다. 앱은 캐시를 먼저 보고, 없으면 DB에서 찾아 <strong>캐시에 담아</strong> 둡니다.', '이렇게 앱이 옆의 캐시를 직접 챙기는 방법이 <strong>캐시 어사이드</strong>입니다. Redis를 많이 씁니다.'],
+      body: ['<strong>캐시</strong>는 자주 쓰는 답을 메모리에 두는 저장소입니다. 앱은 캐시를 먼저 보고, 없으면 DB에서 찾아 <strong>캐시에 담아</strong> 둡니다.', '이렇게 앱이 옆의 캐시를 직접 챙기는 방법이 <strong>캐시 어사이드</strong>입니다. 캐시로는 값을 메모리에 두어 빨리 꺼내는 Redis를 많이 씁니다.'],
       ...ASIDE, packets: MISS,
       cards: [{ title: '캐시', cols: ['이름', '값'], lines: [{ cells: ['book:3', '별을 읽는 법'], at: 5.8, state: 'new', note: '담음' }] }],
     },

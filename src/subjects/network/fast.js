@@ -31,7 +31,7 @@ export const fast = {
     },
     {
       kind: '개념', short: 'HTTP/3', title: '하나를 잃어도 나머지는 갑니다',
-      body: ['HTTP/2에서도 TCP는 순서를 지킵니다. 그림 조각 하나를 잃으면, 이미 온 CSS 조각까지 기다려야 합니다.', '<strong>HTTP/3</strong>는 TCP 대신 <strong>QUIC</strong> 위에서 돌아갑니다. QUIC은 UDP를 쓰면서 재전송을 흐름마다 따로 맡고, 연결과 TLS 준비도 한꺼번에 합니다.'],
+      body: ['HTTP/2에서도 TCP는 순서를 지킵니다. 그림 조각 하나를 잃으면, 이미 온 CSS 조각까지 기다려야 합니다.', '<strong>HTTP/3</strong>는 TCP 대신 <strong>QUIC</strong> 위에서 돌아갑니다. QUIC은 잃은 조각을 다시 보내는 일을 파일마다 따로 합니다. 그래서 그림 조각을 잃어도 CSS는 기다리지 않습니다. 순서를 지키지 않는 UDP 위에 만들어서 할 수 있는 일입니다. 연결과 TLS 준비도 한꺼번에 해 시작이 빠릅니다.'],
       ...DIRECT, packets: [packet('server', 'laptop', 0.3, 'CSS'), { ...packet('server', 'laptop', 0.8, '그림'), stop: 0.5 }, packet('server', 'laptop', 1.3, '코드'), packet('server', 'laptop', 3.3, '그림')],
       cards: [{ title: '흐름마다 따로', cols: ['흐름'], lines: [{ cells: ['CSS'], at: 1.3, state: 'new', note: '바로 사용' }, { cells: ['그림'], at: 1.9, state: 'lost', note: '사라짐', then: [{ at: 4.3, state: 'new', note: '다시 받음' }] }, { cells: ['코드'], at: 2.3, state: 'new', note: '바로 사용' }] }],
     },

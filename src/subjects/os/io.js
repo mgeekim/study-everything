@@ -42,7 +42,7 @@ export const io = {
     },
     {
       kind: '해결', short: 'epoll', title: '준비된 것만 알려 달라고 합니다',
-      body: ['서버는 소켓 여러 개를 커널에 맡기고 한 번에 잠듭니다. 하나라도 준비되면 커널이 깨우며 <strong>누가 준비됐는지</strong> 알려 줍니다. 리눅스에서는 <code>epoll</code>입니다.', '그래서 스레드 하나로 수많은 연결을 다룹니다. nginx와 Node.js의 <strong>이벤트 루프</strong>가 이 위에서 돕니다.'],
+      body: ['서버는 소켓 여러 개를 커널에 맡기고 한 번에 잠듭니다. 하나라도 준비되면 커널이 깨우며 <strong>누가 준비됐는지</strong> 알려 줍니다. 리눅스에서는 <code>epoll</code>입니다.', '그래서 스레드 하나로 수많은 연결을 다룹니다. 이렇게 잠들었다가 깨어나 온 일을 차례로 처리하기를 되풀이하는 구조를 <strong>이벤트 루프</strong>라고 합니다. 웹 서버인 nginx, 자바스크립트를 실행하는 Node.js가 이렇게 일합니다.'],
       ...NET, packets: [ask('server', 'kernel', 0, '맡김'), data('music', 'kernel', 1.6, '도착'), answer('kernel', 'server', 2.8, '손님 2')],
       cards: [{ title: '맡겨 둔 소켓', cols: ['소켓', '상태'], lines: [{ cells: ['4 (손님 1)', '조용함'] }, { cells: ['5 (손님 2)', '조용함'], then: [{ at: 2.6, state: 'new', cells: ['5 (손님 2)', '데이터 있음'], note: '알려 줌' }] }] }],
     },

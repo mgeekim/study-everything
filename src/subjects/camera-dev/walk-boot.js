@@ -63,7 +63,7 @@ export const walkBoot = {
     },
     {
       kind: '개념', short: '속을 보는 명령', title: 'dumpsys는 dump 함수를 부릅니다',
-      body: ['<code>adb shell dumpsys media.camera</code>를 치면 이름으로 카메라 서비스를 찾아 <strong><code>CameraService::dump</code></strong>를 부릅니다. 화면에 나온 글은 모두 이 함수가 적은 것이니, 뜻을 모르는 줄은 그 글자를 소스에서 찾으면 됩니다.', '첫 줄에 <code>CameraService may be deadlocked</code>가 보이면 <code>tryLock</code>이 실패했다는 뜻입니다. 누군가 <strong>잠금을 오래 쥐고</strong> 있습니다. 값의 변화를 계속 보고 싶으면 <code>cmd media.camera watch start -m 3a</code>를 씁니다. 이 명령은 <code>shellCommand</code>를 거쳐 <code>handleWatchCommand</code>가 받습니다.'],
+      body: ['<code>adb shell dumpsys media.camera</code>를 치면 이름으로 카메라 서비스를 찾아 <strong><code>CameraService::dump</code></strong>를 부릅니다. 화면에 나온 글은 모두 이 함수가 적은 것이니, 뜻을 모르는 줄은 그 글자를 소스에서 찾으면 됩니다.', '첫 줄에 <code>CameraService may be deadlocked</code>가 보이면 잠금을 쥐어 보는 <code>tryLock</code>이 실패했다는 뜻입니다. 누군가 <strong>잠금을 오래 쥐고</strong> 있습니다. 값의 변화를 계속 보고 싶으면 <code>cmd media.camera watch start -m 3a</code>를 씁니다. 이 명령은 <code>shellCommand</code>를 거쳐 <code>handleWatchCommand</code>가 받습니다.'],
       ...mine(['browser', 'service'], 1), labels: { browser: 'adb shell' }, packets: [ask('browser', 'service', 0, 'dump'), answer('service', 'browser', 2, '상태')],
       cards: [{ title: '나온 글과 뜻', cols: ['나온 글', '뜻'], lines: timeline([[['Active Camera Clients', '지금 쓰는 앱'], 3], [['Camera device 0', '스트림, 처리 중'], 3.6], [['Vendor tags', '제조사 설정'], 4.2]]) }],
     },

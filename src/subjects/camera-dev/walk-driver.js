@@ -13,13 +13,13 @@ export const walkDriver = {
   steps: [
     {
       kind: '개념', short: '부품 적어 두기', title: '센서가 있다는 것은 글로 알려 줍니다',
-      body: ['USB 장치는 꽂으면 스스로 이름을 말하지만, 기판에 붙은 센서는 그러지 못합니다. 그래서 <strong>장치 트리</strong>라는 글에 “몇 번 주소에 어떤 센서가 있고, 전원은 어디서 오는가”를 적어 둡니다. 커널은 켜질 때 이 글을 읽습니다.', '이 레슨은 리눅스에 공개된 소니 <code>imx219</code> 드라이버를 읽습니다. <strong><code>compatible</code></strong>은 부품의 이름, <code>reg</code>는 I2C 주소, <code>-supply</code>는 전원입니다. 폰 칩 회사는 V4L2를 바꿔 쓰거나 다른 틀을 쓰기도 하지만, <strong>적고 찾고 켜는 순서</strong>는 비슷합니다.'],
+      body: ['USB 장치는 꽂으면 스스로 이름을 말하지만, 기판에 붙은 센서는 그러지 못합니다. 그래서 <strong>장치 트리</strong>라는 글에 “몇 번 주소에 어떤 센서가 있고, 전원은 어디서 오는가”를 적어 둡니다. 커널은 켜질 때 이 글을 읽습니다.', '이 레슨은 리눅스에 공개된 소니 <code>imx219</code> 드라이버를 읽습니다. <strong><code>compatible</code></strong>은 부품의 이름, <code>reg</code>는 I2C 주소, <code>-supply</code>는 전원입니다. I2C는 부품에 짧은 명령을 보내는 선이고, 부품마다 주소가 있습니다. 폰 칩 회사는 V4L2를 바꿔 쓰거나 다른 틀을 쓰기도 하지만, <strong>적고 찾고 켜는 순서</strong>는 비슷합니다.'],
       ...mine(['kernel', 'sensor'], 0), packets: [ask('kernel', 'sensor', 2, '0x10')], notes: [{ on: 'kernel', at: 0.4, until: 1.9, text: '글 읽기' }],
       code: 'sensor@10 {\n  compatible = "sony,imx219";\n  reg = <0x10>;\n  clocks = <&imx219_clk>;\n  VANA-supply = <&imx219_vana>;\n};',
     },
     {
       kind: '개념', short: '짝 찾기', title: '이름이 같은 드라이버의 probe를 부릅니다',
-      body: ['드라이버도 자기가 다룰 부품의 이름을 표에 적어 둡니다. <code>imx219_dt_ids</code>의 <code>"sony,imx219"</code>가 장치 트리의 <code>compatible</code>과 같으면, 커널은 <strong><code>imx219_probe</code></strong>를 부릅니다. probe는 “정말 있는지 살펴보고 쓸 준비를 하는” 함수입니다.', 'probe는 클럭, 전원, 리셋 핀을 <strong>얻어 두고</strong>(<code>devm_clk_get</code> 등), 센서를 잠깐 켜서 확인한 뒤 다른 드라이버들에게 알립니다. 하나라도 실패하면 한 일을 되돌리고 끝내므로, 카메라 목록에 그 센서가 없습니다. 드라이버 문제는 <strong>probe의 로그</strong>부터 봅니다.'],
+      body: ['드라이버도 자기가 다룰 부품의 이름을 표에 적어 둡니다. <code>imx219_dt_ids</code>의 <code>"sony,imx219"</code>가 장치 트리의 <code>compatible</code>과 같으면, 커널은 <strong><code>imx219_probe</code></strong>를 부릅니다. probe는 “정말 있는지 살펴보고 쓸 준비를 하는” 함수입니다.', 'probe는 클럭(박자를 맞추는 신호), 전원, 리셋 핀(센서를 재우고 깨우는 선)을 <strong>얻어 두고</strong>(<code>devm_clk_get</code> 등), 센서를 잠깐 켜서 확인한 뒤 다른 드라이버들에게 알립니다. 하나라도 실패하면 한 일을 되돌리고 끝내므로, 카메라 목록에 그 센서가 없습니다. 드라이버 문제는 <strong>probe의 로그</strong>부터 봅니다.'],
       ...inside('커널', ['kernel', 'controller'], 0, 1, { controller: 'imx219.c' }), packets: [ask('kernel', 'controller', 0.6, 'probe')],
       cards: [{ title: 'imx219_probe', cols: ['하는 일', '부르는 것'], lines: timeline([[['연결 확인', 'imx219_check_hwcfg'], 1.6], [['전원 얻기', 'imx219_get_regulators'], 2.2], [['켜기', 'imx219_power_on'], 2.8], [['맞는지 보기', 'imx219_identify_module'], 3.4], [['알리기', 'v4l2_async_register_…'], 4]]) }],
     },
@@ -43,7 +43,7 @@ export const walkDriver = {
     },
     {
       kind: '개념', short: '값을 레지스터로', title: '노출은 레지스터에 적는 숫자가 됩니다',
-      body: ['HAL이 V4L2로 노출을 바꾸면 <strong><code>imx219_set_ctrl</code></strong>이 불립니다. <code>switch</code>문이 “노출이면 <code>0x015a</code>번 레지스터”처럼 <strong>번역</strong>해 I2C로 씁니다. 이때 노출의 단위는 시간이 아니라 센서가 읽는 <strong>줄의 수</strong>입니다. 밀리초를 줄 수로 바꾸는 일은 위에서 합니다.', '센서가 꺼져 있으면 오류가 아니라 <code>0</code>을 돌려주고 끝냅니다. 값은 커널이 기억했다가 켤 때 한꺼번에 씁니다. 또 노출은 한 장의 줄 수보다 길 수 없으므로, 먼저 <code>VBLANK</code>(쉬는 줄)를 늘려야 합니다. “노출이 더 안 길어진다”면 이 순서를 봅니다.'],
+      body: ['HAL이 V4L2로 노출을 바꾸면 <strong><code>imx219_set_ctrl</code></strong>이 불립니다. <code>switch</code>문이 “노출이면 <code>0x015a</code>번 레지스터”처럼 <strong>번역</strong>해 I2C로 씁니다. 레지스터는 부품 안에 있는, 번호 붙은 설정 칸입니다. 이때 노출의 단위는 시간이 아니라 센서가 읽는 <strong>줄의 수</strong>입니다. 밀리초를 줄 수로 바꾸는 일은 위에서 합니다.', '센서가 꺼져 있으면 오류가 아니라 <code>0</code>을 돌려주고 끝냅니다. 값은 커널이 기억했다가 켤 때 한꺼번에 씁니다. 또 노출은 한 장의 줄 수보다 길 수 없으므로, 먼저 <code>VBLANK</code>(쉬는 줄)를 늘려야 합니다. “노출이 더 안 길어진다”면 이 순서를 봅니다.'],
       ...CODE, packets: [ask('hal', 'controller', 0, '노출'), ask('controller', 'sensor', 2, '0x015a')], notes: [{ on: 'controller', at: 1.1, until: 1.9, text: '번역' }],
       cards: [{ title: 'imx219_set_ctrl', cols: ['V4L2의 이름', '레지스터'], lines: timeline([[['EXPOSURE', 'EXPOSURE'], 1.3], [['ANALOGUE_GAIN', 'ANALOG_GAIN'], 3.4], [['VBLANK', 'FRM_LENGTH_A'], 4]]) }],
     },
@@ -55,7 +55,7 @@ export const walkDriver = {
     },
     {
       kind: '개념', short: '커널의 버퍼 줄', title: '빈 줄과 다 된 줄을 나눠 둡니다',
-      body: ['센서가 보낸 데이터는 받는 칩이 메모리에 적습니다. 어느 버퍼에 적을지는 <strong>videobuf2</strong>가 관리합니다. HAL이 빈 버퍼를 넣으면 <code>vb2_core_qbuf</code>가 <code>queued_list</code>에 세우고 드라이버에 건넵니다.', '한 장이 다 차면 칩이 인터럽트로 알리고, 드라이버는 <strong><code>vb2_buffer_done</code></strong>을 불러 <code>done_list</code>로 옮기고 기다리던 HAL을 깨웁니다. HAL은 <code>vb2_core_dqbuf</code>로 꺼냅니다. 앞에서 본 <code>BufferQueue</code>와 <strong>생각이 똑같습니다</strong>. 빌려주고, 채우고, 돌려받습니다.'],
+      body: ['센서가 보낸 데이터는 받는 칩이 메모리에 적습니다. 어느 버퍼에 적을지는 커널의 버퍼 관리 코드인 <strong>videobuf2</strong>가 정리합니다. HAL이 빈 버퍼를 넣으면 <code>vb2_core_qbuf</code>가 <code>queued_list</code>에 세우고 드라이버에 건넵니다.', '한 장이 다 차면 칩이 인터럽트(일이 끝났다고 CPU를 부르는 신호)로 알리고, 드라이버는 <strong><code>vb2_buffer_done</code></strong>을 불러 <code>done_list</code>로 옮기고 기다리던 HAL을 깨웁니다. HAL은 <code>vb2_core_dqbuf</code>로 꺼냅니다. 앞에서 본 <code>BufferQueue</code>와 <strong>생각이 똑같습니다</strong>. 빌려주고, 채우고, 돌려받습니다.'],
       ...BUFFERS, packets: [image('hal', 'ram', 0, '빈 것'), image('ram', 'isp', 1.3, '빈 것'), image('isp', 'ram', 3.4, '채운 것'), image('ram', 'hal', 4.7, '채운 것')], notes: [{ on: 'isp', at: 2.4, until: 3.3, text: '적는 중' }],
       cards: [{ title: 'vb2_queue', cols: ['때', '있는 곳'], lines: timeline([[['qbuf', 'queued_list'], 1], [['적는 중', '드라이버'], 2.3, '', 'checking'], [['buffer_done', 'done_list'], 4.4], [['dqbuf', 'HAL'], 5.7]]) }],
     },

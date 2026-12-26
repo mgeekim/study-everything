@@ -14,7 +14,7 @@ export const walkOpen = {
   steps: [
     {
       kind: '개념', short: '이름 읽기', title: '이름만 봐도 자리를 압니다',
-      body: ['<strong>AOSP</strong>는 공개된 안드로이드 소스 코드입니다. 지금부터 네 레슨은 앞에서 본 흐름을 진짜 함수 이름으로 다시 따라갑니다. <code>CameraService::connectHelper</code>는 “<code>CameraService</code> 클래스 안의 <code>connectHelper</code> 함수”라는 뜻이고, 대개 같은 이름의 파일에 있습니다.', '이름 끝의 <strong><code>Locked</code></strong>는 “잠금을 이미 쥔 채로 부르는 함수”라는 표시입니다. <code>m</code>으로 시작하면 그 객체가 기억하는 값입니다. 여기 나오는 이름은 안드로이드 16의 것이라 다른 버전에서는 조금 다를 수 있습니다.'],
+      body: ['<strong>AOSP</strong>는 공개된 안드로이드 소스 코드입니다. 지금부터 네 레슨은 앞에서 본 흐름을 진짜 함수 이름으로 다시 따라갑니다. <code>CameraService::connectHelper</code>는 “<code>CameraService</code> 클래스 안의 <code>connectHelper</code> 함수”라는 뜻이고, 대개 같은 이름의 파일에 있습니다. 클래스는 함께 쓰는 함수와 값을 묶어 둔 것입니다.', '이름 끝의 <strong><code>Locked</code></strong>는 “잠금을 이미 쥔 채로 부르는 함수”라는 표시입니다. <code>m</code>으로 시작하면 그 객체가 기억하는 값입니다. 여기 나오는 이름은 안드로이드 16의 것이라 다른 버전에서는 조금 다를 수 있습니다.'],
       ...LINE, packets: trip(DOWN, 0, '열기', '열림'),
       cards: [{ title: '이 레슨에서 지나는 파일', cols: ['파일', '도는 곳'], lines: timeline([[['CameraManager.java', '앱'], 0], [['CameraDeviceImpl.java', '앱'], 0.4], [['CameraService.cpp', '카메라 서비스'], 1], [['CameraDeviceClient.cpp', '카메라 서비스'], 1.4], [['AidlCamera3Device.cpp', '카메라 서비스'], 1.8]]) }],
     },
@@ -32,7 +32,7 @@ export const walkOpen = {
     },
     {
       kind: '개념', short: '담당자', title: '연 앱마다 담당 객체가 하나 생깁니다',
-      body: ['<code>makeClient</code>가 만든 <strong><code>CameraDeviceClient</code></strong>는 이 앱이 연 이 카메라만 맡는 담당자입니다. 앱이 카메라 두 대를 열면 담당자도 둘입니다. 이름은 Client지만 앱 안에 있는 것이 아니라 카메라 서비스 안에 있습니다.', '앱은 이 객체를 직접 만지지 못합니다. 대신 <strong><code>ICameraDeviceUser</code></strong>라는 손잡이를 받습니다. 손잡이의 함수를 부르면 바인더가 담당자의 같은 이름 함수로 전해 줍니다. 반대로 담당자는 <code>ICameraDeviceCallbacks</code>로 앱을 부릅니다.'],
+      body: ['<code>makeClient</code>가 만든 <strong><code>CameraDeviceClient</code></strong>는 이 앱이 연 이 카메라만 맡는 담당자입니다. 앱이 카메라 두 대를 열면 담당자도 둘입니다. 이름은 Client지만 앱 안에 있는 것이 아니라 카메라 서비스 안에 있습니다.', '앱은 이 객체를 직접 만지지 못합니다. 대신 <strong><code>ICameraDeviceUser</code></strong>라는 손잡이를 받습니다. 손잡이의 함수를 부르면 바인더(Binder, 프로세스 사이의 통로)가 담당자의 같은 이름 함수로 전해 줍니다. 반대로 담당자는 <code>ICameraDeviceCallbacks</code>로 앱을 부릅니다.'],
       ...DOOR, packets: [ask('camapp', 'gateway', 0, '열기'), ask('gateway', 'controller', 1.2, '만들기'), answer('controller', 'gateway', 2.6, '손잡이'), answer('gateway', 'camapp', 3.8, '손잡이')],
       cards: [{ title: '양쪽을 잇는 두 약속', cols: ['AIDL', '부르는 쪽'], lines: timeline([[['ICameraDeviceUser', '앱 → 서비스'], 4.8], [['ICameraDeviceCallbacks', '서비스 → 앱'], 5.2]]) }],
     },
