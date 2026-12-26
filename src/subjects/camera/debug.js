@@ -61,7 +61,7 @@ export const debug = {
     },
     {
       kind: '요약', short: '정리', title: '층을 알면 길이 보입니다',
-      body: ['<dl class="terms"><dt>좁히기</dt><dd>마지막으로 정상인 층을 찾습니다</dd><dt>보기</dt><dd>dumpsys와 watch로 서비스의 상태를 봅니다</dd><dt>재기</dt><dd>Perfetto로 구간을 나눠 잽니다</dd><dt>시험</dt><dd>VTS, CTS, ITS로 약속을 확인합니다</dd></dl>', '더 깊이 보고 싶다면 AOSP에서 <code>Camera3Device.cpp</code>와 <code>ICameraDeviceSession.aidl</code>을 열어 보세요. 이제 아는 이름들이 보일 것입니다.'],
+      body: ['<dl class="terms"><dt>좁히기</dt><dd>마지막으로 정상인 층을 찾습니다</dd><dt>보기</dt><dd>dumpsys와 watch로 서비스의 상태를 봅니다</dd><dt>재기</dt><dd>Perfetto로 구간을 나눠 잽니다</dd><dt>시험</dt><dd>VTS, CTS, ITS로 약속을 확인합니다</dd></dl>', '더 깊이 보고 싶다면 “안드로이드 카메라 (개발자)” 주제로 이어 가세요. AOSP의 <code>Camera3Device.cpp</code>에서도 아는 이름들이 보일 것입니다.'],
       ...PATH, packets: [ask('camapp', 'service', 0, '촬영 요청'), ask('service', 'hal', 1.1, '촬영 요청'), ask('hal', 'sensor', 2.2, '노출 시작'), image('sensor', 'hal', 3.5, '이미지'), answer('hal', 'service', 4.6, '결과 정보'), answer('service', 'camapp', 5.7, '결과 정보')],
     },
   ],
