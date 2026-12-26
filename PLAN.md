@@ -172,12 +172,13 @@ Docker 명령은 테스트가 실행하지 않는다. 고칠 때는 공식 문�
 10. 스트림의 구조: 규격표, 층마다 다른 이름, 버퍼의 수, 세션과 요청의 관계, 입력 스트림
 11. HAL: Provider, Device, Session, 시간 약속, 스트림 차례, 보안 경계, 기기 등급
 12. Camera2 API와 HAL 속: 메타데이터, 제조사 태그, 처리 단계, 튜닝, 발열
-13. 드라이버, 센서, ISP: 베이어, 롤링 셔터, I2C와 CSI-2, 펌웨어
-14. 시스템에 등록되기까지: 장치 트리, 드라이버, init, VINTF, SELinux
-15. 3A: 노출, 초점, 색, 트리거와 상태, 플래시
-16. 사진과 동영상: 셔터 지연, ZSL, HDR과 야간 모드, 카메라 확장, 인코더
-17. 여러 개의 카메라: 논리 카메라와 물리 카메라, 줌, 동시 사용
-18. 문제 찾기와 성능: dumpsys, 오류 코드, 시작 시간, VTS와 CTS와 ITS
+13. 공유 메모리로 이야기하기: 커널이 마련한 메모리, 번호표(fd) 전달, `mmap`, 이미지와 FMQ, 차례를 지키는 신호, 네 층을 지나는 한 장
+14. 드라이버, 센서, ISP: 베이어, 롤링 셔터, I2C와 CSI-2, 펌웨어
+15. 시스템에 등록되기까지: 장치 트리, 드라이버, init, VINTF, SELinux
+16. 3A: 노출, 초점, 색, 트리거와 상태, 플래시
+17. 사진과 동영상: 셔터 지연, ZSL, HDR과 야간 모드, 카메라 확장, 인코더
+18. 여러 개의 카메라: 논리 카메라와 물리 카메라, 줌, 동시 사용
+19. 문제 찾기와 성능: dumpsys, 오류 코드, 시작 시간, VTS와 CTS와 ITS
 
 카메라 코드와 adb 명령은 테스트가 실행하지 않는다. 고칠 때는 AOSP의 AIDL 파일과 공식 문서를 대조한다.
 "카메라 프레임워크"는 Camera2 API와 카메라 서비스를 합친 말로만 쓰고, "FW"로 줄이지 않는다. 그림과 글에서 하나를 가리킬 때는 각자의 이름을 쓴다. 부품 안의 펌웨어는 줄이지 않고 적는다.
@@ -199,15 +200,16 @@ HAL과 카메라 서비스, 받는 곳 사이를 지나는 것은 이미지가 �
 10. 코드로 따라가기, 예제 HAL: `AidlCameraProvider`, `CreateCaptureSession`, `ProcessBlock`, `EmulatedSensor`, `GrallocSensorBuffer`, `ResultDispatcher`
 11. 코드로 따라가기, 등록과 복구: `instantiate`, `enumerateProviders`, `AidlProviderInfo`, `onDeviceStatusChanged`, `binderDied`, `dump`
 12. 코드로 따라가기, 설정이 담기는 모양: `CaptureRequest.Builder`, 템플릿, `setBase`, `camera_metadata`, `FLAG_SORTED`, 벤더 태그
-13. 코드로 따라가기, 버퍼와 화면: `BufferSlot`, `dequeueBuffer`, `queueBuffer`, `ImageReader`, `Fence`, `getRotationTransform`, `PreviewFrameSpacer`
-14. 코드로 따라가기, 3A: `DoFakeAE`, `CompensateAE`, 수동 노출, `ProcessAF`, 한 장에만 넣는 신호, 사전 측광, `CameraFlashlight`
-15. 코드로 따라가기, 사진과 여러 카메라: `ZslSnapshotCaptureSession`, `ZslBufferManager`, 물리 카메라, 줌, 동시 사용
-16. 코드로 따라가기, 센서 드라이버: 장치 트리, `probe`, 전원 순서, `v4l2-async`, `set_ctrl`, `start_streaming`, `videobuf2`
+13. 코드로 따라가기, 설정을 나르는 FMQ: 어느 층에 있나, `MQDescriptor`, 쓴 위치와 읽은 위치, `beginWrite`와 `commitWrite`, 링 버퍼, `fmqSettingsSize`
+14. 코드로 따라가기, 버퍼와 화면: `BufferSlot`, `dequeueBuffer`, `queueBuffer`, `ImageReader`, `Fence`, `getRotationTransform`, `PreviewFrameSpacer`
+15. 코드로 따라가기, 3A: `DoFakeAE`, `CompensateAE`, 수동 노출, `ProcessAF`, 한 장에만 넣는 신호, 사전 측광, `CameraFlashlight`
+16. 코드로 따라가기, 사진과 여러 카메라: `ZslSnapshotCaptureSession`, `ZslBufferManager`, 물리 카메라, 줌, 동시 사용
+17. 코드로 따라가기, 센서 드라이버: 장치 트리, `probe`, 전원 순서, `v4l2-async`, `set_ctrl`, `start_streaming`, `videobuf2`
 
 안드로이드 카메라 주제를 본 사람이 한 단계 더 들어가는 주제다. 기본 개념은 되풀이하지 않고, 다시 다룰 때는 코드로 설명한다. 지금 앉은 개발자가 고치는 물체는 `kit.js`의 `mine`으로 "내 코드" 구역에 넣는다.
 시간 약속과 오류의 규칙은 AOSP `android16-release`의 카메라 AIDL, `CameraService.cpp`, `ClientManager.h`, `Camera3Device.cpp`와 대조했다. 고칠 때도 같은 파일을 본다.
 코드로 따라가기 레슨의 함수 이름과 부르는 순서도 같은 가지의 `libcameraservice`, `android.hardware.camera2`, `hardware/google/camera`에서 확인했다. 클래스를 상자로 놓을 때는 `kit.js`의 `inside`를 쓰고, 이름마다 하는 일을 쉬운 말로 함께 적는다.
-11~16번은 안드로이드 카메라 주제에서 개념으로 설명한 것을 코드로 다시 보는 레슨이다. 버퍼 큐는 `frameworks/native/libs/gui`, 3A와 ZSL은 `hardware/google/camera`, 드라이버는 커널 `android16-6.12`의 `imx219.c`에서 확인했다.
+11~17번은 안드로이드 카메라 주제에서 개념으로 설명한 것을 코드로 다시 보는 레슨이다. FMQ는 `system/libfmq`, 버퍼 큐는 `frameworks/native/libs/gui`, 3A와 ZSL은 `hardware/google/camera`, 드라이버는 커널 `android16-6.12`의 `imx219.c`에서 확인했다.
 
 ## 안드로이드 카메라 (사용 사례) 학습 순서 (모두 완료)
 

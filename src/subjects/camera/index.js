@@ -14,6 +14,7 @@ import { photo } from './photo.js';
 import { preview } from './preview.js';
 import { request } from './request.js';
 import { service } from './service.js';
+import { shared } from './shared.js';
 import { shot } from './shot.js';
 import { stream } from './stream.js';
 import { words } from './words.js';
@@ -34,9 +35,9 @@ export const camera = {
   ],
   look: {
     names: { CameraX: 'camera', '카메라 확장': 'frame', VTS: 'lens' },
-    tile: (label) => (/버퍼|이미지|프레임|미리보기|찍힌|메모리/.test(label) ? 'photo' : undefined),
-    load: (p) => (/^(sensor|isp)/.test(p.from) ? 'photo' : 'ticket'), // 층 사이에는 이미지가 아니라 번호표가 오간다
+    tile: (label) => (/버퍼|이미지|프레임|미리보기|찍힌|메모리$/.test(label) ? 'photo' : undefined),
+    load: (p) => p.load ?? (/^(sensor|isp)/.test(p.from) ? 'photo' : 'ticket'), // 층 사이에는 이미지가 아니라 번호표가 오간다
   },
-  lessons: [map, photo, words, api, app, preview, service, request, buffer, stream, hal, inside, hardware, bringup, aaa, shot, multi, debug],
+  lessons: [map, photo, words, api, app, preview, service, request, buffer, stream, hal, inside, shared, hardware, bringup, aaa, shot, multi, debug],
   soon: [],
 };

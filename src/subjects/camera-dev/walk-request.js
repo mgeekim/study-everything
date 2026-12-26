@@ -63,9 +63,9 @@ export const walkRequest = {
     },
     {
       kind: '개념', short: '경계 넘기', title: 'HAL의 말로 옮겨 건넵니다',
-      body: ['<code>sendRequestsBatch</code>는 <code>AidlHalInterface::processBatchCaptureRequests</code>를 부릅니다. 여기서 <code>wrapAsAidlRequest</code>가 C++ 요청을 AIDL의 <code>CaptureRequest</code>로 옮겨 담습니다. <code>getBufferId</code>는 버퍼에 번호를 붙여, <strong>처음 보내는 버퍼일 때만</strong> 진짜 번호표를 함께 넣습니다.', '설정은 덩치가 커서 되도록 <strong>FMQ</strong>라는 공유 메모리 줄에 써 두고, 바인더로는 크기(<code>fmqSettingsSize</code>)만 보냅니다. 줄이 꽉 차면 바인더로 직접 보냅니다. 끝으로 <code>processCaptureRequest</code>를 불러 프로세스를 건넙니다.'],
+      body: ['<code>sendRequestsBatch</code>는 <code>AidlHalInterface::processBatchCaptureRequests</code>를 부릅니다. 여기서 <code>wrapAsAidlRequest</code>가 C++ 요청을 AIDL의 <code>CaptureRequest</code>로 옮겨 담습니다. <code>getBufferId</code>는 버퍼에 번호를 붙여, <strong>처음 보내는 버퍼일 때만</strong> 진짜 번호표를 함께 넣습니다.', '설정은 덩치가 커서 되도록 <strong>FMQ</strong>라는 공유 메모리 줄에 써 두고, 바인더로는 크기(<code>fmqSettingsSize</code>)만 보냅니다. 줄에 빈자리가 모자라면 기다리지 않고 바인더로 직접 보냅니다. 끝으로 <code>processCaptureRequest</code>를 불러 프로세스를 건넙니다.'],
       ...THREAD, packets: [ask('scheduler', 'gateway', 0, '요청'), ask('gateway', 'hal', 2.4, '요청')], notes: [{ on: 'gateway', at: 1, until: 2.3, text: '옮겨 담기' }],
-      cards: [{ title: 'AIDL CaptureRequest (예)', cols: ['칸', '값'], lines: timeline([[['frameNumber', '120'], 1.1], [['fmqSettingsSize', '2,480바이트'], 1.4], [['bufferId', '5'], 1.7], [['buffer', '처음일 때만'], 2]]) }],
+      cards: [{ title: 'AIDL CaptureRequest (예)', cols: ['칸', '값'], lines: timeline([[['frameNumber', '120'], 1.1], [['bufferId', '5'], 1.4], [['buffer', '처음일 때만'], 1.7], [['fmqSettingsSize', '2,480바이트'], 2]]) }],
     },
     {
       kind: '요약', short: '정리', title: '번호로 바꾸고, 적고, 보냅니다',

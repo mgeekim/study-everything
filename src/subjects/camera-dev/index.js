@@ -9,6 +9,7 @@ import { walkAaa } from './walk-aaa.js';
 import { walkBoot } from './walk-boot.js';
 import { walkBuffer } from './walk-buffer.js';
 import { walkDriver } from './walk-driver.js';
+import { walkFmq } from './walk-fmq.js';
 import { walkHal } from './walk-hal.js';
 import { walkMetadata } from './walk-metadata.js';
 import { walkOpen } from './walk-open.js';
@@ -35,6 +36,6 @@ export const cameraDev = {
     tile: (label) => (/버퍼|장 |장$|미리보기|JPEG|^$/.test(label) ? 'photo' : undefined),
     load: (p) => (/^(sensor|isp)/.test(p.from) ? 'photo' : 'ticket'),
   },
-  lessons: [lifecycle, control, flow, gate, promise, quality, walkOpen, walkRequest, walkResult, walkHal, walkBoot, walkMetadata, walkBuffer, walkAaa, walkShot, walkDriver],
+  lessons: [lifecycle, control, flow, gate, promise, quality, walkOpen, walkRequest, walkResult, walkHal, walkBoot, walkMetadata, walkFmq, walkBuffer, walkAaa, walkShot, walkDriver],
   soon: [],
 };

@@ -55,7 +55,7 @@ export const walkMetadata = {
     },
     {
       kind: '개념', short: '경계 넘기', title: '같은 덩어리가 두 번 옮겨집니다',
-      body: ['앱에서 카메라 서비스로 갈 때는 <code>nativeWriteToParcel</code>이 덩어리를 바인더의 짐(<strong><code>Parcel</code></strong>)에 넣습니다. 바인더에 실을 수 있는 짐은 한 프로세스에 1MB쯤이라, 설정이 크면 자리를 많이 차지합니다.', '카메라 서비스에서 HAL로 갈 때는 되도록 <strong>FMQ</strong>라는 공유 메모리 줄에 씁니다. HAL은 받은 바이트를 그대로 <code>camera_metadata</code>로 봅니다. 옮기는 방법만 다르고 <strong>내용의 모양은 처음부터 끝까지 같습니다</strong>. 그래서 중간에 번역하는 코드가 없습니다.'],
+      body: ['앱에서 카메라 서비스로 갈 때는 <code>nativeWriteToParcel</code>이 덩어리를 바인더의 짐(<strong><code>Parcel</code></strong>)에 넣습니다. 바인더에 실을 수 있는 짐은 한 프로세스에 1MB쯤이라, 설정이 크면 자리를 많이 차지합니다.', '카메라 서비스에서 HAL로 갈 때는 되도록 <strong>FMQ</strong>라는 공유 메모리 줄에 씁니다. HAL은 적힌 크기만큼 꺼내 망가진 곳이 없는지 확인한 뒤 <code>camera_metadata</code>로 봅니다. 옮기는 방법만 다르고 <strong>내용의 모양은 처음부터 끝까지 같습니다</strong>. 그래서 중간에 번역하는 코드가 없습니다.'],
       ...LINE, packets: along(DOWN, 0, '설정'),
       cards: [{ title: '구간마다 다른 짐칸', cols: ['구간', '옮기는 방법'], lines: timeline([[['앱 안', 'CameraMetadataNative'], 0], [['앱 → 서비스', 'Parcel (바인더)'], 1], [['서비스 → HAL', 'FMQ (공유 메모리)'], 2.2]]) }],
     },
@@ -67,7 +67,7 @@ export const walkMetadata = {
     },
     {
       kind: '요약', short: '정리', title: '이름은 번호로, 값은 바이트로 갑니다',
-      body: ['<dl class="terms"><dt>CameraMetadataNative</dt><dd>설정, 결과, 능력표를 담는 상자</dd><dt>태그</dt><dd>설정의 이름을 대신하는 번호</dd><dt>camera_metadata</dt><dd>목차와 값이 이어진 한 덩어리</dd><dt>벤더 태그</dt><dd>제조사가 더한 설정</dd></dl>', '설정은 복사해서 보내도 되지만 이미지는 너무 큽니다. 다음은 이미지를 복사하지 않고 돌려쓰는 <strong><code>BufferQueue</code></strong>의 코드를 봅니다.'],
+      body: ['<dl class="terms"><dt>CameraMetadataNative</dt><dd>설정, 결과, 능력표를 담는 상자</dd><dt>태그</dt><dd>설정의 이름을 대신하는 번호</dd><dt>camera_metadata</dt><dd>목차와 값이 이어진 한 덩어리</dd><dt>벤더 태그</dt><dd>제조사가 더한 설정</dd></dl>', '다음은 설정을 HAL까지 나르는 공유 메모리 줄, <strong>FMQ</strong>의 코드를 봅니다.'],
       ...LINE, packets: along(DOWN, 0, '설정'),
     },
   ],

@@ -53,11 +53,11 @@ export const shot = {
     },
     {
       kind: '개념', short: '카메라 확장', title: '제조사의 기능을 다른 앱도 빌려 씁니다',
-      body: ['야간 모드는 보통 폰의 기본 카메라 앱에 들어 있습니다. <strong>카메라 확장</strong>(Extensions)은 제조사가 만든 이런 기능을 메신저 같은 다른 앱도 쓰게 해 줍니다. 앱은 “야간으로 한 장”이라고만 부탁하고, 여러 장을 찍어 합치는 일은 확장이 맡습니다.', '확장의 종류에는 야간, HDR, 배경 흐리기(보케), 얼굴 보정, 그리고 알아서 골라 주는 자동이 있습니다. 폰마다 지원하는 것이 달라 <strong>먼저 물어봐야</strong> 합니다. 대신 노출 같은 세부 설정은 마음대로 바꾸기 어렵습니다. 그림은 확장이 합치는 예이고, HAL과 센서는 뺐습니다.'],
-      ...row('camapp', 'registry', 'service'), labels: { registry: '카메라 확장' }, legend: handles,
-      packets: [ask('camapp', 'registry', 0, '야간 되나요?'), answer('registry', 'camapp', 1.2, '됨'), ask('camapp', 'registry', 2.5, '야간 한 장'), ask('registry', 'service', 3.7, '여러 장'), ...[0, 0.3, 0.6].map((d) => image('service', 'registry', 5 + d)), image('registry', 'camapp', 7.4, '사진')],
+      body: ['<strong>카메라 확장</strong>(Extensions)은 제조사가 만든 야간, HDR, 배경 흐리기(보케) 같은 기능을 메신저 같은 다른 앱도 쓰게 해 줍니다. 폰마다 지원하는 것이 달라 먼저 물어봐야 합니다.', '부탁하는 창구는 앱 안의 Camera2 API이고, 합치는 방법은 <strong>제조사 라이브러리</strong>에 있습니다. 이 라이브러리는 앱도 카메라 서비스도 아닌 <strong>별도의 프로세스</strong>에서 실행됩니다. 앱 쪽은 여기서 찍는 법을 받아 카메라 서비스에 세 장을 부탁하고, 받은 장들을 넘겨 합칩니다. 합치는 일을 HAL에 맡기는 폰도 있습니다. 그림에서 HAL은 뺐습니다.'],
+      ...row('registry', 'camapp', 'service'), labels: { registry: '카메라 확장' }, legend: handles,
+      packets: [ask('camapp', 'registry', 0, '야간 찍는 법?'), answer('registry', 'camapp', 1.2, '세 장 찍기'), ask('camapp', 'service', 2.4, '세 장'), ...[0, 0.3, 0.6].map((d) => image('service', 'camapp', 3.7 + d)), ...[0, 0.3, 0.6].map((d) => image('camapp', 'registry', 5 + d)), image('registry', 'camapp', 7.4, '사진')],
       notes: [{ on: 'registry', at: 6.6, until: 7.4, text: '합치기' }],
-      cards: [{ title: '이 폰이 지원하나 (예)', cols: ['확장', '지원'], lines: timeline([[['야간', '됨'], 2.2], [['HDR', '됨'], 2.2], [['배경 흐리기', '안 됨'], 2.2, '', 'passed']]) }],
+      cards: [{ title: '무엇이 어디에 있나', cols: ['하는 일', '있는 곳'], lines: timeline([[['부탁하는 창구', '앱 프로세스'], 0], [['찍기', '카메라 서비스와 HAL'], 3.4], [['합치기', '확장 프로세스'], 6.6]]) }],
     },
     {
       kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',

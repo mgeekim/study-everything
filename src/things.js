@@ -33,6 +33,8 @@ export const THINGS = {
   tableC: table(),
   tableB: table(),
   tableA: table(),
+  // 여러 물체가 함께 보는 메모리의 바닥. 칸은 레슨의 trays로 그 위에 놓는다
+  memory: { flat: true, front: 88, side: 130, back: 88, size: [190, 110, 140], draw: () => [svg('g', { class: 'zone' }, plate('', -124, -66, 124, 92, 14))] },
   volume: { label: ['볼륨', -132], front: 58, back: 72, size: [80, 190, 40], draw: () => [cylinder('green', 44, 74)] },
   store: cargo('violet'), // DB가 든 컨테이너
   // 안드로이드 카메라: 하드웨어가 뒤, 앱이 앞
