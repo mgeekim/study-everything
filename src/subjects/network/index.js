@@ -1,11 +1,14 @@
 import { box, iso, put, svg } from '../../iso.js';
 import { address } from './address.js';
 import { fast } from './fast.js';
+import { home } from './home.js';
 import { http } from './http.js';
 import { memory } from './memory.js';
 import { origin } from './origin.js';
 import { packets } from './packets.js';
+import { proxy } from './proxy.js';
 import { secure } from './secure.js';
+import { talk } from './talk.js';
 import { why } from './why.js';
 
 const wire = (d) => svg('path', { class: 'icon', d });
@@ -26,6 +29,6 @@ export const network = {
     put(-62, 62, 12, box('green', 20, 20, 24, 7)),
     put(62, 62, 12, box('red', 20, 20, 24, 7)),
   ],
-  lessons: [why, address, packets, http, secure, memory, origin, fast],
+  lessons: [why, address, home, packets, http, secure, memory, origin, fast, talk, proxy],
   soon: [],
 };

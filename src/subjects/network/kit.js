@@ -9,4 +9,7 @@ export const PAIR = ['laptop', 'server'];
 export const DIRECT = row(...PAIR);
 export const VIA = row('laptop', 'router', 'server');
 export const LOOKUP = fork('laptop', 'dns', 'server');
+// 공유기에 두 기기가 붙은 집. 공유기 뒤로 인터넷이 이어진다
+export const HOME = { things: { router: [0, 0], laptop: [0, 290], screen: [-290, 0], server: [0, -290] }, links: [['laptop', 'router'], ['screen', 'router'], ['router', 'server']], labels: { screen: '텔레비전' } };
+export const HOUSE = [{ label: '우리 집', at: [-385, -95, 95, 385] }];
 export const NET = ['laptop', 'router', 'server'];

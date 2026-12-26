@@ -1,13 +1,11 @@
 import { answer, ask } from '../../story.js';
-import { marked, still, timeline, trip } from '../kit.js';
-import { DIRECT, legend, LOOKUP, NET, packet, PAIR, VIA } from './kit.js';
-
-const HOME = { things: { router: [0, 0], laptop: [0, 290], screen: [-290, 0], server: [0, -290] }, links: [['laptop', 'router'], ['screen', 'router'], ['router', 'server']], labels: { screen: '텔레비전' } };
+import { marked, row, still, timeline, trip } from '../kit.js';
+import { DIRECT, HOME, HOUSE, legend, LOOKUP, NET, packet, PAIR, VIA } from './kit.js';
 
 export const address = {
   id: 'address',
   title: '주소로 찾아가기',
-  summary: 'IP 주소, 포트, 사설 주소와 NAT, DNS와 도메인, URL',
+  summary: 'IP 주소, 포트, 사설 주소와 NAT, DNS와 기록의 종류, URL',
   legend,
   steps: [
     {
@@ -26,7 +24,7 @@ export const address = {
       kind: '개념', short: '사설 주소', title: '집 안에서만 통하는 주소',
       body: ['집의 기기들은 공유기가 나눠 준 <strong>사설 IP 주소</strong>를 씁니다. 옆집에서도 같은 번호를 쓰지만, 집 안에서만 통하므로 괜찮습니다.', '기기가 네트워크에 들어오면 공유기가 빈 주소를 빌려줍니다. 이 약속이 <strong>DHCP</strong>입니다.'],
       ...HOME, packets: [...trip(['laptop', 'router'], 0, '주소?', '.10'), ...trip(['screen', 'router'], 1.8, '주소?', '.11')],
-      zones: [{ label: '우리 집', at: [-385, -95, 95, 385] }],
+      zones: HOUSE,
       cards: [{ title: '공유기가 빌려준 주소', cols: ['기기', '주소'], lines: timeline([[['내 컴퓨터', '192.168.0.10'], 2.4], [['텔레비전', '192.168.0.11'], 4.2]]) }],
     },
     {
@@ -49,6 +47,12 @@ export const address = {
       cards: [{ title: 'DNS 서버가 알아낸 것', lines: timeline([['example을 맡은 곳', 3.4], ['shop.example의 주소', 5.8, '기억함']]) }],
     },
     {
+      kind: '개념', short: 'DNS 기록', title: '이름 하나에 여러 가지를 적습니다',
+      body: ['도메인을 사면 DNS에 <strong>기록</strong>을 적습니다. 기록에는 종류가 있습니다. 이름의 IPv4 주소는 <code>A</code>, IPv6 주소는 <code>AAAA</code>에 적습니다. <code>CNAME</code>은 “이 이름은 저 이름의 별명”이라는 뜻입니다.', '웹만 쓰는 것이 아닙니다. 편지를 받을 서버는 <code>MX</code>에, 도메인의 주인임을 증명하는 글은 <code>TXT</code>에 적습니다. 고쳐도 바로 바뀌지 않는 까닭은, 곳곳의 DNS 서버가 옛 답을 <strong>TTL만큼 기억</strong>하고 있어서입니다.'],
+      ...row('laptop', 'dns'), packets: trip(['laptop', 'dns'], 0, 'www?', '주소'),
+      cards: [{ title: 'shop.example의 기록 (예)', cols: ['이름', '종류', '값'], lines: marked([[['www', 'CNAME', 'shop.example'], 1, '별명'], [['shop.example', 'A', '203.0.113.10'], 1.3, '주소'], [['shop.example', 'MX', 'mail.example'], 1, '', 'passed'], [['shop.example', 'TXT', 'verify=ab12'], 1, '', 'passed']]) }],
+    },
+    {
       kind: '개념', short: 'URL', title: '주소 한 줄에 다 들어 있습니다',
       body: ['<strong>URL</strong>에는 어떤 약속으로, 어느 컴퓨터의, 무엇을 원하는지가 적혀 있습니다. 브라우저는 이것을 나눠 읽고 일을 시작합니다.', '이름은 DNS로 찾고, 약속으로 포트를 정하고, 경로와 물음표 뒤는 서버에 그대로 전합니다. <code>#</code> 뒤는 브라우저만 쓰고 보내지 않습니다.'],
       ...DIRECT, packets: trip(PAIR, 1.6, '/books', '3쪽'),
@@ -57,7 +61,7 @@ export const address = {
     },
     {
       kind: '요약', short: '정리', title: '이름에서 프로그램까지',
-      body: ['<dl class="terms"><dt>IP 주소</dt><dd>어느 컴퓨터인지</dd><dt>포트</dt><dd>그 안의 어느 프로그램인지</dd><dt>NAT</dt><dd>사설 주소를 공인 주소로 바꿔 줍니다</dd><dt>DNS</dt><dd>이름을 주소로 바꿉니다</dd><dt>URL</dt><dd>약속, 이름, 경로를 한 줄에 적습니다</dd></dl>', '주소를 알았으니 보낼 차례입니다. 그런데 길에서 잃어버리면 어떻게 될까요?'],
+      body: ['<dl class="terms"><dt>IP 주소</dt><dd>어느 컴퓨터인지</dd><dt>포트</dt><dd>그 안의 어느 프로그램인지</dd><dt>NAT</dt><dd>사설 주소를 공인 주소로 바꿔 줍니다</dd><dt>DNS</dt><dd>이름을 주소로 바꿉니다</dd><dt>URL</dt><dd>약속, 이름, 경로를 한 줄에 적습니다</dd></dl>', '인터넷으로 나가기 전에 거치는 곳이 있습니다. 다음에는 집 안의 네트워크를 들여다봅니다.'],
       ...LOOKUP, packets: [...trip(['laptop', 'dns'], 0, '이름', '주소'), ...trip(PAIR, 2.8, '요청', '응답')],
     },
   ],

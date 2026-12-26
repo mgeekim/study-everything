@@ -50,7 +50,7 @@ export const fast = {
     },
     {
       kind: '요약', short: '정리', title: '덜 오가고, 가까이서, 함께',
-      body: ['<dl class="terms"><dt>지연과 대역폭</dt><dd>다녀오는 시간과 한꺼번에 나르는 양</dd><dt>HTTP/2</dt><dd>한 연결에서 여러 요청을 섞습니다</dd><dt>HTTP/3</dt><dd>QUIC 위에서 흐름을 따로 다룹니다</dd><dt>CDN</dt><dd>가까운 곳에 둔 복사본</dd><dt>웹소켓</dt><dd>열어 둔 양방향 연결</dd></dl>', '이제 처음 질문에 답할 수 있습니다. 주소를 치면 찾고, 잇고, 잠그고, 부탁하고, 그립니다.'],
+      body: ['<dl class="terms"><dt>지연과 대역폭</dt><dd>다녀오는 시간과 한꺼번에 나르는 양</dd><dt>HTTP/2</dt><dd>한 연결에서 여러 요청을 섞습니다</dd><dt>HTTP/3</dt><dd>QUIC 위에서 흐름을 따로 다룹니다</dd><dt>CDN</dt><dd>가까운 곳에 둔 복사본</dd><dt>웹소켓</dt><dd>열어 둔 양방향 연결</dd></dl>', '웹소켓은 서버가 먼저 말하는 방법 가운데 하나입니다. 다음에는 다른 방법들과 견주어 봅니다.'],
       ...NEAR, labels: { serverB: '가까운 CDN' }, packets: [ask('laptop', 'serverB', 0, '그림'), ask(...PAIR, 0.4, '주문'), answer('serverB', 'laptop', 1.3), answer('server', 'laptop', 2)],
     },
   ],
