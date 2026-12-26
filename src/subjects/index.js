@@ -14,5 +14,6 @@ import { orm } from './orm/index.js';
 import { os } from './os/index.js';
 import { security } from './security/index.js';
 import { system } from './system/index.js';
+import { tactics } from './tactics/index.js';
 
-export const subjects = [git, os, database, orm, network, security, docker, kubernetes, system, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
+export const subjects = [git, os, database, orm, network, security, docker, kubernetes, system, tactics, android, androidApp, camera, cameraDev, cameraUse, llmWiki];

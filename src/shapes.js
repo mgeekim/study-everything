@@ -110,6 +110,11 @@ export const SHAPES = {
   calculator: (tone) => slab(tone, 24, 58, paint('white', rect(6, 6, 36, 12)), ...[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => paint(c === 2 ? 'gold' : 'white', rect(6 + c * 13, 24 + r * 10, 9, 7))))),
   lens: (tone) => [shade(22, 9), at(-4, -34, move('sway', 0, paint(tone, 'M11 18l7-6 16 20-7 6z'), paint(tone, ring(0, 0, 23)), paint('white', ring(0, 0, 17)), icon('M-9-5a11 11 0 0 1 9-7')))],
   egg: (tone) => [box('sand', 22, 22, 8, 7), move('sway', 0, paint(tone, 'M0-62C16-62 24-38 24-26A24 21 0 0 1-24-26C-24-38-16-62 0-62z'), icon('M-23-32l9 6 8-8 8 8 8-8 8 8 5-5'), paint('white', 'M-9-51q-7 7-7 12q5-3 7-12z'))],
+  // 병원
+  doctor: () => [person('blue', 0, 0), paint('white', 'M-10-12v-8a10 10 0 0 1 20 0v20q-4 3.5-10 5q-6-1.5-10-5z'), icon('M-5-29l5 9 5-9M0-20V4M3-8h4')],
+  hospital: (tone) => [box('white', 27, 22, 50, 3), put(0, 0, 50, box(tone, 28, 23, 5, 3)), onFace(-27, 22, 50, paint('red', 'M22 5h10v7h7v10h-7v7h-10v-7h-7v-10h7z'), paint('blue', rect(20, 35, 14, 15))), right(27, 22, 50, paint('blue', rect(8, 9, 9, 9) + rect(26, 9, 9, 9) + rect(8, 26, 9, 9) + rect(26, 26, 9, 9)))],
+  drip: (tone) => [box('sand', 22, 22, 7, 7), paint('sand', rect(-2.5, -72, 5, 70)), paint('sand', rect(-2.5, -72, 24, 5)), at(18, -66, move('sway', 0, paint(tone, 'M-10 0h20v26q0 6-10 9q-10-3-10-9z'), paint('white', rect(-6, 5, 12, 9)), icon('M0 35v20')))],
+  battery: (tone) => [cylinder('sand', 21, 12), put(0, 0, 12, cylinder(tone, 21, 30)), put(0, 0, 42, cylinder('sand', 21, 6)), put(0, 0, 48, cylinder('paper', 8, 6)), move('blink', 0, paint('gold', 'M4-40l-14 20h9l-5 16 16-22h-10z'))],
 };
 
 // 순서와 행을 나타내는 블록. 상태에 따라 .solid의 색이 바뀐다.
@@ -135,4 +140,5 @@ export const LOADS = {
   ticket: load('M-12-7h24v4a3 3 0 0 0 0 6v4h-24v-4a3 3 0 0 0 0-6z', 'M4-5v10M-7-1h7M-7 3h5'),
   crate: load('M-11-8h22v16h-22z', 'M-6-5v10M-2-5v10M2-5v10M6-5v10'),
   row: load('M-14-6h28v12h-28z', 'M-6-6v12M4-6v12'),
+  heart: load('M0 11C-18 0-13-13-5-11Q-1-10 0-6Q1-10 5-11C13-13 18 0 0 11z'),
 };
