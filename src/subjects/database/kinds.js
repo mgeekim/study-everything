@@ -15,20 +15,20 @@ export const kinds = {
   steps: [
     {
       kind: '개념', short: '관계형', title: '표에 나눠 담고, 물을 때 합칩니다',
-      body: ['지금까지 쓴 DB가 <strong>관계형 DB</strong>입니다. 모양이 정해진 표에 나눠 담고, 번호로 이어 두었다가 SQL로 합쳐 봅니다. MySQL, PostgreSQL, SQLite가 여기에 속합니다.', '이름 속의 “관계”(relation)는 표 사이의 선이 아니라, 원래 <strong>표 하나</strong>를 가리키는 수학 용어입니다. 행 하나는 함께 묶이는 값들이라는 뜻입니다.'],
+      body: ['지금까지 쓴 DB가 <strong>관계형 DB</strong>입니다. 모양이 정해진 표에 나눠 담고, 번호로 이어 두었다가 SQL로 합쳐 봅니다. MySQL, PostgreSQL, SQLite가 여기에 속합니다.', '이름 속의 “관계”(relation)는 표 사이의 선이 아니라, 원래 <strong>표 하나</strong>를 가리키는 수학 용어입니다. 함께 묶인 값들이 행 하나이고, 그런 행을 모은 표가 “관계”입니다.'],
       ...APP_DB, labels: { db: '관계형 DB' }, packets: query(2, 1.4), sql: 'SELECT orders.id, customers.name\nFROM orders\nJOIN customers\n  ON orders.customer_id = customers.id\nWHERE customers.id = 1;',
       cards: [{ title: '두 표를 합친 결과', cols: ['id', 'name'], lines: timeline([[[1, '김민지'], 2.4], [[2, '김민지'], 2.7]]), check: true }],
     },
     {
       kind: '문제', short: '제각각인 모양', title: '상품마다 적을 것이 다릅니다',
       body: ['서점이 옷과 독서등도 팔기 시작했습니다. 책에는 쪽수, 옷에는 크기, 독서등에는 전압이 필요합니다. 한 표에 담으니 <strong>빈칸이 가득합니다</strong>.', '상품 종류가 늘 때마다 열도 늘려야 합니다. 종류마다 표를 나눌 수도 있지만, 수백 가지라면 그것도 어렵습니다. 표가 늘 가장 편한 모양은 아닙니다.'],
-      ...APP_DB, labels: { db: '관계형 DB' }, packets: [ask('app', 'db', 0, '상품 목록'), answer('db', 'app', 1.4, '3행')], setup: PRODUCTS, sql: 'SELECT * FROM products;',
+      ...APP_DB, labels: { db: '관계형 DB' }, packets: [ask('app', 'db', 0, '상품 목록'), answer('db', 'app', 1.4, '상품 3개')], setup: PRODUCTS, sql: 'SELECT * FROM products;',
       cards: [{ title: 'products', cols: ['name', 'pages', 'size', 'volt'], lines: products.map((cells, i) => ({ cells, at: 2.4 + i * 0.3, state: 'checking' })), check: true }],
     },
     {
       kind: '개념', short: '비관계형', title: '표가 아닌 모양으로 담습니다',
       body: ['표 대신 다른 모양을 쓰는 DB를 묶어 <strong>비관계형 DB</strong>, 흔히 <strong>NoSQL</strong>이라고 부릅니다. “SQL만 있는 것은 아니다”(Not only SQL)로 풀이하곤 합니다.', '하나의 기술이 아니라 <strong>서로 다른 여러 종류</strong>의 이름입니다. 넓은 열 DB는 행마다 가진 열이 달라도 되고, 여러 서버에 나눠 많은 기록을 쌓는 데 씁니다. 나머지는 차례로 봅니다.'],
-      ...line('종류', '흔한 네 가지', ['종류', '담는 모양', '예'], [['문서', ['문서', '묶음 한 장', 'MongoDB']], ['키-값', ['키-값', '이름표와 값', 'Redis']], ['넓은 열', ['넓은 열', '행마다 다른 열', 'Cassandra']], ['그래프', ['그래프', '점과 선', 'Neo4j']]]),
+      ...line('종류', '흔한 네 가지', ['종류', '담는 모양', '예'], [['문서', ['문서', '한 장에 모아 담기', 'MongoDB']], ['키-값', ['키-값', '이름표와 값', 'Redis']], ['넓은 열', ['넓은 열', '행마다 다른 열', 'Cassandra']], ['그래프', ['그래프', '점과 선', 'Neo4j']]]),
     },
     {
       kind: '개념', short: '문서 DB', title: '함께 볼 것을 한 장에 담습니다',
@@ -38,7 +38,7 @@ export const kinds = {
     },
     {
       kind: '개념', short: '키-값 DB', title: '이름표를 주면 값을 돌려줍니다',
-      body: ['<strong>키-값 DB</strong>는 물품 보관함과 같습니다. 번호표(키)를 내밀면 안에 든 것(값)을 바로 줍니다. 하는 일이 단순하고, 메모리에 두는 제품이 많아 <strong>아주 빠릅니다</strong>.', '대신 “서울에 사는 사람은?”처럼 <strong>값의 내용으로</strong> 찾는 일에는 맞지 않습니다. 로그인 상태나 잠깐 쓸 계산 결과를 두기에 좋습니다.'],
+      body: ['<strong>키-값 DB</strong>는 물품 보관함과 같습니다. 번호표(키)를 내밀면 안에 든 것(값)을 바로 줍니다. 그림에서는 로그인 정보의 키 <code>login:a81f</code>를 내밀어 “1번 고객”이라는 값을 받습니다. 하는 일이 단순하고, 메모리에 두는 제품이 많아 <strong>아주 빠릅니다</strong>.', '대신 “서울에 사는 사람은?”처럼 <strong>값의 내용으로</strong> 찾는 일에는 맞지 않습니다. 로그인 상태나 잠깐 쓸 계산 결과를 두기에 좋습니다.'],
       ...row('app', 'cache'), labels: { cache: '키-값 DB' }, packets: [ask('app', 'cache', 0, 'login:a81f'), answer('cache', 'app', 1.2, '1번 고객')],
       cards: [{ title: '보관함', cols: ['키', '값'], lines: [{ cells: ['login:a81f', '1번 고객'], then: [{ at: 1, state: 'new', note: '찾음' }] }, { cells: ['login:c07d', '3번 고객'] }, { cells: ['best:today', '별을 읽는 법'] }] }],
     },
@@ -46,7 +46,7 @@ export const kinds = {
       kind: '개념', short: '그래프 DB', title: '이어진 것을 따라갑니다',
       body: ['<strong>그래프 DB</strong>는 사람이나 책을 점으로, “샀다” 같은 사이를 <strong>선으로</strong> 저장합니다. “민지와 같은 책을 산 사람은?”은 선을 따라가면 나옵니다.', '관계형 DB도 JOIN으로 답할 수 있습니다. 다만 “친구의 친구의 친구”처럼 <strong>여러 번 건너가는</strong> 질문이 많으면 그래프가 쓰기 쉽습니다. 추천이나 사기 거래 찾기에 씁니다.'],
       ...row('minji', 'file', 'junho'), labels: { file: '별을 읽는 법' }, packets: [ask('minji', 'file', 0.2, '산 책은?'), ask('file', 'junho', 1.5, '산 사람은?')],
-      cards: [{ title: '저장된 선', cols: ['에서', '사이', '으로'], lines: [{ cells: ['민지', '샀다', '별을 읽는 법'], then: [{ at: 1.2, state: 'new', note: '1. 산 책' }] }, { cells: ['준호', '샀다', '별을 읽는 법'], then: [{ at: 2.5, state: 'new', note: '2. 찾음' }] }] }],
+      cards: [{ title: '저장된 선', cols: ['누가', '한 일', '무엇을'], lines: [{ cells: ['민지', '샀다', '별을 읽는 법'], then: [{ at: 1.2, state: 'new', note: '1. 산 책' }] }, { cells: ['준호', '샀다', '별을 읽는 법'], then: [{ at: 2.5, state: 'new', note: '2. 찾음' }] }] }],
     },
     {
       kind: '문제', short: '반복의 대가', title: '한 장에 담으면 고칠 곳이 늘어납니다',
@@ -56,9 +56,9 @@ export const kinds = {
     },
     {
       kind: '개념', short: '여러 대', title: '서버를 늘려 나눠 담기',
-      body: ['데이터가 한 대에 담기지 않으면 고객 번호 같은 기준으로 <strong>여러 서버에 나눕니다</strong>. 비관계형 DB에는 처음부터 이렇게 쓰도록 만든 것이 많습니다. 한 고객의 일은 한 서버에서 끝나 빠릅니다.', '하지만 “모두의 합계”는 여러 서버에 물어 모아야 합니다. 관계형 DB도 나눌 수 있지만, 서버를 넘나드는 JOIN과 트랜잭션이 까다롭습니다. 대부분의 서비스는 <strong>한 대로도 오래</strong> 버팁니다.'],
+      body: ['데이터가 한 대에 담기지 않으면 고객 번호 같은 기준으로 <strong>여러 서버에 나눕니다</strong>. 비관계형 DB에는 처음부터 이렇게 쓰도록 만든 것이 많습니다. 한 고객의 일은 한 서버에서 끝나 빠릅니다.', '하지만 “주문이 모두 몇 건?”은 여러 서버에 물어 답을 더해야 합니다. 관계형 DB도 나눌 수 있지만, 서버를 넘나드는 JOIN과 트랜잭션이 까다롭습니다. 대부분의 서비스는 <strong>한 대로도 오래</strong> 버팁니다.'],
       ...fork('app', 'serverB', 'server'), labels: { serverB: 'DB 서버 1', server: 'DB 서버 2' },
-      packets: [ask('app', 'serverB', 0, '1번 고객'), answer('serverB', 'app', 1.2, '2건'), ask('app', 'serverB', 2.6, '모두 몇 건?'), ask('app', 'server', 2.6, '모두 몇 건?'), answer('serverB', 'app', 3.8, '3건'), answer('server', 'app', 3.8, '1건')],
+      packets: [ask('app', 'serverB', 0, '1번 고객 주문?'), answer('serverB', 'app', 1.2, '2건'), ask('app', 'serverB', 2.6, '모두 몇 건?'), ask('app', 'server', 2.6, '모두 몇 건?'), answer('serverB', 'app', 3.8, '3건'), answer('server', 'app', 3.8, '1건')],
       cards: [{ title: '물어본 서버', cols: ['질문', '서버', '답'], lines: timeline([[['1번 고객의 주문', '1대', '2건'], 2.2], [['모두의 주문', '2대', '3 + 1 = 4건'], 4.8, '모아서 계산', 'checking']]) }],
     },
     {

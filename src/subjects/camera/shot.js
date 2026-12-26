@@ -15,13 +15,13 @@ export const shot = {
   steps: [
     {
       kind: '개념', short: '끼워 넣기', title: '미리보기 사이에 사진을 끼웁니다',
-      body: ['셔터를 누르면 반복되는 미리보기 요청 사이에 <strong>사진 요청 하나</strong>가 끼어듭니다. 반복 요청보다 먼저 처리됩니다.', '이 요청은 화질을 우선하고, 받을 곳도 큰 사진용 버퍼입니다. 화면이 멈추지 않도록 미리보기 버퍼도 함께 넣는 것이 보통입니다.'],
+      body: ['셔터를 누르면 반복되는 미리보기 요청 사이에 <strong>사진 요청 하나</strong>가 끼어듭니다. 반복 요청보다 먼저 처리됩니다. 그림의 “미리”는 미리보기 요청입니다.', '이 요청은 화질을 우선하고, 받을 곳도 큰 사진용 버퍼입니다. 화면이 멈추지 않도록 미리보기 버퍼도 함께 넣는 것이 보통입니다.'],
       things: {}, trays: [{ label: '요청의 줄', at: [0, 0], lines: ['미리', '미리', '사진', '미리', '미리', '미리'].map((name, i) => ({ cells: [name], at: 0.4 + i * 0.5, state: i === 2 ? 'new' : '' })) }],
       cards: [{ title: '두 종류의 요청', cols: ['', '미리보기', '사진'], lines: still(['템플릿', 'PREVIEW', 'STILL_CAPTURE'], ['크기', '화면 크기', '최대'], ['중요한 것', '속도', '화질']) }],
     },
     {
       kind: '문제', short: '셔터 지연', title: '누른 순간이 아니라 조금 뒤가 찍힙니다',
-      body: ['아이가 뛰어오르는 순간 눌렀는데 착지한 모습이 찍혔습니다. 누른 뒤에 요청이 내려가고, 앞선 요청이 끝나고, 그제야 노출이 시작되기 때문입니다.', '화면에 보이는 장면도 이미 조금 전의 것입니다. 이 차이를 <strong>셔터 지연</strong>이라고 합니다.'],
+      body: ['아이가 뛰어오르는 순간 눌렀는데 착지한 모습이 찍혔습니다. 누른 뒤에 요청이 내려가고, 앞선 요청이 끝나고, 그제야 노출이 시작되기 때문입니다.', '이렇게 누른 때와 실제로 찍힌 때의 차이를 <strong>셔터 지연</strong>이라고 합니다. 게다가 화면에 보이는 장면도 이미 조금 전의 것이라 더 늦게 느껴집니다.'],
       ...row('camapp', 'service', 'hal', 'sensor'), packets: [...press(0, '사진 요청'), ask('hal', 'sensor', 2.2, '노출 시작')],
       notes: [{ on: 'camapp', at: 0, until: 1.2, text: '지금 누름' }, { on: 'sensor', at: 3.2, text: '이제야 노출', tone: 'bad' }],
       cards: [{ title: '누른 뒤의 시간', lines: marked([['요청이 내려감', 1, '', 'checking'], ['앞선 요청을 기다림', 2.1, '', 'checking'], ['노출 시작', 3.2, '늦음', 'bad']]) }],
@@ -53,7 +53,7 @@ export const shot = {
     },
     {
       kind: '개념', short: '카메라 확장', title: '제조사의 기능을 다른 앱도 빌려 씁니다',
-      body: ['야간 모드는 보통 폰의 기본 카메라 앱에 들어 있습니다. <strong>카메라 확장</strong>(Extensions)은 제조사가 만든 이런 기능을 메신저 같은 다른 앱도 쓰게 해 줍니다. 앱은 “야간으로 한 장”이라고만 부탁하고, 여러 장을 찍어 합치는 일은 확장이 맡습니다.', '야간, HDR, 배경 흐리기(보케), 얼굴 보정, 자동이 있습니다. 폰마다 지원하는 것이 달라 <strong>먼저 물어봐야</strong> 합니다. 대신 노출 같은 세부 설정은 마음대로 바꾸기 어렵습니다. 그림은 확장이 합치는 예이고, HAL과 센서는 줄였습니다.'],
+      body: ['야간 모드는 보통 폰의 기본 카메라 앱에 들어 있습니다. <strong>카메라 확장</strong>(Extensions)은 제조사가 만든 이런 기능을 메신저 같은 다른 앱도 쓰게 해 줍니다. 앱은 “야간으로 한 장”이라고만 부탁하고, 여러 장을 찍어 합치는 일은 확장이 맡습니다.', '확장의 종류에는 야간, HDR, 배경 흐리기(보케), 얼굴 보정, 그리고 알아서 골라 주는 자동이 있습니다. 폰마다 지원하는 것이 달라 <strong>먼저 물어봐야</strong> 합니다. 대신 노출 같은 세부 설정은 마음대로 바꾸기 어렵습니다. 그림은 확장이 합치는 예이고, HAL과 센서는 뺐습니다.'],
       ...row('camapp', 'registry', 'service'), labels: { registry: '카메라 확장' }, legend: handles,
       packets: [ask('camapp', 'registry', 0, '야간 되나요?'), answer('registry', 'camapp', 1.2, '됨'), ask('camapp', 'registry', 2.5, '야간 한 장'), ask('registry', 'service', 3.7, '여러 장'), ...[0, 0.3, 0.6].map((d) => image('service', 'registry', 5 + d)), image('registry', 'camapp', 7.4, '사진')],
       notes: [{ on: 'registry', at: 6.6, until: 7.4, text: '합치기' }],
@@ -61,7 +61,7 @@ export const shot = {
     },
     {
       kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',
-      body: ['녹화할 때는 화면용과 별도로, 이미지를 동영상으로 압축하는 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 버퍼를 채우면 번호표가 카메라 서비스를 거쳐 인코더로 가므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 프레임 수가 흔들리지 않게 범위를 정하고, 초점도 튀지 않게 부드럽게 맞춥니다.'],
+      body: ['녹화할 때는 화면용과 별도로, 이미지를 동영상으로 압축하는 <strong>인코더</strong>의 Surface를 하나 더 둡니다. HAL이 버퍼를 채우면 번호표가 카메라 서비스를 거쳐 인코더로 가므로, 앱이 이미지를 옮기지 않습니다.', '동영상에서는 <strong>일정한 간격</strong>이 중요합니다. 어두워도 1초에 찍는 프레임 수가 달라지지 않게 그 범위를 정해 두고, 초점도 갑자기 바뀌지 않게 부드럽게 맞춥니다.'],
       things: { screen: [0, 0], service: [0, -280], hal: [0, -560], codec: [-290, -280] }, links: [['screen', 'service'], ...PAIR, ['service', 'codec']], legend: handles, packets: [...frames(0, 4, 0.8, '화면용', 'screen', -20), ...frames(0.4, 4, 0.8, '녹화용', 'codec', 20)],
       code: 'r = device.createCaptureRequest(\n  TEMPLATE_RECORD)\nr.addTarget(previewSurface)\nr.addTarget(encoderSurface)\nr.set(CONTROL_AE_TARGET_FPS_RANGE,\n  Range(30, 30))',
     },

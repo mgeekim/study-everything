@@ -16,11 +16,11 @@ export const debug = {
       body: ['검은 화면의 원인은 어느 층에나 있을 수 있습니다. 아무 데나 고치기 전에 <strong>어디까지 갔는지</strong>부터 확인합니다.', '요청이 서비스에 왔는지, HAL까지 갔는지, 결과가 돌아왔는지 차례로 봅니다. 마지막으로 정상인 층과 처음으로 이상한 층 <strong>사이</strong>에 원인이 있습니다.'],
       ...PATH, packets: [...press(0, '요청'), { ...ask('hal', 'sensor', 2.2, '설정'), stop: 0.5 }],
       notes: [{ on: 'hal', at: 2.7, text: '여기까지 옴', tone: 'bad' }],
-      cards: [{ title: '차례로 확인', cols: ['층', '볼 것'], lines: marked([[['앱', 'onOpened가 왔나'], 0.4, '정상'], [['서비스', '요청이 쌓였나'], 1.2, '정상'], [['HAL', '결과를 보냈나'], 2.7, '없음', 'bad'], [['센서', '프레임이 나왔나'], 3.2, '확인 필요', 'checking']]) }],
+      cards: [{ title: '차례로 확인', cols: ['층', '볼 것'], lines: marked([[['앱', 'onOpened가 왔나'], 0.4, '정상'], [['서비스', '요청이 왔나'], 1.2, '정상'], [['HAL', '결과를 보냈나'], 2.7, '없음', 'bad'], [['센서', '프레임이 나왔나'], 3.2, '확인 필요', 'checking']]) }],
     },
     {
       kind: '해결', short: '상태 보기', title: '서비스에게 지금 상태를 묻습니다',
-      body: ['<code>dumpsys media.camera</code>는 카메라 목록, 누가 쓰고 있는지, 최근 열고 닫은 기록, 스트림 상태를 보여 줍니다.', 'Android 13부터는 <code>watch</code>로 설정값이 바뀌는 것을 실시간으로 볼 수 있습니다. <code>3a</code>라고 적으면 초점, 노출, 색 항목을 한꺼번에 봅니다.'],
+      body: ['<code>dumpsys media.camera</code>는 카메라 목록, 누가 쓰고 있는지, 최근 열고 닫은 기록, 스트림 상태를 보여 줍니다.', 'Android 13부터는 <code>watch</code>로 설정값이 바뀌는 것을 실시간으로 볼 수 있습니다. <code>3a</code>라고 적으면 초점, 노출, 색 항목을 한꺼번에 봅니다. 나온 줄의 REQ는 요청에 적은 값, RES는 결과에 적혀 온 값입니다.'],
       ...row('laptop', 'service'), packets: [ask('laptop', 'service', 0, 'dumpsys'), answer('service', 'laptop', 1.6, '상태')],
       code: 'adb shell dumpsys media.camera\n\nadb shell cmd media.camera watch \\\n  start -m 3a\nadb shell cmd media.camera watch live',
       cards: [{ title: 'watch에서 보이는 것', cols: ['', '값'], lines: timeline([[['REQ afMode', 'CONTINUOUS_PICTURE'], 2.6], [['RES aeState', 'SEARCHING'], 2.9, '', 'checking']]) }],
@@ -42,7 +42,7 @@ export const debug = {
     },
     {
       kind: '개념', short: '느린 시작', title: '첫 화면까지의 시간을 나눠 잽니다',
-      body: ['“카메라가 늦게 켜져요”를 고치려면 먼저 나눠야 합니다. 열기, 스트림 설정, 첫 이미지 중 <strong>어디가 긴지</strong>에 따라 고칠 층이 다릅니다.', '<strong>Perfetto</strong>는 폰이 언제 무슨 일을 했는지 기록하는 도구입니다. 앱, 서비스, HAL이 한 일을 한 시간 축에 나란히 보여 줍니다. 앱에서는 화면 준비와 카메라 열기를 동시에 시작하면 기다리는 시간을 줄일 수 있습니다.'],
+      body: ['“카메라가 늦게 켜져요”를 고치려면 먼저 걸린 시간을 구간으로 나눠야 합니다. 열기, 스트림 설정, 첫 이미지 중 <strong>어디가 긴지</strong>에 따라 고칠 층이 다릅니다.', '<strong>Perfetto</strong>는 폰이 언제 무슨 일을 했는지 기록하는 도구입니다. 앱, 서비스, HAL이 한 일을 한 시간 축에 나란히 보여 줍니다. 앱에서는 화면 준비와 카메라 열기를 동시에 시작하면 기다리는 시간을 줄일 수 있습니다.'],
       ...PATH, legend: mixed, packets: [...press(0, '열기'), ask('hal', 'sensor', 2.2, '센서 켜기'), image('sensor', 'hal', 3.6, '첫 장'), image('hal', 'service', 4.7, '번호표'), image('service', 'camapp', 5.8, '번호표')],
       cards: [{ title: '시작 시간 (가상의 예)', cols: ['구간', '시간'], lines: timeline([[['열기', '180ms'], 2.1], [['스트림 설정', '240ms'], 3.2, '가장 김', 'checking'], [['첫 이미지까지', '120ms'], 6.8]]) }],
     },
@@ -55,7 +55,7 @@ export const debug = {
     },
     {
       kind: '개념', short: '전체 여정', title: '셔터 한 번을 끝까지 따라갑니다',
-      body: ['이제 버튼 하나에 숨은 모든 일을 읽을 수 있습니다. 앱의 요청이 Binder를 건너 서비스로, 다시 HAL로, 드라이버를 거쳐 센서로 갑니다.', '빛은 RAW가 되고, ISP를 지나 버퍼에 담깁니다. 결과 정보와 이미지는 따로 돌아와 <strong>같은 촬영 시각</strong>으로 만납니다. 그림에서는 드라이버와 ISP를 줄였습니다.'],
+      body: ['이제 버튼 하나에 숨은 모든 일을 읽을 수 있습니다. 앱의 요청이 Binder를 건너 서비스로, 다시 HAL로, 드라이버를 거쳐 센서로 갑니다.', '빛은 RAW가 되고, ISP를 지나 버퍼에 담깁니다. 결과 정보와 이미지는 따로 돌아와 <strong>같은 촬영 시각</strong>으로 만납니다. 그림에서는 드라이버와 ISP를 뺐습니다.'],
       ...PATH, legend: mixed, packets: [ask('camapp', 'service', 0, '촬영 요청'), ask('service', 'hal', 1.2, '촬영 요청'), ask('hal', 'sensor', 2.4, '노출 시작'), image('sensor', 'hal', 3.8, 'RAW'), answer('hal', 'service', 5, '결과 정보'), answer('service', 'camapp', 6.2, '결과 정보'), image('hal', 'service', 6.2, '사진 번호표'), image('service', 'camapp', 7.4, '사진 번호표')],
       cards: [{ title: '사진 한 장의 여정', cols: ['층', '하는 일'], lines: timeline([[['앱', 'capture()'], 0], [['서비스', '줄 세워 보냄'], 1.1], [['HAL', '하드웨어 설정'], 2.3], [['센서', '빛을 모음'], 3.5], [['ISP', 'RAW를 사진으로'], 4.9], [['앱', '짝 맞춰 저장'], 8.4]]) }],
     },

@@ -6,7 +6,7 @@ const BOOKS = ['별', '섬', '달'];
 const cart = ([list, sum, badge], missed) => [
   [['목록', '1권'], ['목록', '2권'], list], [['합계', '12,000원'], ['합계', '30,000원'], sum], [['배지', '1'], ['배지', missed ? '1' : '2'], badge],
 ].map(([cells, next, at], i) => ({ cells, then: [{ at, cells: next, ...(missed && i === 2 ? { state: 'bad', note: '빠뜨림' } : { state: 'new', note: '바뀜' }) }] }));
-const PLACES = { title: '책을 한 권 더 담았을 때 (예)', cols: ['화면의 곳', '보이는 값'] };
+const PLACES = { title: '책을 한 권 더 담았을 때 (예)', cols: ['보이는 곳', '보이는 값'] };
 const FAMILY = { ...fork('controller', 'browser', 'music'), labels: { controller: '장바구니 화면', browser: '배지', music: '목록' } };
 // 맨 앞에 새 책이 들어온 뒤의 목록. 체크는 처음에 '별'에 있었다
 const checked = (right) => ({
@@ -30,20 +30,20 @@ export const state = {
     },
     {
       kind: '해결', short: '상태', title: '값만 바꾸면 화면이 따라옵니다',
-      body: ['<strong>상태</strong>는 지금 화면에 무엇을 보여 줄지 정하는 값입니다. 여기서는 “담은 책 두 권”이 상태입니다. 화면은 이 값을 보고 그리는 그림일 뿐입니다.', '그래서 개발자는 상태만 바꾸고, 목록과 합계와 배지는 저절로 새로 그려집니다. 안드로이드가 권하는 화면 도구인 <strong>Compose</strong>가 이렇게 일합니다. “이 값이면 이런 화면”이라고 적어 두는 방식이라 선언형이라고 부릅니다.'],
+      body: ['<strong>상태</strong>는 지금 화면에 무엇을 보여 줄지 정하는 값입니다. 여기서는 “담은 책 두 권”이 상태입니다. 화면은 이 값을 보고 그리는 그림일 뿐입니다.', '그래서 코드에서는 상태만 바꾸면 됩니다. 목록과 합계와 배지는 저절로 새로 그려집니다. 안드로이드가 권하는 화면 도구인 <strong>Compose</strong>가 이렇게 일합니다. “이 값이면 이런 화면”이라고 적어 두는 방식이라 선언형이라고 부릅니다.'],
       things: {}, trays: [{ label: '화면', at: [0, 0], lines: ['목록', '합계', '배지'].map((c) => ({ cells: [c], then: [{ at: 1.4, state: 'new' }] })) }, { label: '상태', at: [0, 210], lines: [{ cells: ['책'], then: [{ at: 0.6, state: 'checking' }] }] }],
       cards: [{ ...PLACES, lines: cart([1.4, 1.4, 1.4]) }],
     },
     {
-      kind: '개념', short: '재구성', title: '그 값을 읽은 곳만 다시 그립니다',
-      body: ['Compose의 화면은 작은 함수들로 이루어집니다. 상태가 바뀌면 그 값을 <strong>읽은 함수만</strong> 다시 실행합니다. 이것을 <strong>재구성</strong>이라고 합니다.', '장바구니를 읽지 않는 제목은 건너뜁니다. 다만 함수가 언제, 몇 번 다시 실행될지는 정해져 있지 않습니다. 그래서 이 함수 안에서 바로 주문을 보내거나 파일을 저장하면 안 됩니다. 여러 번 보내질 수 있습니다.'],
+      kind: '개념', short: '재구성', title: '바뀐 값을 쓰는 곳만 다시 그립니다',
+      body: ['Compose의 화면은 작은 함수들로 이루어집니다. 상태가 바뀌면, 화면을 그리려고 그 값을 <strong>읽은 함수만</strong> 다시 실행합니다. 이것을 <strong>재구성</strong>이라고 합니다.', '배지와 목록은 장바구니 값(코드의 <code>cart</code>)을 읽으니 다시 실행되고, 읽지 않는 제목은 건너뜁니다. 다만 함수가 언제, 몇 번 다시 실행될지는 정해져 있지 않습니다. 그래서 이 함수 안에서 바로 주문을 보내거나 파일을 저장하면 안 됩니다. 함수가 다시 실행될 때마다 같은 주문이 또 나갈 수 있습니다.'],
       things: {}, trays: [{ label: '화면의 함수', at: [0, 0], lines: [{ cells: ['제목'], then: [{ at: 1, state: 'passed' }] }, { cells: ['배지'], then: [{ at: 1, state: 'new' }] }, { cells: ['목록'], then: [{ at: 1, state: 'new' }] }] }],
       code: '@Composable\nfun Badge(cart: List<Book>) {\n  Text("${cart.size}")\n}',
-      cards: [{ title: 'cart가 바뀌면', cols: ['함수', 'cart를'], lines: [{ cells: ['제목', '안 읽음'], then: [{ at: 1, state: 'passed', note: '건너뜀' }] }, { cells: ['배지', '읽음'], then: [{ at: 1, state: 'new', note: '다시 실행' }] }, { cells: ['목록', '읽음'], then: [{ at: 1, state: 'new', note: '다시 실행' }] }] }],
+      cards: [{ title: '장바구니(cart)가 바뀌면', cols: ['함수', '장바구니를'], lines: [{ cells: ['제목', '안 읽음'], then: [{ at: 1, state: 'passed', note: '건너뜀' }] }, { cells: ['배지', '읽음'], then: [{ at: 1, state: 'new', note: '다시 실행' }] }, { cells: ['목록', '읽음'], then: [{ at: 1, state: 'new', note: '다시 실행' }] }] }],
     },
     {
       kind: '개념', short: '기억하기', title: '다시 실행돼도 값을 잊지 않게',
-      body: ['함수가 다시 실행되면 안에서 만든 변수는 처음 값으로 돌아갑니다. 메뉴를 펼쳤다는 표시가 금세 지워지는 셈입니다. <code>remember</code>로 감싸면 Compose가 그 값을 <strong>대신 기억해</strong> 줍니다.', '하지만 폰을 돌려 화면이 새로 만들어지면 <code>remember</code>도 잊습니다. 그때도 남아야 하는 작은 값은 <code>rememberSaveable</code>에 둡니다.'],
+      body: ['함수가 다시 실행되면 안에서 만든 변수는 처음 값으로 돌아갑니다. 예를 들어 “메뉴가 펼쳐져 있다”고 적어 둔 변수가 처음 값인 “닫힘”으로 돌아가, 펼친 메뉴가 닫혀 버립니다. <code>remember</code>로 감싸면 Compose가 그 값을 <strong>대신 기억해</strong> 줍니다.', '하지만 폰을 돌려 화면이 새로 만들어지면 <code>remember</code>도 잊습니다. 그때도 남아야 하는 작은 값은 <code>rememberSaveable</code>에 둡니다. 그림의 “기억”이 <code>remember</code>, “저장”이 <code>rememberSaveable</code>입니다.'],
       things: {}, trays: [{ label: '값을 둔 곳', at: [0, 0], lines: [{ cells: ['변수'], then: [{ at: 0.8, state: 'lost' }] }, { cells: ['기억'], then: [{ at: 0.8, state: 'new' }, { at: 2.4, state: 'lost' }] }, { cells: ['저장'], then: [{ at: 0.8, state: 'new' }] }] }],
       code: 'var open by rememberSaveable {\n  mutableStateOf(false)\n}',
       cards: [{ title: '값이 남아 있나', cols: ['값을 둔 곳', '재구성', '화면 회전'], lines: [
@@ -60,7 +60,7 @@ export const state = {
     },
     {
       kind: '문제', short: '자리로 기억', title: '새 책이 오자 체크가 옮겨 갑니다',
-      body: ['긴 목록의 각 줄도 작은 상태를 갖습니다. 예를 들어 “선택됨” 체크 표시입니다. Compose는 따로 알려 주지 않으면 줄을 <strong>몇 번째 자리인지</strong>로 구별합니다.', '맨 앞의 “별” 책을 선택했는데 그 앞에 새 책이 들어왔습니다. 첫째 자리가 새 책이 되었으니, 고르지도 않은 새 책이 선택된 것처럼 보입니다.'],
+      body: ['긴 목록의 각 줄도 작은 상태를 갖습니다. 예를 들어 “선택됨” 체크 표시입니다. Compose는 따로 알려 주지 않으면 줄을 <strong>몇 번째 자리인지</strong>로 구별합니다.', '맨 앞의 “별” 책을 선택했는데 그 앞에 새 책이 들어왔습니다. Compose는 “첫째 자리가 선택됨”이라고 기억하고 있으니, 이제 첫째 자리에 온 새 책이 고르지도 않았는데 선택된 것처럼 보입니다.'],
       ...checked(false), cards: [{ title: '체크가 있는 줄', cols: ['때', '첫째 자리', '선택된 책'], lines: timeline([[['처음', '별', '별'], 0.2, '', ''], [['새 책이 온 뒤', '새 책', '새 책'], 2.2, '엉뚱함', 'bad']]) }],
     },
     {

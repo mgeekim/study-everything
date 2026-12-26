@@ -18,7 +18,7 @@ export const flow = {
       kind: '개념', short: '소스 지도', title: '어느 폴더가 어느 일을 하나',
       body: ['이제 프레임워크 개발자의 자리입니다. 고치는 코드는 둘로 나뉩니다. <strong>Camera2 API</strong>는 자바로 쓰였고 앱의 프로세스 안에서 돕니다. <strong>카메라 서비스</strong>는 C++로 쓰였고 따로 떨어진 프로세스에서 돕니다.', '카메라 서비스 안에서 앱을 상대하는 코드는 <code>api2</code> 폴더에, HAL을 상대하는 코드는 <code>device3</code> 폴더에 있습니다. 가장 자주 만나는 이름은 HAL과의 대화를 맡은 <strong><code>Camera3Device</code></strong>입니다. 두 폴더 모두 <code>frameworks/av/services/camera/libcameraservice</code> 아래에 있습니다.'],
       ...ALL, packets: along(FULL, 0, '요청'),
-      cards: [{ title: '요청이 지나는 코드', cols: ['클래스', '하는 일'], lines: timeline([[['CameraDeviceImpl', '앱의 부탁을 받음'], 1], [['CameraDeviceClient', '앱마다 하나씩'], 2.2], [['Camera3Device', 'HAL과 대화'], 2.8]]) }],
+      cards: [{ title: '요청이 지나는 코드', cols: ['클래스', '하는 일'], lines: timeline([[['CameraDeviceImpl', '앱의 부탁을 받음'], 1], [['CameraDeviceClient', '카메라를 연 앱을 맡음'], 2.2], [['Camera3Device', 'HAL과 대화'], 2.8]]) }],
     },
     {
       kind: '개념', short: '요청 스레드', title: '한 스레드가 요청을 꺼내 보냅니다',
@@ -28,7 +28,7 @@ export const flow = {
     },
     {
       kind: '개념', short: '처리 중 목록', title: '셋이 다 와야 목록에서 지웁니다',
-      body: ['HAL에 보낸 요청은 끝날 때까지 <strong>처리 중 목록</strong>(<code>InFlightRequestMap</code>)에 적어 둡니다. 결과가 여러 조각으로 나눠 오므로, 무엇을 받았고 무엇이 남았는지 기억해야 합니다.', '성공한 한 장은 <strong>셔터 알림, 결과 정보, 모든 버퍼</strong>가 와야 지웁니다. HAL이 하나라도 빠뜨리면 그 장은 목록에 계속 남습니다. 목록에 쌓인 수는 HAL의 문제를 찾는 좋은 단서입니다. 적는 함수는 <code>registerInFlight</code>, 셋이 다 왔는지 보고 지우는 함수는 <code>removeInFlightRequestIfReadyLocked</code>입니다. 남은 버퍼 수는 <code>numBuffersLeft</code>에 있습니다.'],
+      body: ['HAL에 보낸 요청은 끝날 때까지 <strong>처리 중 목록</strong>(<code>InFlightRequestMap</code>)에 적어 둡니다. 결과가 여러 조각으로 나눠 오므로, 무엇을 받았고 무엇이 남았는지 기억해야 합니다.', '그림의 7번 장처럼 성공한 한 장은 <strong>셔터 알림, 결과 정보, 모든 버퍼</strong>가 다 와야 목록에서 지웁니다. HAL이 하나라도 빠뜨리면 그 장은 목록에 계속 남습니다. 목록에 쌓인 수는 HAL의 문제를 찾는 좋은 단서입니다. 적는 함수는 <code>registerInFlight</code>, 셋이 다 왔는지 보고 지우는 함수는 <code>removeInFlightRequestIfReadyLocked</code>입니다. 남은 버퍼 수는 <code>numBuffersLeft</code>에 있습니다.'],
       ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '7번 요청'), answer('hal', 'service', 1.4, '셔터'), answer('hal', 'service', 2.8, '결과 정보'), image('hal', 'service', 4.2, '번호표')],
       cards: [{ title: '7번 장을 기다리는 표', cols: ['받을 것', '상태'], lines: [...marked([[['셔터 알림', ''], 2.4, '받음'], [['결과 정보', ''], 3.8, '받음'], [['버퍼 1개', ''], 5.2, '받음']]), { cells: ['7번 장', ''], then: [{ at: 0, state: 'checking', note: '처리 중' }, { at: 5.4, state: 'passed', note: '목록에서 지움' }] }] }],
     },
@@ -40,7 +40,7 @@ export const flow = {
     },
     {
       kind: '개념', short: '조각 결과', title: '먼저 안 것은 먼저 알려 줍니다',
-      body: ['초점이 맞았는지는 처리 중간에 알 수 있지만, 모든 값은 마지막에야 정해집니다. 끝까지 기다리면 앱의 반응이 늦습니다. 그래서 HAL은 결과 정보를 <strong>여러 조각</strong>으로 나눠 보낼 수 있습니다.', '몇 조각인지는 능력표의 <code>REQUEST_PARTIAL_RESULT_COUNT</code>에 적습니다. 앱은 조각을 <code>onCaptureProgressed</code>로 받습니다. 카메라 서비스는 조각을 모두 모아 <strong>완성된 결과</strong>를 마지막에 한 번 더 보냅니다. 모으는 자리는 <code>collectedPartialResult</code>입니다.'],
+      body: ['초점이 맞았는지는 처리 중간에 알 수 있지만, 모든 값은 마지막에야 정해집니다. 끝까지 기다리면 앱의 반응이 늦습니다. 그래서 HAL은 결과 정보를 <strong>여러 조각</strong>으로 나눠 보낼 수 있습니다.', '몇 조각인지는 능력표의 <code>REQUEST_PARTIAL_RESULT_COUNT</code>에 적습니다. 앱은 조각을 <code>onCaptureProgressed</code>로 받습니다. 카메라 서비스는 조각을 모두 모아 <strong>완성된 결과</strong>를 마지막에 한 번 더 보내고, 앱은 이것을 <code>onCaptureCompleted</code>로 받습니다. 모으는 자리는 <code>collectedPartialResult</code>입니다.'],
       ...LINE, packets: [...along(DOWN, 0, '요청'), ...along(UP, 2.5, '초점 맞음', 'answer'), ...along(UP, 5, '전체 결과', 'answer')],
       cards: [{ title: '앱이 받는 결과 (예)', cols: ['조각', '들어 있는 것', '콜백'], lines: timeline([[['1/2', '초점 상태', 'Progressed'], 4.7], [['2/2', '모든 값', 'Completed'], 7.2]]) }],
     },
@@ -58,13 +58,13 @@ export const flow = {
     },
     {
       kind: '개념', short: '네 가지 오류', title: '얼마나 잃었는지로 나눕니다',
-      body: ['HAL이 알리는 오류는 네 가지입니다. 버퍼 하나, 결과 정보, 한 장 전체, 카메라 전체입니다. 앞의 셋은 <strong>그 장만 잃고 계속</strong> 찍습니다. 마지막 하나만 카메라를 닫고 다시 열어야 합니다.', '카메라 서비스는 이것을 앱의 콜백으로 바꿔 전합니다. 작은 실패를 큰 오류로 올리면 앱이 쓸데없이 꺼지고, 큰 오류를 숨기면 앱이 <strong>오지 않을 답</strong>을 기다립니다. 번역하는 함수는 <code>notifyError</code>이고, 앱 프로세스에서는 <code>onDeviceError</code>가 받습니다.'],
+      body: ['HAL이 알리는 오류는 네 가지입니다. 버퍼 하나, 결과 정보, 한 장 전체, 카메라 전체입니다. 앞의 셋은 <strong>그 장만 잃고 계속</strong> 찍습니다. 마지막 하나만 카메라를 닫고 다시 열어야 합니다.', '카메라 서비스는 이것을 앱의 콜백으로 바꿔 전합니다. 작은 실패를 큰 오류로 올리면 앱이 쓸데없이 꺼지고, 큰 오류를 숨기면 앱이 <strong>오지 않을 답</strong>을 기다립니다. 번역하는 함수는 <code>notifyError</code>이고, 앱 프로세스에서는 <code>onDeviceError</code>가 받습니다. 카드의 BufferLost와 Failed는 앱의 콜백 <code>onCaptureBufferLost</code>와 <code>onCaptureFailed</code>를 줄여 쓴 것입니다.'],
       ...LINE, packets: [...along(DOWN, 0, '요청'), ...along(UP, 2.6, '한 장 실패', 'answer')],
       cards: [{ title: 'HAL의 오류와 앱의 콜백', cols: ['ERROR_', '잃은 것', '앱의 콜백'], lines: timeline([[['BUFFER', '이미지 하나', 'BufferLost'], 4.9], [['RESULT', '결과 정보', 'Failed'], 5.2], [['REQUEST', '한 장 전체', 'Failed'], 5.5], [['DEVICE', '카메라 전체', 'onError'], 5.8, '', 'bad']]) }],
     },
     {
       kind: '개념', short: '고쳐서 전하기', title: '다른 말을 쓰는 HAL에 맞춰 줍니다',
-      body: ['줌을 말하는 방법은 둘입니다. 옛 방법은 “센서의 이 네모만 써”이고, 새 방법은 “2배로”입니다. 앱은 새 방법을 쓰는데 HAL이 옛 방법만 알 수도 있습니다.', '카메라 서비스는 가운데에서 요청을 HAL이 아는 말로 고치고, 결과는 앱이 쓴 말로 되돌립니다. 이런 일을 하는 부분을 <strong>매퍼</strong>라고 합니다. 카메라 차단 때 <strong>검은 이미지</strong>를 부탁하는 설정도 같은 자리에서 요청에 끼워 넣습니다. 줌은 <code>ZoomRatioMapper</code>, 렌즈 휘어짐은 <code>DistortionMapper</code>, 검은 이미지는 <code>overrideTestPattern</code>이 맡습니다.'],
+      body: ['줌을 말하는 방법은 둘입니다. 옛 방법은 “센서의 이 네모만 써”이고, 새 방법은 “2배로”입니다. 앱은 새 방법을 쓰는데 HAL이 옛 방법만 알 수도 있습니다.', '카메라 서비스는 가운데에서 요청을 HAL이 아는 말로 고치고, 결과는 앱이 쓴 말로 되돌립니다. 이런 일을 하는 부분을 <strong>매퍼</strong>라고 합니다. 사용자가 카메라 차단 스위치를 켜면 HAL에 <strong>검은 이미지</strong>를 부탁하는데, 그 설정도 같은 자리에서 요청에 끼워 넣습니다. 줌은 <code>ZoomRatioMapper</code>, 렌즈 휘어짐은 <code>DistortionMapper</code>, 검은 이미지는 <code>overrideTestPattern</code>이 맡습니다.'],
       ...LINE, packets: [ask('camapp', 'service', 0, '2배'), ask('service', 'hal', 2, '가운데 네모'), answer('hal', 'service', 3.6, '가운데 네모'), answer('service', 'camapp', 5.2, '2배')], notes: [{ on: 'service', at: 1, until: 1.9, text: '고치기' }, { on: 'service', at: 4.6, until: 5.3, text: '되돌리기' }],
       cards: [{ title: '2배 줌 (센서 4000×3000, 예)', cols: ['누구의 말', '값'], lines: timeline([[['앱', '줌 2.0'], 0], [['HAL', '2000×1500 네모'], 2]]) }],
     },

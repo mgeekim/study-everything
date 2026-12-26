@@ -15,7 +15,7 @@ const found = LOOK + many.length * EACH;
 const steps = [
   {
     kind: '문제', short: '파일에 저장', title: '주문을 파일에 적어 둡니다',
-    body: ['온라인 서점을 열었습니다. 주문이 들어올 때마다 앱이 <code>orders.txt</code>에 한 줄씩 적습니다.', '손님이 적을 때는 이것으로 충분해 보입니다.'],
+    body: ['온라인 서점을 열었습니다. 주문이 들어올 때마다 앱이 <code>orders.txt</code>에 한 줄씩 적습니다.', '손님이 많지 않을 때는 이것으로 충분해 보입니다.'],
     things: { ...SHOP, file: STORE }, links: [['customer', 'app'], ['app', 'file']],
     packets: [ask('customer', 'app', 0, '주문'), write('app', 'file', 1.1), ask('customer', 'app', 2.6, '주문'), write('app', 'file', 3.7)],
     cards: [{ title: 'orders.txt', lines: [{ text: '1번 파도의 시간', at: 2.1, state: 'new', note: '추가됨' }, { text: '2번 별을 읽는 법', at: 4.7, state: 'new', note: '추가됨' }] }],
@@ -70,7 +70,7 @@ const steps = [
     packets: [
       ask('minji', 'app', 0, '민지'), ask('junho', 'app', 0.3, '준호'),
       ask('app', 'db', 1.4, '민지'), ask('app', 'db', 1.8, '준호'),
-      answer('db', 'app', 3.1, '민지'), answer('db', 'app', 4.1, '준호'),
+      answer('db', 'app', 3.1, '민지 저장됨'), answer('db', 'app', 4.1, '준호 저장됨'),
       answer('app', 'minji', 4.2), answer('app', 'junho', 5.2),
     ],
     notes: [{ on: 'db', at: 2.5, until: 4.1, text: '차례로 기록' }],

@@ -29,13 +29,13 @@ export const service = {
     },
     {
       kind: '개념', short: '여는 과정', title: 'openCamera를 따라가 봅니다',
-      body: ['Camera2 API는 <code>connectDevice</code>로 서비스에 부탁합니다. 서비스는 검사한 뒤 HAL에 <code>open</code>을 부릅니다.', '성공하면 서비스는 이 앱만 쓰는 창구인 <code>ICameraDeviceUser</code>를 돌려줍니다. 앱의 <code>CameraDevice</code>는 <strong>이 창구를 감싼 것</strong>입니다.'],
+      body: ['Camera2 API는 <code>connectDevice</code>로 서비스에 부탁합니다. 서비스는 검사한 뒤 HAL에 <code>open</code>을 부르고, HAL은 카메라를 열어 촬영을 부탁받을 창구인 세션을 돌려줍니다.', '성공하면 서비스는 이 앱만 쓰는 창구인 <code>ICameraDeviceUser</code>를 돌려줍니다. 앱의 <code>CameraDevice</code>는 <strong>이 창구를 감싼 것</strong>입니다.'],
       ...MID, packets: [ask('fwk', 'service', 0, 'connectDevice'), ask('service', 'hal', 1.6, 'open'), answer('hal', 'service', 3.2, '세션'), answer('service', 'fwk', 4.4, '창구')],
-      cards: [{ title: '이름이 바뀌며 내려갑니다', cols: ['층', '함수'], lines: timeline([[['앱', 'openCamera'], 0], [['서비스', 'connectDevice'], 1], [['HAL', 'open'], 2.6], [['앱', 'onOpened'], 5.4]]) }],
+      cards: [{ title: '층마다 불리는 함수', cols: ['층', '함수'], lines: timeline([[['앱', 'openCamera'], 0], [['서비스', 'connectDevice'], 1], [['HAL', 'open'], 2.6], [['앱', 'onOpened'], 5.4]]) }],
     },
     {
       kind: '개념', short: '검사', title: '서비스가 문 앞에서 확인합니다',
-      body: ['서비스는 카메라 권한이 있는지, 앱이 지금 활성 상태인지 확인합니다.', '뒤에 숨은 앱이 몰래 찍지 못하는 이유입니다. 검사가 앱이 아니라 <strong>서비스에</strong> 있으므로 앱이 건너뛸 수 없습니다.', 'Android 12부터는 카메라를 쓰는 동안 화면 구석에 초록 표시가 뜹니다. 사용자가 카메라를 통째로 꺼 두면, 지원하는 폰에서는 앱에 <strong>검은 이미지만</strong> 갑니다.'],
+      body: ['서비스는 카메라 권한이 있는지, 앱이 활성 상태인지(지금 쓰이고 있는 앱인지) 확인합니다.', '그래서 화면 뒤에 숨은 앱은 몰래 찍지 못합니다. 검사가 앱이 아니라 <strong>서비스에</strong> 있으므로 앱이 건너뛸 수 없습니다.', 'Android 12부터는 카메라를 쓰는 동안 화면 구석에 초록 표시가 뜹니다. 사용자가 카메라를 통째로 꺼 두면, 지원하는 폰에서는 앱에 <strong>검은 이미지만</strong> 갑니다.'],
       ...row('phone', 'service', 'hal'), packets: [ask('phone', 'service', 0, '열기'), answer('service', 'phone', 3, '거절')],
       notes: [{ on: 'phone', at: 0, until: 2.9, text: '화면 뒤에 있음' }],
       cards: [{ title: '확인 목록', lines: marked([['카메라 권한', 1.3, '통과'], ['활성 상태인 앱', 2, '실패', 'bad']]) }],
@@ -49,9 +49,9 @@ export const service = {
     },
     {
       kind: '개념', short: '서비스의 속', title: '서비스 안에도 역할이 나뉩니다',
-      body: ['AOSP 코드를 읽을 때 만나는 이름들입니다. 앱의 요청은 <code>CameraDeviceClient</code>로 들어와 <code>Camera3Device</code>로 넘어갑니다.', '<code>Camera3Device</code>는 요청을 줄 세워 HAL에 보내고, 돌아온 결과의 <strong>짝을 맞춥니다</strong>. 이름의 3은 HAL의 세대를 뜻합니다.'],
+      body: ['AOSP 코드를 읽을 때 만나는 이름들입니다. 앱의 요청은 <code>CameraDeviceClient</code>로 들어와 <code>Camera3Device</code>로 넘어갑니다. 그림에서는 이 이름들을 Service, Client, Device, 스트림으로 줄여 적었습니다.', '<code>Camera3Device</code>는 요청을 줄 세워 HAL에 보내고, 돌아온 결과의 <strong>짝을 맞춥니다</strong>. 이름의 3은 HAL의 세대를 뜻합니다.'],
       things: {}, trays: [{ label: 'cameraserver', at: [0, 0], stack: true, lines: timeline([['스트림', 2], ['Device', 1.5], ['Client', 1], ['Service', 0.5]]) }],
-      cards: [{ title: 'libcameraservice', cols: ['클래스', '하는 일'], lines: timeline([[['CameraService', '검사, 배정'], 0.5], [['CameraDeviceClient', '앱별 창구'], 1], [['Camera3Device', 'HAL과 대화'], 1.5], [['Camera3OutputStream', '버퍼 관리'], 2]]) }],
+      cards: [{ title: '서비스 안의 클래스', cols: ['클래스', '하는 일'], lines: timeline([[['CameraService', '검사, 배정'], 0.5], [['CameraDeviceClient', '앱별 창구'], 1], [['Camera3Device', 'HAL과 대화'], 1.5], [['Camera3OutputStream', '버퍼 관리'], 2]]) }],
     },
     {
       kind: '해결', short: '누가 죽으면', title: '한쪽이 죽어도 정리합니다',

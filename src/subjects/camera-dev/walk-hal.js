@@ -15,7 +15,7 @@ export const walkHal = {
   steps: [
     {
       kind: '개념', short: 'HAL의 폴더', title: '진짜 HAL 코드도 공개돼 있습니다',
-      body: ['HAL은 대개 제조사만 볼 수 있지만, AOSP의 <strong><code>hardware/google/camera</code></strong> 폴더에는 구글이 만든 HAL이 있습니다. 실제 카메라 대신 그림을 만들어 내는 <code>EmulatedCamera</code>도 함께 있어, 부품이 없어도 요청이 끝까지 가는 길을 읽을 수 있습니다.', '코드는 층으로 나뉩니다. <code>aidl_service</code>는 카메라 서비스와 말을 주고받고, <code>google_camera_hal</code>은 어느 폰에나 같은 일을 하고, <strong>HWL</strong>은 그 폰의 부품을 움직입니다. HWL이 할 일은 <code>hwl_interface</code>에 약속으로만 적혀 있습니다. 모든 제조사가 이렇게 나누는 것은 아닙니다.'],
+      body: ['HAL은 대개 제조사만 볼 수 있지만, AOSP의 <strong><code>hardware/google/camera</code></strong> 폴더에는 구글이 만든 HAL이 있습니다. 실제 카메라 대신 그림을 만들어 내는 <code>EmulatedCamera</code>도 함께 있어, 부품이 없어도 요청이 끝까지 가는 길을 읽을 수 있습니다.', '코드는 층으로 나뉩니다. <code>aidl_service</code>는 카메라 서비스와 말을 주고받고, <code>google_camera_hal</code>은 어느 폰에나 같은 일을 하고, <strong>HWL</strong>(하드웨어 층)은 그 폰의 부품을 움직입니다. HWL이 할 일은 <code>hwl_interface</code>에 약속으로만 적혀 있습니다. 모든 제조사가 이렇게 나누는 것은 아닙니다.'],
       things: {}, trays: [stack('hardware/google/camera', [0, 0], reveal(['HWL 구현', '공통 HAL', 'AIDL 창구'], 0.5, 0.7))],
       cards: [{ title: '층과 폴더', cols: ['층', '폴더'], lines: timeline([[['HWL 구현', 'EmulatedCamera/hwl'], 0.5], [['공통 HAL', 'google_camera_hal'], 1.2], [['AIDL 창구', 'aidl_service'], 1.9]]) }],
     },
@@ -27,7 +27,7 @@ export const walkHal = {
     },
     {
       kind: '개념', short: 'open 받기', title: '열면 세션을 만들어 돌려줍니다',
-      body: ['카메라 서비스가 부른 <code>ICameraDevice.open</code>은 <strong><code>AidlCameraDevice::open</code></strong>에 닿습니다. 이 객체는 말을 옮길 뿐이고, 공통 층의 <code>CameraDevice::CreateCameraDeviceSession</code>에 부탁합니다. 공통 층은 다시 HWL의 <code>CreateCameraDeviceSessionHwl</code>을 불러 부품을 준비합니다.', '돌아오는 길에 <code>AidlCameraDeviceSession</code>으로 감싸 건넵니다. 이름 앞의 <strong><code>Aidl</code></strong>은 바깥 창구, 뒤의 <strong><code>Hwl</code></strong>은 부품 쪽이라는 표시입니다.'],
+      body: ['카메라 서비스가 부른 <code>ICameraDevice.open</code>은 <strong><code>AidlCameraDevice::open</code></strong>에 닿습니다. 이 객체는 AIDL로 온 부탁을 HAL 안쪽에 전할 뿐이고, 실제 일은 공통 층의 <code>CameraDevice::CreateCameraDeviceSession</code>에 부탁합니다. 공통 층은 다시 HWL의 <code>CreateCameraDeviceSessionHwl</code>을 불러 부품을 준비합니다.', '돌아오는 길에 <code>AidlCameraDeviceSession</code>으로 감싸 건넵니다. 이름 앞의 <strong><code>Aidl</code></strong>은 바깥 창구, 뒤의 <strong><code>Hwl</code></strong>은 부품 쪽이라는 표시입니다.'],
       ...DOOR, packets: [ask('service', 'gateway', 0, 'open'), ask('gateway', 'controller', 1.2, '만들기'), answer('controller', 'gateway', 3.4, '세션'), answer('gateway', 'service', 4.8, '감싼 세션')], notes: [{ on: 'controller', at: 2.3, until: 3.3, text: '부품 준비' }],
       cards: [{ title: '층마다 있는 세션', cols: ['층', '이름'], lines: timeline([[['부품', 'CameraDeviceSessionHwl'], 2.3], [['공통', 'CameraDeviceSession'], 3], [['창구', 'AidlCameraDeviceSession'], 4.4]]) }],
     },
@@ -68,7 +68,7 @@ export const walkHal = {
       cards: [{ title: 'ResultDispatcher', cols: ['장', '상태'], lines: [{ cells: ['1번', '만드는 중'], at: 1, state: 'checking', then: [{ at: 4.6, state: 'new', cells: ['1번', '내보냄'] }] }, { cells: ['2번', '만드는 중'], at: 2.2, state: 'checking', then: [{ at: 2.8, state: 'checking', cells: ['2번', '끝, 기다림'] }, { at: 5.8, state: 'new', cells: ['2번', '내보냄'] }] }] }],
     },
     {
-      kind: '요약', short: '정리', title: '약속은 코드 어딘가에 줄로 있습니다',
+      kind: '요약', short: '정리', title: '약속마다 그것을 지키는 코드가 있습니다',
       body: ['<dl class="terms"><dt>HWL</dt><dd>그 폰의 부품을 움직이는 층</dd><dt>CaptureSession</dt><dd>HAL 안에서 처리 단계를 엮은 묶음</dd><dt>ProcessBlock</dt><dd>이미지를 만드는 토막</dd><dt>ResultDispatcher</dt><dd>번호 순서로 내보냅니다</dd></dl>', '앱의 한 줄이 센서까지 갔다가 돌아왔습니다. 다음 여섯 레슨은 안드로이드 카메라 주제의 등록부터 드라이버까지를 <strong>코드로</strong> 다시 봅니다.'],
       ...mine(DOWN, 0, 2), packets: trip(DOWN, 0, '요청', '결과'),
     },

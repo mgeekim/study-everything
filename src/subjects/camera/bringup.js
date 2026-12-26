@@ -12,7 +12,7 @@ export const bringup = {
   steps: [
     {
       kind: '개념', short: '켜지는 순서', title: '부품을 단다고 목록에 뜨지는 않습니다',
-      body: ['센서를 기판에 달아도 안드로이드는 그것이 무엇인지 모릅니다. 폰이 켜질 때 <strong>아래층부터 하나씩</strong> 소개가 이어져야 합니다.', '커널이 부품을 알고, HAL이 켜져 자기를 등록하고, 서비스가 목록을 만든 뒤에야 앱에 카메라가 보입니다.'],
+      body: ['센서를 기판에 달아도 안드로이드는 그것이 무엇인지 모릅니다. 폰이 켜질 때 <strong>아래층부터 하나씩</strong> 바로 위층에 부품을 알려 줘야 합니다.', '커널이 부품을 알고, HAL이 켜져 자기를 등록하고, 서비스가 목록을 만든 뒤에야 앱에 카메라가 보입니다.'],
       things: {}, trays: [{ label: '켜지는 순서', at: [0, 0], lines: BOOT.map((_, i) => ({ cells: [i + 1], at: 0.4 + i * 0.5, state: 'new' })) }],
       cards: [{ title: '전원에서 목록까지', cols: ['차례', '하는 일'], lines: boot(0.4, 0.5) }],
     },
@@ -33,11 +33,11 @@ export const bringup = {
       kind: '개념', short: '장치 파일', title: '커널은 부품을 파일로 보여 줍니다',
       body: ['리눅스에서는 부품도 파일처럼 엽니다. V4L2를 쓰는 카메라는 <code>/dev/video0</code>, <code>/dev/v4l-subdev0</code> 같은 <strong>장치 파일</strong>로 나타납니다.', '센서, 센서의 이미지를 받는 회로(수신부), ISP가 어떻게 이어지는지는 그 연결을 적은 지도인 <strong>미디어 그래프</strong>로 알 수 있습니다. HAL은 이 파일들을 열어 설정하고 이미지를 받습니다. 이름과 구성은 칩마다 다릅니다.'],
       ...row('hal', 'file', 'driver'), labels: { file: '/dev/video0' }, packets: [ask('hal', 'file', 0, '열기'), ask('file', 'driver', 1.1, '열기'), ask('hal', 'file', 2.6, '설정'), ask('file', 'driver', 3.7, '설정')],
-      cards: [{ title: '장치 파일의 예', cols: ['파일', '가리키는 것'], lines: still(['/dev/media0', '연결 그래프'], ['/dev/v4l-subdev0', '센서 같은 부품'], ['/dev/video0', '이미지가 나오는 곳']) }],
+      cards: [{ title: '장치 파일의 예', cols: ['파일', '가리키는 것'], lines: still(['/dev/media0', '미디어 그래프'], ['/dev/v4l-subdev0', '센서 같은 부품'], ['/dev/video0', '이미지가 나오는 곳']) }],
     },
     {
       kind: '개념', short: 'HAL 켜기', title: 'init이 HAL 서비스를 켭니다',
-      body: ['<strong>init</strong>은 안드로이드에서 가장 먼저 실행되는 프로세스입니다. <code>.rc</code> 파일에 적힌 대로 서비스들을 켭니다.', '여기에 실행 파일의 위치와, 어떤 사용자와 권한으로 켤지를 적습니다. HAL은 <strong>필요한 권한만</strong> 가진 별도의 프로세스로 시작합니다. 죽으면 init이 다시 켭니다.'],
+      body: ['<strong>init</strong>은 안드로이드에서 가장 먼저 실행되는 프로세스입니다. <code>.rc</code> 파일에 적힌 대로, 화면 뒤에서 계속 도는 프로그램들을 켭니다. 이런 프로그램도 서비스라고 부릅니다.', '여기에 실행 파일의 위치와, 어떤 계정과 권한으로 켤지를 적습니다. HAL은 <strong>필요한 권한만</strong> 가진 별도의 프로세스로 시작합니다. 죽으면 init이 다시 켭니다.'],
       ...row('init', 'hal'), packets: [ask('init', 'hal', 0.3, '실행')],
       code: 'service vendor.camera-provider \\\n    /vendor/bin/hw/camera-provider\n  class hal\n  user cameraserver\n  group camera',
       cards: [{ title: '켜진 뒤', lines: timeline([['카메라 HAL 프로세스', 1.3, '실행 중'], ['장치 파일 확인', 1.8], ['카메라 목록 준비', 2.3]]) }],

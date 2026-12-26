@@ -13,7 +13,7 @@ export const walkDriver = {
   steps: [
     {
       kind: '개념', short: '부품 적어 두기', title: '센서가 있다는 것은 글로 알려 줍니다',
-      body: ['USB 장치는 꽂으면 스스로 이름을 말하지만, 기판에 붙은 센서는 그러지 못합니다. 그래서 <strong>장치 트리</strong>라는 글에 “몇 번 주소에 어떤 센서가 있고, 전원은 어디서 오는가”를 적어 둡니다. 커널은 켜질 때 이 글을 읽습니다.', '이 레슨은 리눅스에 공개된 소니 <code>imx219</code> 드라이버를 읽습니다. <strong><code>compatible</code></strong>은 부품의 이름, <code>reg</code>는 I2C 주소, <code>-supply</code>는 전원입니다. I2C는 부품에 짧은 명령을 보내는 선이고, 부품마다 주소가 있습니다. 폰 칩 회사는 V4L2를 바꿔 쓰거나 다른 틀을 쓰기도 하지만, <strong>적고 찾고 켜는 순서</strong>는 비슷합니다.'],
+      body: ['USB 장치는 꽂으면 스스로 이름을 말하지만, 기판에 붙은 센서는 그러지 못합니다. 그래서 <strong>장치 트리</strong>라는 글에 “몇 번 주소에 어떤 센서가 있고, 전원은 어디서 오는가”를 적어 둡니다. 커널은 켜질 때 이 글을 읽습니다.', '이 레슨은 리눅스에 공개된 소니 <code>imx219</code> 드라이버를 읽습니다. <strong><code>compatible</code></strong>은 부품의 이름, <code>reg</code>는 I2C 주소, <code>-supply</code>는 전원입니다. I2C는 부품에 짧은 명령을 보내는 선이고, 부품마다 주소가 있습니다. 폰 칩 회사는 리눅스의 카메라 공통 틀인 V4L2를 바꿔 쓰거나 다른 틀을 쓰기도 하지만, <strong>적고 찾고 켜는 순서</strong>는 비슷합니다.'],
       ...mine(['kernel', 'sensor'], 0), packets: [ask('kernel', 'sensor', 2, '0x10')], notes: [{ on: 'kernel', at: 0.4, until: 1.9, text: '글 읽기' }],
       code: 'sensor@10 {\n  compatible = "sony,imx219";\n  reg = <0x10>;\n  clocks = <&imx219_clk>;\n  VANA-supply = <&imx219_vana>;\n};',
     },
@@ -25,9 +25,9 @@ export const walkDriver = {
     },
     {
       kind: '개념', short: '켜는 순서', title: '전원, 클럭, 리셋 순서로 켭니다',
-      body: ['<strong><code>imx219_power_on</code></strong>은 세 가지를 정해진 순서로 합니다. 먼저 전원 세 개를 켜고, 박자를 맞추는 클럭을 넣고, 리셋 핀을 놓아 센서를 깨웁니다. 센서 설명서에 적힌 순서라서 바꾸면 켜지지 않거나 가끔 실패합니다.', '깨운 뒤에는 <code>usleep_range</code>로 <strong>6.2ms 넘게 기다립니다</strong>. 센서가 스스로 준비하는 시간입니다. 이 기다림을 빼도 내 책상에서는 될 수 있습니다. 그러다 추운 날이나 다른 부품에서 안 켜집니다. 클럭에서 실패하면 켰던 전원을 다시 끄고 나갑니다.'],
+      body: ['<strong><code>imx219_power_on</code></strong>은 세 가지를 정해진 순서로 합니다. 먼저 전원 세 개를 켜고, 박자를 맞추는 클럭을 넣고, 리셋 핀의 신호를 풀어 센서를 깨웁니다. 센서 설명서에 적힌 순서라서 바꾸면 켜지지 않거나 가끔 실패합니다.', '깨운 뒤에는 <code>usleep_range</code>로 <strong>6.2ms 넘게 기다립니다</strong>. 센서가 스스로 준비하는 시간입니다. 이 기다림을 빼도 내 책상 위의 폰에서는 켜질 수 있습니다. 하지만 추운 날이나 다른 폰에서는 안 켜지기도 합니다. 클럭에서 실패하면 켰던 전원을 다시 끄고 나갑니다.'],
       ...mine(['driver', 'sensor'], 0), packets: [ask('driver', 'sensor', 0, '전원'), ask('driver', 'sensor', 1.4, '클럭'), ask('driver', 'sensor', 2.8, '리셋')], notes: [{ on: 'sensor', at: 3.9, text: '준비 중' }],
-      cards: [{ title: 'imx219_power_on', cols: ['차례', '부르는 것'], lines: timeline([[['전원', 'regulator_bulk_enable'], 0], [['클럭', 'clk_prepare_enable'], 1.4], [['리셋 놓기', 'gpiod_set_value_cansleep'], 2.8], [['기다리기', 'usleep_range'], 3.9]]) }],
+      cards: [{ title: 'imx219_power_on', cols: ['차례', '부르는 것'], lines: timeline([[['전원', 'regulator_bulk_enable'], 0], [['클럭', 'clk_prepare_enable'], 1.4], [['리셋 풀기', 'gpiod_set_value_cansleep'], 2.8], [['기다리기', 'usleep_range'], 3.9]]) }],
     },
     {
       kind: '개념', short: '너는 누구니', title: '칩 번호를 읽어 확인합니다',
@@ -43,15 +43,15 @@ export const walkDriver = {
     },
     {
       kind: '개념', short: '값을 레지스터로', title: '노출은 레지스터에 적는 숫자가 됩니다',
-      body: ['HAL이 V4L2로 노출을 바꾸면 <strong><code>imx219_set_ctrl</code></strong>이 불립니다. <code>switch</code>문이 “노출이면 <code>0x015a</code>번 레지스터”처럼 <strong>번역</strong>해 I2C로 씁니다. 레지스터는 부품 안에 있는, 번호 붙은 설정 칸입니다. 이때 노출의 단위는 시간이 아니라 센서가 읽는 <strong>줄의 수</strong>입니다. 밀리초를 줄 수로 바꾸는 일은 위에서 합니다.', '센서가 꺼져 있으면 오류가 아니라 <code>0</code>을 돌려주고 끝냅니다. 값은 커널이 기억했다가 켤 때 한꺼번에 씁니다. 또 노출은 한 장의 줄 수보다 길 수 없으므로, 먼저 <code>VBLANK</code>(쉬는 줄)를 늘려야 합니다. “노출이 더 안 길어진다”면 이 순서를 봅니다.'],
+      body: ['HAL이 V4L2로 노출을 바꾸면 <strong><code>imx219_set_ctrl</code></strong>이 불립니다. <code>switch</code>문이 “노출이면 <code>0x015a</code>번 레지스터”처럼 <strong>번역</strong>해 I2C로 씁니다. 레지스터는 부품 안에 있는, 번호 붙은 설정 칸입니다. 이때 노출의 단위는 시간이 아니라 센서가 읽는 <strong>줄의 수</strong>라, 위에서 시간을 줄 수로 바꿔 보냅니다.', '센서가 꺼져 있으면 오류가 아니라 <code>0</code>을 돌려주고 끝냅니다. 값은 커널이 기억했다가 켤 때 한꺼번에 씁니다. 또 노출은 한 장의 줄 수보다 길 수 없습니다. 더 길게 하려면 먼저 <code>VBLANK</code>(이미지를 읽지 않고 쉬는 줄)를 늘려 한 장의 줄 수를 키워야 합니다. “노출이 더 안 길어진다”면 이 순서를 봅니다.'],
       ...CODE, packets: [ask('hal', 'controller', 0, '노출'), ask('controller', 'sensor', 2, '0x015a')], notes: [{ on: 'controller', at: 1.1, until: 1.9, text: '번역' }],
       cards: [{ title: 'imx219_set_ctrl', cols: ['V4L2의 이름', '레지스터'], lines: timeline([[['EXPOSURE', 'EXPOSURE'], 1.3], [['ANALOGUE_GAIN', 'ANALOG_GAIN'], 3.4], [['VBLANK', 'FRM_LENGTH_A'], 4]]) }],
     },
     {
       kind: '개념', short: '내보내기 시작', title: '준비를 다 쓰고 마지막에 켭니다',
-      body: ['스트리밍을 시작하면 <code>.s_stream</code>에 이어진 <code>imx219_set_stream</code>이 <strong><code>imx219_start_streaming</code></strong>을 부릅니다. 센서를 켜고, 공통 설정과 선의 수, 이미지 크기를 쓰고, 기억해 둔 노출 같은 값(<code>__v4l2_ctrl_handler_setup</code>)을 씁니다.', '맨 끝에 <strong><code>MODE_SELECT</code></strong> 레지스터에 1을 쓰면 그때부터 이미지가 흘러나옵니다. 순서가 이런 까닭은 흘러나오는 중에 크기를 바꾸면 이미지가 깨지기 때문입니다. 세션을 새로 만들 때 화면이 잠깐 멈추는 이유가 맨 아래에서는 이것입니다.'],
+      body: ['스트리밍을 시작하면 <code>.s_stream</code>에 이어진 <code>imx219_set_stream</code>이 <strong><code>imx219_start_streaming</code></strong>을 부릅니다. 센서를 켜고, 공통 설정과 데이터를 보낼 선의 수, 이미지 크기를 레지스터에 쓰고, 기억해 둔 노출 같은 값(<code>__v4l2_ctrl_handler_setup</code>)을 씁니다.', '맨 끝에 <strong><code>MODE_SELECT</code></strong> 레지스터에 1을 쓰면 그때부터 이미지가 흘러나옵니다. 순서가 이런 까닭은 흘러나오는 중에 크기를 바꾸면 이미지가 깨지기 때문입니다. 세션을 새로 만들 때 화면이 잠깐 멈추는 이유가 맨 아래에서는 이것입니다.'],
       ...CODE, packets: [ask('hal', 'controller', 0, '시작'), ask('controller', 'sensor', 1.4, '설정'), ask('controller', 'sensor', 3.6, '켜기')],
-      cards: [{ title: 'imx219_start_streaming', cols: ['차례', '쓰는 것'], lines: timeline([[['1', '공통 설정, 선의 수'], 1.4], [['2', '이미지 크기'], 2], [['3', '기억한 노출과 감도'], 2.6], [['4', 'MODE_SELECT = 1'], 3.6, '흐름']]) }],
+      cards: [{ title: 'imx219_start_streaming', cols: ['차례', '쓰는 것'], lines: timeline([[['1', '공통 설정, 데이터 선의 수'], 1.4], [['2', '이미지 크기'], 2], [['3', '기억한 노출과 감도'], 2.6], [['4', 'MODE_SELECT = 1'], 3.6, '흐름']]) }],
     },
     {
       kind: '개념', short: '커널의 버퍼 줄', title: '빈 줄과 다 된 줄을 나눠 둡니다',

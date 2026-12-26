@@ -21,14 +21,14 @@ export const walkOpen = {
     {
       kind: '개념', short: '앱에서 출발', title: '열기 전에 받을 객체부터 만듭니다',
       body: ['앱이 <code>CameraManager.openCamera</code>를 부르면 안쪽의 <code>openCameraDeviceUserAsync</code>가 일을 합니다. 가장 먼저 <strong><code>CameraDeviceImpl</code></strong>을 만듭니다. 나중에 <code>onOpened</code>로 받는 <code>CameraDevice</code>의 진짜 모습입니다. 이때는 아직 카메라 서비스와 이어지지 않은 빈 껍데기입니다.', '그다음 이 객체의 콜백(<code>getCallbacks</code>)을 들고 카메라 서비스의 <code>connectDevice</code>를 부릅니다. 순서가 이런 까닭은, 문을 두드릴 때 <strong>“답은 여기로 주세요”</strong>라는 주소를 함께 내야 하기 때문입니다.'],
-      ...APP, packets: [ask('browser', 'controller', 0, 'new'), ask('controller', 'service', 2, '열기')], notes: [{ on: 'controller', at: 1, until: 1.9, text: '빈 껍데기' }],
+      ...APP, packets: [ask('browser', 'controller', 0, '만들기'), ask('controller', 'service', 2, '열기')], notes: [{ on: 'controller', at: 1, until: 1.9, text: '빈 껍데기' }],
       cards: [{ title: 'openCameraDeviceUserAsync', cols: ['차례', '부르는 것'], lines: timeline([[['1', 'new CameraDeviceImpl'], 0], [['2', 'getCallbacks'], 1.2], [['3', 'connectDevice'], 2]]) }],
     },
     {
       kind: '개념', short: '문 앞의 순서', title: 'connectHelper가 다섯 일을 합니다',
-      body: ['<code>connectDevice</code>는 프로세스를 건너 <code>CameraService::connectDevice</code>에 닿습니다. 진짜 일은 <strong><code>connectHelper</code></strong>가 합니다. 먼저 <code>AutoConditionLock::waitAndAcquire</code>로 문의 잠금을 쥡니다. 3초 안에 못 쥐면 여기서 거절합니다.', '<code>validateConnectLocked</code>가 권한과 차단을 보고, <code>handleEvictionsLocked</code>가 더 급하지 않은 앱을 내보냅니다. 통과하면 <code>makeClient</code>로 담당 객체를 만들고 <code>initialize</code>로 HAL까지 엽니다. 앞 레슨의 <strong>검사, 양보, 잠금</strong>이 모두 이 함수 하나에 있습니다.'],
+      body: ['<code>connectDevice</code>는 프로세스를 건너 <code>CameraService::connectDevice</code>에 닿습니다. 진짜 일은 <strong><code>connectHelper</code></strong>가 합니다. 먼저 <code>AutoConditionLock::waitAndAcquire</code>로 한 번에 한 앱만 들어오게 하는 잠금을 쥡니다. 3초 안에 못 쥐면 여기서 거절합니다.', '<code>validateConnectLocked</code>가 권한과 차단을 보고, <code>handleEvictionsLocked</code>가 부딪치는 앱 가운데 새로 온 앱보다 더 급하지 않은 앱을 내보냅니다. 통과하면 <code>makeClient</code>로 담당 객체를 만들고 <code>initialize</code>로 HAL까지 엽니다. 앞 레슨의 <strong>검사, 양보, 잠금</strong>이 모두 이 함수 하나에 있습니다.'],
       ...DOOR, packets: [ask('camapp', 'gateway', 0, '열기'), ask('gateway', 'controller', 3.6, '만들기')], notes: [{ on: 'gateway', at: 1.2, until: 3.5, text: '검사 중' }],
-      cards: [{ title: 'connectHelper', cols: ['차례', '부르는 것'], lines: timeline([[['잠그기', 'waitAndAcquire'], 1.2], [['검사', 'validateConnectLocked'], 2], [['양보', 'handleEvictionsLocked'], 2.8], [['담당', 'makeClient'], 3.6], [['열기', 'initialize'], 4.6]]) }],
+      cards: [{ title: 'connectHelper', cols: ['차례', '부르는 것'], lines: timeline([[['잠그기', 'waitAndAcquire'], 1.2], [['검사', 'validateConnectLocked'], 2], [['양보', 'handleEvictionsLocked'], 2.8], [['담당 만들기', 'makeClient'], 3.6], [['열기', 'initialize'], 4.6]]) }],
     },
     {
       kind: '개념', short: '담당자', title: '연 앱마다 담당 객체가 하나 생깁니다',
@@ -38,8 +38,8 @@ export const walkOpen = {
     },
     {
       kind: '개념', short: '기기 고르기', title: '옛 HAL과 새 HAL에 맞춰 고릅니다',
-      body: ['담당자는 앱만 상대합니다. HAL과의 대화는 <code>mDevice</code>에 넣어 둔 다른 객체에 맡깁니다. <code>Camera2ClientBase::initializeImpl</code>이 HAL이 쓰는 말을 물어보고, AIDL이면 <strong><code>AidlCamera3Device</code></strong>를, 옛 방식인 HIDL이면 <code>HidlCamera3Device</code>를 만듭니다.', '둘은 모두 <strong><code>Camera3Device</code></strong>를 물려받습니다. 요청 줄과 처리 중 목록 같은 큰일은 부모인 <code>Camera3Device</code>에 한 번만 적고, 말을 옮기는 부분만 자식이 따로 가집니다. 그래서 소스를 찾을 때는 부모와 자식 파일을 함께 봅니다.'],
-      ...CLIENT, packets: [ask('controller', 'scheduler', 1.6, '열기')], notes: [{ on: 'controller', at: 0.2, until: 1.5, text: '말 확인' }],
+      body: ['담당자는 앱만 상대합니다. HAL과의 대화는 <code>mDevice</code>에 넣어 둔 다른 객체에 맡깁니다. <code>Camera2ClientBase::initializeImpl</code>이 이 카메라의 HAL이 어떤 방식으로 대화하는지 <code>getCameraIdIPCTransport</code>로 물어보고, AIDL이면 <strong><code>AidlCamera3Device</code></strong>를, 옛 방식인 HIDL이면 <code>HidlCamera3Device</code>를 만듭니다.', '둘은 모두 <strong><code>Camera3Device</code></strong>를 물려받습니다. 요청 줄과 처리 중 목록 같은 큰일은 부모인 <code>Camera3Device</code>에 한 번만 적고, HAL의 방식에 맞춰 요청을 옮겨 적는 부분만 자식이 따로 가집니다. 그래서 소스를 찾을 때는 부모와 자식 파일을 함께 봅니다.'],
+      ...CLIENT, packets: [ask('controller', 'scheduler', 1.6, '열기')], notes: [{ on: 'controller', at: 0.2, until: 1.5, text: '방식 확인' }],
       cards: [{ title: 'getCameraIdIPCTransport의 답', cols: ['답', '만드는 것'], lines: marked([[['AIDL', 'AidlCamera3Device'], 1.6, '이 폰'], [['HIDL', 'HidlCamera3Device'], 1.6, '', '']]) }],
     },
     {
@@ -57,7 +57,7 @@ export const walkOpen = {
     {
       kind: '개념', short: '열렸다는 답', title: '껍데기에 손잡이를 끼웁니다',
       body: ['<code>connectDevice</code>가 손잡이를 돌려주면 <code>CameraDeviceImpl.setRemoteDevice</code>가 그것을 <strong><code>mRemoteDevice</code></strong>에 넣습니다. 빈 껍데기가 이제 진짜 카메라와 이어졌습니다.', '바로 이어 <code>linkToDeath</code>로 “카메라 서비스가 죽으면 알려 달라”고 등록하고, <code>mCallOnOpened</code>를 콜백 스레드에 맡깁니다. 이것이 앱의 <strong><code>onOpened</code></strong>를 부릅니다. 앞에서 본 “부탁과 답 사이의 틈”은 여기까지 걸린 시간입니다.'],
-      ...APP, packets: [ask('browser', 'controller', 0, 'new'), ask('controller', 'service', 1.2, '열기'), answer('service', 'controller', 3.4, '손잡이'), answer('controller', 'browser', 5.4, 'onOpened')], notes: [{ on: 'controller', at: 4.4, until: 5.3, text: '끼워 넣기' }],
+      ...APP, packets: [ask('browser', 'controller', 0, '만들기'), ask('controller', 'service', 1.2, '열기'), answer('service', 'controller', 3.4, '손잡이'), answer('controller', 'browser', 5.4, 'onOpened')], notes: [{ on: 'controller', at: 4.4, until: 5.3, text: '끼워 넣기' }],
       cards: [{ title: 'setRemoteDevice', cols: ['차례', '하는 일'], lines: timeline([[['1', 'mRemoteDevice 채우기'], 4.4], [['2', 'linkToDeath'], 4.8], [['3', 'mCallOnOpened 맡기기'], 5.2]]) }],
     },
     {

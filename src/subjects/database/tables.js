@@ -18,7 +18,7 @@ export const tables = {
   steps: [
     {
       kind: '개념', short: '표에 담기', title: '데이터는 표에 담깁니다',
-      body: ['DB는 데이터를 <strong>테이블</strong>이라는 표에 나눠 담습니다. 테이블 하나에는 한 종류만 담습니다.', '우리 서점에는 책, 고객, 주문이 있으니 테이블도 세 개입니다. 그림에서 블록 하나가 데이터 한 건입니다.'],
+      body: ['DB는 데이터를 <strong>테이블</strong>이라는 표에 나눠 담습니다. 테이블 하나에는 한 종류만 담습니다.', '우리 서점에는 책, 고객, 주문이 있으니 테이블도 세 개입니다. 그림에서 블록 하나가 데이터 한 건이고, 블록의 숫자는 그 데이터의 번호입니다.'],
       things: { db: [90, -280] },
       trays: [trayOf('books 책', grow(only(books, 0), 0.5, 0.12), -430, 5), trayOf('customers 고객', grow(only(customers, 0), 1.3, 0.12), -280, 5), trayOf('orders 주문', grow(only(orders, 0), 2, 0.12), -130, 5)],
     },
@@ -32,7 +32,7 @@ export const tables = {
     },
     {
       kind: '개념', short: '행', title: '행은 데이터 한 건입니다',
-      body: ['책 한 권을 넣으면 <strong>행</strong>(row)이 하나 생깁니다. 행을 추가하는 SQL이 <code>INSERT</code>입니다.', '모든 행은 같은 열을 가집니다. 그래서 책이 5만 권이 되어도 모양이 흐트러지지 않습니다.'],
+      body: ['책 한 권을 넣으면 <strong>행</strong>(row)이 하나 생깁니다. DB에 부탁할 때 쓰는 말을 SQL이라고 하고, 행을 추가하는 SQL이 <code>INSERT</code>입니다.', '모든 행은 같은 열을 가집니다. 그래서 책이 5만 권이 되어도 모양이 흐트러지지 않습니다.'],
       ...APP_DB, packets: [ask('app', 'db', 0, '추가'), answer('db', 'app', 2.6)],
       sql: "INSERT INTO books (title, price)\nVALUES ('파도의 시간', 12000),\n       ('작은 서점의 밤', 15000),\n       ('별을 읽는 법', 18000);",
       setup: 'DROP TABLE orders; DROP TABLE books; CREATE TABLE books (title TEXT, price INTEGER);',

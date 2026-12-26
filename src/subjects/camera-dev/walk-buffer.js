@@ -17,7 +17,7 @@ export const walkBuffer = {
       kind: '개념', short: '두 창구', title: '버퍼 큐에는 창구가 두 개 있습니다',
       body: ['기본 주제의 버퍼 큐를 코드로 다시 봅니다. 채우는 쪽은 <strong><code>BufferQueueProducer</code></strong>를, 꺼내 쓰는 쪽은 <strong><code>BufferQueueConsumer</code></strong>를 부릅니다. 둘은 같은 <code>BufferQueueCore</code> 하나를 함께 봅니다. 식당의 주방 창구와 손님 창구가 한 선반을 쓰는 것과 같습니다.', '카메라에서 채우는 쪽 창구를 쥔 것은 HAL이 아니라 <strong>카메라 서비스</strong>의 <code>Camera3OutputStream</code>입니다. 앱이 건넨 <code>Surface</code>가 바로 이 창구를 감싼 객체입니다. 꺼내는 쪽은 화면일 수도, <code>ImageReader</code>나 인코더일 수도 있습니다.'],
       ...QUEUE, packets: [image('service', 'stage', 0.5, '채운 것'), image('stage', 'screen', 2, '보일 것')],
-      cards: [{ title: '창구마다 부르는 함수', cols: ['창구', '받기', '내기'], lines: timeline([[['채움', 'dequeueBuffer', 'queueBuffer'], 0.5], [['꺼냄', 'acquireBuffer', 'releaseBuffer'], 2]]) }],
+      cards: [{ title: '창구마다 부르는 함수', cols: ['창구', '얻을 때', '내놓을 때'], lines: timeline([[['채우는 쪽', 'dequeueBuffer', 'queueBuffer'], 0.5], [['꺼내는 쪽', 'acquireBuffer', 'releaseBuffer'], 2]]) }],
     },
     {
       kind: '개념', short: '네 가지 상태', title: '칸마다 지금 누구 것인지 적습니다',
@@ -50,8 +50,8 @@ export const walkBuffer = {
       cards: [{ title: '1번 버퍼의 펜스', cols: ['때', '펜스'], lines: timeline([[['반납됨', '아직 꺼짐'], 1, '읽는 중', 'checking'], [['빌려줌', '아직 꺼짐'], 2.3, '함께 감', 'checking'], [['다 읽음', '켜짐'], 3.5, '써도 됨']]) }],
     },
     {
-      kind: '개념', short: '버퍼의 수', title: '양쪽이 쥘 수를 더해 정합니다',
-      body: ['세션을 만들 때 <code>Camera3OutputStream</code>이 버퍼의 수를 계산합니다. 받는 쪽이 쥐고 있을 수를 <code>NATIVE_WINDOW_MIN_UNDEQUEUED_BUFFERS</code>로 묻고, HAL이 답한 <strong><code>maxBuffers</code></strong>를 더해 <strong><code>mTotalBufferCount</code></strong>에 적습니다.', '둘 다 자기 몫을 모두 쥐어도 돌아가게 하려는 것입니다. HAL이 <code>maxBuffers</code>를 넉넉하게 적으면 그만큼 메모리를 더 쓰고, 모자라게 적으면 빈 버퍼를 기다리다 느려집니다. 0을 적으면 <strong>세션을 만들지 못합니다</strong>.'],
+      kind: '개념', short: '버퍼의 수', title: '양쪽이 쥘 개수를 더해 정합니다',
+      body: ['세션을 만들 때 <code>Camera3OutputStream</code>이 버퍼의 수를 계산합니다. 받는 쪽이 쥐고 있을 개수를 <code>NATIVE_WINDOW_MIN_UNDEQUEUED_BUFFERS</code>로 묻고, HAL이 답한 <strong><code>maxBuffers</code></strong>를 더해 <strong><code>mTotalBufferCount</code></strong>에 적습니다.', '둘 다 자기 몫을 모두 쥐어도 돌아가게 하려는 것입니다. HAL이 <code>maxBuffers</code>를 넉넉하게 적으면 그만큼 메모리를 더 쓰고, 모자라게 적으면 빈 버퍼를 기다리다 느려집니다. 0을 적으면 <strong>세션을 만들지 못합니다</strong>.'],
       ...LINE, packets: [ask('service', 'hal', 0, '스트림'), answer('hal', 'service', 1.4, '4개')], notes: [{ on: 'service', at: 2.5, text: '더하기' }],
       cards: [{ title: 'mTotalBufferCount (예)', cols: ['몫', '수'], lines: timeline([[['받는 쪽', '2'], 0.4], [['HAL의 maxBuffers', '4'], 2.4], [['모두', '6'], 3.2, '이만큼 만듦']]) }],
     },

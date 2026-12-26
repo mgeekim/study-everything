@@ -23,13 +23,13 @@ export const why = {
     },
     {
       kind: '해결', short: '커밋', title: '의미 있는 순간마다 사진을 찍습니다',
-      body: ['<strong>커밋</strong>은 그 순간 프로젝트 전체의 모습에 “왜 바꿨는지”를 적어 남긴 기록입니다. 누가 언제 했는지도 함께 남습니다.', '파일 이름은 늘 하나입니다. 과거는 이름이 아니라 <strong>기록</strong>에 있습니다.'],
+      body: ['<strong>커밋</strong>은 그 순간 프로젝트 전체의 모습에 “왜 바꿨는지”를 적어 남긴 기록입니다. 누가 언제 했는지도 함께 남습니다. 그림의 A, B, C가 커밋 하나씩이고, main은 이 기록 줄의 이름입니다.', '이제 파일은 <code>서점.js</code> 하나면 됩니다. 예전 모습은 복사해 둔 파일이 아니라 <strong>기록</strong>에서 찾습니다.'],
       things: {}, trays: [main(COMMITS.map(([id], i) => commit(id, null, 0.4 + i * 0.7)))],
       cards: [{ title: '기록', cols: ['커밋', '왜'], lines: COMMITS.map((cells, i) => ({ cells, at: 0.4 + i * 0.7, state: 'new' })) }],
     },
     {
       kind: '개념', short: '되돌아가기', title: '언제든 그때로 돌아갑니다',
-      body: ['커밋이 있으면 과거의 어느 순간이든 꺼내 볼 수 있습니다. 장바구니를 만들다 망쳐도 그 전에 남긴 커밋 B로 돌아가 다시 시작하면 됩니다.', '그래서 <strong>마음 놓고 실험</strong>할 수 있습니다. 다만 커밋하지 않은 것은 Git도 모릅니다.'],
+      body: ['커밋이 있으면 과거의 어느 순간이든 꺼내 볼 수 있습니다. 장바구니를 만들다 망쳐도 그 전에 남긴 커밋 B로 돌아가 다시 시작하면 됩니다.', '그래서 <strong>마음 놓고 실험</strong>할 수 있습니다. 다만 커밋하지 않은 내용은 기록에 없으니 이렇게 꺼내 올 수 없습니다.'],
       things: {}, trays: [main([commit('A'), { ...commit('B'), then: [{ at: 1, state: 'checking' }, { at: 2, state: 'new' }] }, { ...commit('C'), then: [{ at: 1, state: 'passed' }] }])],
       cards: [{ title: '작업 폴더의 모습', cols: ['', '보이는 것'], lines: [{ cells: ['커밋 C', '장바구니까지'], then: [{ at: 1, state: 'passed', note: '' }] }, { cells: ['커밋 B', '책 목록까지'], then: [{ at: 1, state: 'checking', note: '꺼내는 중' }, { at: 2, state: 'new', note: '지금 모습' }] }] }],
     },
@@ -41,15 +41,15 @@ export const why = {
     },
     {
       kind: '개념', short: '모두가 전부', title: '저마다 기록 전체를 갖습니다',
-      body: ['Git은 <strong>분산</strong> 방식입니다. 저장소를 받으면 지금 모습만이 아니라 모든 기록이 내 컴퓨터에 옵니다.', '그래서 인터넷이 없어도 커밋하고 과거를 볼 수 있습니다. 서버가 망가져도 누군가의 컴퓨터에 기록이 남아 있습니다.'],
+      body: ['Git은 기록을 한곳에만 두지 않고 저마다 갖는 <strong>분산</strong> 방식입니다. 인터넷 너머의 서버에 둔 저장소를 원격 저장소라고 합니다. 여기서 저장소를 받으면 지금 모습만이 아니라 모든 기록이 내 컴퓨터에 옵니다.', '그래서 인터넷이 없어도 커밋하고 과거를 볼 수 있습니다. 서버가 망가져도 누군가의 컴퓨터에 기록이 남아 있습니다.'],
       ...TEAM, packets: [push('server', 'laptop', 0.3, 'A B C'), push('server', 'laptopB', 0.3, 'A B C')],
       cards: [{ title: '누가 무엇을 갖고 있나', cols: ['어디', '기록'], lines: [{ cells: ['원격 저장소', 'A B C'] }, { cells: ['민지', 'A B C'], at: 1.3, state: 'new', note: '전부' }, { cells: ['준호', 'A B C'], at: 1.3, state: 'new', note: '전부' }] }],
     },
     {
-      kind: '개념', short: 'Git과 GitHub', title: '도구와 모이는 곳은 다릅니다',
+      kind: '개념', short: 'Git과 GitHub', title: '하나는 프로그램, 하나는 서비스',
       body: ['<strong>Git</strong>은 내 컴퓨터에서 기록을 관리하는 프로그램입니다. <strong>GitHub</strong>는 저장소를 올려 두고 함께 일하는 웹 서비스입니다.', 'GitLab이나 Bitbucket 같은 곳도 있고, 이런 서비스 없이 Git만 써도 됩니다.'],
       ...TEAM, labels: { ...TEAM.labels, server: 'GitHub' }, packets: [push('laptop', 'server', 0.2, '커밋'), push('server', 'laptopB', 1.6, '커밋')],
-      cards: [{ title: '무엇이 하는 일인가', cols: ['일', '어디'], lines: marked([[['커밋, 브랜치, 병합', 'Git'], 0.4], [['저장소 올려 두기', 'GitHub'], 1.2], [['검토와 의견 나누기', 'GitHub'], 1.7]]) }],
+      cards: [{ title: '어느 쪽이 하는 일인가', cols: ['일', '맡는 쪽'], lines: marked([[['커밋하기, 되돌아가기', 'Git'], 0.4], [['저장소 올려 두기', 'GitHub'], 1.2], [['검토와 의견 나누기', 'GitHub'], 1.7]]) }],
     },
     {
       kind: '요약', short: '정리', title: '이름 대신 기록으로 남깁니다',

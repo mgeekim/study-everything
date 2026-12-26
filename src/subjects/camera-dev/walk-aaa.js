@@ -20,13 +20,13 @@ export const walkAaa = {
     },
     {
       kind: '개념', short: 'AE의 걸음', title: '목표까지 한 장에 조금씩 갑니다',
-      body: ['<code>DoFakeAE</code>는 목표 노출을 정하고, 지금 값과의 <strong>차이의 20%</strong>씩 다가갑니다(<code>kExposureTrackRate</code>). 한 번에 바꾸면 화면이 번쩍이기 때문입니다. 다가가는 동안 상태는 <code>SEARCHING</code>(찾는 중)입니다.', '차이가 목표의 10분의 1보다 작아지면 <strong><code>CONVERGED</code></strong>(맞음)가 됩니다. 앱이 어두운 곳에서 밝은 곳으로 옮긴 뒤 몇 장 동안 하얗게 보이는 것이 이 걸음입니다. 실제 HAL은 걸음의 크기를 장면에 맞춰 바꾸지만, <strong>상태가 바뀌는 순서</strong>는 같습니다.'],
+      body: ['<code>DoFakeAE</code>는 목표 노출을 정하고, 지금 값과의 <strong>차이의 20%</strong>씩 다가갑니다(<code>kExposureTrackRate</code>). 한 번에 바꾸면 화면이 번쩍이기 때문입니다. 다가가는 동안 상태는 <code>SEARCHING</code>(찾는 중)입니다.', '차이가 목표의 10분의 1보다 작아지면 <strong><code>CONVERGED</code></strong>(맞음)가 됩니다. 폰을 어두운 곳에서 밝은 곳으로 돌렸을 때 몇 장 동안 화면이 하얗게 보이는 것도 이 때문입니다. 실제 HAL은 걸음의 크기를 장면에 맞춰 바꾸지만, <strong>상태가 바뀌는 순서</strong>는 같습니다.'],
       ...FAKE, packets: [ask('controller', 'sensor', 0.2, '12ms'), ask('controller', 'sensor', 1.8, '16.7ms'), ask('controller', 'sensor', 3.4, '18.3ms')],
       cards: [{ title: '목표 20ms, 시작 10ms (예)', cols: ['장', '노출', '상태'], lines: timeline([[['1', '12ms', 'SEARCHING'], 0.2, '', 'checking'], [['5', '16.7ms', 'SEARCHING'], 1.8, '', 'checking'], [['8', '18.3ms', 'CONVERGED'], 3.4]]) }],
     },
     {
       kind: '개념', short: '보정과 잠금', title: '밝기 보정은 배수로 곱합니다',
-      body: ['앱이 밝기 막대를 올리면 <code>CONTROL_AE_EXPOSURE_COMPENSATION</code>이 바뀝니다. 이 값은 밝기가 아니라 <strong>칸의 수</strong>입니다. <code>CompensateAE</code>는 <code>2^(칸 수 × 한 칸의 크기)</code>를 노출에 곱합니다. 한 칸이 1/3이면 세 칸에 두 배입니다. 한 칸의 크기는 능력표에 있습니다.', '<code>CONTROL_AE_LOCK</code>을 켜면 상태가 <strong><code>LOCKED</code></strong>가 되고, <code>DoFakeAE</code>는 노출을 건드리지 않고 바로 돌아갑니다. 보정은 그 <strong>뒤에</strong> 곱하므로, 잠근 채로도 밝기 막대는 움직입니다. 앱에서 “잠금 뒤 미세 조정”이 되는 까닭입니다.'],
+      body: ['사용자가 앱의 밝기 막대를 올리면 <code>CONTROL_AE_EXPOSURE_COMPENSATION</code>이 바뀝니다. 이 값은 밝기가 아니라 <strong>칸의 수</strong>입니다. <code>CompensateAE</code>는 <code>2^(칸 수 × 한 칸의 크기)</code>를 노출에 곱합니다. 한 칸이 1/3이면 세 칸에 두 배입니다. 한 칸의 크기는 능력표에 있습니다.', '<code>CONTROL_AE_LOCK</code>을 켜면 상태가 <strong><code>LOCKED</code></strong>가 되고, <code>DoFakeAE</code>는 노출을 건드리지 않고 바로 돌아갑니다. 보정은 그 <strong>뒤에</strong> 곱하므로, 잠근 채로도 밝기 막대는 움직입니다. 앱에서 “잠금 뒤 미세 조정”이 되는 까닭입니다.'],
       ...FAKE, packets: [ask('service', 'controller', 0, '3칸'), ask('controller', 'sensor', 2.6, '40ms')], notes: [{ on: 'controller', at: 1.1, until: 2.5, text: '두 배로' }],
       cards: [{ title: '한 칸 1/3, 기준 20ms (예)', cols: ['칸', '배수', '노출'], lines: [...still(['0', '1배', '20ms']), ...timeline([[['3', '2배', '40ms'], 1.6], [['−3', '1/2배', '10ms'], 3.4]])] }],
     },
@@ -38,7 +38,7 @@ export const walkAaa = {
     },
     {
       kind: '개념', short: 'AF의 상태', title: '초점은 상태와 신호로 움직입니다',
-      body: ['<code>ProcessAF</code>는 커다란 <code>switch</code>문입니다. <strong>지금 상태</strong>와 <strong>이번 요청의 신호</strong>(<code>CONTROL_AF_TRIGGER</code>)를 보고 다음 상태를 정합니다. <code>AUTO</code> 모드에서 <code>START</code>가 오면 <code>ACTIVE_SCAN</code>(찾는 중)이 됩니다.', '다음 장에서는 <code>FOCUSED_LOCKED</code>(맞음) 또는 <code>NOT_FOCUSED_LOCKED</code>(못 맞춤)가 됩니다. 예제는 셋 중 둘꼴로 성공하게 <strong>주사위를 굴립니다</strong>. 진짜 렌즈라면 여러 장이 걸립니다. 앱은 두 결과를 모두 처리해야 하므로 시험에 좋은 가짜입니다.'],
+      body: ['<code>ProcessAF</code>는 커다란 <code>switch</code>문입니다. <strong>지금 상태</strong>와 <strong>이번 요청의 신호</strong>(<code>CONTROL_AF_TRIGGER</code>)를 보고 다음 상태를 정합니다. <code>AUTO</code> 모드에서 처음 상태는 <code>INACTIVE</code>(쉬는 중)입니다. <code>START</code>가 오면 <code>ACTIVE_SCAN</code>(찾는 중)이 됩니다.', '다음 장은 신호가 없다는 뜻의 <code>IDLE</code>로 오고, 상태는 <code>FOCUSED_LOCKED</code>(맞음) 또는 <code>NOT_FOCUSED_LOCKED</code>(못 맞춤)가 됩니다. 예제는 셋 중 둘꼴로 성공하게 <strong>주사위를 굴립니다</strong>. 진짜 렌즈라면 여러 장이 걸립니다. 앱은 두 결과를 모두 처리해야 하므로 시험에 좋은 가짜입니다.'],
       ...PAIR, packets: [ask('camapp', 'hal', 0, 'START'), answer('hal', 'camapp', 1.4, '찾는 중'), ask('camapp', 'hal', 2.8, 'IDLE'), answer('hal', 'camapp', 4.2, '맞음')],
       cards: [{ title: 'AUTO 모드', cols: ['장', '신호', AF], lines: [...still(['0', '없음', 'INACTIVE']), ...timeline([[['1', 'START', 'ACTIVE_SCAN'], 1, '', 'checking'], [['2', 'IDLE', 'FOCUSED_LOCKED'], 3.8]])] }],
     },
@@ -56,7 +56,7 @@ export const walkAaa = {
     },
     {
       kind: '개념', short: '사전 측광', title: '플래시 전에 노출을 다시 맞춥니다',
-      body: ['플래시 사진은 찍기 전에 <code>CONTROL_AE_PRECAPTURE_TRIGGER</code>에 <code>START</code>를 보냅니다. <code>DoFakeAE</code>는 상태를 <strong><code>PRECAPTURE</code></strong>로 바꾸고 노출을 다시 맞춥니다. 적어도 <code>kAEPrecaptureMinFrames</code>(10)장을 넘겨야 끝나고, 그 뒤 <code>CONVERGED</code>가 됩니다.', '앱은 <code>PRECAPTURE</code>를 한 번 본 다음 <strong>그것이 아닌 상태</strong>가 되면 사진 요청을 보냅니다. 신호를 보낸 직후의 결과는 아직 옛 상태라서, 바로 <code>CONVERGED</code>를 믿으면 너무 일찍 찍습니다. 이 신호도 초인종이므로 한 장에만 넣습니다.'],
+      body: ['플래시 사진은 찍기 전에 밝기를 다시 재는데, 이것을 사전 측광이라고 합니다. 앱은 <code>CONTROL_AE_PRECAPTURE_TRIGGER</code>에 <code>START</code>를 보냅니다. <code>DoFakeAE</code>는 상태를 <strong><code>PRECAPTURE</code></strong>로 바꾸고 노출을 다시 맞춥니다. 적어도 <code>kAEPrecaptureMinFrames</code>(10)장을 넘겨야 끝나고, 그 뒤 <code>CONVERGED</code>가 됩니다.', '앱은 <code>PRECAPTURE</code>를 한 번 본 다음 <strong>그것이 아닌 상태</strong>가 되면 사진 요청을 보냅니다. 신호를 보낸 직후의 결과는 아직 옛 상태라서, 바로 <code>CONVERGED</code>를 믿으면 너무 일찍 찍습니다. 이 신호도 초인종이므로 한 장에만 넣습니다.'],
       ...PAIR, packets: [ask('camapp', 'hal', 0, 'START'), answer('hal', 'camapp', 1.4, '측광 중'), answer('hal', 'camapp', 3.6, '맞음'), ask('camapp', 'hal', 5, '사진')],
       cards: [{ title: '앱이 보는 AE_STATE (예)', cols: ['장', 'AE_STATE', '앱이 할 일'], lines: timeline([[['0', 'CONVERGED', '옛 상태'], 0.6, '', 'passed'], [['1~11', 'PRECAPTURE', '기다림'], 2.4, '', 'checking'], [['12', 'CONVERGED', '찍기'], 4.6]]) }],
     },

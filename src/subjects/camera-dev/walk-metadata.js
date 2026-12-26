@@ -12,7 +12,7 @@ export const walkMetadata = {
   legend,
   steps: [
     {
-      kind: '개념', short: '요청의 속', title: '요청은 설정과 받을 곳을 따로 듭니다',
+      kind: '개념', short: '요청의 속', title: '요청은 설정과 받을 곳을 따로 담습니다',
       body: ['기본 주제에서 요청은 “설정과 받을 곳을 적은 주문서”라고 했습니다. 코드도 그대로입니다. <code>CaptureRequest.Builder</code>의 <code>set</code>은 값을 <strong><code>mLogicalCameraSettings</code></strong>에, <code>addTarget</code>은 Surface를 <strong><code>mSurfaceSet</code></strong>에 넣습니다.', '설정을 담는 상자의 이름은 <code>CameraMetadataNative</code>입니다. 능력표(<code>CameraCharacteristics</code>)와 결과(<code>CaptureResult</code>)도 속에는 <strong>같은 상자</strong>를 씁니다. 그래서 이 상자 하나만 알면 카메라에서 오가는 값을 모두 읽을 수 있습니다.'],
       ...NAME, packets: [ask('browser', 'ram', 0.4, 'AE 모드')], notes: [{ on: 'ram', at: 1.5, text: '담김' }],
       cards: [{ title: 'CaptureRequest의 칸', cols: ['넣는 함수', '담기는 곳'], lines: timeline([[['set', 'mLogicalCameraSettings'], 1.4], [['addTarget', 'mSurfaceSet'], 2.2], [['setTag', 'mUserTag'], 3]]) }],
@@ -31,7 +31,7 @@ export const walkMetadata = {
     },
     {
       kind: '개념', short: '이름이 번호로', title: '설정의 이름은 번호로 바뀝니다',
-      body: ['<code>CONTROL_AE_MODE</code>의 진짜 이름은 <code>"android.control.aeMode"</code>라는 글자입니다. 글자는 매번 비교하기 느리므로, <code>CameraMetadataNative.setBase</code>가 처음 한 번만 <code>nativeGetTagFromKeyLocal</code>로 <strong>번호(태그)</strong>를 찾고 <code>cacheTag</code>로 외웁니다.', '다음에는 <strong>마샬러</strong>(<code>Marshaler</code>)가 자바의 값을 바이트로 바꿉니다. 끝으로 <code>writeValues</code>가 C++ 쪽 메모리에 적습니다. 자바에는 값이 남지 않고 <strong>그 메모리의 주소</strong>(<code>mMetadataPtr</code>)만 있습니다.'],
+      body: ['<code>CONTROL_AE_MODE</code>의 진짜 이름은 <code>"android.control.aeMode"</code>라는 글자입니다. 글자는 매번 비교하기 느리므로, <code>CameraMetadataNative.setBase</code>가 처음 한 번만 <code>nativeGetTagFromKeyLocal</code>로 <strong>번호(태그)</strong>를 찾고 <code>cacheTag</code>로 외웁니다.', '다음에는 <strong>마샬러</strong>(<code>Marshaler</code>)가 자바의 값을 바이트로 바꿉니다. 그림의 “값 1”은 자동 노출을 켠다는 값입니다. 끝으로 <code>writeValues</code>가 C++ 쪽 메모리에 적습니다. 자바에는 값이 남지 않고 <strong>그 메모리의 주소</strong>(<code>mMetadataPtr</code>)만 있습니다.'],
       ...NAME, packets: [ask('browser', 'ram', 0.2, '값 1')],
       cards: [{ title: 'setBase', cols: ['하는 일', '부르는 것'], lines: timeline([[['번호 찾기', 'nativeGetTagFromKeyLocal'], 1.2], [['외우기', 'cacheTag'], 1.8], [['바이트로', 'marshaler.marshal'], 2.4], [['적기', 'writeValues'], 3]]) }],
     },
@@ -45,7 +45,7 @@ export const walkMetadata = {
       kind: '개념', short: '빨리 찾기', title: 'HAL에 주기 전에 줄을 세웁니다',
       body: ['값을 찾는 함수는 <code>find_camera_metadata_entry</code>입니다. 목차가 번호 순서로 정리돼 있으면 가운데부터 반씩 줄여 가며 찾고(<code>bsearch</code>), 아니면 처음부터 하나씩 봅니다. 정리됐는지는 <strong><code>FLAG_SORTED</code></strong>라는 표시로 압니다.', '새 설정을 하나 더하면 맨 뒤에 붙으므로 이 표시가 꺼집니다. 그래서 요청 스레드는 HAL에 보내기 직전에 <strong><code>sort()</code></strong>를 부릅니다. HAL은 한 장마다 설정을 수십 번 찾으므로, 보내는 쪽이 한 번 정리해 두는 편이 이득입니다.'],
       things: {}, trays: [{ label: '목차 (번호는 예)', at: [0, 0], lines: [[['30'], ['10']], [['10'], ['20']], [['20'], ['30']]].map(([a, b]) => ({ cells: a, then: [{ at: 2, cells: b, state: 'new' }] })) }],
-      cards: [{ title: '1,000칸에서 찾기 (예)', cols: ['목차', '가장 많이 볼 때'], lines: marked([[['정리 안 됨', '1,000번'], 0.8, '느림', 'lost'], [['FLAG_SORTED', '10번'], 2.6, '빠름']]) }],
+      cards: [{ title: '1,000칸에서 찾기 (예)', cols: ['목차', '많아야 몇 번 보나'], lines: marked([[['정리 안 됨', '1,000번'], 0.8, '느림', 'lost'], [['FLAG_SORTED', '10번'], 2.6, '빠름']]) }],
     },
     {
       kind: '개념', short: '제조사 설정', title: '번호가 크면 제조사가 더한 설정입니다',

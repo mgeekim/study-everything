@@ -33,7 +33,7 @@ export const design = {
     },
     {
       kind: '해결', short: '사이의 표', title: '사이에 표를 하나 더 둡니다',
-      body: ['주문과 책 사이에 <code>order_items</code>를 만듭니다. <strong>어느 주문에 어느 책이 몇 권</strong>인지 한 행에 하나씩 적습니다.', '책이 세 권이면 행이 세 개입니다. 이제 <code>orders</code>에는 책 번호를 두지 않아도 됩니다. 기본키는 두 열을 합쳐 정해, 같은 주문에 같은 책이 두 번 들어가지 않게 합니다.'],
+      body: ['주문과 책 사이에 <code>order_items</code>를 만듭니다. <strong>어느 주문에 어느 책이 몇 권</strong>인지 한 행에 하나씩 적습니다.', '책이 세 종류면 행이 세 개입니다. 이제 <code>orders</code>에는 책 번호를 두지 않아도 됩니다. 기본키는 주문 번호와 책 번호를 합쳐 정해, 같은 주문에 같은 책이 두 번 들어가지 않게 합니다.'],
       ...between, sql: 'CREATE TABLE order_items (\n  order_id INTEGER\n    REFERENCES orders(id),\n  book_id INTEGER\n    REFERENCES books(id),\n  quantity INTEGER,\n  PRIMARY KEY (order_id, book_id)\n);',
       cards: [{ title: 'order_items', cols: ['order_id', 'book_id', 'quantity'], lines: light(items, [0, 1, 2]) }],
     },
@@ -47,7 +47,7 @@ export const design = {
       kind: '개념', short: '세 가지 관계', title: '관계에 따라 번호를 두는 곳이 다릅니다',
       body: ['표를 그리기 전에 “하나에 몇 개가 이어지나?”를 <strong>양쪽에서</strong> 물어봅니다.', '고객 한 명에 주문은 여러 건, 주문 한 건에 고객은 한 명입니다. 그래서 여러 개인 쪽, 곧 주문에 고객 번호를 둡니다.'],
       things: {}, trays: pair(related.front, related.back), joins: linked(0.8),
-      cards: [{ title: '관계의 종류', cols: ['관계', '예', '번호를 두는 곳'], lines: still([['일대일', '회원과 프로필', '한쪽'], ['일대다', '고객과 주문', '여러 개인 쪽'], ['다대다', '주문과 책', '사이의 표']]) }],
+      cards: [{ title: '관계의 종류', cols: ['관계', '예', '번호를 두는 곳'], lines: still([['일대일', '회원과 프로필', '둘 중 한쪽'], ['일대다', '고객과 주문', '여러 개인 쪽'], ['다대다', '주문과 책', '사이의 표']]) }],
     },
     {
       kind: '개념', short: '그때의 값', title: '지금의 값과 그때의 값은 다릅니다',
@@ -72,7 +72,7 @@ export const design = {
     },
     {
       kind: '개념', short: '구조 바꾸기', title: '표의 모양은 나중에 바꿀 수 있습니다',
-      body: ['<code>ALTER TABLE</code>로 열을 더하면, 이미 있던 행의 새 칸은 <code>NULL</code>이 됩니다.', '이런 변경을 파일로 적어 순서대로 적용하는 방식을 <strong>마이그레이션</strong>이라고 합니다. 파일을 코드와 함께 두면 모든 DB가 같은 순서로 같은 모양이 됩니다.'],
+      body: ['책마다 붙는 국제 번호를 적으려고 <code>isbn</code> 열을 더합니다. <code>ALTER TABLE</code>로 열을 더하면, 이미 있던 행의 새 칸은 <code>NULL</code>이 됩니다.', '이런 변경을 파일로 적어 순서대로 적용하는 방식을 <strong>마이그레이션</strong>이라고 합니다. 파일을 코드와 함께 두면 개발용 DB도, 실제 서비스의 DB도 같은 순서로 바뀌어 같은 모양이 됩니다.'],
       ...APP_DB, packets: [ask('app', 'db', 0, '열 추가')], sql: 'ALTER TABLE books\nADD COLUMN isbn TEXT;',
       trays: [trayOf('books 책', widened)], cards: [{ title: 'books', cols: ['id', 'title', 'isbn'], mark: ['isbn'], lines: widened, check: 'SELECT id, title, isbn FROM books' }],
     },

@@ -36,7 +36,7 @@ export const walkResult = {
     },
     {
       kind: '개념', short: '결과 고치기', title: '앱의 말로 되돌려 줄에 넣습니다',
-      body: ['셔터까지 오면 <code>sendCaptureResult</code>가 결과를 완성합니다. 모아 둔 조각을 붙이고, 요청 때와 <strong>거꾸로</strong> 고칩니다. <code>DistortionMapper</code>는 렌즈 휘어짐을 고친 좌표로, <code>ZoomRatioMapper</code>는 줌 배율로 되돌립니다.', '마지막으로 <code>insertResultLocked</code>가 <strong><code>mResultQueue</code></strong>에 넣고 <code>mResultSignal</code>로 기다리는 스레드를 깨웁니다. HAL이 부른 이 스레드는 앱을 기다리지 않고 돌아갑니다. 앱이 느려도 HAL의 답을 계속 받기 위해서입니다.'],
+      body: ['셔터까지 오면 <code>sendCaptureResult</code>가 결과를 완성합니다. 모아 둔 조각을 붙이고, 요청 때와 <strong>거꾸로</strong> 고칩니다. <code>DistortionMapper</code>는 렌즈 휘어짐을 고친 좌표로, <code>ZoomRatioMapper</code>는 줌 배율로 되돌립니다.', '마지막으로 <code>insertResultLocked</code>가 <strong><code>mResultQueue</code></strong>에 넣고 <code>mResultSignal</code>로 기다리는 스레드를 깨웁니다. HAL의 답을 받은 스레드는 여기서 일을 마치고, 앱이 결과를 가져갈 때까지 기다리지 않습니다. 앱이 느려도 HAL의 답을 계속 받기 위해서입니다.'],
       ...DEVICE, packets: [sent, answer('hal', 'scheduler', 1.4, '결과 정보')], notes: [{ on: 'scheduler', at: 2.4, until: 4.3, text: '되돌리기' }, { on: 'scheduler', at: 4.6, text: '줄에 넣음' }],
       cards: [{ title: 'sendCaptureResult', cols: ['하는 일', '쓰는 것'], lines: timeline([[['조각 붙이기', 'append'], 2.4], [['휘어짐 되돌리기', 'correctCaptureResult'], 3], [['줌 되돌리기', 'updateCaptureResult'], 3.6], [['줄에 넣기', 'insertResultLocked'], 4.6]]) }],
     },
@@ -60,19 +60,19 @@ export const walkResult = {
     },
     {
       kind: '개념', short: '버린 버퍼', title: '실패한 버퍼는 화면에 보이지 않습니다',
-      body: ['HAL이 버퍼에 <code>CAMERA_BUFFER_STATUS_ERROR</code>라고 적었거나 촬영 시각이 없으면, 같은 함수가 <code>queueBuffer</code> 대신 <strong><code>cancelBuffer</code></strong>를 부릅니다. “쓰지 않았으니 빈 것으로 돌려놓는다”는 뜻입니다. 화면은 깨진 그림 대신 앞 장을 계속 보여 줍니다.', '어느 쪽이든 버퍼는 큐로 돌아가므로 다음 요청의 <code>getBuffer</code>가 다시 쓸 수 있습니다. 앱은 <code>notifyError</code>로 시작한 알림을 <code>onCaptureBufferLost</code>로 받습니다. 그래서 HAL이 <strong>실패라고 적어 돌려주는 것</strong>이 안 돌려주는 것보다 훨씬 낫습니다.'],
+      body: ['HAL이 버퍼에 <code>CAMERA_BUFFER_STATUS_ERROR</code>라고 적었거나 촬영 시각이 없으면, 앞 단계에서 본 <code>returnBufferCheckedLocked</code>가 <code>queueBuffer</code> 대신 <strong><code>cancelBuffer</code></strong>를 부릅니다. “쓰지 않았으니 빈 것으로 돌려놓는다”는 뜻입니다. 화면은 깨진 그림 대신 앞 장을 계속 보여 줍니다.', '어느 쪽이든 버퍼는 큐로 돌아가므로 다음 요청의 <code>getBuffer</code>가 다시 쓸 수 있습니다. 앱은 <code>notifyError</code>로 시작한 알림을 <code>onCaptureBufferLost</code>로 받습니다. 그래서 HAL이 <strong>실패라고 적어 돌려주는 것</strong>이 안 돌려주는 것보다 훨씬 낫습니다.'],
       ...QUEUE, packets: [sent, image('hal', 'scheduler', 1.4, '실패'), image('scheduler', 'stage', 3, '번호표')], notes: [{ on: 'stage', at: 4.1, text: '빈 것으로' }],
       cards: [{ title: 'returnBufferCheckedLocked', cols: ['버퍼 상태', '부르는 것'], lines: [{ cells: ['정상', 'queueBuffer'] }, { cells: ['실패', 'cancelBuffer'], then: [{ at: 4.1, state: 'checking', note: '이 경우' }] }, { cells: ['시각이 0', 'cancelBuffer'] }] }],
     },
     {
-      kind: '개념', short: 'SET_ERR', title: '이 줄이 불리면 카메라가 끝납니다',
-      body: ['소스에는 <code>SET_ERR</code>와 <code>CLOGE</code>가 자주 나옵니다. <code>CLOGE</code>는 로그만 남깁니다. <strong><code>SET_ERR</code></strong>는 <code>setErrorStateLockedV</code>를 불러 요청 스레드를 멈추고 상태를 <code>STATUS_ERROR</code>로 바꿉니다. 여기서 다시 살아나는 길은 닫고 새로 여는 것뿐입니다.', '앱에는 <code>ERROR_CAMERA_DEVICE</code>로 전해져 <code>onError</code>가 불립니다. 로그에는 원인이 글로 남습니다. 여러 오류가 이어지면 <strong>가장 먼저 나온 것</strong>이 원인입니다. 뒤의 것은 이미 고장 난 뒤의 소리입니다.'],
+      kind: '개념', short: 'SET_ERR', title: '이것이 불리면 카메라가 멈춥니다',
+      body: ['소스에는 <code>SET_ERR</code>와 <code>CLOGE</code>가 자주 나옵니다. <code>CLOGE</code>는 로그만 남깁니다. <strong><code>SET_ERR</code></strong>는 <code>setErrorStateLockedV</code>를 불러 요청 스레드를 멈추고 상태를 <code>STATUS_ERROR</code>로 바꿉니다. 다시 쓰려면 카메라를 닫고 새로 여는 수밖에 없습니다. 그림에서는 HAL이 이미 끝난 3번 장의 결과를 또 보내 이렇게 됩니다.', '앱에는 <code>ERROR_CAMERA_DEVICE</code>로 전해져 <code>onError</code>가 불립니다. 로그에는 원인이 글로 남습니다. 여러 오류가 이어지면 <strong>가장 먼저 나온 것</strong>이 원인입니다. 뒤의 것은 이미 고장 난 탓에 따라 나온 오류입니다.'],
       ...PAIR, packets: [ask('service', 'hal', 0, '7번 요청'), answer('hal', 'service', 1.4, '3번 결과')], notes: [{ on: 'service', at: 2.5, text: 'SET_ERR', tone: 'bad' }],
       cards: [{ title: 'setErrorStateLockedV', cols: ['차례', '하는 일'], lines: timeline([[['1', 'mErrorCause 적기'], 2.5, '', 'bad'], [['2', 'RequestThread 멈춤'], 2.9, '', 'bad'], [['3', 'STATUS_ERROR'], 3.3, '', 'bad'], [['4', 'notifyError'], 3.7, '앱의 onError', 'bad']]) }],
     },
     {
       kind: '요약', short: '정리', title: '정보와 버퍼는 다른 길로 옵니다',
-      body: ['<dl class="terms"><dt>Camera3OutputUtils</dt><dd>HAL의 답을 처리하는 코드가 모인 곳</dd><dt>mResultQueue</dt><dd>앱에 전할 결과가 기다리는 줄</dd><dt>FrameProcessorBase</dt><dd>줄에서 꺼내 앱에 전하는 스레드</dd><dt>SET_ERR</dt><dd>카메라를 고장 상태로 바꿉니다</dd></dl>', '남은 것은 선 너머의 HAL입니다. AOSP에는 누구나 읽을 수 있는 예제 HAL이 있습니다.'],
+      body: ['<dl class="terms"><dt>Camera3OutputUtils</dt><dd>HAL의 답을 처리하는 코드가 모인 곳</dd><dt>mResultQueue</dt><dd>앱에 전할 결과가 기다리는 줄</dd><dt>FrameProcessorBase</dt><dd>줄에서 꺼내 앱에 전하는 스레드</dd><dt>SET_ERR</dt><dd>카메라를 고장 상태로 바꿉니다</dd></dl>', '남은 것은 카메라 서비스의 부름을 받는 HAL 쪽 코드입니다. AOSP에는 누구나 읽을 수 있는 예제 HAL이 있습니다.'],
       ...LINE, packets: trip(DOWN, 0, '요청', '결과'),
     },
   ],

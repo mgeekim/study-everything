@@ -36,13 +36,13 @@ export const build = {
       cards: [{ title: '내 컴퓨터의 이미지', cols: ['이름', '태그'], lines: [{ cells: ['my-shop', '1.0'], at: 3.8, state: 'new', note: '만들어짐' }] }],
     },
     {
-      kind: '개념', short: '캐시', title: '바뀌지 않은 층은 다시 쓰입니다',
-      body: ['같은 이미지를 한 번 더 만들면 금방 끝납니다. 명령과 재료가 그대로인 층은 지난번 결과를 <strong>다시 쓰기</strong> 때문입니다. 이것이 <strong>캐시</strong>입니다.', '여러 이미지가 같은 층을 쓰면, 그 층은 한 번만 저장하고 한 번만 받습니다.'],
+      kind: '개념', short: '캐시', title: '바뀌지 않은 층은 새로 만들지 않습니다',
+      body: ['같은 이미지를 한 번 더 만들면 금방 끝납니다. 명령과 재료가 그대로인 층은 새로 만들지 않고 지난번 결과를 <strong>그대로 가져다 쓰기</strong> 때문입니다. 이것이 <strong>캐시</strong>입니다.', '여러 이미지가 같은 층을 쓰면, 그 층은 내 컴퓨터에 하나만 저장하고, 레지스트리에서도 한 번만 받습니다.'],
       ...scene(play(FIRST, (i) => ({ then: [{ at: 0.8 + i * 0.3, state: 'new', note: '재사용' }] })), '바뀐 것이 없을 때'),
     },
     {
-      kind: '문제', short: '매번 설치', title: '코드 한 줄에 전부 다시 설치합니다',
-      body: ['<code>server.js</code>를 한 줄 고쳤습니다. <code>COPY . .</code>의 재료가 바뀌었으니 그 층부터 새로 만들어야 합니다.', '한 층이 바뀌면 <strong>그 위의 층도 모두</strong> 다시 만듭니다. 라이브러리는 그대로인데도 설치를 처음부터 다시 합니다.'],
+      kind: '문제', short: '매번 설치', title: '한 줄만 고쳐도 라이브러리를 다시 설치합니다',
+      body: ['<code>server.js</code>를 한 줄 고쳤습니다. <code>COPY . .</code>은 지금 폴더의 파일을 이미지의 작업 폴더로 모두 복사하는 줄입니다. 복사할 파일이 바뀌었으니 이 층부터 새로 만들어야 합니다.', '한 층이 바뀌면 <strong>그 위의 층도 모두</strong> 다시 만듭니다. Dockerfile에서는 그 아래에 적힌 줄들입니다. 그래서 라이브러리는 그대로인데도 설치를 처음부터 다시 합니다.'],
       ...scene(play(FIRST, again(2)), 'server.js를 고친 뒤'),
     },
     {
@@ -58,8 +58,8 @@ export const build = {
       cards: [{ title: '지금 폴더', lines: [['server.js', 0], ['package.json', 0], ['node_modules', 1], ['.git', 1], ['.env', 1]].map(([text, out], i) => ({ text, then: [{ at: 0.4 + i * 0.25, ...(out ? { state: 'lost', note: '제외' } : { state: 'new', note: '담음' }) }] })) }],
     },
     {
-      kind: '해결', short: '작게 만들기', title: '만들 때 쓴 도구는 두고 갑니다',
-      body: ['화면을 만드는 도구는 만들 때만 필요합니다. <code>FROM</code>을 두 번 써서 <strong>만드는 단계</strong>와 <strong>실행할 단계</strong>를 나눕니다.', '<code>COPY --from=build</code>가 앞 단계의 결과물만 가져옵니다. 최종 이미지에는 웹 서버와 결과 파일만 남아 작고, 불필요한 도구가 없어 더 안전합니다. 이것을 <strong>멀티 스테이지 빌드</strong>라고 합니다.'],
+      kind: '해결', short: '작게 만들기', title: '만들 때 쓴 도구는 담지 않습니다',
+      body: ['코드를 웹 화면 파일로 바꾸는 도구는 이미지를 만들 때만 필요하고, 앱을 실행할 때는 쓰지 않습니다. <code>FROM</code>을 두 번 써서 <strong>만드는 단계</strong>와 <strong>실행할 단계</strong>를 나눕니다.', '<code>COPY --from=build</code>는 <code>AS build</code>로 이름 붙인 앞 단계에서 결과물만 가져옵니다. 최종 이미지에는 웹 서버와 결과 파일만 남아 작고, 불필요한 도구가 없어 더 안전합니다. 이것을 <strong>멀티 스테이지 빌드</strong>라고 합니다.'],
       things: {},
       trays: [
         stack('만드는 단계', [130, -190], [...still('Node.js', '라이브러리', '원본 코드'), { cells: ['결과물'], at: 0.8, state: 'new' }]),

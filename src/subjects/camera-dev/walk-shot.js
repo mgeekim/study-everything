@@ -13,13 +13,13 @@ export const walkShot = {
   steps: [
     {
       kind: '개념', short: '두 갈래 길', title: '요청을 보고 어느 길로 갈지 고릅니다',
-      body: ['기본 주제에서 “찍기 전의 이미지를 꺼내 쓴다”고 한 <strong>ZSL</strong>을 구글 HAL의 코드로 봅니다. 맡는 클래스는 <code>ZslSnapshotCaptureSession</code>입니다. 능력표에 소프트웨어 잡음 제거를 켠 폰에서만 쓰는 길이고, HAL마다 방법은 다릅니다.', '요청이 오면 <strong><code>IsSwDenoiseSnapshotCompatible</code></strong>이 설정을 봅니다. 용도가 <code>STILL_CAPTURE</code>(사진)이고 잡음 제거와 윤곽이 <code>HIGH_QUALITY</code>인 것처럼 조건이 모두 맞으면 저장해 둔 이미지를 쓰는 길로, 아니면 센서에서 새로 받는 길로 보냅니다.'],
+      body: ['기본 주제에서 “찍기 전의 이미지를 꺼내 쓴다”고 한 <strong>ZSL</strong>을 구글 HAL의 코드로 봅니다. 맡는 클래스는 <code>ZslSnapshotCaptureSession</code>입니다. 능력표에 소프트웨어 잡음 제거를 켠 폰에서만 쓰는 길이고, HAL마다 방법은 다릅니다.', '요청이 오면 <strong><code>IsSwDenoiseSnapshotCompatible</code></strong>이 설정을 봅니다. 용도가 <code>STILL_CAPTURE</code>(사진)이고 잡음 제거와 윤곽 살리기가 <code>HIGH_QUALITY</code>(화질 우선)인지 같은 조건이 모두 맞으면 저장해 둔 이미지를 쓰는 길로, 아니면 센서에서 새로 받는 길로 보냅니다.'],
       ...mine(['service', 'hal'], 1), packets: [ask('service', 'hal', 0, '미리보기'), ask('service', 'hal', 2, '사진')],
       cards: [{ title: 'ZslSnapshotCaptureSession', cols: ['요청', '가는 곳'], lines: timeline([[['미리보기', 'RealtimeZslRequestProcessor'], 1], [['사진', 'SnapshotRequestProcessor'], 3]]) }],
     },
     {
       kind: '개념', short: '몰래 한 장 더', title: '미리보기마다 큰 이미지도 받아 둡니다',
-      body: ['<strong><code>RealtimeZslRequestProcessor</code></strong>는 미리보기 요청에 받을 곳을 <strong>하나 더</strong> 붙입니다. 앱이 부탁하지 않은, HAL 안에서만 쓰는 YUV 버퍼입니다. <code>GetStreamBuffer</code>로 빈 버퍼를 얻어 <code>output_buffers</code> 끝에 넣습니다.', '센서는 한 번만 읽으므로 앱의 미리보기가 느려지지는 않습니다. 대신 <strong>메모리와 전력</strong>을 더 씁니다. 큰 이미지를 매 장 저장하기 때문입니다. 이 버퍼를 돌려쓰는 것이 <code>ZslBufferManager</code>이고, 이름표는 <code>InternalStreamManager</code>가 관리합니다.'],
+      body: ['<strong><code>RealtimeZslRequestProcessor</code></strong>는 미리보기 요청에 받을 곳을 <strong>하나 더</strong> 붙입니다. 앱이 부탁하지 않은, HAL 안에서만 쓰는 YUV 버퍼입니다. <code>GetStreamBuffer</code>로 빈 버퍼를 얻어 <code>output_buffers</code> 끝에 넣습니다.', '센서는 한 번만 읽으므로 앱의 미리보기가 느려지지는 않습니다. 대신 <strong>메모리와 전력</strong>을 더 씁니다. 큰 이미지를 매 장 저장하기 때문입니다. 이 버퍼를 돌려쓰는 것이 <code>ZslBufferManager</code>이고, HAL 안에서만 쓰는 이런 스트림과 그 번호는 <code>InternalStreamManager</code>가 관리합니다.'],
       ...CHAIN, packets: [ask('service', 'controller', 0, '요청'), ask('controller', 'sensor', 2.8, '요청')], notes: [{ on: 'controller', at: 1.2, until: 2.7, text: '하나 더함' }],
       cards: [{ title: '요청의 output_buffers', cols: ['받을 곳', '누가 넣었나'], lines: [...still(['미리보기', '앱']), ...timeline([[['YUV (큰 이미지)', 'HAL'], 2.4]])] }],
     },

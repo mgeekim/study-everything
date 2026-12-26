@@ -49,13 +49,13 @@ export const group = {
     },
     {
       kind: '개념', short: 'LIMIT', title: '위에서 몇 개만 받습니다',
-      body: ['가장 비싼 책 세 권만 필요하다면 줄을 세운 뒤 <code>LIMIT 3</code>으로 자릅니다. 목록을 한 쪽씩 보여 줄 때도 씁니다.', '<code>ORDER BY</code> 없이 쓰면 <strong>어떤 세 권</strong>이 올지 알 수 없습니다. 둘은 함께 씁니다.'],
+      body: ['가장 비싼 책 세 권만 필요하다면 줄을 세운 뒤 <code>LIMIT 3</code>으로 앞의 세 행만 받습니다. 목록을 한 쪽씩 보여 줄 때도 씁니다.', '<code>ORDER BY</code> 없이 쓰면 <strong>어떤 세 권</strong>이 올지 알 수 없습니다. 둘은 함께 씁니다.'],
       ...APP_DB, packets: query(3, 2.8), sql: 'SELECT title, price FROM books\nORDER BY price DESC\nLIMIT 3;',
       trays: [trayOf('가격순 책', topLines)], cards: [{ title: '가격순', cols: ['title', 'price'], mark: ['price'], lines: topLines.map((l) => ({ ...l, cells: [l.cells[1], l.cells[2]] })), check: true, ordered: true }],
     },
     {
       kind: '개념', short: 'LIKE', title: '글자의 일부로 찾습니다',
-      body: ['<code>LIKE</code>는 모양이 맞는 글자를 찾습니다. <code>%</code>는 “무엇이든, 몇 글자든”이라는 뜻입니다.', "<code>'%의%'</code>는 어디든 “의”가 들어간 제목입니다. <code>'파도%'</code>는 “파도”로 시작하는 제목입니다. 앞이 <code>%</code>면 시작 글자를 몰라 보통의 인덱스로는 <strong>빨리 찾기 어렵습니다</strong>."],
+      body: ['<code>LIKE</code>는 모양이 맞는 글자를 찾습니다. <code>%</code>는 “무엇이든, 몇 글자든”이라는 뜻입니다.', "<code>'%의%'</code>는 어디든 “의”가 들어간 제목입니다. <code>'파도%'</code>는 “파도”로 시작하는 제목입니다. 앞이 <code>%</code>면 시작 글자를 모릅니다. 그래서 제목을 순서대로 정리한 목록(뒤에서 배울 인덱스)이 있어도 보통은 <strong>빨리 찾기 어렵습니다</strong>."],
       ...APP_DB, packets: query(2, 3.8), sql: "SELECT * FROM books\nWHERE title LIKE '%의%';",
       trays: [trayOf('books 책', titled)], cards: [{ title: 'books', cols: ['id', 'title', 'price', 'stock'], mark: ['title'], lines: titled, check: true }],
     },
@@ -68,9 +68,9 @@ export const group = {
     },
     {
       kind: '개념', short: '처리 순서', title: '적는 순서와 처리하는 순서는 다릅니다',
-      body: ['<code>SELECT</code>를 맨 앞에 적지만, 뜻으로는 표를 고르고(<code>FROM</code>) 행을 거른 뒤에야 열을 고릅니다.', '이 순서를 알면 <code>WHERE</code>에서 개수를 쓸 수 없는 이유와, <code>LIMIT</code>가 마지막인 이유가 보입니다. DB는 <strong>결과가 같다면</strong> 실제로는 더 빠른 순서로 처리하기도 합니다.'],
+      body: ['<code>SELECT</code>를 맨 앞에 적지만, 처리할 때는 표를 고르고(<code>FROM</code>) 행을 거른(<code>WHERE</code>) 뒤에야 열을 고른다고 생각하면 됩니다.', '이 순서를 알면 <code>WHERE</code>에서 개수를 쓸 수 없는 이유와, <code>LIMIT</code>가 마지막인 이유가 보입니다. DB는 <strong>결과가 같다면</strong> 실제로는 더 빠른 순서로 처리하기도 합니다.'],
       things: {}, trays: [{ label: '처리 순서', at: [0, 0], lines: grow(ORDER.map((_, i) => [i + 1]), 0.4, 0.5) }],
-      cards: [{ title: '뜻으로 본 순서', cols: ['', '하는 일'], lines: grow(ORDER.map(([a, b], i) => [`${i + 1}. ${a}`, b]), 0.4, 0.5) }],
+      cards: [{ title: '처리하는 순서', cols: ['', '하는 일'], lines: grow(ORDER.map(([a, b], i) => [`${i + 1}. ${a}`, b]), 0.4, 0.5) }],
     },
     {
       kind: '요약', short: '정리', title: '묶고, 거르고, 자릅니다',

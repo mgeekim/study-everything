@@ -60,7 +60,7 @@ export const join = {
     },
     {
       kind: '문제', short: '빠진 고객', title: '주문하지 않은 고객은 어디 갔을까요?',
-      body: ['대구에 사는 4번 김민지 고객이 결과에 없습니다. 이 고객을 가리키는 주문이 하나도 없기 때문입니다.', '<code>JOIN</code>은 <strong>양쪽에 짝이 있는 행</strong>만 돌려줍니다.'],
+      body: ['대구에 사는 4번 김민지 고객이 앞 단계의 <code>JOIN</code> 결과에 없습니다. 이 고객을 가리키는 주문이 하나도 없기 때문입니다.', '<code>JOIN</code>은 <strong>양쪽에 짝이 있는 행</strong>만 돌려줍니다.'],
       things: {}, trays: pair(m.front, lonely('checking', '짝 없음')), joins: linked(0.8),
       cards: [{ title: 'customers', cols: PEOPLE, mark: ['id'], lines: lonely('checking', '짝 없음') }, { title: 'orders', cols: ORDERS, mark: ['customer_id'], lines: m.front }],
     },

@@ -15,7 +15,7 @@ export const walkRequest = {
   steps: [
     {
       kind: '개념', short: '세션 시작', title: '세션을 만드는 함수는 하나로 모입니다',
-      body: ['앱이 부르는 <code>createCaptureSession</code>은 여러 모양이 있지만 모두 <code>CameraDeviceImpl.createCaptureSessionInternal</code>로 모입니다. 여기서 옛 세션에 <code>replaceSessionClose</code>를 불러 <strong>자리를 비우게</strong> 하고, <code>configureStreamsChecked</code>로 카메라 서비스에 받을 곳을 알립니다.', '그 결과를 들고 <strong><code>CameraCaptureSessionImpl</code></strong>을 만듭니다. 성공했으면 <code>onConfigured</code>, 아니면 <code>onConfigureFailed</code>가 옵니다. 세션 객체는 앱 쪽에만 있습니다. 카메라 서비스가 기억하는 것은 세션이 아니라 <strong>스트림의 목록</strong>입니다.'],
+      body: ['앱이 부르는 <code>createCaptureSession</code>은 넘기는 값이 다른 것이 여럿 있지만 모두 <code>CameraDeviceImpl.createCaptureSessionInternal</code>로 모입니다. 여기서 옛 세션에 <code>replaceSessionClose</code>를 불러 <strong>자리를 비우게</strong> 하고, <code>configureStreamsChecked</code>로 카메라 서비스에 받을 곳을 알립니다.', '그 결과를 들고 <strong><code>CameraCaptureSessionImpl</code></strong>을 만듭니다. 성공했으면 <code>onConfigured</code>, 아니면 <code>onConfigureFailed</code>가 옵니다. 세션 객체는 앱 쪽에만 있습니다. 카메라 서비스가 기억하는 것은 세션이 아니라 <strong>스트림의 목록</strong>입니다.'],
       ...TWO, packets: [ask('camapp', 'service', 0.6, '받을 곳'), answer('service', 'camapp', 2.4, '됨')], notes: [{ on: 'camapp', at: 3.5, text: '세션 만듦' }],
       cards: [{ title: 'createCaptureSessionInternal', cols: ['차례', '부르는 것'], lines: timeline([[['1', 'replaceSessionClose'], 0], [['2', 'configureStreamsChecked'], 0.6], [['3', 'new CameraCaptureSessionImpl'], 3.5]]) }],
     },
@@ -27,19 +27,19 @@ export const walkRequest = {
     },
     {
       kind: '개념', short: '스트림 객체', title: 'Surface 하나가 스트림 하나가 됩니다',
-      body: ['담당자의 <code>createStream</code>은 크기와 형식을 검사한 뒤 <code>Camera3Device::createStream</code>을 부릅니다. 여기서 <strong><code>Camera3OutputStream</code></strong>이 생기고 번호를 받습니다. 이 객체가 Surface를 쥐고, 빈 버퍼를 얻고 채운 버퍼를 넣는 일을 끝까지 맡습니다.', '담당자는 “어느 Surface가 몇 번 스트림인지”를 <code>mStreamMap</code>에, 기기는 “몇 번이 어느 객체인지”를 <code>mOutputStreams</code>에 적습니다. 이때까지 <strong>HAL은 아무것도 모릅니다</strong>. 이름이 같은 함수가 둘이니 어느 클래스의 것인지 꼭 확인합니다.'],
+      body: ['담당자의 <code>createStream</code>은 크기와 형식을 검사한 뒤 <code>Camera3Device::createStream</code>을 부릅니다. 여기서 <strong><code>Camera3OutputStream</code></strong>이 생기고 번호를 받습니다. 이 객체가 Surface를 쥐고, 빈 버퍼를 얻고 채운 버퍼를 넣는 일을 끝까지 맡습니다.', '담당자는 “어느 Surface가 몇 번 스트림인지”를 <code>mStreamMap</code>에, <code>Camera3Device</code>는 “몇 번이 어느 객체인지”를 <code>mOutputStreams</code>에 적습니다. 이때까지 <strong>HAL은 아무것도 모릅니다</strong>. 이름이 같은 함수가 둘이니 어느 클래스의 것인지 꼭 확인합니다.'],
       ...SERVICE, packets: along(['camapp', 'controller', 'scheduler'], 0, '만들기'), notes: [{ on: 'scheduler', at: 2.3, text: '2번 스트림' }],
       cards: [{ title: '적어 두는 두 목록', cols: ['목록', '무엇을 무엇으로'], lines: timeline([[['mOutputStreams', '번호 → 객체'], 2.3], [['mStreamMap', 'Surface → 번호'], 2.8]]) }],
     },
     {
       kind: '개념', short: 'HAL에 알리기', title: 'configureStreamsLocked가 확정합니다',
-      body: ['<code>endConfigure</code>는 <strong><code>Camera3Device::configureStreamsLocked</code></strong>까지 내려갑니다. 스트림마다 <code>startConfiguration</code>을 불러 목록을 만들고, HAL의 <code>configureStreams</code>를 부릅니다.', 'HAL이 스트림마다 <code>maxBuffers</code>를 답하면 <code>finishConfiguration</code>이 그 수에 맞춰 <strong>버퍼 큐를 준비</strong>합니다. HAL이 못 한다고 하면 <code>cancelStreamsConfigurationLocked</code>로 되돌리고, 앱은 <code>onConfigureFailed</code>를 받습니다. 이 거절은 카메라 고장이 아닙니다.'],
+      body: ['<code>endConfigure</code>는 <strong><code>Camera3Device::configureStreamsLocked</code></strong>까지 내려갑니다. 스트림마다 <code>startConfiguration</code>을 불러 목록을 만들고, HAL의 <code>configureStreams</code>를 부릅니다.', 'HAL이 스트림마다 <code>maxBuffers</code>를 답하면 <code>finishConfiguration</code>이 그 수에 맞춰 <strong>버퍼 큐</strong>(버퍼 몇 개를 돌려쓰는 줄)를 준비합니다. HAL이 못 한다고 하면 <code>cancelStreamsConfigurationLocked</code>로 되돌리고, 앱은 <code>onConfigureFailed</code>를 받습니다. 이 거절은 카메라 고장이 아닙니다.'],
       ...DEVICE, packets: [ask('controller', 'scheduler', 0, '확정'), ask('scheduler', 'hal', 1.4, '스트림'), answer('hal', 'scheduler', 3.4, '버퍼 수')], notes: [{ on: 'hal', at: 2.4, until: 3.3, text: '길 준비' }],
       cards: [{ title: 'configureStreamsLocked', cols: ['차례', '부르는 것'], lines: timeline([[['1', 'startConfiguration'], 1], [['2', 'HAL의 configureStreams'], 1.4], [['3', 'finishConfiguration'], 4.4]]) }],
     },
     {
       kind: '개념', short: '요청 보내기', title: 'Surface를 번호로 바꿔 보냅니다',
-      body: ['<code>setRepeatingRequest</code>와 <code>capture</code>는 모두 <code>CameraDeviceImpl.submitCaptureRequest</code>로 모입니다. <strong>반복인지 아닌지</strong>만 다릅니다. 요청에 든 Surface는 <code>convertSurfaceToStreamId</code>로 스트림 번호로 바꿉니다. 이미 아는 것을 매번 통째로 보내지 않으려는 것입니다.', '카메라 서비스가 <strong>요청 번호</strong>(<code>requestId</code>)를 돌려주면, 앱 쪽은 <code>mCaptureCallbackMap</code>에 “이 번호의 결과는 이 콜백에게”라고 적습니다. 콜백 함수 자체는 카메라 서비스로 가지 않습니다. 나중에 이 표로 주인을 찾습니다.'],
+      body: ['<code>setRepeatingRequest</code>와 <code>capture</code>는 모두 <code>CameraDeviceImpl.submitCaptureRequest</code>로 모입니다. <strong>반복인지 아닌지</strong>만 다릅니다. 요청에 든 Surface는 <code>convertSurfaceToStreamId</code>로 스트림 번호로 바꿉니다. 카메라 서비스가 이미 아는 Surface를 매번 통째로 보내지 않으려는 것입니다.', '카메라 서비스가 <strong>요청 번호</strong>(<code>requestId</code>)를 돌려주면, 앱 쪽은 <code>mCaptureCallbackMap</code>에 “이 번호의 결과는 이 콜백에게”라고 적습니다. 콜백 함수 자체는 카메라 서비스로 가지 않습니다. 나중에 이 표로 주인을 찾습니다.'],
       ...TWO, packets: [ask('camapp', 'service', 0.8, '요청'), answer('service', 'camapp', 2.4, '번호 7')], notes: [{ on: 'camapp', at: 3.5, text: '표에 적음' }],
       cards: [{ title: 'mCaptureCallbackMap (예)', cols: ['요청 번호', '콜백'], lines: [...still(['6', '사진 콜백']), ...timeline([[['7', '미리보기 콜백'], 3.5]])] }],
     },
@@ -51,13 +51,13 @@ export const walkRequest = {
     },
     {
       kind: '개념', short: '스레드 한 바퀴', title: 'threadLoop를 한 바퀴 돕니다',
-      body: ['<strong><code>RequestThread::threadLoop</code></strong>는 카메라가 켜져 있는 동안 되풀이됩니다. 멈추라고 했으면 <code>waitIfPaused</code>에서 쉽니다. <code>waitForNextRequestBatch</code>가 <code>mRequestQueue</code>에서 꺼내고, 비었으면 <code>mRepeatingRequests</code>를 다시 넣습니다.', '세션 설정이 바뀌었으면 <code>updateSessionParameters</code>가 알아채고 <code>reconfigureCamera</code>로 길을 새로 닦습니다. 그다음 요청을 꾸미고(<code>prepareHalRequests</code>) 보냅니다(<code>sendRequestsBatch</code>). 요청이 느리다면 이 <strong>다섯 곳 중 어디서</strong> 기다리는지부터 봅니다.'],
+      body: ['<strong><code>RequestThread::threadLoop</code></strong>는 카메라가 켜져 있는 동안 되풀이됩니다. 멈추라고 했으면 <code>waitIfPaused</code>에서 쉽니다. <code>waitForNextRequestBatch</code>가 <code>mRequestQueue</code>에서 꺼내고, 비었으면 <code>mRepeatingRequests</code>를 다시 넣습니다.', '세션 설정이 바뀌었으면 <code>updateSessionParameters</code>가 알아채고 <code>reconfigureCamera</code>로 HAL에 스트림을 다시 준비시킵니다. 그다음 요청을 꾸미고(<code>prepareHalRequests</code>) 보냅니다(<code>sendRequestsBatch</code>). 요청이 느리다면 이 <strong>다섯 곳 중 어디서</strong> 기다리는지부터 봅니다.'],
       ...THREAD, packets: [ask('scheduler', 'gateway', 3.6, '요청'), ask('gateway', 'hal', 4.8, '요청')],
       cards: [{ title: 'threadLoop', cols: ['차례', '부르는 것'], lines: timeline([[['쉬기', 'waitIfPaused'], 0.2], [['꺼내기', 'waitForNextRequestBatch'], 0.9], [['설정 보기', 'updateSessionParameters'], 1.7], [['꾸미기', 'prepareHalRequests'], 2.5], [['보내기', 'sendRequestsBatch'], 3.6]]) }],
     },
     {
       kind: '개념', short: '요청 꾸미기', title: 'HAL이 읽을 수 있게 고칩니다',
-      body: ['<code>prepareHalRequests</code>는 먼저 <code>insertTriggers</code>를 부릅니다. 옛 Camera API 앱이 맡긴 초점 신호를 한 장에만 끼웁니다. 설정이 새것이면 매퍼로 고치고, <code>removeFwkOnlyKeys</code>로 HAL이 몰라도 되는 칸을 지웁니다. 앞 요청과 같으면 설정을 비운 채 둡니다. HAL이 받는 <strong>“빈 설정”</strong>이 여기서 나옵니다.', '그다음 스트림마다 <code>getBuffer</code>로 <strong>빈 버퍼</strong>를 얻습니다. 화면이 버퍼를 안 돌려주면 여기서 멈춥니다. 마지막으로 <code>registerInFlight</code>가 처리 중 목록에 적습니다. 보내기 <strong>전에</strong> 적어야 빨리 온 결과를 놓치지 않습니다.'],
+      body: ['<code>prepareHalRequests</code>는 먼저 <code>insertTriggers</code>를 부릅니다. 옛 Camera API 앱이 맡긴 초점 신호를 한 장에만 끼웁니다. 설정이 새것이면 매퍼로 고치고, <code>removeFwkOnlyKeys</code>로 카메라 서비스만 쓰고 HAL은 몰라도 되는 설정 칸을 지웁니다. 앞 요청과 같으면 설정을 비운 채 둡니다. HAL이 받는 <strong>“빈 설정”</strong>이 여기서 나옵니다.', '그다음 스트림마다 <code>getBuffer</code>로 <strong>빈 버퍼</strong>를 얻습니다. 화면이 버퍼를 안 돌려주면 여기서 멈춥니다. 마지막으로 <code>registerInFlight</code>가 처리 중 목록에 적습니다. 보내기 <strong>전에</strong> 적어야 빨리 온 결과를 놓치지 않습니다.'],
       things: {}, trays: [stack('요청 하나가 채워지는 차례', [0, 0], reveal(['설정', '빈 버퍼', '목록에 적기'], 0.6, 1.1))],
       cards: [{ title: 'prepareHalRequests', cols: ['하는 일', '부르는 것'], lines: timeline([[['옛 API의 신호', 'insertTriggers'], 0.3], [['줌 고치기', 'updateCaptureRequest'], 0.6], [['칸 지우기', 'removeFwkOnlyKeys'], 0.9], [['빈 버퍼 얻기', 'getBuffer'], 1.7], [['목록에 적기', 'registerInFlight'], 2.8]]) }],
     },

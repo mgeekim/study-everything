@@ -50,7 +50,7 @@ export const sql = {
     },
     {
       kind: '개념', short: '집계', title: '여러 행을 하나로 계산합니다',
-      body: ['책이 몇 권인지, 가장 비싼 값은 얼마인지 알고 싶을 때 모든 행을 받아 직접 셀 필요는 없습니다.', '<code>COUNT</code>는 개수, <code>MAX</code>는 가장 큰 값, <code>AVG</code>는 평균입니다. DB가 계산해서 <strong>한 행</strong>만 돌려줍니다.'],
+      body: ['책이 몇 권인지, 가장 비싼 값은 얼마인지 알고 싶을 때 모든 행을 받아 직접 셀 필요는 없습니다.', '<code>COUNT</code>는 개수, <code>MAX</code>는 가장 큰 값, <code>AVG</code>는 평균입니다. DB가 계산한 값들을 <strong>한 행</strong>에 담아 돌려줍니다.'],
       ...APP_DB, packets: query(1, 2.4), sql: 'SELECT COUNT(*), MAX(price), AVG(price)\nFROM books;',
       trays: [trayOf('books 책', all)], cards: [{ title: '결과', cols: ['COUNT(*)', 'MAX(price)', 'AVG(price)'], lines: grow([[5, 22000, 15200]], 3.4), check: true }],
     },
@@ -63,15 +63,15 @@ export const sql = {
     },
     {
       kind: '개념', short: 'UPDATE', title: '있는 행을 고칩니다',
-      body: ['「파도의 시간」을 10,000원으로 내립니다. <code>SET</code>에는 바꿀 값을, <code>WHERE</code>에는 <strong>어느 행인지</strong>를 적습니다.', '행 하나를 정확히 고칠 때는 기본키인 <code>id</code>로 찾는 것이 안전합니다.'],
-      ...APP_DB, packets: [ask('app', 'db', 0, '수정'), answer('db', 'app', 4, '1행 바뀜')],
+      body: ['「파도의 시간」을 10,000원으로 내립니다. <code>SET</code>에는 바꿀 값을, <code>WHERE</code>에는 <strong>어느 행인지</strong>를 적습니다.', '행 하나를 정확히 고칠 때는 기본키인 <code>id</code>로 찾는 것이 안전합니다. DB는 고친 행이 몇 개인지 답합니다. 1번 책 하나만 고쳤으니 “1개 고침”입니다.'],
+      ...APP_DB, packets: [ask('app', 'db', 0, '수정'), answer('db', 'app', 4, '1개 고침')],
       sql: 'UPDATE books\nSET price = 10000\nWHERE id = 1;',
       trays: [trayOf('books 책', changed)], cards: table(changed, { mark: ['price'], check: 'SELECT * FROM books' }),
     },
     {
       kind: '문제', short: 'WHERE 누락', title: 'WHERE를 빠뜨리면 전부 바뀝니다',
-      body: ['같은 문장에서 <code>WHERE</code>만 뺐습니다. DB는 오류를 내지 않고 <strong>모든 책</strong>을 10,000원으로 바꿉니다.', '고치거나 지우기 전에 같은 조건으로 <code>SELECT</code>를 먼저 실행해, 어떤 행이 대상인지 확인하는 습관을 들이세요.'],
-      ...APP_DB, packets: [ask('app', 'db', 0, '수정'), answer('db', 'app', 2.8, '5행 바뀜')],
+      body: ['같은 문장에서 <code>WHERE</code>만 뺐습니다. DB는 오류를 내지 않고 <strong>모든 책</strong>을 10,000원으로 바꾼 뒤 “5개 고침”이라고 답합니다.', '고치거나 지우기 전에 같은 조건으로 <code>SELECT</code>를 먼저 실행해, 어떤 행이 대상인지 확인하는 습관을 들이세요.'],
+      ...APP_DB, packets: [ask('app', 'db', 0, '수정'), answer('db', 'app', 2.8, '5개 고침')],
       notes: [{ on: 'db', at: 2.5, text: '전부 바뀜!', tone: 'bad' }],
       sql: 'UPDATE books\nSET price = 10000;',
       trays: [trayOf('books 책', ruined)], cards: table(ruined, { mark: ['price'], check: 'SELECT * FROM books' }),
@@ -79,7 +79,7 @@ export const sql = {
     {
       kind: '개념', short: 'DELETE', title: '행을 지웁니다',
       body: ['더 팔지 않는 2번 책을 지웁니다. <code>DELETE</code>도 <code>WHERE</code>를 빠뜨리면 모든 행이 지워집니다.', '지운 행은 보통 쉽게 되돌릴 수 없습니다. 그래서 실제로 지우는 대신 “판매 중지”라고 표시하는 열을 두기도 합니다.'],
-      ...APP_DB, packets: [ask('app', 'db', 0, '삭제'), answer('db', 'app', 4, '1행 지움')],
+      ...APP_DB, packets: [ask('app', 'db', 0, '삭제'), answer('db', 'app', 4, '1개 지움')],
       sql: 'DELETE FROM books\nWHERE id = 2;',
       trays: [trayOf('books 책', removed)], cards: table(removed, { check: 'SELECT * FROM books' }),
     },

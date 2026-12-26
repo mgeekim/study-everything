@@ -49,21 +49,21 @@ export const knowhow = {
     },
     {
       kind: '개념', short: '지우기', title: '정말 지울지 먼저 정합니다',
-      body: ['탈퇴한 고객의 행을 지우면 그 고객의 주문이 가리킬 곳을 잃습니다. 그래서 지운 때만 적어 두기도 합니다. 이를 <strong>소프트 삭제</strong>라고 합니다.', '대신 조회할 때마다 지운 행을 빼야 합니다. 개인정보는 표시만 해서는 안 되고, 정해진 기간 뒤에 <strong>정말 지우거나 알아볼 수 없게</strong> 바꿔야 할 수 있습니다.'],
+      body: ['탈퇴한 고객의 행을 지우면 그 고객의 주문이 가리킬 곳을 잃습니다. 그래서 행은 그대로 두고 지운 날짜만 적어 두기도 합니다. 이를 <strong>소프트 삭제</strong>라고 합니다.', '대신 조회할 때마다 지운 날짜가 적힌 행을 빼야 합니다. 개인정보는 표시만 해서는 안 되고, 정해진 기간 뒤에 <strong>정말 지우거나 알아볼 수 없게</strong> 바꿔야 할 수 있습니다.'],
       ...APP_DB, packets: [ask('app', 'db', 0, '탈퇴')], setup: 'ALTER TABLE customers ADD COLUMN deleted_at TEXT;', sql: "UPDATE customers\nSET deleted_at = '03-05'\nWHERE id = 2;",
       trays: [trayOf('customers 고객', left)],
       cards: [{ title: 'customers', cols: ['id', 'name', 'deleted_at'], mark: ['deleted_at'], lines: left, check: 'SELECT id, name, deleted_at FROM customers WHERE id <= 3' }],
     },
     {
       kind: '개념', short: '인덱스 순서', title: '인덱스는 질문의 모양을 따릅니다',
-      body: ['“이 고객의 주문을 날짜순으로”를 자주 묻는다면 두 열을 묶어 인덱스를 만듭니다. <strong>같은 값을 찾는 열을 앞에</strong>, 정렬할 열을 뒤에 둡니다.', '그러면 1번 고객의 주문이 날짜순으로 붙어 있습니다. 날짜만으로 찾을 때는 큰 도움이 안 됩니다. 외래키에 인덱스가 저절로 생기는지는 DB마다 다릅니다.'],
+      body: ['“이 고객의 주문을 날짜순으로”를 자주 묻는다면 두 열을 묶어 인덱스를 만듭니다. <strong>찾을 때 쓰는 열을 앞에</strong>(고객 번호), 정렬할 열을 뒤에(주문한 날짜) 둡니다.', '그러면 1번 고객의 주문이 날짜순으로 붙어 있습니다. 날짜는 고객마다 따로 정렬되어 있어, 날짜만으로 찾을 때는 큰 도움이 안 됩니다. 외래키에 인덱스가 저절로 생기는지는 DB마다 다릅니다.'],
       things: {}, trays: [{ label: '인덱스', at: [0, 0], lines: sorted }], setup: DATED, sql: 'CREATE INDEX orders_by_customer\nON orders (customer_id, ordered_at);',
       cards: [{ title: '인덱스 속의 순서', cols: ['customer_id', 'ordered_at', 'id'], lines: sorted, ordered: true, check: 'SELECT customer_id, ordered_at, id FROM orders ORDER BY customer_id, ordered_at' }],
     },
     {
-      kind: '개념', short: '규모 어림', title: '1년 뒤의 행 수를 세어 봅니다',
-      body: ['표마다 하루에 몇 행이 느는지 어림해 봅니다. 고객이나 책은 천천히 늘지만, <strong>기록을 쌓는 표</strong>는 훨씬 빨리 커집니다.', '크게 자랄 표만 미리 준비합니다. 얼마나 보관할지 정하고, 오래된 것은 옮기거나 지웁니다. 나머지는 단순하게 두고 필요할 때 고칩니다.'],
-      ...line('1년 뒤', '1년 뒤 (예)', ['표', '하루', '1년'], [['고객', ['고객', '50', '약 1.8만']], ['주문', ['주문', '1,000', '36.5만']], ['방문', ['방문 기록', '10만', '3,650만']]]),
+      kind: '개념', short: '규모 어림', title: '1년 뒤 행이 몇 개일지 어림합니다',
+      body: ['표마다 하루에 행이 몇 개씩 느는지 어림해 봅니다. 고객이나 책은 천천히 늘지만, <strong>기록을 쌓는 표</strong>는 훨씬 빨리 커집니다.', '크게 자랄 표만 미리 준비합니다. 얼마나 보관할지 정하고, 오래된 것은 옮기거나 지웁니다. 나머지는 단순하게 두고 필요할 때 고칩니다.'],
+      ...line('1년 뒤', '늘어나는 행의 수 (예)', ['표', '하루', '1년'], [['고객', ['고객', '50', '약 1.8만']], ['주문', ['주문', '1,000', '36.5만']], ['방문', ['방문 기록', '10만', '3,650만']]]),
     },
     {
       kind: '개념', short: '안전한 변경', title: '더하고, 옮기고, 나중에 지웁니다',
