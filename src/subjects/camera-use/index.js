@@ -1,5 +1,6 @@
 import { box, iso, onFace, svg } from '../../iso.js';
 import { adjust } from './adjust.js';
+import { outside } from './outside.js';
 import { shoot } from './shoot.js';
 
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
@@ -7,7 +8,7 @@ const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)}
 export const cameraUse = {
   id: 'camera-use',
   title: '안드로이드 카메라 (사용 사례)',
-  summary: '화면을 누르고 셔터를 누르면 폰 안에서 차례로 일어나는 일',
+  summary: '화면을 누르고 셔터를 누르고 메신저로 보낼 때 폰 안에서 차례로 일어나는 일',
   color: 'var(--slab)',
   // 초점 네모와 셔터 버튼이 보이는 카메라 앱 화면
   art: () => [
@@ -18,6 +19,6 @@ export const cameraUse = {
       svg('circle', { class: 'app-icon gold', cx: 52, cy: 45, r: 7 }),
       svg('circle', { class: 'app-icon red', cx: 52, cy: 88, r: 11 })),
   ],
-  lessons: [adjust, shoot],
+  lessons: [adjust, shoot, outside],
   soon: [],
 };
