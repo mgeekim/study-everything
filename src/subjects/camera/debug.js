@@ -22,7 +22,7 @@ export const debug = {
       kind: '해결', short: '상태 보기', title: '서비스에게 지금 상태를 묻습니다',
       body: ['<code>dumpsys media.camera</code>는 카메라 목록, 누가 쓰고 있는지, 최근 열고 닫은 기록, 스트림 상태를 보여 줍니다.', 'Android 13부터는 <code>watch</code>로 설정값이 바뀌는 것을 실시간으로 볼 수 있습니다. <code>3a</code>라고 적으면 초점, 노출, 색 항목을 한꺼번에 봅니다.'],
       ...row('laptop', 'service'), packets: [ask('laptop', 'service', 0, 'dumpsys'), answer('service', 'laptop', 1.6, '상태')],
-      code: 'adb shell dumpsys media.camera\n\nadb shell cmd media.camera watch start \\\n  -m 3a\nadb shell cmd media.camera watch live',
+      code: 'adb shell dumpsys media.camera\n\nadb shell cmd media.camera watch \\\n  start -m 3a\nadb shell cmd media.camera watch live',
       cards: [{ title: 'watch에서 보이는 것', cols: ['', '값'], lines: timeline([[['REQ afMode', 'CONTINUOUS_PICTURE'], 2.6], [['RES aeState', 'SEARCHING'], 2.9, '', 'checking']]) }],
     },
     {

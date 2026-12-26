@@ -5,14 +5,14 @@ const YAML = `services:
   web:
     build: .
     ports:
-      - "8080:3000"
+    - "8080:3000"
     environment:
       DB_HOST: db
   db:
     image: postgres:17
     env_file: db.env
     volumes:
-      - db-data:/var/lib/postgresql/data
+    - db-data:/var/lib/postgresql/data
 
 volumes:
   db-data:`;

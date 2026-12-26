@@ -291,6 +291,7 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
   .in-lesson .brand span, .in-subject .brand span { display: none; }
   .lessons li > * { padding: 12px; gap: 4px 12px; }
   .view { height: 370px; }
+  .card th, .card td { padding-inline: 6px; }
   .pager { margin-inline: -14px; padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {

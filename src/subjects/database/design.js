@@ -34,13 +34,13 @@ export const design = {
     {
       kind: '해결', short: '사이의 표', title: '사이에 표를 하나 더 둡니다',
       body: ['주문과 책 사이에 <code>order_items</code>를 만듭니다. <strong>어느 주문에 어느 책이 몇 권</strong>인지 한 행에 하나씩 적습니다.', '책이 세 권이면 행이 세 개입니다. 이제 <code>orders</code>에는 책 번호를 두지 않아도 됩니다. 기본키는 두 열을 합쳐 정해, 같은 주문에 같은 책이 두 번 들어가지 않게 합니다.'],
-      ...between, sql: 'CREATE TABLE order_items (\n  order_id INTEGER REFERENCES orders(id),\n  book_id  INTEGER REFERENCES books(id),\n  quantity INTEGER,\n  PRIMARY KEY (order_id, book_id)\n);',
+      ...between, sql: 'CREATE TABLE order_items (\n  order_id INTEGER\n    REFERENCES orders(id),\n  book_id INTEGER\n    REFERENCES books(id),\n  quantity INTEGER,\n  PRIMARY KEY (order_id, book_id)\n);',
       cards: [{ title: 'order_items', cols: ['order_id', 'book_id', 'quantity'], lines: light(items, [0, 1, 2]) }],
     },
     {
       kind: '개념', short: '다대다', title: '여러 개가 여러 개와 이어집니다',
       body: ['한 주문에 책이 여러 권이고, 한 책도 여러 주문에 들어갑니다. 이런 관계를 <strong>다대다</strong>라고 하고, 사이의 표로 풀어냅니다.', '읽을 때는 <code>JOIN</code>으로 다시 합칩니다. 1번 주문에 든 책을 찾아봅니다.'],
-      ...between, setup: ITEMS, sql: 'SELECT books.title, order_items.quantity\nFROM order_items\nJOIN books\n  ON order_items.book_id = books.id\nWHERE order_items.order_id = 1;',
+      ...between, setup: ITEMS, sql: 'SELECT books.title,\n  order_items.quantity\nFROM order_items\nJOIN books\n  ON order_items.book_id = books.id\nWHERE order_items.order_id = 1;',
       cards: [{ title: '1번 주문의 책', cols: ['title', 'quantity'], lines: grow([['파도의 시간', 1], ['별을 읽는 법', 2]], 2.4, 0.4), check: true }],
     },
     {

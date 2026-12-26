@@ -20,14 +20,14 @@ export const app = {
       body: ['카메라는 민감한 권한입니다. 설정 파일에 적는 것만으로는 부족하고, 실행 중에 <strong>사용자가 허용</strong>해야 합니다.', '허락 없이 열면 <strong>카메라 서비스</strong>가 거절합니다. 사용자가 거절해도 나머지 기능은 쓸 수 있게 만드는 것이 좋습니다.'],
       ...TOP, packets: [ask('camapp', 'fwk', 0, '열기'), ask('fwk', 'service', 1.1, '열기'), answer('service', 'fwk', 2.3, '권한 없음'), answer('fwk', 'camapp', 3.4, '예외')],
       notes: [{ on: 'service', at: 2.2, text: '거절', tone: 'bad' }],
-      code: '<uses-permission\n  android:name="android.permission.CAMERA"\n/>',
+      code: '<uses-permission android:name=\n  "android.permission.CAMERA" />',
       cards: [{ title: '두 번의 확인', lines: [{ text: '설정 파일에 적기', state: 'new', note: '했음' }, { text: '사용자의 허용', then: [{ at: 2.2, state: 'bad', note: '아직' }] }] }],
     },
     {
       kind: '개념', short: '고르기', title: '카메라 목록에서 하나를 고릅니다',
       body: ['<code>CameraManager</code>가 카메라 ID 목록을 줍니다. ID마다 <code>CameraCharacteristics</code>라는 <strong>설명서</strong>가 있습니다. 방향, 지원 크기, 플래시 여부가 적혀 있습니다.', '“0번은 후면”이라고 가정하지 말고 설명서를 읽어 고르세요. 폰마다 가진 것이 다릅니다.'],
       ...TOP, packets: [ask('camapp', 'fwk', 0, '어떤 카메라가 있나요?'), ask('fwk', 'service', 1.1, '어떤 카메라가 있나요?'), answer('service', 'fwk', 2.3, '0번, 1번'), answer('fwk', 'camapp', 3.4, '0번, 1번')],
-      code: 'for (id in manager.cameraIdList) {\n  val info =\n    manager.getCameraCharacteristics(id)\n  val facing = info[LENS_FACING]\n}',
+      code: 'for (id in manager.cameraIdList) {\n  val info = manager\n    .getCameraCharacteristics(id)\n  val facing = info[LENS_FACING]\n}',
       cards: [{ title: '어떤 폰의 예', cols: ['ID', '방향', '플래시'], lines: timeline([[['0', '후면', '있음'], 4.4, '선택'], [['1', '전면', '없음'], 4.6, '', '']]) }],
     },
     {
@@ -35,7 +35,7 @@ export const app = {
       body: ['<code>openCamera</code>는 바로 돌아오고, 준비가 끝나면 <code>onOpened</code>로 알려 줍니다. 이런 방식을 <strong>비동기</strong>라고 합니다.', '기다리는 동안 화면이 멈추지 않습니다. 대신 카메라가 필요한 일은 <strong>알림을 받은 뒤</strong>에 시작해야 합니다.', '이 레슨의 그림에서는 카메라 서비스가 다시 HAL에 부탁하는 걸음을 줄였습니다. 뒤의 레슨에서 이어 봅니다.'],
       ...TOP, packets: [ask('camapp', 'fwk', 0, 'openCamera'), ask('fwk', 'service', 1.1, '열기'), answer('service', 'fwk', 3.6, '준비됨'), answer('fwk', 'camapp', 4.7, 'onOpened')],
       notes: [{ on: 'service', at: 2.1, until: 3.6, text: '카메라 준비 중' }],
-      code: 'manager.openCamera(id, executor,\n  object : CameraDevice.StateCallback() {\n    override fun onOpened(c: CameraDevice)\n    override fun onDisconnected(c: …)\n    override fun onError(c: …, error: Int)\n  })',
+      code: 'manager.openCamera(id, executor,\n  object : StateCallback() {\n    override fun onOpened(c: …)\n    override fun onDisconnected(c: …)\n    override fun onError(c: …, e: Int)\n  })',
     },
     {
       kind: '개념', short: '세션', title: '이미지를 받을 곳을 미리 정합니다',

@@ -41,14 +41,14 @@ export const connect = {
       ...DATA, off: { store: [2.8, 4.2] },
       packets: [ask('app', 'store', 0, '주문'), ask('store', 'volume', 1.1, '저장'), ask('app', 'store', 4.4, '주문 목록'), ask('store', 'volume', 5.5, '읽기'), answer('volume', 'store', 6.6), answer('store', 'app', 7.7, '2건')],
       notes: [{ on: 'store', at: 2.8, until: 4.2, text: '지우고 새로 만듦' }],
-      code: 'docker run -d --name db \\\n  --env-file db.env \\\n  -v shop-data:/var/lib/postgresql/data \\\n  postgres:17',
+      code: 'docker run -d --name db \\\n  --env-file db.env \\\n  -v \\\n  shop-data:/var/lib/postgresql/data \\\n  postgres:17',
       cards: [{ title: 'shop-data 볼륨', lines: [{ text: BOOKS[0] }, { text: BOOKS[1], at: 2.1, state: 'new', note: '저장됨', then: [{ at: 4.2, state: 'new', note: '남아 있음' }] }] }],
     },
     {
       kind: '개념', short: '내 폴더 붙이기', title: '개발할 때는 내 폴더를 붙입니다',
       body: ['<code>-v</code> 앞에 볼륨 이름 대신 <strong>폴더 경로</strong>를 적으면 내 폴더가 컨테이너 안에 그대로 보입니다. 이것을 <strong>바인드 마운트</strong>라고 합니다.', '코드를 고칠 때마다 이미지를 다시 만들 필요가 없어 개발할 때 편합니다. 바뀐 코드를 앱이 다시 읽게 하는 설정은 따로 필요합니다.', '컨테이너가 이 폴더의 파일을 바꾸면 <strong>내 파일도 바뀝니다</strong>.'],
       ...row('file', 'shop'), labels: { file: '내 src 폴더', shop: 'shop' }, packets: [move('file', 'shop', 1, '고친 코드')],
-      code: 'docker run -d --name shop -p 8080:3000 \\\n  -v "$(pwd)/src:/app/src" \\\n  my-shop:1.0',
+      code: 'docker run -d --name shop \\\n  -p 8080:3000 \\\n  -v "$(pwd)/src:/app/src" \\\n  my-shop:1.0',
       cards: [{ title: 'src/title.js', cols: ['보는 곳', '내용'], lines: [{ cells: ['내 컴퓨터', '서점'], then: [{ at: 0.8, state: 'checking', note: '고침', cells: ['내 컴퓨터', '작은 서점'] }] }, { cells: ['컨테이너', '서점'], then: [{ at: 2, state: 'new', note: '바로 보임', cells: ['컨테이너', '작은 서점'] }] }] }],
     },
     {

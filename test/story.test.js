@@ -113,3 +113,7 @@ test('카메라 레슨의 꺼진 물체에서는 점이 출발하지 않는다',
     }
   }
 });
+
+test('코드는 카드에서 넘치지 않게 한 줄이 39자를 넘지 않는다', () => {
+  for (const { short, sql, code } of steps) for (const line of (sql ?? code ?? '').split('\n')) assert.ok(line.length <= 39, `${short}: ${line}`);
+});

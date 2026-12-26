@@ -14,7 +14,7 @@ export const real = {
       kind: '개념', short: 'push와 pull', title: '레지스트리를 거쳐 서버로 갑니다',
       body: ['내 컴퓨터에서 만든 이미지를 <strong>레지스트리</strong>에 올리고(<code>push</code>), 서버가 받아 갑니다(<code>pull</code>).', '이미지 이름 앞에는 레지스트리 주소를 붙입니다. 이미 있는 층은 다시 보내지 않으므로, 두 번째부터는 <strong>바뀐 층만</strong> 오갑니다.', '회사 앱이라면 로그인한 사람만 볼 수 있는 비공개 저장소를 씁니다.'],
       ...SHIP, packets: [move('laptop', 'hub', 0, 'push'), move('hub', 'server', 1.8, 'pull')],
-      code: `docker tag my-shop:1.0 \\\n  ${REPO}:1.0\ndocker push ${REPO}:1.0\n\n# 서버에서\ndocker pull ${REPO}:1.0`,
+      code: `docker tag my-shop:1.0 \\\n  ${REPO}:1.0\ndocker push \\\n  ${REPO}:1.0\n\n# 서버에서\ndocker pull \\\n  ${REPO}:1.0`,
       cards: [{ title: 'my-shop:1.0이 있는 곳', lines: [{ text: '내 컴퓨터', state: 'new', note: '있음' }, { text: '레지스트리', then: [{ at: 1, state: 'new', note: '있음' }] }, { text: '서버', then: [{ at: 2.8, state: 'new', note: '있음' }] }] }],
     },
     {

@@ -29,7 +29,7 @@ export const schema = {
       kind: '개념', short: 'Prisma 스키마', title: 'model 하나가 표 하나입니다',
       body: ['<code>contract.prisma</code>에 <strong>model</strong>을 적습니다. 한 줄이 열 하나이고, 이름, 타입, 규칙 순서로 적습니다. <code>@id</code>는 행을 구별하는 기본키, <code>autoincrement()</code>는 번호를 자동으로 매기라는 뜻입니다.', '코드에서는 <code>Book</code>, DB에서는 <code>books</code>로 부르고 싶어 <code>@@map</code>으로 표 이름을 정했습니다. 저장한 뒤 <code>npx prisma contract emit</code>을 실행하면 이 모양이 타입스크립트의 타입이 됩니다. 아직 DB에는 표가 없습니다.'],
       ...table,
-      code: 'model Book {\n  id    Int @id @default(autoincrement())\n  title String\n  price Int\n\n  @@map("books")\n}',
+      code: 'model Book {\n  id Int @id @default(autoincrement())\n  title String\n  price Int\n\n  @@map("books")\n}',
     },
     {
       kind: '개념', short: 'Drizzle 스키마', title: '같은 표를 타입스크립트로 적습니다',
@@ -41,7 +41,7 @@ export const schema = {
       kind: '개념', short: '빈 값, 기본값', title: '적지 않았을 때의 뜻이 반대입니다',
       body: ['열마다 “비어 있어도 되는가”를 정해야 합니다. 두 ORM은 <strong>아무것도 적지 않았을 때</strong>가 반대입니다. Prisma는 꼭 있어야 하는 열이 되고, Drizzle은 비어도 되는 열이 됩니다. 그림은 그때의 <code>title</code> 열입니다.', '그래서 Drizzle에서 <code>.notNull()</code>을 빠뜨리면 제목 없는 책이 저장될 수 있습니다. 코드에서도 값이 <code>null</code>일 수 있는 타입이 됩니다.'],
       things: {}, trays: [{ label: 'Prisma', at: [0, 0], lines: [{ cells: ['필수'], at: 0.4, state: 'new' }] }, { label: 'Drizzle', at: [0, -230], back: true, lines: [{ cells: ['선택'], at: 1, state: 'checking' }] }],
-      cards: [{ title: '적는 법', cols: ['뜻', 'Prisma', 'Drizzle'], lines: timeline([[['꼭 있어야 함', 'String', 'text().notNull()'], 0.4], [['비어도 됨', 'String?', 'text()'], 1, '', 'checking'], [['겹치면 안 됨', '@unique', '.unique()'], 1.6, '', ''], [['없으면 0', '@default(0)', '.default(0)'], 2.2, '', '']]) }],
+      cards: [{ title: '적는 법', cols: ['뜻', 'Prisma', 'Drizzle'], lines: timeline([[['꼭 있음', 'String', 'text().notNull()'], 0.4], [['비어도 됨', 'String?', 'text()'], 1, '', 'checking'], [['겹침 없음', '@unique', '.unique()'], 1.6, '', ''], [['없으면 0', '@default(0)', '.default(0)'], 2.2, '', '']]) }],
     },
     {
       kind: '개념', short: '관계', title: '주문이 책의 번호를 가리킵니다',
@@ -61,7 +61,7 @@ export const schema = {
       kind: '개념', short: '연결 파일', title: '연결은 한 곳에서 만들어 나눠 씁니다',
       body: ['연결을 만드는 코드는 <strong>한 파일에만</strong> 두고, 필요한 곳에서 <code>db</code>를 가져다 씁니다. Prisma는 <code>db.ts</code>를 만들어 주고, Drizzle은 카드처럼 적습니다.', '이 <code>db</code>는 연결 몇 개를 열어 두고 돌려쓰는 <strong>커넥션 풀</strong>을 갖고 있습니다. 화면을 열 때마다 새로 만들면 풀이 계속 늘어나, DB가 받아 줄 수 있는 연결을 다 써 버립니다.'],
       ...CALL, packets: [0, 0.7, 1.4].flatMap((d, i) => talk(d, `요청 ${i + 1}`)),
-      code: "// src/db/index.ts (Drizzle)\nimport 'dotenv/config';\nimport { drizzle } from\n  'drizzle-orm/node-postgres';\nimport * as schema from './schema';\nexport const db = drizzle(\n  process.env.DATABASE_URL!, { schema });",
+      code: "// src/db/index.ts (Drizzle)\nimport 'dotenv/config';\nimport { drizzle } from\n  'drizzle-orm/node-postgres';\nimport * as schema from './schema';\nexport const db = drizzle(\n  process.env.DATABASE_URL!,\n  { schema });",
       cards: [{ title: '요청 100개가 올 때 (예)', cols: ['db를', 'DB 연결'], lines: still(['한 번만 만듦', '10개를 돌려씀'], ['요청마다 만듦', '100개를 엶']) }],
     },
     {
