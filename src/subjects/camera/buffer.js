@@ -93,7 +93,7 @@ export const buffer = {
     },
     {
       kind: '요약', short: '정리', title: '큰 것은 두고, 가리키기만 합니다',
-      body: ['<dl class="terms"><dt>버퍼와 번호표</dt><dd>이미지는 두고 번호표(핸들)만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>무엇을 어떤 크기로 함께 받을지 정한 것</dd></dl>', '이 버퍼를 실제로 채우는 곳이 HAL입니다.'],
+      body: ['<dl class="terms"><dt>버퍼와 번호표</dt><dd>이미지는 두고 번호표(핸들)만 넘깁니다</dd><dt>BufferQueue</dt><dd>몇 개의 버퍼를 돌려 씁니다</dd><dt>펜스</dt><dd>다 채웠다는 신호를 기다렸다 읽습니다</dd><dt>close()</dt><dd>다 쓴 이미지는 꼭 돌려줍니다</dd><dt>스트림 조합</dt><dd>무엇을 어떤 크기로 함께 받을지 정한 것</dd></dl>', '스트림이 무엇으로 이루어지는지는 다음 레슨에서 봅니다.'],
       ...FLOW, trays: [pool([0, 1, 2].map((i) => ({ cells: [i + 1], then: [{ at: 0.3 + i * 0.6, state: 'checking' }, { at: 1 + i * 0.6, state: 'new' }, { at: 3.6 + i * 0.6, state: '' }] })), '버퍼 3개')],
       packets: [0, 1, 2].flatMap((i) => frames(1 + i * 0.6, 1, 0, `${i + 1}번`)),
     },
