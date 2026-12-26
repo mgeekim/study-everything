@@ -22,6 +22,10 @@ export const os = {
     put(-26, -14, 18, box('blue', 20, 34, 26, 6)),
     put(28, 10, 18, box('green', 20, 34, 16, 6)),
   ],
+  look: {
+    names: { 자식: 'terminal', '민지의 앱': 'gridPhone', '준호의 앱': 'gridPhone', '손님 1': 'browser', '손님 2': 'browser', 셸: 'terminal', cat: 'terminal', ls: 'terminal', sort: 'terminal', '잠금 A': 'lock', '잠금 B': 'lock', '음악 앱의 장부': 'papers', '브라우저의 장부': 'papers', '스레드 1': 'cog', '스레드 2': 'cog' },
+    tile: (label) => (/폴더/.test(label) ? 'sheet' : undefined),
+  },
   lessons: [why, process, thread, schedule, memory, file, talk, io],
   soon: [],
 };

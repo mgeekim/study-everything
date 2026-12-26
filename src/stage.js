@@ -1,7 +1,8 @@
 // 무대: 물체, 연결선, 점, 카메라를 그리고 이야기를 재생한다.
 import { box, g, iso, pill, plate, svg } from './iso.js';
 import { ending, HOP, linesAt, REST } from './story.js';
-import { THINGS } from './things.js';
+import { LOADS, MOVES, TILES } from './shapes.js';
+import { model, THINGS } from './things.js';
 
 const clamp = (k) => Math.min(1, Math.max(0, k));
 const mix = (a, b, k) => a + (b - a) * k;
@@ -14,6 +15,7 @@ const GAP = 62;
 const LIFT = { hidden: 70, checking: 20, new: 12, bad: 12, passed: -4, lost: -8 };
 const SEEN = { hidden: 0, lost: 0.5 };
 const LAYER = 28;
+const JOLT = 0.35; // 점이 닿은 물체가 튀는 시간
 const tileAt = ({ at: [x, y], stack }, i) => (stack ? [x, y, i * LAYER] : [x + i * GAP, y, 0]);
 // 점선 판의 네 변 [왼쪽 x, 뒤 y, 오른쪽 x, 앞 y]
 const frame = ({ at: [x, y], stack, lines, slots = 0 }) => (stack ? [x - 76, y - 76, x + 76, y + 76] : [x - 44, y - 46, x + (Math.max(lines.length, slots) - 1) * GAP + 44, y + 46]);
@@ -22,12 +24,14 @@ const framesOf = (step) => [...(step.trays ?? []).map((tray) => ({ ...tray, fram
 const titled = (area) => svg('text', { transform: area.side ? `matrix(.866 -.5 .866 .5 ${iso(area.frame[2] + 24, area.frame[3] - 6)})` : `matrix(.866 .5 -.866 .5 ${nameAt(area)})` }, area.label);
 const nameAt = ({ frame: [x0, y0, , y1], back }) => iso(x0 + 10, back ? y0 - 38 : y1 + 22); // back: 이름을 표 뒤쪽에 적는다
 
+const movesIn = (body) => [...body.querySelectorAll('[data-move]')].map((el) => [el, MOVES[el.dataset.move], +el.dataset.phase]);
+
 export function createStage(root, cards, onTime) {
   const grid = g('grid');
   for (let i = -1600; i <= 1600; i += 40) grid.append(svg('path', { d: `M${iso(i, -1900)}L${iso(i, 1300)}M${iso(-1600, i - 300)}L${iso(1600, i - 300)}` }));
   const things = Object.entries(THINGS).map(([id, def]) => {
-    const label = g('');
-    return { ...def, id, text: def.label?.[0], tag: label, el: g(id, ...def.draw(), label), now: { x: 0, y: 0, on: 0 } };
+    const [label, body] = [g(''), g('', ...def.draw())];
+    return { ...def, id, text: def.label?.[0], tag: label, body, moves: movesIn(body), el: g(id, body, label), now: { x: 0, y: 0, on: 0 } };
   });
   const [wires, dots, notes, plates, joins, tiles] = ['wires', 'packets', 'notes', 'plates', 'joins', 'tiles'].map((cls) => g(cls));
   const world = g('world', grid, ...things.filter((x) => x.flat).map((x) => x.el), plates, joins, wires, tiles, ...things.filter((x) => !x.flat).map((x) => x.el), dots, notes);
@@ -36,7 +40,7 @@ export function createStage(root, cards, onTime) {
   // u는 단계가 바뀐 뒤 흐른 시간, t는 이야기의 시각이다
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const overlay = matchMedia('(min-width: 1000px)');
-  let step, u = 0, t = 0, paused = still, cam, camFrom, links = {}, trayKey = '', traysFresh;
+  let step, look = {}, life = 0, u = 0, t = 0, paused = still, cam, camFrom, links = {}, trayKey = '', traysFresh;
 
   // lane: 같은 두 물체 사이에 선을 여럿 놓을 때 옆으로 비키는 거리
   function line(from, to, lane = 0) {
@@ -95,9 +99,19 @@ export function createStage(root, cards, onTime) {
     return middle;
   }
 
-  function show(next) {
+  // 주제의 look.names는 이름표나 물체 id로 모양을 고른다. 이름을 바꿔 단 물체는 이름표가 먼저다
+  function dress(x) {
+    const shape = look.names?.[step.labels?.[x.id] ?? x.text] ?? look.names?.[x.id];
+    if (!x.label || x.shape === shape) return;
+    x.shape = shape;
+    x.body.replaceChildren(...(shape ? model(x.tone ?? 'violet', shape) : x.draw()));
+    x.moves = movesIn(x.body);
+  }
+
+  function show(next, dressing) {
     const before = links;
     step = next;
+    look = dressing;
     camFrom = cam;
     u = still ? 99 : 0;
     t = still ? ending(step) : -1;
@@ -109,6 +123,7 @@ export function createStage(root, cards, onTime) {
       x.was = { ...x.now };
       x.to = at ? { x: at[0], y: at[1], on: 1 } : { ...x.now, on: 0 };
       x.delay = fresh ? 0.2 + order++ * 0.12 : 0;
+      if (at) dress(x);
       const text = step.labels?.[x.id] ?? x.text;
       if (at && text && x.shown !== text) x.tag.replaceChildren(pill((x.shown = text), 0, x.label[1]));
     }
@@ -131,7 +146,7 @@ export function createStage(root, cards, onTime) {
       const text = line.tile ?? line.cells[0];
       return x.stack
         ? g('tile', box('violet', 60, 60, LAYER, 8), svg('text', { transform: `matrix(.866 .5 0 1 ${iso(0, 60, LAYER / 2 - 5)})` }, text)) // 이름은 앞면에 적는다
-        : g('tile', box(line.tone ?? 'violet', 25, 25, 16, 8), svg('text', { class: 'name', y: -11 }, text));
+        : g('tile', ...(TILES[look.tile?.(x.label)]?.(line.tone ?? 'violet') ?? [box(line.tone ?? 'violet', 25, 25, 16, 8)]), svg('text', { class: 'name', y: -11 }, text));
     })));
     joins.replaceChildren(...(step.joins ?? []).map(({ from, to }) => {
       const [a, b] = [tileAt(trays[from[0]], from[1]), tileAt(trays[to[0]], to[1])];
@@ -142,7 +157,7 @@ export function createStage(root, cards, onTime) {
     }));
     dots.replaceChildren(...(step.packets ?? []).map((p) => {
       p.path = line(p.from, p.to, p.lane);
-      const shape = p.kind === 'write' ? svg('rect', { class: 'dot', x: -7, y: -7, width: 14, height: 14, rx: 3 }) : svg('circle', { class: 'dot', r: 7 });
+      const shape = p.kind === 'write' ? g('', ...LOADS[look.load?.(p) ?? 'block']()) : svg('circle', { class: 'dot', r: 7 });
       return g(p.kind, svg('circle', { class: 'ring' }), shape, g('', ...(p.tag ? [pill(p.tag, 0, step.low ? 26 : -26, 'small')] : [])));
     }));
     notes.replaceChildren(...(step.notes ?? []).map((n) => {
@@ -162,16 +177,25 @@ export function createStage(root, cards, onTime) {
     world.style.setProperty('--label', big);
     const away = 14 * (big - 1);
 
+    const hits = (step.packets ?? []).filter((p) => !p.stop && t > p.end && t < p.end + JOLT);
     for (const x of things) {
       const p = clamp((u - x.delay) / (x.to.on ? 0.7 : 0.35));
       for (const key of ['x', 'y', 'on']) x.now[key] = mix(x.was[key], x.to[key], key === 'on' ? p : inOut(p));
-      const z = x.to.on ? 60 * (1 - settle(p)) * (1 - x.was.on) : -20 * p * x.was.on;
+      const hit = hits.findLast((h) => h.to === x.id); // 점이 닿으면 살짝 튄다
+      const z = (x.to.on ? 60 * (1 - settle(p)) * (1 - x.was.on) : -20 * p * x.was.on) + (hit ? 6 * Math.sin((Math.PI * (t - hit.end)) / JOLT) : 0);
       x.el.setAttribute('transform', `translate(${iso(x.now.x, x.now.y, x.flat ? 0 : z)})`);
       if (x.label) x.tag.setAttribute('transform', `translate(0 ${Math.sign(x.label[1]) * away})`);
       x.el.style.opacity = clamp(x.now.on * 1.6);
       x.el.style.display = x.now.on ? '' : 'none';
       const [offAt, onAt = Infinity] = [step.off?.[x.id] ?? Infinity].flat(); // 꺼진 시각, 또는 [꺼진 시각, 다시 켜진 시각]
-      x.el.dataset.state = t >= offAt && t < onAt ? 'off' : '';
+      const off = t >= offAt && t < onAt;
+      x.el.dataset.state = off ? 'off' : '';
+      if (!x.now.on || off) continue; // 꺼진 물체는 움직이지 않는다
+      for (const [el, how, phase] of x.moves) {
+        const [transform, seen = 1] = how(life, phase);
+        el.setAttribute('transform', transform);
+        el.style.opacity = seen;
+      }
     }
     for (const w of wires.children) {
       const [from = -Infinity, until = Infinity] = w.shown;
@@ -223,6 +247,7 @@ export function createStage(root, cards, onTime) {
     last = time;
     if (!paused && step) {
       u += dt;
+      life += dt; // 톱니와 불빛의 시계. 단계가 바뀌어도 이어진다
       t += dt;
       if (t > ending(step) + REST) t = 0;
       draw();
@@ -232,9 +257,9 @@ export function createStage(root, cards, onTime) {
   new ResizeObserver(draw).observe(root);
 
   return {
-    show(next) {
+    show(next, dressing = {}) {
       paused = still;
-      show(next);
+      show(next, dressing);
     },
     // 레슨을 떠날 때 비워 두면 다음 레슨은 빈 무대에서 시작한다
     close() {

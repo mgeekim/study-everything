@@ -5,6 +5,7 @@ import { ending, linesAt } from '../src/story.js';
 import { subjects } from '../src/subjects/index.js';
 import { books, customers, orders } from '../src/subjects/database/shop.js';
 import { why } from '../src/subjects/database/why.js';
+import { LOADS, SHAPES, TILES } from '../src/shapes.js';
 import { THINGS } from '../src/things.js';
 
 // 아래 공통 검사는 새 주제와 레슨을 추가하면 저절로 함께 적용된다
@@ -116,4 +117,14 @@ test('카메라 레슨의 꺼진 물체에서는 점이 출발하지 않는다',
 
 test('코드는 카드에서 넘치지 않게 한 줄이 39자를 넘지 않는다', () => {
   for (const { short, sql, code } of steps) for (const line of (sql ?? code ?? '').split('\n')) assert.ok(line.length <= 39, `${short}: ${line}`);
+});
+
+test('주제마다 고른 모양은 실제로 있고, 그 이름을 쓰는 물체가 있다', () => {
+  for (const { id, look, lessons } of subjects) {
+    const all = lessons.flatMap((l) => l.steps);
+    const used = new Set(all.flatMap(({ things, labels = {} }) => Object.keys(things).flatMap((k) => (THINGS[k].label ? [k, labels[k] ?? THINGS[k].label[0]] : []))));
+    for (const [name, shape] of Object.entries(look.names)) assert.ok(SHAPES[shape] && used.has(name), `${id} ${name} ${shape}`);
+    for (const t of all.flatMap((s) => s.trays ?? [])) assert.ok([undefined, ...Object.keys(TILES)].includes(look.tile?.(t.label)), `${id} ${t.label}`);
+    for (const p of all.flatMap((s) => s.packets ?? []).filter((q) => q.kind === 'write')) assert.ok([undefined, ...Object.keys(LOADS)].includes(look.load?.(p)), `${id} ${p.tag}`);
+  }
 });

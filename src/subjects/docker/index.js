@@ -21,6 +21,10 @@ export const docker = {
     ...[['violet', -20], ['gold', 16], ['green', 52]].map(([tone, x]) => put(x, 0, 52, crate(tone, 16, 27, 26))),
     put(16, 0, 78, crate('red', 16, 27, 26)),
   ],
+  look: {
+    names: { '내 컴퓨터': 'terminal', file: 'papers' },
+    load: () => 'crate',
+  },
   lessons: [why, run, build, connect, compose, real],
   soon: [],
 };

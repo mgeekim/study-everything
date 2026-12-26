@@ -29,6 +29,11 @@ export const network = {
     put(-62, 62, 12, box('green', 20, 20, 24, 7)),
     put(62, 62, 12, box('red', 20, 20, 24, 7)),
   ],
+  look: {
+    names: { 텔레비전: 'tv', '텔레비전 .11': 'tv', '텔레비전 …::11': 'tv', 폰: 'gridPhone', '휴대폰 앱': 'cartPhone', '서점 서버': 'store', 서점: 'store', '어딘가의 서점': 'store', '결제 회사': 'bank', '다른 네트워크': 'cloud', '가까운 CDN': 'cloud', '채팅 서버': 'chatPhone', '파일 서버': 'cabinet', 루트: 'directory', 'example 담당': 'directory' },
+    tile: (label) => (/조각/.test(label) ? 'envelope' : undefined),
+    load: () => 'envelope',
+  },
   lessons: [why, address, home, packets, http, secure, memory, origin, fast, talk, proxy],
   soon: [],
 };

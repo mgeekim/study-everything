@@ -23,6 +23,11 @@ export const android = {
       ...['blue', 'green', 'gold', 'red', 'violet', 'orange'].map((tone, i) => icon(15 + (i % 3) * 27, 18 + Math.floor(i / 3) * 28, tone)),
       svg('path', { class: 'icon', d: 'M38 98h28' })),
   ],
+  look: {
+    names: { '홈 앱': 'gridPhone', '작업 스레드': 'cog', RenderThread: 'cog', 부트로더: 'power', '푸시 서버': 'bell', 'Play 서비스': 'bell', GPU: 'chip' },
+    tile: (label) => (/메시지 큐/.test(label) ? 'envelope' : /앱|프로세스/.test(label) ? 'phone' : undefined),
+    load: () => 'crate',
+  },
   lessons: [map, boot, launch, binder, life, thread, draw, rest],
   soon: [],
 };

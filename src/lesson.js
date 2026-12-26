@@ -73,7 +73,7 @@ export function openLesson(subject, lesson, i, next) {
   const now = $('steps').children[i];
   $('steps').scrollLeft = now.offsetLeft - ($('steps').clientWidth - now.offsetWidth) / 2;
   $('panel').scrollTop = 0;
-  stage.show(step);
+  stage.show(step, subject.look);
 }
 
 

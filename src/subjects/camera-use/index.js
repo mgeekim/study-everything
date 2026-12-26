@@ -18,6 +18,10 @@ export const cameraUse = {
       svg('circle', { class: 'app-icon gold', cx: 52, cy: 45, r: 7 }),
       svg('circle', { class: 'app-icon red', cx: 52, cy: 88, r: 11 })),
   ],
+  look: {
+    names: { 메신저: 'chatPhone', '미디어 저장소': 'cabinet' },
+    load: (p) => (/^(sensor|isp)/.test(p.from) ? 'photo' : 'ticket'),
+  },
   lessons: [adjust, shoot, outside],
   soon: [],
 };

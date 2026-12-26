@@ -197,8 +197,8 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 /* 무대 */
 .grid path { stroke: var(--grid); fill: none; }
 .solid { --tone: var(--blue); }
-.solid.sand { --tone: var(--slab); }
-.solid.violet { --tone: var(--violet); }
+:is(.solid, .paint).sand { --tone: var(--slab); }
+:is(.solid, .paint).violet { --tone: var(--violet); }
 .left { fill: var(--tone); }
 .right { fill: color-mix(in srgb, var(--tone) 88%, var(--edge)); }
 .top { fill: color-mix(in srgb, var(--tone) 38%, #fff); }
@@ -207,6 +207,15 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 .shadow { fill: var(--edge); opacity: .2; filter: url(#soft); }
 .groove { fill: none; stroke: var(--edge); stroke-width: 2; opacity: .35; }
 .icon { fill: none; stroke: var(--edge); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.paint { --tone: var(--blue); fill: var(--tone); stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; }
+.paint.white { --tone: #fff; }
+.paint.dark { --tone: #33415e; }
+.paint.sky { --tone: #cfe3fb; }
+.glow { fill: none; stroke: #8df0b4; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.shackle { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.faint, .tile .mark { opacity: .35; }
+.mark { fill: none; stroke: var(--edge); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.packets .mark { stroke: #fff; stroke-width: 1.6; }
 .antenna { stroke: var(--ink); } /* 도형 밖으로 나온 선 */
 #stage text { fill: var(--ink); font: 700 15px var(--sans); text-anchor: middle; }
 #stage .name, #stage .tile text { fill: var(--edge); }
@@ -228,15 +237,15 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 .pill.small .lip { display: none; }
 .pill.bad rect:not(.lip) { fill: var(--bad); }
 #stage .pill.bad text { fill: var(--bad-ink); }
-.solid.red { --tone: var(--red); }
-.solid.orange { --tone: var(--orange); }
-.solid.gold { --tone: var(--gold); }
-.solid.paper { --tone: #fff; }
+:is(.solid, .paint).red { --tone: var(--red); }
+:is(.solid, .paint).orange { --tone: var(--orange); }
+:is(.solid, .paint).gold { --tone: var(--gold); }
+:is(.solid, .paint).paper { --tone: #fff; }
 .solid.paper .top { fill: #fff; }
 .ruled { fill: none; stroke: var(--dash); stroke-width: 3; stroke-linecap: round; }
-.solid.teal { --tone: var(--teal); }
-.solid.pink { --tone: var(--pink); }
-[data-state='off'] .solid.solid { --tone: var(--off); }
+:is(.solid, .paint).teal { --tone: var(--teal); }
+:is(.solid, .paint).pink { --tone: var(--pink); }
+[data-state='off'] :is(.solid, .paint):is(.solid, .paint) { --tone: var(--off); }
 [data-state='off'] .icon, #stage [data-state='off'] .name { opacity: .45; }
 .solid path { transition: fill .25s; }
 
@@ -300,4 +309,4 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
   * { transition: none !important; }
 }
 h1[tabindex]:focus { outline: none; }
-.solid.green { --tone: var(--green); }
+:is(.solid, .paint).green { --tone: var(--green); }

@@ -25,6 +25,11 @@ export const kubernetes = {
     put(-34, -34, 46, wheel()),
     ...[[54, -48, 'violet'], [-48, 54, 'green'], [50, 50, 'blue']].flatMap(([x, y, tone]) => [put(x, y, 12, box('sand', 30, 30, 8, 7)), put(x, y, 20, crate(tone, 20, 22, 26))]),
   ],
+  look: {
+    names: { 손님: 'cartPhone', '클러스터 DNS': 'directory' },
+    tile: (label) => (/파드|^1\.|켜진/.test(label) ? 'crate' : undefined),
+    load: () => 'sheet',
+  },
   lessons: [why, inside, pod, deploy, service, config, operate],
   soon: [],
 };

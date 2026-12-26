@@ -20,6 +20,11 @@ export const orm = {
     put(-34, 46, 12, box('paper', 46, 6, 66, 6)),
     onFace(-80, 52, 78, svg('path', { class: 'icon', d: 'M28 20l-12 13 12 13M64 20l12 13-12 13M52 16L40 50' })),
   ],
+  look: {
+    names: { registry: 'books', ORM: 'console', 'ORM 명령': 'terminal', 'Git 저장소': 'cloud', '배포 도구': 'truck', '프로젝트 폴더': 'papers' },
+    tile: (label) => (/책|books/.test(label) ? 'book' : undefined),
+    load: () => 'sheet',
+  },
   lessons: [start, schema, migrate, query, version, compare, teammate],
   soon: [],
 };

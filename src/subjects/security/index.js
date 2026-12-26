@@ -17,6 +17,10 @@ export const security = {
     put(0, 34, 12, box('orange', 74, 14, 58, 6)),
     onFace(-74, 48, 70, svg('path', { class: 'icon', d: 'M58 26h32v24h-32zM64 26v-6a10 10 0 0 1 20 0v6M74 35v6' })),
   ],
+  look: {
+    names: { 공유기: 'connector', WAF: 'funnel', '거르는 곳': 'funnel', 'VPN 서버': 'lock', 'VPN 회사': 'lock', '회사 방화벽': 'wall', '서점 서버': 'store', '진짜 서점': 'store', '가짜 서점': 'store', IDS: 'lens', '파일 서버': 'cabinet', '공격자의 통신사': 'cloud', '모아 둔 기록': 'books' },
+    load: () => 'envelope',
+  },
   lessons: [threat, firewall, tunnel, web, flood],
   soon: [],
 };

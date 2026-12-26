@@ -20,6 +20,11 @@ export const git = {
     ...[-78, -26, 26, 78].map((x) => put(x, -30, 12, box(x === 78 ? 'green' : 'teal', 17, 17, 20, 7))),
     ...[-8, 38].map((x) => put(x, 42, 12, box('gold', 17, 17, 20, 7))),
   ],
+  look: {
+    names: { '원격 저장소': 'cloud', GitHub: 'cloud', '원래 저장소': 'cloud', '내 fork': 'cloud', '공유 폴더': 'cabinet', stash: 'cabinet', '작업 폴더': 'papers' },
+    tile: (label) => (/^(main|cart|옛|새|커밋|merge|rebase)/.test(label) ? 'disc' : /파일|폴더|blob|tree/.test(label) ? 'sheet' : undefined), // 커밋은 원판
+    load: (p) => (/\./.test(p.tag) ? 'sheet' : 'block'),
+  },
   lessons: [why, commit, inside, branch, undo, remote, history],
   soon: [],
 };

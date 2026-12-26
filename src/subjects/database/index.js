@@ -25,6 +25,11 @@ export const database = {
     put(16, 58, 12, box('paper', 50, 6, 64, 6)),
     onFace(-34, 64, 76, svg('path', { class: 'table-head', d: 'M6 7H94V23H6Z' }), svg('path', { class: 'table-line', d: 'M6 23H94M6 36H94M6 49H94M34 7V58M64 7V58' })),
   ],
+  look: {
+    names: { '모아 둔 데이터': 'papers' },
+    tile: (label) => (/책/.test(label) ? 'book' : /주문/.test(label) ? 'sheet' : /고객|회원/.test(label) ? 'disc' : undefined),
+    load: () => 'row',
+  },
   lessons: [why, tables, sql, join, group, design, safe, shared, knowhow, schema, kinds, real],
   soon: [],
 };

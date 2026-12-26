@@ -31,6 +31,11 @@ export const camera = {
       ...[[28, 27], [28, 57], [58, 42]].map(([x, y]) => svg('g', { class: 'lens', transform: `translate(${x} ${y})` }, svg('circle', { r: 13 }), svg('circle', { r: 7 }), svg('circle', { r: 2, cx: -2.5, cy: -2.5 }))),
       svg('circle', { class: 'flash', cx: 59, cy: 20, r: 4 })),
   ],
+  look: {
+    names: { CameraX: 'camera', '카메라 확장': 'frame', VTS: 'lens' },
+    tile: (label) => (/버퍼|이미지|프레임|미리보기|찍힌|메모리/.test(label) ? 'photo' : undefined),
+    load: (p) => (/^(sensor|isp)/.test(p.from) ? 'photo' : 'ticket'), // 층 사이에는 이미지가 아니라 번호표가 오간다
+  },
   lessons: [map, photo, words, api, app, preview, service, request, buffer, hal, inside, hardware, bringup, aaa, shot, multi, debug],
   soon: [],
 };

@@ -24,6 +24,11 @@ export const androidApp = {
       svg('path', { class: 'icon', d: 'M16 74h72M16 84h50', 'stroke-dasharray': '6 6' })),
     put(50, 68, 12, box('orange', 34, 12, 16, 6)),
   ],
+  look: {
+    names: { 안드로이드: 'gridPhone', ViewModel: 'console', 배지: 'cartPhone', 목록: 'listPhone', '장바구니 화면': 'cartPhone', '목록 화면': 'listPhone', '상세 화면': 'bookPhone', '책 화면': 'bookPhone', TalkBack: 'soundPhone', '알림 담당': 'bell', 저장소: 'cabinet', '가짜 저장소': 'cabinet', '진짜 저장소': 'cabinet', Keystore: 'safe', '서점 서버': 'store', '서점 웹사이트': 'browser', '오류 모음': 'bin', '결제 회사': 'bank', '사진 선택기': 'frame', 'Google Play': 'cloud', '안드로이드 8': 'gridPhone' },
+    tile: (label) => (/책|처음|새 책/.test(label) ? 'book' : /폰|창$|버튼/.test(label) ? 'phone' : undefined),
+    load: () => 'row',
+  },
   lessons: [state, parts, flow, store, devices, safe, fast, release],
   soon: [],
 };

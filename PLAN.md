@@ -10,7 +10,7 @@
 ## 구조
 
 - `src/subjects/<주제>/`: 주제 정보(`index.js`)와 레슨 데이터
-- `src/story.js`: 이야기 시간표 도구 / `src/things.js`: 무대에 놓는 물체 / `src/iso.js`: 도형
+- `src/story.js`: 이야기 시간표 도구 / `src/things.js`: 무대에 놓는 물체 / `src/shapes.js`: 물체 위에 놓는 모형과 블록, 점의 모양 / `src/iso.js`: 도형
 - `src/stage.js`: 재생 / `src/lesson.js`: 레슨 화면 / `src/pages.js`: 홈과 주제 화면 / `src/main.js`: 주소
 
 화면은 이야기 시각 `t`만으로 정해진다. 새 움직임도 이 원칙을 지키면 멈춤·다시 보기·건너뛰기가 그대로 동작한다.

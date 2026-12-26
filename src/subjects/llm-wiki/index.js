@@ -19,6 +19,11 @@ export const llmWiki = {
     put(44, 4, 12, box('blue', 24, 24, 16, 7)),
     put(8, 62, 12, box('green', 24, 24, 16, 7)),
   ],
+  look: {
+    names: { LLM: 'robot', 원문: 'papers', 위키: 'books', 검색: 'lens' },
+    tile: () => 'sheet',
+    load: () => 'sheet',
+  },
   lessons: [what, shape, work, trust],
   soon: [],
 };
