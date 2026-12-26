@@ -17,6 +17,8 @@ const table = () => ({ label: ['표', -118], front: 60, back: 90, size: [100, 17
 const chip = () => svg('path', { class: 'icon', d: `M${[[-20, -20], [20, -20], [20, 20], [-20, 20]].map(([x, y]) => iso(x, y, 68)).join('L')}z` });
 // 받침 위의 컨테이너. 쿠버네티스의 파드
 const pod = (tone) => ({ label: ['파드', -132], front: 72, back: 116, size: [100, 190, 62], draw: () => [box('sand', 56, 56, 12, 14), put(0, 0, 12, crate(tone, 38, 42, 52))] });
+// 상자 왼쪽 앞면의 벽돌 줄눈
+const bricks = () => svg('path', { class: 'icon', d: [17, 34, 51].map((z) => `M${iso(-46, 46, z)}L${iso(46, 46, z)}`).concat([[-15, 0], [15, 0], [0, 17], [-15, 34], [15, 34], [0, 51]].map(([x, z]) => `M${iso(x, 46, z)}L${iso(x, 46, z + 17)}`)).join('') });
 const antenna = () => svg('path', { class: 'icon antenna', d: [-28, 0, 28].map((x) => `M${iso(x, -36, 22)}v-46`).join('') });
 const notebook = (title) => ({ label: [title, 84], front: 60, back: 118, size: [105, 125, 118], draw: () => [put(0, -40, 8, box('blue', 62, 5, 62, 6)), box('sand', 66, 44, 8, 10)] });
 const seat = (tone) => () => [box('sand', 54, 54, 12, 12), person(tone, 0, 0)];
@@ -97,8 +99,10 @@ export const THINGS = {
   server: tower('서버', 'sand', rack),
   router: { label: ['공유기', -132], front: 64, back: 100, size: [95, 190, 60], draw: () => [antenna(), box('gold', 50, 50, 22, 10)] },
   balancer: tower('로드 밸런서', 'gold', gear),
+  firewall: tower('방화벽', 'orange', bricks),
   laptop: notebook('내 컴퓨터'),
   laptopB: notebook('동료 컴퓨터'),
+  attacker: { label: ['공격자', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('red') },
   junho: { label: ['준호', 82], front: 68, back: 68, size: [100, 70, 118], draw: seat('orange') },
   customer: { label: ['손님', 122], front: 102, back: 102, size: [155, 100, 158], draw: () => [box('sand', 88, 88, 12, 14), person('green', -40, 24), person('orange', 6, -34), person('blue', 40, 18), person('orange', -4, 42)] },
 };

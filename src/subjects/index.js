@@ -9,6 +9,7 @@ import { kubernetes } from './kubernetes/index.js';
 import { network } from './network/index.js';
 import { orm } from './orm/index.js';
 import { os } from './os/index.js';
+import { security } from './security/index.js';
 import { system } from './system/index.js';
 
-export const subjects = [git, os, database, orm, network, docker, kubernetes, system, android, camera, cameraUse];
+export const subjects = [git, os, database, orm, network, security, docker, kubernetes, system, android, camera, cameraUse];

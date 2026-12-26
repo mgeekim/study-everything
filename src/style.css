@@ -38,6 +38,7 @@
   --teal: #6fcbd0;
   --pink: #eba0c8;
   --lime: #bcd672;
+  --brick: #d39a78;
   --write: light-dark(#4a5a8c, #93a5dd);
   --slab: #d6e0ec;
   --off: #bfc9d6;
@@ -211,6 +212,7 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 .person path { fill: var(--green); stroke: var(--edge); stroke-width: 2; }
 .person.orange path { fill: var(--orange); }
 .person.blue path { fill: var(--blue); }
+.person.red path { fill: var(--red); }
 .person circle { fill: #fff; stroke: var(--edge); stroke-width: 2; }
 .pill rect { fill: var(--paper); stroke: var(--line); stroke-width: 1.8; }
 .pill .lip { fill: var(--line); }
@@ -224,6 +226,7 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 .pill.bad rect:not(.lip) { fill: var(--bad); }
 #stage .pill.bad text { fill: var(--bad-ink); }
 .solid.red { --tone: var(--red); }
+.solid.orange { --tone: var(--orange); }
 .solid.gold { --tone: var(--gold); }
 .solid.paper { --tone: #fff; }
 .solid.paper .top { fill: #fff; }
