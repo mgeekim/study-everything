@@ -68,8 +68,9 @@ header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin
 #crumbs a:hover, .brand:hover span { text-decoration: underline; text-underline-offset: 5px; }
 #crumbs h1 { font-size: 16px; line-height: 1.5; }
 
-#theme { flex: none; display: grid; place-items: center; width: 44px; margin-left: auto; padding: 0; }
-#theme svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#search, #theme { flex: none; display: grid; place-items: center; width: 44px; padding: 0; }
+#search { margin-left: auto; }
+:is(#search, #theme) svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 [data-theme='light'] .sun, [data-theme='dark'] .moon { display: none; }
 
 /* 홈: 주제마다 섬 하나. 주제가 늘면 칸이 늘어난다 */
@@ -122,6 +123,18 @@ header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin
 .lessons .soon { border: 1.5px dashed var(--rule); color: var(--soft); }
 .lessons .soon i { border-color: var(--rule); background: none; }
 .lessons .soon strong { font-weight: 400; }
+
+/* 검색 */
+#page label { display: block; margin-bottom: 14px; }
+#query { width: 100%; min-height: 48px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: 16px var(--sans); }
+.count { margin: 14px 0; color: var(--soft); }
+.found { display: grid; gap: 10px; }
+.found a { display: block; padding: 12px 18px; border: 1.5px solid var(--rule); border-radius: 11px; background: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
+.found a:hover { background: var(--hover); }
+.found small { display: block; color: var(--soft); font-size: 13px; }
+.found strong { margin-right: 4px; font-size: 17px; }
+.found p { color: var(--soft); font-size: 14px; }
+.found mark { border-radius: 3px; background: var(--busy); color: var(--ink); }
 
 button { min-height: 44px; padding: 6px 16px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: 700 14px var(--sans); box-shadow: 0 3px 0 var(--line); cursor: pointer; }
 button:hover:not(:disabled) { background: var(--hover); }
@@ -305,6 +318,9 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
   .view { height: 370px; }
   .card th, .card td { padding-inline: 6px; }
   .pager { margin-inline: -14px; padding-inline: 14px; }
+}
+@media (max-width: 359.98px) {
+  .brand span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

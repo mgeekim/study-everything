@@ -7,11 +7,14 @@
 
 홈 `#/`(주제 목록) → 주제 `#/database`(레슨 목록) → 레슨 `#/database/why/3`(단계)
 
+검색 `#/search/<검색어>`: 헤더의 단추나 `/` 키로 어디서나 연다
+
 ## 구조
 
 - `src/subjects/<주제>/`: 주제 정보(`index.js`)와 레슨 데이터
 - `src/story.js`: 이야기 시간표 도구 / `src/things.js`: 무대에 놓는 물체 / `src/shapes.js`: 물체 위에 놓는 모형과 블록, 점의 모양 / `src/iso.js`: 도형
-- `src/stage.js`: 재생 / `src/lesson.js`: 레슨 화면 / `src/pages.js`: 홈과 주제 화면 / `src/main.js`: 주소
+- `src/stage.js`: 재생 / `src/lesson.js`: 레슨 화면 / `src/pages.js`: 홈과 주제, 검색 화면 / `src/main.js`: 주소
+- `src/search.js`: 글을 모아 찾는 순수 함수. 새 주제와 레슨은 저절로 검색된다
 
 화면은 이야기 시각 `t`만으로 정해진다. 새 움직임도 이 원칙을 지키면 멈춤·다시 보기·건너뛰기가 그대로 동작한다.
 
