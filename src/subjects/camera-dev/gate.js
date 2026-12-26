@@ -57,7 +57,7 @@ export const gate = {
     },
     {
       kind: '개념', short: '합성 스트림', title: 'HAL이 못 만드는 형식을 만듭니다',
-      body: ['앱이 HEIC 사진을 부탁했는데 HAL은 이 형식을 모를 수 있습니다. 카메라 서비스가 HAL에서 <strong>압축하지 않은 이미지</strong>를 받아 인코더에 맡기고, 완성된 사진 한 장을 앱에 넘깁니다.', '앱에는 스트림 하나로 보이지만 안에서는 여럿을 합친 것이라 <strong>합성 스트림</strong>이라고 합니다. 심도 사진과 울트라 HDR 사진에도 같은 방법을 씁니다. 하나가 실패하면 모두 실패로 알려야 하는 점이 까다롭습니다.'],
+      body: ['앱이 HEIC 사진을 부탁했는데 HAL은 이 형식을 모를 수 있습니다. 카메라 서비스가 HAL에서 <strong>압축하지 않은 이미지</strong>를 받아 인코더에 맡기고, 완성된 사진 한 장을 앱에 넘깁니다.', '앱에는 스트림 하나로 보이지만 안에서는 여럿을 합친 것이라 <strong>합성 스트림</strong>이라고 합니다. 심도 사진은 JPEG와 거리 정보를, 울트라 HDR 사진은 색이 더 풍부한 이미지를 받아 만듭니다. 안쪽 스트림의 실패는 숨기고, 사진을 못 만들 때만 앱에 <strong>한 번</strong> 알립니다. 촬영 정보가 담긴 작은 스트림은 그림에서 줄였습니다.'],
       legend: { ...handles, write: '번호표' }, things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], codec: [-290, -280] }, links: [['camapp', 'service'], ['service', 'hal'], ['service', 'codec']], zones: LINE.zones,
       packets: [ask('camapp', 'service', 0, 'HEIC로'), ask('service', 'hal', 1.2, '압축 없이'), image('hal', 'service', 2.8, 'YUV'), image('service', 'codec', 4, 'YUV'), image('codec', 'service', 5.8, '조각들'), image('service', 'camapp', 7.2, 'HEIC')], notes: [{ on: 'codec', at: 5, until: 5.7, text: '압축' }, { on: 'service', at: 6.8, until: 7.5, text: '합치기' }],
     },
