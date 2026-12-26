@@ -46,9 +46,9 @@ export const map = {
     },
     {
       kind: '개념', short: '프레임워크', title: '카메라도 프레임워크의 일부입니다',
-      body: ['<strong>안드로이드 프레임워크</strong>는 화면, 알림, 위치처럼 앱이 쓰는 기능을 제공하는 부분입니다. 그중 카메라를 맡은 부분이 <strong>카메라 프레임워크</strong>이고, Camera2 API와 카메라 서비스로 이루어집니다.', '둘은 사는 곳이 다릅니다. API는 앱 프로세스 안에, 서비스는 <code>cameraserver</code>에 있습니다. 그래서 이 주제에서는 둘을 나눠 그립니다. 자리가 모자라면 Camera2 API를 줄이고 앱과 카메라 서비스를 바로 잇습니다.'],
+      body: ['<strong>안드로이드 프레임워크</strong>는 화면, 알림, 위치처럼 앱이 쓰는 기능을 제공하는 부분입니다. 그중 카메라를 맡은 부분이 <strong>카메라 프레임워크</strong>이고, Camera2 API와 카메라 서비스로 이루어집니다.', '앞에서 본 것처럼 둘은 다른 프로세스에서 돌기 때문에, 이 주제에서는 둘을 나눠 그립니다. 자리가 모자라면 Camera2 API를 줄이고 앱과 카메라 서비스를 바로 잇습니다.'],
       things: {}, trays: tower('Camera2 API', '서비스'),
-      cards: [{ title: '카메라 프레임워크', cols: ['이름', '사는 곳'], lines: [{ cells: ['Camera2 API', '앱 프로세스'], state: 'new' }, { cells: ['카메라 서비스', 'cameraserver'], state: 'new' }] }],
+      cards: [{ title: '카메라 프레임워크', cols: ['이름', '맡은 일'], lines: [{ cells: ['Camera2 API', '앱이 부르는 함수'], state: 'new' }, { cells: ['카메라 서비스', '검사하고 순서 정하기'], state: 'new' }] }],
     },
     {
       kind: '요약', short: '정리', title: '카메라 시스템의 지도',

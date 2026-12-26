@@ -8,7 +8,7 @@ const frames = [1, 2, 3, 4, 5, 6];
 export const preview = {
   id: 'preview',
   title: '화면에 맞추기',
-  summary: 'CameraX의 쓰임새, 회전과 비율, 이미지 분석, 플래시, 손떨림 보정',
+  summary: 'CameraX의 쓰임새, 회전과 비율, 이미지 분석, 손떨림 보정',
   legend,
   steps: [
     {
@@ -57,12 +57,6 @@ export const preview = {
       cards: [{ title: '한 장 분석에 세 장 걸릴 때', lines: frames.map((n, i) => ({ text: `${n}번 이미지`, at: 0.4 + i * 0.5, then: i % 3 === 0 ? [{ at: 0.6 + i * 0.5, state: 'new', note: '분석' }] : [{ at: 0.9 + i * 0.5, state: 'passed', note: '건너뜀' }] })) }],
     },
     {
-      kind: '개념', short: '플래시', title: '플래시와 손전등은 다르게 켭니다',
-      body: ['<strong>플래시</strong>는 사진을 찍는 순간에 맞춰 터집니다. 어두울 때만 켤지, 항상 켤지는 노출 방식(<code>CONTROL_AE_MODE</code>)으로 정합니다.', '<strong>손전등</strong>(torch)은 계속 켜 두는 빛입니다. 카메라를 쓰는 중에는 요청에 적고, 쓰지 않을 때는 카메라를 열지 않고도 <code>setTorchMode</code>로 켤 수 있습니다.'],
-      ...row('camapp', 'service', 'hal'), packets: [ask('camapp', 'service', 0, '손전등 켜기'), ask('service', 'hal', 1.1, '손전등 켜기')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
-      cards: [{ title: '빛을 켜는 방법', cols: ['방법', '언제 켜지나'], lines: still(['ON_AUTO_FLASH', '어두울 때, 찍는 순간'], ['ON_ALWAYS_FLASH', '찍는 순간마다'], ['FLASH_MODE_TORCH', '요청이 도는 동안'], ['setTorchMode', '카메라를 안 열고도']) }],
-    },
-    {
       kind: '개념', short: '손떨림 보정', title: '렌즈로 막거나, 이미지로 맞춥니다',
       body: ['<strong>광학식</strong>(OIS)은 손이 떨리는 반대쪽으로 렌즈나 센서를 움직입니다. 빛을 받는 동안 막아 주어 어두운 사진에 좋습니다.', '<strong>전자식</strong>(EIS)은 움직임 센서로 흔들림을 재서 이미지마다 자를 위치를 옮깁니다. 여유가 필요해 <strong>화면이 조금 좁아지고</strong>, 주로 동영상에 씁니다. 폰은 둘을 함께 쓰기도 합니다.'],
       things: { hal: [0, 0], sensor: [0, -290], isp: [-290, 0] }, links: [['hal', 'sensor'], ['hal', 'isp']], packets: [ask('hal', 'sensor', 0, '렌즈 이동'), ask('hal', 'isp', 1.6, '자를 위치')],
@@ -70,7 +64,7 @@ export const preview = {
     },
     {
       kind: '요약', short: '정리', title: '바르게, 부드럽게 보여 주기',
-      body: ['<dl class="terms"><dt>CameraX</dt><dd>쓰임새를 고르면 생명주기까지 맡아 줍니다</dd><dt>회전</dt><dd>센서의 각도와 화면의 각도로 정합니다</dd><dt>비율</dt><dd>늘리지 말고 비우거나 자릅니다</dd><dt>분석</dt><dd>밀리지 않게 최신 한 장만 봅니다</dd><dt>손떨림 보정</dt><dd>렌즈로 막거나 이미지로 맞춥니다</dd></dl>', '이제 앱을 벗어나, 부탁이 실제로 도착하는 카메라 서비스로 내려갑니다.'],
+      body: ['<dl class="terms"><dt>CameraX</dt><dd>생명주기까지 맡아 줍니다</dd><dt>회전</dt><dd>센서의 각도와 화면의 각도로 정합니다</dd><dt>비율</dt><dd>늘리지 말고 비우거나 자릅니다</dd><dt>분석</dt><dd>밀리지 않게 최신 한 장만 봅니다</dd><dt>손떨림 보정</dt><dd>렌즈로 막거나 이미지로 맞춥니다</dd></dl>', '다음에는 카메라 서비스로 내려갑니다.'],
       ...PREVIEW, packets: [...flow(0, 4, 0.6, '화면용'), ...flow(0.9, 2, 1.2, '분석용', 'camapp')],
     },
   ],

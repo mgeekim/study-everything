@@ -1,4 +1,4 @@
-import { ask } from '../../story.js';
+import { answer, ask } from '../../story.js';
 import { frames, handles, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
 
 // 화면용과 다른 스트림이 HAL과 카메라 서비스 사이에서 저마다의 길로 간다
@@ -8,7 +8,7 @@ const BOTH = { ...PREVIEW, links: [['camapp', 'service'], ...PAIR, ['service', '
 export const shot = {
   id: 'shot',
   title: '사진과 동영상',
-  summary: '셔터 지연, ZSL, HDR과 야간 모드, 동영상',
+  summary: '셔터 지연, ZSL, HDR과 야간 모드, 카메라 확장, 동영상',
   legend,
   steps: [
     {
@@ -45,9 +45,17 @@ export const shot = {
     },
     {
       kind: '해결', short: '여러 장 합치기', title: 'HDR과 야간 모드는 여러 장을 합칩니다',
-      body: ['창밖은 하얗게, 방 안은 까맣게 나올 때가 있습니다. <strong>HDR</strong>은 밝기를 달리해 여러 장을 찍고, 각 장에서 잘 나온 부분을 합칩니다.', '<strong>야간 모드</strong>도 여러 장을 겹쳐 잡음을 줄입니다. 몇 초가 걸리기도 하니 폰을 움직이지 말아야 합니다. 제조사의 이런 기능은 <strong>카메라 확장</strong>(Extensions) API로 다른 앱도 쓸 수 있습니다. 지원 여부는 기기마다 다릅니다.'],
+      body: ['창밖은 하얗게, 방 안은 까맣게 나올 때가 있습니다. <strong>HDR</strong>은 밝기를 달리해 여러 장을 찍고, 각 장에서 잘 나온 부분을 합칩니다.', '<strong>야간 모드</strong>도 여러 장을 겹쳐 잡음을 줄입니다. 몇 초가 걸리기도 하니 폰을 움직이지 말아야 합니다.'],
       things: {}, trays: [{ label: '밝기가 다른 세 장', at: [0, 0], lines: timeline([['어둡게', 0.4, '', 'checking'], ['보통', 0.9, '', 'checking'], ['밝게', 1.4, '', 'checking']]).map((l, i) => ({ ...l, tile: ['-', '0', '+'][i] })) }, { label: '합친 사진', at: [62, -170], back: true, lines: [{ cells: ['완성'], tile: '✓', at: 2.4, state: 'new' }] }],
       cards: [{ title: '어느 장에서 가져올까', cols: ['부분', '고른 장'], lines: timeline([[['창밖', '어둡게 찍은 장'], 1.9], [['방 안', '밝게 찍은 장'], 2.2], [['나머지', '보통 장'], 2.5]]) }],
+    },
+    {
+      kind: '개념', short: '카메라 확장', title: '제조사의 기능을 다른 앱도 빌려 씁니다',
+      body: ['야간 모드는 보통 폰의 기본 카메라 앱에 들어 있습니다. <strong>카메라 확장</strong>(Extensions)은 제조사가 만든 이런 기능을 메신저 같은 다른 앱도 쓰게 해 줍니다. 앱은 “야간으로 한 장”이라고만 부탁하고, 여러 장을 찍어 합치는 일은 확장이 맡습니다.', '야간, HDR, 배경 흐리기(보케), 얼굴 보정, 자동이 있습니다. 폰마다 지원하는 것이 달라 <strong>먼저 물어봐야</strong> 합니다. 대신 노출 같은 세부 설정은 마음대로 바꾸기 어렵습니다. 그림은 확장이 합치는 예이고, HAL과 센서는 줄였습니다.'],
+      ...row('camapp', 'registry', 'service'), labels: { registry: '카메라 확장' }, legend: handles,
+      packets: [ask('camapp', 'registry', 0, '야간 되나요?'), answer('registry', 'camapp', 1.2, '됨'), ask('camapp', 'registry', 2.5, '야간 한 장'), ask('registry', 'service', 3.7, '여러 장'), ...[0, 0.3, 0.6].map((d) => image('service', 'registry', 5 + d)), image('registry', 'camapp', 7.4, '사진')],
+      notes: [{ on: 'registry', at: 6.6, until: 7.4, text: '합치기' }],
+      cards: [{ title: '이 폰이 지원하나 (예)', cols: ['확장', '지원'], lines: timeline([[['야간', '됨'], 2.2], [['HDR', '됨'], 2.2], [['배경 흐리기', '안 됨'], 2.2, '', 'passed']]) }],
     },
     {
       kind: '개념', short: '동영상', title: '동영상은 앱을 거치지 않습니다',

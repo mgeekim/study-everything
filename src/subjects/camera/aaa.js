@@ -48,6 +48,12 @@ export const aaa = {
       cards: [{ title: '장마다 담긴 신호', cols: ['방법', '1', '2', '3'], lines: timeline([[['반복에 넣음', '시작', '시작', '시작'], 1.2, '계속 다시', 'bad'], [['한 번만', '시작', '-', '-'], 1.6, '정상']]) }],
     },
     {
+      kind: '개념', short: '플래시', title: '플래시와 손전등은 다르게 켭니다',
+      body: ['<strong>플래시</strong>는 사진을 찍는 순간에 맞춰 터집니다. 어두울 때만 켤지, 항상 켤지는 노출 방식(<code>CONTROL_AE_MODE</code>)으로 정합니다.', '<strong>손전등</strong>(torch)은 계속 켜 두는 빛입니다. 카메라를 쓰는 중에는 요청에 적고, 쓰지 않을 때는 카메라를 열지 않고도 <code>setTorchMode</code>로 켤 수 있습니다.'],
+      ...LINE, packets: [ask('camapp', 'service', 0, '손전등 켜기'), ask('service', 'hal', 1.1, '손전등 켜기')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
+      cards: [{ title: '빛을 켜는 방법', cols: ['방법', '언제 켜지나'], lines: still(['ON_AUTO_FLASH', '어두울 때, 찍는 순간'], ['ON_ALWAYS_FLASH', '찍는 순간마다'], ['FLASH_MODE_TORCH', '요청이 도는 동안'], ['setTorchMode', '카메라를 안 열고도']) }],
+    },
+    {
       kind: '해결', short: '찍기 직전', title: '사진을 찍기 전에 한 번 더 잽니다',
       body: ['플래시를 쓰면 밝기와 색이 완전히 달라집니다. 그래서 찍기 직전에 <strong>사전 측정</strong>(precapture)을 합니다. 플래시를 미리 켜 보며 노출을 정하기도 합니다.', '초점을 고정하고, 사전 측정을 시작하고, 끝났다는 상태를 본 뒤 사진을 요청하는 것이 기본 순서입니다. CameraX는 이 순서를 대신해 줍니다.'],
       ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1, '초점 고정'), ask('camapp', 'service', 2.3, '사전 측정'), ask('service', 'hal', 3.4, '사전 측정'), answer('hal', 'service', 4.7, '준비됨'), answer('service', 'camapp', 5.8, '준비됨'), ask('camapp', 'service', 7, '사진 요청'), ask('service', 'hal', 8.1, '사진 요청')],
