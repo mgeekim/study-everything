@@ -19,13 +19,13 @@ export const quality = {
     },
     {
       kind: '개념', short: '센서 방식', title: '필요한 만큼만 읽습니다',
-      body: ['센서는 읽는 방식이 여럿입니다. 모든 화소를 하나씩 읽거나, <strong>이웃한 넷을 합쳐</strong> 읽습니다. 합치면 이미지는 작아지지만 빠르고, 어두운 곳에서 잡음이 적습니다. 이렇게 합치는 것을 비닝이라고 합니다.', 'HAL은 받을 스트림 가운데 <strong>가장 큰 것</strong>을 보고 방식을 고릅니다. 작은 미리보기만 있는데 모두 읽으면 전기만 씁니다. 방식을 바꾸면 잠깐 끊길 수 있어, 앞으로 찍을 사진 크기까지 보고 정합니다.'],
+      body: ['센서는 읽는 방식이 여럿입니다. 모든 화소를 하나씩 읽거나, <strong>이웃한 넷을 합쳐</strong> 읽습니다. 합치면 이미지는 작아지지만 빠르고, 어두운 곳에서 잡음이 적습니다. 이렇게 합치는 것을 비닝이라고 합니다. 앱은 <code>SENSOR_PIXEL_MODE</code>로 모든 화소를 읽는 방식을 부탁할 수 있습니다.', 'HAL은 받을 스트림 가운데 <strong>가장 큰 것</strong>을 보고 방식을 고릅니다. 작은 미리보기만 있는데 모두 읽으면 전기만 씁니다. 방식을 바꾸면 잠깐 끊길 수 있어, 앞으로 찍을 사진 크기까지 보고 정합니다.'],
       ...LINE, packets: [ask('service', 'hal', 0, '1080p로'), ask('hal', 'sensor', 2.2, '합쳐 읽기'), ask('service', 'hal', 4, '50MP로'), ask('hal', 'sensor', 6.2, '모두 읽기')], notes: [{ on: 'hal', at: 1, until: 2.1, text: '방식 고르기' }, { on: 'hal', at: 5, until: 6.1, text: '방식 고르기' }],
       cards: [{ title: '50MP 센서의 두 방식 (예)', cols: ['방식', '크기', '1초에'], lines: marked([[['넷을 합쳐', '12.5MP', '60장'], 3.2, '빠름'], [['모두 읽기', '50MP', '15장'], 7.2, '자세함']]) }],
     },
     {
       kind: '개념', short: '쓰임새 힌트', title: '무엇에 쓸지 알면 다르게 만듭니다',
-      body: ['크기가 같은 스트림이라도 미리보기는 빨라야 하고, 녹화는 조금 늦어도 흔들림이 없어야 합니다. 앱은 스트림마다 <strong>쓰임새</strong>를 적어 줄 수 있습니다.', 'HAL은 이것을 보고 처리 단계를 고릅니다. 녹화용은 몇 장을 모아 두고 흔들림을 고치느라 <strong>일부러 늦게</strong> 내보내기도 합니다. 그래서 녹화용 스트림을 화면에 바로 그리면 늦게 따라옵니다. 적지 않으면 받을 곳의 종류로 짐작합니다.'],
+      body: ['크기가 같은 스트림이라도 미리보기는 빨라야 하고, 녹화는 조금 늦어도 흔들림이 없어야 합니다. 앱은 스트림마다 <strong>쓰임새</strong>를 적어 줄 수 있습니다. 앱이 부르는 함수는 <code>OutputConfiguration.setStreamUseCase</code>입니다.', 'HAL은 이것을 보고 처리 단계를 고릅니다. 녹화용은 몇 장을 모아 두고 흔들림을 고치느라 <strong>일부러 늦게</strong> 내보내기도 합니다. 그래서 녹화용 스트림을 화면에 바로 그리면 늦게 따라옵니다. 적지 않으면 받을 곳의 종류로 짐작합니다.'],
       ...PAIR, packets: [ask('service', 'hal', 0, '쓰임새 3개'), answer('hal', 'service', 2.4, '준비됨')], notes: [{ on: 'hal', at: 1, until: 2.3, text: '단계 고르기' }],
       cards: [{ title: '쓰임새와 HAL의 선택', cols: ['쓰임새', '먼저 챙길 것'], lines: timeline([[['PREVIEW', '속도'], 1.2], [['STILL_CAPTURE', '화질'], 1.6], [['VIDEO_RECORD', '흔들림 없는 화질'], 2]]) }],
     },
@@ -43,13 +43,13 @@ export const quality = {
     },
     {
       kind: '해결', short: '제때 놓기', title: '빌린 것은 짝을 맞춰 놓습니다',
-      body: ['버퍼는 돌려쓰므로, 카메라 서비스는 처음 한 번만 진짜 번호표를 주고 그다음부터는 <strong>짧은 이름</strong>만 보냅니다. HAL은 번호표를 기억해 두었다가, 이제 안 쓴다는 목록이 오거나 스트림이 없어지면 놓습니다.', '펜스는 다르게 다룹니다. 장마다 새로 오므로 <strong>장마다 닫아야</strong> 합니다. 카메라를 닫을 때도 남은 것이 없는지 봅니다. 오래 켜 두고 열린 수가 <strong>그대로인지</strong> 재는 것이 가장 확실한 시험입니다.'],
+      body: ['버퍼는 돌려쓰므로, 카메라 서비스는 처음 한 번만 진짜 번호표를 주고 그다음부터는 <strong>짧은 이름</strong>만 보냅니다. HAL은 번호표를 기억해 두었다가, 이제 안 쓴다는 목록이 오거나 스트림이 없어지면 놓습니다. 짧은 이름은 <code>bufferId</code>, 안 쓴다는 목록은 <code>cachesToRemove</code>입니다. 예제 HAL은 <code>RemoveBufferCache</code>에서 <code>freeBuffer</code>를 불러 놓습니다.', '펜스는 다르게 다룹니다. 장마다 새로 오므로 <strong>장마다 닫아야</strong> 합니다. 카메라를 닫을 때도 남은 것이 없는지 봅니다. 오래 켜 두고 열린 수가 <strong>그대로인지</strong> 재는 것이 가장 확실한 시험입니다.'],
       ...PAIR, packets: [ask('service', 'hal', 0, '새 버퍼'), ask('service', 'hal', 1.3, '짧은 이름'), ask('service', 'hal', 2.6, '안 쓰는 목록')], notes: [{ on: 'hal', at: 3.6, text: '번호표 놓음' }],
       cards: [{ title: 'HAL이 열어 둔 번호표와 펜스 (예)', cols: ['때', '열린 수'], lines: timeline([[['시작', '40개'], 1, '', ''], [['5분 뒤', '40개'], 2.3, '그대로'], [['한 시간 뒤', '40개'], 3.6, '그대로']]) }],
     },
     {
       kind: '개념', short: '오프라인 처리', title: '앱이 떠나도 사진은 마저 만듭니다',
-      body: ['밤 사진은 찍은 뒤 만드는 데 몇 초가 걸립니다. 민지가 그사이 앱을 떠나면 사진을 버려야 할까요? 지원하는 HAL은 만들던 일을 <strong>오프라인 세션</strong>으로 따로 떼어 냅니다.', '떼어 낸 일은 뒤에서 마저 끝내고, 센서와 카메라는 <strong>다음 앱에 바로</strong> 내줍니다. 어떤 스트림이 떼어 낼 수 있는지는 스트림을 준비할 때 함께 답합니다. 앱이 이 방식을 골라야 하고, 지원하지 않는 폰도 많습니다.'],
+      body: ['밤 사진은 찍은 뒤 만드는 데 몇 초가 걸립니다. 민지가 그사이 앱을 떠나면 사진을 버려야 할까요? 지원하는 HAL은 만들던 일을 <strong>오프라인 세션</strong>으로 따로 떼어 냅니다.', '떼어 낸 일은 뒤에서 마저 끝내고, 센서와 카메라는 <strong>다음 앱에 바로</strong> 내줍니다. 어떤 스트림이 떼어 낼 수 있는지는 스트림을 준비할 때 함께 답합니다. 앱이 이 방식을 골라야 하고, 지원하지 않는 폰도 많습니다. 떼어 내는 함수는 <code>switchToOffline</code>이고, 떼어 낸 일은 <code>ICameraOfflineSession</code>이 됩니다.'],
       ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '사진'), ask('service', 'hal', 1.6, '떼어 내기'), answer('hal', 'service', 3, '떼어 냄'), ask('service', 'hal', 4.4, '다음 앱'), image('hal', 'service', 6.2, '밤 사진')], notes: [{ on: 'service', at: 0.6, until: 1.8, text: '앱이 떠남' }, { on: 'hal', at: 5.4, until: 6.1, text: '함께 처리' }],
       cards: [{ title: 'HAL이 하는 두 가지 일', cols: ['일', '상태'], lines: [{ cells: ['밤 사진 만들기', ''], at: 1, state: 'checking', note: '처리 중', then: [{ at: 2.6, state: 'checking', note: '뒤에서 계속' }, { at: 7.2, state: 'new', note: '완성' }] }, { cells: ['다음 앱의 미리보기', ''], at: 5.4, state: 'new', note: '시작' }] }],
     },
@@ -61,7 +61,7 @@ export const quality = {
     },
     {
       kind: '요약', short: '정리', title: '셋이 같은 약속을 지킵니다',
-      body: ['<dl class="terms"><dt>적용되는 때</dt><dd>새 설정이 몇 장 뒤에 적용되는지</dd><dt>비닝</dt><dd>이웃 화소를 합쳐 읽는 방식</dd><dt>누수</dt><dd>놓지 않은 번호표가 쌓이는 일</dd><dt>오프라인 세션</dt><dd>앱이 떠나도 사진을 마저 만듭니다</dd></dl>', '앱은 능력표를 묻고, 카메라 서비스는 짝을 맞추고, HAL은 빠짐없이 돌려줍니다. 어느 자리에 앉든 옆자리의 약속을 알면 문제를 빨리 찾습니다.'],
+      body: ['<dl class="terms"><dt>적용되는 때</dt><dd>새 설정이 몇 장 뒤에 적용되는지</dd><dt>비닝</dt><dd>이웃 화소를 합쳐 읽는 방식</dd><dt>누수</dt><dd>놓지 않은 번호표가 쌓이는 일</dd><dt>오프라인 세션</dt><dd>앱이 떠나도 사진을 마저 만듭니다</dd></dl>', '앱은 능력표를 묻고, 카메라 서비스는 짝을 맞추고, HAL은 빠짐없이 돌려줍니다. 다음 네 레슨은 여기까지의 이야기를 <strong>AOSP의 함수 이름</strong>으로 처음부터 끝까지 따라갑니다.'],
       ...mine(['camapp', 'service', 'hal'], 0, 2), packets: [ask('camapp', 'service', 0, '요청'), ask('service', 'hal', 1.2, '요청'), answer('hal', 'service', 2.6, '결과'), answer('service', 'camapp', 3.8, '결과')],
     },
   ],

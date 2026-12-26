@@ -5,6 +5,10 @@ import { gate } from './gate.js';
 import { lifecycle } from './lifecycle.js';
 import { promise } from './promise.js';
 import { quality } from './quality.js';
+import { walkHal } from './walk-hal.js';
+import { walkOpen } from './walk-open.js';
+import { walkRequest } from './walk-request.js';
+import { walkResult } from './walk-result.js';
 
 const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
@@ -21,6 +25,6 @@ export const cameraDev = {
     onFace(-56, 56, 68,
       ...[10, 34, 58].map((y) => svg('path', { class: 'icon', d: `M44 ${y - 5}l-6 5l6 5M62 ${y - 5}l6 5l-6 5` }))),
   ],
-  lessons: [lifecycle, control, flow, gate, promise, quality],
+  lessons: [lifecycle, control, flow, gate, promise, quality, walkOpen, walkRequest, walkResult, walkHal],
   soon: [],
 };

@@ -176,9 +176,14 @@ HAL과 카메라 서비스, 받는 곳 사이를 지나는 것은 이미지가 �
 4. 프레임워크 개발자, 문지기와 호환성: 여는 검사, 비용 점수, 양보, 잠금, 새 설정 더하기, 옛 HAL, 합성 스트림
 5. HAL 개발자, 약속 지키기: 솔직한 능력표, HalStream, 빈 설정, 빠른 접수, 깊이와 버퍼 수, 실패, flush, 세션 설정
 6. HAL 개발자, 화질과 전력과 검증: 설정이 적용되는 때, 센서 방식, 쓰임새, 메모리 양, 번호표 누수, 오프라인 세션, 시험 순서
+7. 코드로 따라가기, 카메라 열기: `openCameraDeviceUserAsync`, `connectHelper`, `CameraDeviceClient`, `Camera3Device`, HAL의 `open`, 스레드 이름, 거절
+8. 코드로 따라가기, 세션과 요청: `configureStreamsChecked`, `Camera3OutputStream`, `submitCaptureRequest`, `threadLoop`, `prepareHalRequests`, `processCaptureRequest`
+9. 코드로 따라가기, 결과와 버퍼: `notifyShutter`, `processCaptureResult`, `mResultQueue`, `FrameProcessorBase`, `mCaptureCallbackMap`, `queueBuffer`와 `cancelBuffer`, `SET_ERR`
+10. 코드로 따라가기, 예제 HAL: `AidlCameraProvider`, `CreateCaptureSession`, `ProcessBlock`, `EmulatedSensor`, `GrallocSensorBuffer`, `ResultDispatcher`
 
 안드로이드 카메라 주제를 본 사람이 한 단계 더 들어가는 주제다. 기본 개념은 되풀이하지 않는다. 지금 앉은 개발자가 고치는 물체는 `kit.js`의 `mine`으로 "내 코드" 구역에 넣는다.
 시간 약속과 오류의 규칙은 AOSP `android16-release`의 카메라 AIDL, `CameraService.cpp`, `ClientManager.h`, `Camera3Device.cpp`와 대조했다. 고칠 때도 같은 파일을 본다.
+코드로 따라가기 레슨의 함수 이름과 부르는 순서도 같은 가지의 `libcameraservice`, `android.hardware.camera2`, `hardware/google/camera`에서 확인했다. 클래스를 상자로 놓을 때는 `kit.js`의 `inside`를 쓰고, 이름마다 하는 일을 쉬운 말로 함께 적는다.
 
 ## 안드로이드 카메라 (사용 사례) 학습 순서 (모두 완료)
 

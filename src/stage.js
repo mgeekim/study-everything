@@ -143,7 +143,7 @@ export function createStage(root, cards, onTime) {
     dots.replaceChildren(...(step.packets ?? []).map((p) => {
       p.path = line(p.from, p.to, p.lane);
       const shape = p.kind === 'write' ? svg('rect', { class: 'dot', x: -7, y: -7, width: 14, height: 14, rx: 3 }) : svg('circle', { class: 'dot', r: 7 });
-      return g(p.kind, svg('circle', { class: 'ring' }), shape, g('', ...(p.tag ? [pill(p.tag, 0, -26, 'small')] : [])));
+      return g(p.kind, svg('circle', { class: 'ring' }), shape, g('', ...(p.tag ? [pill(p.tag, 0, step.low ? 26 : -26, 'small')] : [])));
     }));
     notes.replaceChildren(...(step.notes ?? []).map((n) => {
       return pill(n.text, 0, 0, n.tone);
@@ -204,7 +204,7 @@ export function createStage(root, cards, onTime) {
       const e = inOut(clamp(lost ? p.stop : way));
       const [a, b] = p.path;
       el.setAttribute('transform', `translate(${iso(mix(a[0], b[0], e), mix(a[1], b[1], e))})`);
-      tag.setAttribute('transform', `translate(0 ${-away})`);
+      tag.setAttribute('transform', `translate(0 ${step.low ? away : -away})`);
       dot.style.opacity = tag.style.opacity = clamp(Math.min(way * 6, 1 - after * 3));
       ring.setAttribute('r', 7 + 16 * clamp(after));
       ring.style.opacity = after > 0 && !p.stop ? 1 - after : 0;

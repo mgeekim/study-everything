@@ -183,7 +183,7 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
 #title { font-size: 16px; }
 #body p + p, #body dl + p { margin-top: 12px; }
 #body strong { background: linear-gradient(transparent 62%, var(--action) 0); }
-#body code { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); font: inherit; font-size: .93em; font-variant-ligatures: none; white-space: nowrap; }
+#body code { padding: 1px 5px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); font: inherit; font-size: .93em; font-variant-ligatures: none; overflow-wrap: anywhere; }
 #body dl { display: grid; gap: 10px; }
 #body dt { color: var(--soft); text-decoration: line-through; }
 #body dd { font-weight: 700; }
