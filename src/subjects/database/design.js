@@ -1,11 +1,12 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, books, customers, grow, legend, only, orders, still, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, legend, linked, matched, only, orders, pair, still, trayOf } from './shop.js';
 
 const ORDERS = ['id', 'book_id', 'customer_id'];
 const items = [[1, 1, 1], [1, 3, 2], [2, 3, 1]]; // order_id, book_id, quantity
 const ITEMS = `CREATE TABLE order_items (order_id INTEGER REFERENCES orders(id), book_id INTEGER REFERENCES books(id), quantity INTEGER, price INTEGER, PRIMARY KEY (order_id, book_id));
 INSERT INTO order_items VALUES (1, 1, 1, 12000), (1, 3, 2, 18000), (2, 3, 1, 18000);`;
 const behind = { at: [0, -210], back: true };
+const related = matched(0.8);
 const light = (rows, on, at = 0.8) => rows.map((cells, i) => ({ cells, then: on.includes(i) ? [{ at: at + on.indexOf(i) * 0.5, state: 'new', note: '' }] : [] }));
 const between = {
   things: {},
@@ -46,8 +47,7 @@ export const design = {
     {
       kind: '개념', short: '세 가지 관계', title: '관계에 따라 번호를 두는 곳이 다릅니다',
       body: ['표를 그리기 전에 “하나에 몇 개가 이어지나?”를 <strong>양쪽에서</strong> 물어봅니다.', '고객 한 명에 주문은 여러 건, 주문 한 건에 고객은 한 명입니다. 그래서 여러 개인 쪽, 곧 주문에 고객 번호를 둡니다.'],
-      things: {}, trays: [{ label: 'customers 고객', lines: light(customers, [0, 1, 2]), ...behind }, { label: 'orders 주문', lines: light(orders, [0, 1, 2, 3]), at: [0, 0] }],
-      joins: orders.map((o, i) => ({ from: [1, i], to: [0, o[2] - 1], at: 0.8 + i * 0.5 })),
+      things: {}, trays: pair(related.front, related.back), joins: linked(0.8),
       cards: [{ title: '관계의 종류', cols: ['관계', '예', '번호를 두는 곳'], lines: still([['일대일', '회원과 프로필', '한쪽'], ['일대다', '고객과 주문', '여러 개인 쪽'], ['다대다', '주문과 책', '사이의 표']]) }],
     },
     {
@@ -68,7 +68,7 @@ export const design = {
     {
       kind: '개념', short: '정규화', title: '한 사실은 한 곳에만 적습니다',
       body: ['같은 사실이 여러 곳에 있으면 언젠가 서로 달라집니다. 이를 막으려고 표를 나누는 일을 <strong>정규화</strong>라고 합니다. 고객 정보를 따로 떼어 낸 것도 정규화입니다.', '반대로 읽는 속도를 위해 일부러 반복해 두기도 합니다(<strong>반정규화</strong>). 주문 수를 고객 표에 함께 적어 두는 식입니다. 대신 두 곳을 늘 함께 고쳐야 합니다. 먼저 나누고, 필요할 때만 합치세요.'],
-      things: {}, trays: [{ label: 'customers 고객', lines: still(customers), ...behind }, { label: 'orders 주문', lines: still(orders), at: [0, 0] }],
+      things: {}, trays: pair(still(orders), still(customers)),
       cards: [{ title: '무엇을 얻고 잃나', cols: ['', '정규화', '반정규화'], lines: still([['고치기', '한 곳만', '여러 곳'], ['읽기', 'JOIN 필요', '바로 읽음'], ['어긋날 위험', '낮음', '높음']]) }],
     },
     {

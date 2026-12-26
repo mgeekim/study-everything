@@ -23,6 +23,18 @@ export const trayOf = (label, lines, y = -280, slots = lines.length) => ({ label
 
 export const still = (rows) => rows.map((cells) => ({ cells }));
 
+// 표 두 개를 앞뒤로 놓고 번호가 같은 행끼리 잇는다
+export const pair = (front, back) => [{ label: 'customers 고객', lines: back, at: [0, -210], back: true }, { label: 'orders 주문', lines: front, at: [0, 0] }];
+export const linked = (at, each = 0.5) => orders.map((o, i) => ({ from: [1, i], to: [0, o[2] - 1], at: at + i * each }));
+// 두 표의 행이 이어지는 선과 같은 시각에 켜진다
+export const matched = (at) => ({
+  front: orders.map((cells, i) => ({ cells, then: [{ at: at + i * 0.5, state: 'new', note: '' }] })),
+  back: customers.map((cells) => {
+    const first = orders.findIndex((o) => o[2] === cells[0]);
+    return { cells, then: first < 0 ? [] : [{ at: at + first * 0.5, state: 'new', note: '' }] };
+  }),
+});
+
 // 행을 차례로 검사해 통과와 탈락으로 나눈다. test는 행의 위치도 받는다.
 export const scan = (rows, test, { at = 1.2, each = 0.45, yes = '통과', no = '탈락' } = {}) =>
   rows.map((cells, i) => ({

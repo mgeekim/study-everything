@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, books, customers, grow, orders, still, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, linked, matched, orders, pair, still, trayOf } from './shop.js';
 
 const person = (o) => customers[o[2] - 1];
 const wide = orders.map((o) => [o[0], person(o)[1], person(o)[2], books[o[1] - 1][1]]);
@@ -7,18 +7,8 @@ const WIDE = ['id', 'name', 'city', 'book'];
 const repeated = wide.map((cells) => ({ cells, then: cells[1] === '김민지' ? [{ at: 0.9, state: 'checking', note: '또 저장' }] : [] }));
 const broken = wide.map((cells, i) => ({ cells, then: [[{ at: 1.2, state: 'new', note: '고침', cells: [1, '김민지', '인천', cells[3]] }], [{ at: 2.2, state: 'bad', note: '그대로' }]][i] ?? [] }));
 
-// 표 두 개를 앞뒤로 놓고 번호가 같은 행끼리 잇는다
-const pair = (front, back) => [{ label: 'customers 고객', lines: back, at: [0, -210], back: true }, { label: 'orders 주문', lines: front, at: [0, 0] }];
-const linked = (at, each = 0.5) => orders.map((o, i) => ({ from: [1, i], to: [0, o[2] - 1], at: at + i * each }));
 const ORDERS = ['id', 'book_id', 'customer_id'];
 const PEOPLE = ['id', 'name', 'city'];
-const matched = (at) => ({
-  front: orders.map((cells, i) => ({ cells, then: [{ at: at + i * 0.5, state: 'new', note: '' }] })),
-  back: customers.map((cells) => {
-    const first = orders.findIndex((o) => o[2] === cells[0]);
-    return { cells, then: first < 0 ? [] : [{ at: at + first * 0.5, state: 'new', note: '' }] };
-  }),
-});
 const m = matched(0.8);
 const lonely = (state, note) => m.back.map((l, i) => (i === 3 ? { ...l, then: [{ at: 3, state, note }] } : l));
 const joined = orders.map((o) => [o[0], person(o)[1], person(o)[2]]);

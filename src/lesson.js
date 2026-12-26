@@ -59,7 +59,7 @@ export function openLesson(subject, lesson, i, next) {
   $('kind').textContent = $('kind').dataset.kind = step.kind;
   $('term').textContent = step.short;
   $('title').textContent = step.title;
-  $('body').innerHTML = step.body.map((b) => (b.startsWith('<dl>') ? b : `<p>${b}</p>`)).join(''); // story.js에 직접 쓴 글만 들어온다
+  $('body').innerHTML = step.body.map((b) => (b.startsWith('<dl') ? b : `<p>${b}</p>`)).join(''); // 레슨 파일에 직접 쓴 글만 들어온다
   const code = step.sql ?? step.code;
   $('cards').hidden = !code && !step.cards;
   $('cards').replaceChildren(...(code ? [showCode(code)] : []), ...(step.cards ?? []).map(showCard));
