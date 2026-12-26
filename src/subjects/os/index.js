@@ -1,4 +1,4 @@
-import { box, iso, svg } from '../../iso.js';
+import { box, iso, put, svg } from '../../iso.js';
 import { file } from './file.js';
 import { io } from './io.js';
 import { memory } from './memory.js';
@@ -8,7 +8,6 @@ import { talk } from './talk.js';
 import { thread } from './thread.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const pins = [-36, -12, 12, 36].flatMap((v) => [`M${iso(v, 62, 8)}L${iso(v, 82, 8)}`, `M${iso(62, v, 8)}L${iso(82, v, 8)}`, `M${iso(v, -62, 8)}L${iso(v, -82, 8)}`, `M${iso(-62, v, 8)}L${iso(-82, v, 8)}`]).join('');
 
 export const os = {

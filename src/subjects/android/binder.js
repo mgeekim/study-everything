@@ -1,9 +1,9 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, row, still, timeline, trip } from '../kit.js';
-import { data, legend, room } from './kit.js';
+import { fork, marked, process, row, still, timeline, trip } from '../kit.js';
+import { data, legend } from './kit.js';
 
 const THREE = ['maps', 'kernel', 'sysserver'];
-const LINE = { ...row(...THREE), zones: [room('앱 프로세스'), room('시스템 서버', 2)] };
+const LINE = { ...row(...THREE), zones: [process('앱 프로세스', 0), process('시스템 서버', 2)] };
 
 export const binder = {
   id: 'binder',

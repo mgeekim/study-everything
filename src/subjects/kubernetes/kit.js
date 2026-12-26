@@ -1,10 +1,10 @@
 // 쿠버네티스 레슨들이 함께 쓰는 배치와 도구
-import { ask, send } from '../../story.js';
+import { ask, write } from '../../story.js';
 
 export { along, fork, marked, row, stack, still, timeline, trip } from '../kit.js';
 
 export const legend = { ask: '요청', answer: '응답', write: '변경 알림' };
-export const notify = (from, to, at, tag) => send(from, to, at, 'write', { tag }); // API 서버가 바뀐 것을 지켜보는 쪽에 알린다
+export const notify = write; // API 서버가 바뀐 것을 지켜보는 쪽에 알린다
 
 // 물체 하나를 감싸는 노드(서버)
 export const node = (label, [x, y]) => ({ label, at: [x - 92, y - 92, x + 92, y + 92], side: true });

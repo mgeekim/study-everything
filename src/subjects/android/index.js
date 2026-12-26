@@ -1,4 +1,4 @@
-import { box, iso, onFace, svg } from '../../iso.js';
+import { box, onFace, put, svg } from '../../iso.js';
 import { binder } from './binder.js';
 import { boot } from './boot.js';
 import { draw } from './draw.js';
@@ -8,7 +8,6 @@ import { map } from './map.js';
 import { rest } from './rest.js';
 import { thread } from './thread.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const icon = (x, y, tone) => svg('rect', { class: `app-icon ${tone}`, x, y, width: 20, height: 20, rx: 6 });
 
 export const android = {

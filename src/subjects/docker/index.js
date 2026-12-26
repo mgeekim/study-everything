@@ -1,4 +1,4 @@
-import { box, crate, iso, onFace, svg } from '../../iso.js';
+import { box, crate, onFace, put, svg } from '../../iso.js';
 import { build } from './build.js';
 import { compose } from './compose.js';
 import { connect } from './connect.js';
@@ -6,7 +6,6 @@ import { real } from './real.js';
 import { run } from './run.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const docker = {
   id: 'docker',

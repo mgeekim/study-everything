@@ -1,9 +1,9 @@
 // Git 레슨들이 함께 쓰는 배치와 도구
-import { send } from '../../story.js';
+import { write } from '../../story.js';
 import { fork, row } from '../kit.js';
 
 export const legend = { ask: '명령', answer: '답', write: '파일과 커밋' };
-export const push = (from, to, at, tag) => send(from, to, at, 'write', { tag });
+export const push = write;
 
 // 작업 폴더 → 스테이지 → 저장소
 export const AREAS = { ...row('file', 'stage', 'db'), labels: { file: '작업 폴더', db: '저장소' } };

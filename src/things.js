@@ -1,12 +1,11 @@
 // 무대에 놓을 수 있는 물체. 새 주제에 필요한 물체는 여기에 더한다.
-import { box, crate, cylinder, g, iso, paper, person, plate, svg } from './iso.js';
+import { box, crate, cylinder, iso, paper, person, plate, put, svg } from './iso.js';
 
 const name = (y, value) => svg('text', { class: 'name', y }, value);
 const server = () => svg('path', { class: 'icon', d: 'M-15-84h30v11h-30zM-15-70h30v11h-30zM-9-78.5h2M-9-64.5h2' });
 const gear = () => svg('path', { class: 'icon', d: 'M-13-80h26M-13-71h26M-13-62h26M-5-84v8M6-75v8M-3-66v8' });
 const plug = () => svg('path', { class: 'icon', d: 'M-5-87v8M5-87v8M-11-79h22v6a11 11 0 0 1-22 0zM0-62v7' });
 const rack = () => svg('path', { class: 'icon', d: [0, 1, 2].map((i) => `M${iso(-32, 46, 54 - i * 18)}L${iso(12, 46, 54 - i * 18)}M${iso(26, 46, 54 - i * 18)}l.1 0`).join('') });
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const cargo = (tone) => ({ label: ['컨테이너', -132], front: 68, back: 116, size: [95, 190, 60], draw: () => [crate(tone, 44, 54, 62)] });
 const part = (tone, title, icon = () => '') => ({ front: 68, back: 118, size: [100, 160, 60], draw: () => [box(tone, 56, 56, 66, 14), icon(), name(-32, title)] });
 const aperture = () => svg('path', { class: 'icon', d: 'M-16-82h7l4-5h10l4 5h7v19h-32zM6-72.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0' });

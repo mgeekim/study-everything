@@ -1,9 +1,9 @@
 // 운영체제 레슨들이 함께 쓰는 배치와 도구
-import { send } from '../../story.js';
+import { write } from '../../story.js';
 import { fork, row } from '../kit.js';
 
 export const legend = { ask: '부탁', answer: '답', write: '데이터' };
-export const data = (from, to, at, tag) => send(from, to, at, 'write', { tag });
+export const data = write;
 
 export const CALL = row('music', 'kernel', 'disk');
 export const TWO = fork('kernel', 'music', 'browser');

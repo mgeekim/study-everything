@@ -1,4 +1,4 @@
-import { box, cylinder, iso, onFace, svg } from '../../iso.js';
+import { box, cylinder, onFace, put, svg } from '../../iso.js';
 import { design } from './design.js';
 import { group } from './group.js';
 import { join } from './join.js';
@@ -12,7 +12,6 @@ import { sql } from './sql.js';
 import { tables } from './tables.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const database = {
   id: 'database',

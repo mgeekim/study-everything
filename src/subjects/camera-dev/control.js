@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, DOWN, legend, marked, mine, still, timeline, trip, UP } from './kit.js';
+import { along, DOWN, legend, marked, mine, reveal, still, timeline, trip, UP } from './kit.js';
 
 const LINE = mine(DOWN, 0);
 const PAIR = mine(['camapp', 'service'], 0);
@@ -43,7 +43,7 @@ export const control = {
     {
       kind: '개념', short: '느린 형식', title: 'JPEG는 한 번에 한 장만 만듭니다',
       body: ['JPEG로 압축하는 일은 미리보기와 나란히 진행됩니다. 하지만 한 번에 <strong>한 장만</strong> 할 수 있습니다. 앞의 사진이 끝나기 전에 또 부탁하면 그만큼 기다립니다.', '가끔 한 장씩 찍으면 미리보기는 그대로 매끄럽습니다. 매 장마다 JPEG를 넣은 <strong>반복 요청</strong>을 보내면 초당 장 수가 떨어집니다. 형식마다 더 걸리는 시간은 <code>getOutputStallDuration</code>으로 알 수 있습니다.'],
-      things: {}, trays: [{ label: '미리보기', at: [0, 0], lines: [1, 2, 3, 4, 5].map((n, i) => ({ cells: [n], at: 0.4 + i * 0.5, state: 'new' })) }, { label: 'JPEG 만드는 곳', at: [0, 210], lines: [{ cells: ['2번'], at: 0.9, state: 'checking', then: [{ at: 3.4, state: 'new' }] }] }],
+      things: {}, trays: [{ label: '미리보기', at: [0, 0], lines: reveal([1, 2, 3, 4, 5], 0.4, 0.5) }, { label: 'JPEG 만드는 곳', at: [0, 210], lines: [{ cells: ['2번'], at: 0.9, state: 'checking', then: [{ at: 3.4, state: 'new' }] }] }],
       cards: [{ title: 'JPEG를 넣는 방법', cols: ['방법', '미리보기'], lines: timeline([[['가끔 한 장', '그대로'], 3.4, '매끄러움'], [['매 장마다', '느려짐'], 3.9, '밀림', 'bad']]) }],
     },
     {

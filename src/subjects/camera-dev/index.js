@@ -1,4 +1,4 @@
-import { box, iso, onFace, svg } from '../../iso.js';
+import { box, onFace, put, svg } from '../../iso.js';
 import { control } from './control.js';
 import { flow } from './flow.js';
 import { gate } from './gate.js';
@@ -16,7 +16,6 @@ import { walkRequest } from './walk-request.js';
 import { walkResult } from './walk-result.js';
 import { walkShot } from './walk-shot.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const cameraDev = {
   id: 'camera-dev',

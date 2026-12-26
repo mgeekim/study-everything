@@ -1,4 +1,4 @@
-import { box, iso, svg } from '../../iso.js';
+import { box, iso, put, svg } from '../../iso.js';
 import { branch } from './branch.js';
 import { commit } from './commit.js';
 import { history } from './history.js';
@@ -7,7 +7,6 @@ import { remote } from './remote.js';
 import { undo } from './undo.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const at = (x, y) => iso(x, y, 14).join(' ');
 
 export const git = {

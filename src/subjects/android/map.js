@@ -1,6 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { fork, marked, row, stack, still, timeline } from '../kit.js';
-import { data, legend, room } from './kit.js';
+import { fork, marked, process, row, stack, still, timeline } from '../kit.js';
+import { data, legend } from './kit.js';
 
 const LAYERS = [['커널', '메모리, 프로세스, 드라이버'], ['HAL', '제조사의 하드웨어 코드'], ['ART', '앱의 코드를 실행'], ['프레임워크', '앱이 쓰는 기능의 창구'], ['앱', '홈, 전화, 내가 설치한 앱']];
 const SERVICES = [['액티비티 관리', '앱과 화면의 상태'], ['창 관리', '창의 자리와 순서'], ['패키지 관리', '설치된 앱과 권한'], ['전원 관리', '화면과 절전']];
@@ -25,7 +25,7 @@ export const map = {
     {
       kind: '개념', short: '각자의 방', title: '앱은 저마다 자기 방에 삽니다',
       body: ['앱마다 <strong>프로세스</strong>와 사용자 번호(UID)가 다릅니다. 커널이 벽을 지켜, 지도 앱은 사진 앱의 메모리도 파일도 볼 수 없습니다.', '이 방을 <strong>샌드박스</strong>라고 합니다. 앱 하나가 멈춰도 다른 앱은 그대로 돌아갑니다.'],
-      things: { maps: [0, 0], photos: [0, -300] }, links: [['maps', 'photos']], zones: [room('UID 10152'), { label: 'UID 10148', at: [-88, -388, 88, -212], side: true }],
+      things: { maps: [0, 0], photos: [0, -300] }, links: [['maps', 'photos']], zones: [process('UID 10152', 0), { label: 'UID 10148', at: [-88, -388, 88, -212], side: true }],
       packets: [{ ...ask('maps', 'photos', 0.5, '사진 좀'), stop: 0.45 }], notes: [{ on: 'photos', at: 1.4, text: '커널이 막음' }],
       cards: [{ title: '프로세스 (예)', cols: ['앱', 'UID'], lines: still(['사진 앱', '10148'], ['지도 앱', '10152']) }],
     },

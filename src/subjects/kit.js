@@ -6,10 +6,14 @@ export const row = (...ids) => ({
   things: Object.fromEntries(ids.map((id, i) => [id, [0, i * -280]])),
   links: ids.slice(1).map((id, i) => [ids[i], id]),
 });
+// row의 from번째부터 to번째까지를 감싸는 프로세스 구역
+export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
 // 가운데 하나에 둘이 이어진 모양
 export const fork = (center, left, right) => ({ things: { [center]: [0, 0], [left]: [-290, 0], [right]: [0, -290] }, links: [[center, left], [center, right]] });
 // 시각마다 한 줄씩: [칸들, 시각, 메모, 상태]
 export const timeline = (rows) => rows.map(([cells, at, note = '', state = 'new']) => ({ cells: [cells].flat(), at, note, state }));
+// 간격(each)마다 한 줄씩 나타난다
+export const reveal = (rows, at, each) => rows.map((c, i) => ({ cells: [c].flat(), at: at + i * each, state: 'new', note: '' }));
 // 처음부터 보이다가 시각이 되면 색이 바뀌는 줄
 export const marked = (rows) => rows.map(([cells, at, note = '', state = 'new']) => ({ cells: [cells].flat(), then: [{ at, note, state }] }));
 export const still = (...rows) => rows.map((cells) => ({ cells: [cells].flat() }));

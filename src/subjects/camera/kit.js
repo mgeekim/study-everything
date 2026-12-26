@@ -1,12 +1,12 @@
 // 카메라 레슨들이 함께 쓰는 배치와 도구
-import { ask, send } from '../../story.js';
+import { ask, write } from '../../story.js';
 
-export { fork, marked, row, still, timeline } from '../kit.js';
+export { fork, marked, process, row, still, timeline } from '../kit.js';
 
 export const legend = { ask: '요청', answer: '결과', write: '이미지' };
 // 이미지는 공유 메모리에 두고 번호표만 옮기는 그림
 export const handles = { ...legend, write: '번호표' };
-export const image = (from, to, at, tag) => send(from, to, at, 'write', { tag });
+export const image = write;
 
 // 요청은 층을 따라 내려가고, HAL이 채운 버퍼는 카메라 서비스가 받아 화면에 넘긴다
 export const PREVIEW = {
@@ -39,9 +39,6 @@ export const STREAMS = {
   ],
   notes: [{ on: 'service', at: 1, until: 2.1, text: '스트림 만들기' }, { on: 'hal', at: 3.1, until: 4.2, text: '준비' }],
 };
-// row의 from번째부터 to번째까지를 감싸는 프로세스 구역
-export const process = (label, from, to = from) => ({ label, at: [-88, to * -280 - 88, 88, from * -280 + 88], side: true });
-
 export const LAYERS = ['하드웨어', '커널', 'HAL', '서비스', 'Camera2 API', '앱'];
 // 카메라 시스템의 층. 지금 다루는 층만 색을 바꾼다.
 export const tower = (...now) => [{ label: '카메라 시스템', at: [0, 0], stack: true, lines: LAYERS.map((name) => ({ cells: [name], state: now.includes(name) ? 'new' : '' })) }];

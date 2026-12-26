@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { handles, image, legend, marked, mine, timeline } from './kit.js';
+import { handles, image, legend, marked, mine, reveal, timeline } from './kit.js';
 
 const PAIR = mine(['service', 'hal'], 1);
 const REST = mine(['service', 'hal', 'isp'], 1);
@@ -45,7 +45,7 @@ export const promise = {
     {
       kind: '개념', short: '깊이와 버퍼', title: '겹친 만큼 버퍼가 필요합니다',
       body: ['한 장이 노출, 읽기, 처리, 마무리를 거치면 네 장이 동시에 길 위에 있습니다. 이 단계의 수를 <strong>파이프라인 깊이</strong>라고 하고, 능력표와 결과 정보에 적습니다. 4 이하가 좋고, 보통 8을 넘지 않아야 합니다. 능력표의 이름은 <code>REQUEST_PIPELINE_MAX_DEPTH</code>, 결과의 이름은 <code>REQUEST_PIPELINE_DEPTH</code>입니다.', '깊이가 4인데 버퍼를 셋만 쓰겠다고 답하면 <strong>네 번째 장은 담을 곳이 없어</strong> 기다립니다. 버퍼를 언제 잡는지에 따라 필요한 수가 달라지므로 두 값은 함께 정합니다. 깊을수록 누른 뒤 반응도 늦어집니다.'],
-      things: {}, trays: [{ label: '한 번에 길 위에 있는 장 (예)', at: [0, 0], lines: ['노출', '읽기', '처리', '마무리'].map((n, i) => ({ cells: [n], at: 0.5 + i * 0.6, state: 'new' })) }],
+      things: {}, trays: [{ label: '한 번에 길 위에 있는 장 (예)', at: [0, 0], lines: reveal(['노출', '읽기', '처리', '마무리'], 0.5, 0.6) }],
       cards: [{ title: '1초 30장일 때 걸리는 시간 (예)', cols: ['깊이', '누른 뒤 첫 장'], lines: timeline([[['2', '약 66ms'], 1.4], [['4', '약 132ms'], 2.4], [['8', '약 264ms'], 3, '늦음', 'bad']]) }],
     },
     {

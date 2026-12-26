@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, DOWN, inside, legend, marked, mine, still, timeline } from './kit.js';
+import { along, DOWN, inside, legend, marked, mine, reveal, stack, still, timeline } from './kit.js';
 
 const LINE = mine(DOWN, 0, 2);
 const TEMPLATE = inside('카메라 서비스', ['camapp', 'scheduler', 'hal'], 1, 1, { scheduler: 'Camera3Device' });
@@ -38,7 +38,7 @@ export const walkMetadata = {
     {
       kind: '개념', short: '한 덩어리', title: '설정 전체가 이어진 메모리입니다',
       body: ['C++ 쪽의 진짜 모양은 <strong><code>camera_metadata</code></strong>라는 구조체입니다. 맨 앞에 개수를 적은 머리가 있고, 그 뒤에 <strong>목차</strong>와 <strong>값</strong>이 이어집니다. 목차 한 줄은 16바이트이고 번호, 종류, 개수를 적습니다.', '값이 4바이트 이하이면 목차 줄 안에 바로 적고, 더 크면 값 칸에 적은 뒤 <strong>몇 번째 바이트인지</strong>(<code>offset</code>)만 남깁니다. 책의 목차와 쪽 번호 같습니다. 주소가 아니라 거리로 적었으므로, 덩어리째 복사해 다른 프로세스로 보내도 그대로 읽힙니다.'],
-      things: {}, trays: [{ label: 'camera_metadata', at: [0, 0], stack: true, lines: ['값', '목차', '머리'].map((n, i) => ({ cells: [n], at: 0.4 + i * 0.7, state: 'new' })) }],
+      things: {}, trays: [stack('camera_metadata', [0, 0], reveal(['값', '목차', '머리'], 0.4, 0.7))],
       cards: [{ title: '목차 두 줄 (예)', cols: ['설정', '크기', '적는 곳'], lines: timeline([[['aeMode', '1바이트', '목차 안'], 2.6], [['exposureTime', '8바이트', 'offset 0'], 3.4]]) }],
     },
     {

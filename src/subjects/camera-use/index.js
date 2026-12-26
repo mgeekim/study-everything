@@ -1,9 +1,8 @@
-import { box, iso, onFace, svg } from '../../iso.js';
+import { box, onFace, put, svg } from '../../iso.js';
 import { adjust } from './adjust.js';
 import { outside } from './outside.js';
 import { shoot } from './shoot.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const cameraUse = {
   id: 'camera-use',

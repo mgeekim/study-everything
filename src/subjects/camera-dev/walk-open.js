@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, DOWN, inside, legend, marked, mine, still, timeline, trip } from './kit.js';
+import { along, DOWN, inside, legend, marked, mine, reveal, stack, still, timeline, trip } from './kit.js';
 
 const LINE = mine(DOWN, 0, 2);
 const APP = inside('카메라 앱', ['browser', 'controller', 'service'], 0, 1, { browser: 'CameraManager', controller: 'CameraDeviceImpl' });
@@ -51,7 +51,7 @@ export const walkOpen = {
     {
       kind: '개념', short: '스레드 이름', title: '열리면 스레드들이 깨어납니다',
       body: ['HAL이 열리면 <code>Camera3Device::initializeCommonLocked</code>가 이 카메라만의 스레드를 띄웁니다. 0번 카메라라면 요청을 보내는 스레드는 <code>C3Dev-0-ReqQueue</code>, 쉬는지 지켜보는 스레드는 <code>C3Dev-0-Status</code>입니다.', '담당자도 결과를 앱에 전할 스레드 <code>CDU-0-FrameProc</code>를 띄웁니다. 성능 기록이나 멈춤 기록을 열면 <strong>이 이름이 그대로</strong> 보입니다. 이름을 알면 “요청을 못 보내는지, 결과를 못 전하는지”를 바로 가를 수 있습니다. 리눅스는 긴 이름의 뒤를 잘라 보여 주기도 합니다.'],
-      things: {}, trays: [{ label: '카메라 서비스의 스레드', at: [0, 0], stack: true, lines: ['Status', 'ReqQueue', 'FrameProc'].map((n, i) => ({ cells: [n], at: 0.5 + i * 0.8, state: 'new' })) }],
+      things: {}, trays: [stack('카메라 서비스의 스레드', [0, 0], reveal(['Status', 'ReqQueue', 'FrameProc'], 0.5, 0.8))],
       cards: [{ title: '0번 카메라를 열었을 때', cols: ['스레드', '하는 일'], lines: timeline([[['C3Dev-0-Status', '모두 쉬는지 봄'], 0.5], [['C3Dev-0-ReqQueue', '요청 보내기'], 1.3], [['CDU-0-FrameProc', '결과 전하기'], 2.1]]) }],
     },
     {

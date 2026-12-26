@@ -9,6 +9,8 @@ export function svg(tag, attrs = {}, ...children) {
   return e;
 }
 export const g = (cls, ...children) => svg('g', { class: cls }, ...children);
+// 도형을 (x, y, z) 자리로 옮긴다
+export const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 // 모서리를 둥글린 다각형 경로
 function round(points, r) {

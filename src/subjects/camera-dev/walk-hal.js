@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, handles, image, inside, legend, marked, mine, timeline } from './kit.js';
+import { along, handles, image, inside, legend, marked, mine, reveal, stack, timeline } from './kit.js';
 
 const PAIR = mine(['service', 'hal'], 1);
 const DOOR = inside('HAL', ['service', 'gateway', 'controller'], 1, 2, { gateway: 'AidlCameraDevice', controller: 'CameraDevice' });
@@ -17,7 +17,7 @@ export const walkHal = {
     {
       kind: '개념', short: 'HAL의 폴더', title: '진짜 HAL 코드도 공개돼 있습니다',
       body: ['HAL은 대개 제조사만 볼 수 있지만, AOSP의 <strong><code>hardware/google/camera</code></strong> 폴더에는 구글이 만든 HAL이 있습니다. 실제 카메라 대신 그림을 만들어 내는 <code>EmulatedCamera</code>도 함께 있어, 부품이 없어도 요청이 끝까지 가는 길을 읽을 수 있습니다.', '코드는 층으로 나뉩니다. <code>aidl_service</code>는 카메라 서비스와 말을 주고받고, <code>google_camera_hal</code>은 어느 폰에나 같은 일을 하고, <strong>HWL</strong>은 그 폰의 부품을 움직입니다. HWL이 할 일은 <code>hwl_interface</code>에 약속으로만 적혀 있습니다. 모든 제조사가 이렇게 나누는 것은 아닙니다.'],
-      things: {}, trays: [{ label: 'hardware/google/camera', at: [0, 0], stack: true, lines: ['HWL 구현', '공통 HAL', 'AIDL 창구'].map((n, i) => ({ cells: [n], at: 0.5 + i * 0.7, state: 'new' })) }],
+      things: {}, trays: [stack('hardware/google/camera', [0, 0], reveal(['HWL 구현', '공통 HAL', 'AIDL 창구'], 0.5, 0.7))],
       cards: [{ title: '층과 폴더', cols: ['층', '폴더'], lines: timeline([[['HWL 구현', 'EmulatedCamera/hwl'], 0.5], [['공통 HAL', 'google_camera_hal'], 1.2], [['AIDL 창구', 'aidl_service'], 1.9]]) }],
     },
     {

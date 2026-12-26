@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, DOWN, inside, legend, marked, mine, still, timeline } from './kit.js';
+import { along, DOWN, inside, legend, marked, mine, reveal, stack, still, timeline } from './kit.js';
 
 const LINE = mine(DOWN, 0, 2);
 const TWO = mine(['camapp', 'service'], 0, 1);
@@ -58,7 +58,7 @@ export const walkRequest = {
     {
       kind: '개념', short: '요청 꾸미기', title: 'HAL이 읽을 수 있게 고칩니다',
       body: ['<code>prepareHalRequests</code>는 먼저 <code>insertTriggers</code>를 부릅니다. 옛 Camera API 앱이 맡긴 초점 신호를 한 장에만 끼웁니다. 설정이 새것이면 매퍼로 고치고, <code>removeFwkOnlyKeys</code>로 HAL이 몰라도 되는 칸을 지웁니다. 앞 요청과 같으면 설정을 비운 채 둡니다. HAL이 받는 <strong>“빈 설정”</strong>이 여기서 나옵니다.', '그다음 스트림마다 <code>getBuffer</code>로 <strong>빈 버퍼</strong>를 얻습니다. 화면이 버퍼를 안 돌려주면 여기서 멈춥니다. 마지막으로 <code>registerInFlight</code>가 처리 중 목록에 적습니다. 보내기 <strong>전에</strong> 적어야 빨리 온 결과를 놓치지 않습니다.'],
-      things: {}, trays: [{ label: '요청 하나가 채워지는 차례', at: [0, 0], stack: true, lines: ['설정', '빈 버퍼', '목록에 적기'].map((n, i) => ({ cells: [n], at: 0.6 + i * 1.1, state: 'new' })) }],
+      things: {}, trays: [stack('요청 하나가 채워지는 차례', [0, 0], reveal(['설정', '빈 버퍼', '목록에 적기'], 0.6, 1.1))],
       cards: [{ title: 'prepareHalRequests', cols: ['하는 일', '부르는 것'], lines: timeline([[['옛 API의 신호', 'insertTriggers'], 0.3], [['줌 고치기', 'updateCaptureRequest'], 0.6], [['칸 지우기', 'removeFwkOnlyKeys'], 0.9], [['빈 버퍼 얻기', 'getBuffer'], 1.7], [['목록에 적기', 'registerInFlight'], 2.8]]) }],
     },
     {

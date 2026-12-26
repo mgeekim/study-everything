@@ -1,4 +1,4 @@
-import { box, iso, svg } from '../../iso.js';
+import { box, iso, put, svg } from '../../iso.js';
 import { address } from './address.js';
 import { fast } from './fast.js';
 import { http } from './http.js';
@@ -8,7 +8,6 @@ import { packets } from './packets.js';
 import { secure } from './secure.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const wire = (d) => svg('path', { class: 'icon', d });
 const at = (x, y) => iso(x, y, 12).join(' ');
 

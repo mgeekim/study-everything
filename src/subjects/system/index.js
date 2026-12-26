@@ -1,4 +1,4 @@
-import { box, cylinder, iso, svg } from '../../iso.js';
+import { box, cylinder, iso, put, svg } from '../../iso.js';
 import { balance } from './balance.js';
 import { caching } from './caching.js';
 import { data } from './data.js';
@@ -7,7 +7,6 @@ import { grow } from './grow.js';
 import { queue } from './queue.js';
 import { split } from './split.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 const at = (x, y) => iso(x, y, 12).join(' ');
 
 export const system = {

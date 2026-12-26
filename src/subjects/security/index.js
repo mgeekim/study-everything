@@ -1,11 +1,10 @@
-import { box, iso, onFace, svg } from '../../iso.js';
+import { box, onFace, put, svg } from '../../iso.js';
 import { firewall } from './firewall.js';
 import { flood } from './flood.js';
 import { threat } from './threat.js';
 import { tunnel } from './tunnel.js';
 import { web } from './web.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const security = {
   id: 'security',

@@ -1,4 +1,4 @@
-import { box, crate, iso, svg } from '../../iso.js';
+import { box, crate, iso, put, svg } from '../../iso.js';
 import { config } from './config.js';
 import { deploy } from './deploy.js';
 import { inside } from './inside.js';
@@ -7,7 +7,6 @@ import { pod } from './pod.js';
 import { service } from './service.js';
 import { why } from './why.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 // 위에서 내려다본 배의 키. 살이 일곱 개다
 const wheel = () => {
   const at = (i, r) => iso(r * Math.cos((i * 2 * Math.PI) / 7), r * Math.sin((i * 2 * Math.PI) / 7)).join(' ');

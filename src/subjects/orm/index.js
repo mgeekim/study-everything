@@ -1,4 +1,4 @@
-import { box, cylinder, iso, onFace, svg } from '../../iso.js';
+import { box, cylinder, onFace, put, svg } from '../../iso.js';
 import { compare } from './compare.js';
 import { migrate } from './migrate.js';
 import { query } from './query.js';
@@ -7,7 +7,6 @@ import { start } from './start.js';
 import { teammate } from './teammate.js';
 import { version } from './version.js';
 
-const put = (x, y, z, shape) => svg('g', { transform: `translate(${iso(x, y, z)})` }, shape);
 
 export const orm = {
   id: 'orm',
