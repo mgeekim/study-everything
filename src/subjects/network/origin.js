@@ -56,7 +56,7 @@ export const origin = {
     {
       kind: '개념', short: '쿠키와 함께', title: '쿠키를 쓰려면 양쪽이 동의합니다',
       body: ['다른 출처로 보내는 <code>fetch</code>에는 쿠키가 붙지 않습니다. 코드가 <code>credentials: \'include\'</code>라고 적어야 붙고, 서버가 <code>Access-Control-Allow-Credentials: true</code>로 답해야 <strong>답을 읽습니다</strong>. 이때 출처에 <code>*</code>는 <strong>쓸 수 없습니다</strong>.', 'CORS와 별개로 쿠키의 <code>SameSite</code>도 지켜집니다. 여기서는 같은 사이트라 <code>Lax</code> 쿠키도 갑니다. 다른 사이트라면 <code>SameSite=None; Secure</code>여야 하고, 그래도 브라우저가 막을 수 있습니다.'],
-      ...row('file', ...PAIR), labels: { file: 'shop.example 코드', server: 'api.shop.example' }, packets: [ask('file', 'browser', 0, '내 주문?'), ask(...PAIR, 1.2, '쿠키와 함께'), answer('server', 'browser', 2.6, '민지의 주문'), answer('browser', 'file', 3.8, '민지의 주문')],
+      ...row('file', ...PAIR), labels: { file: 'shop.example', server: 'api.shop.example' }, packets: [ask('file', 'browser', 0, '내 주문?'), ask(...PAIR, 1.2, '쿠키와 함께'), answer('server', 'browser', 2.6, '민지의 주문'), answer('browser', 'file', 3.8, '민지의 주문')],
       cards: [{ title: '서버가 허락한 출처', cols: ['적은 값', '쿠키와 함께라면'], lines: timeline([[['https://shop.example', '읽음'], 3.6], [['*', '못 읽음'], 4.2, '', 'bad']]) }],
       code: 'fetch(url, { credentials: \'include\' })\n\n# 응답\nAccess-Control-Allow-Origin:\n  https://shop.example\nAccess-Control-Allow-Credentials: true',
     },
