@@ -61,7 +61,7 @@ export const quality = {
     },
     {
       kind: '요약', short: '정리', title: '셋이 같은 약속을 지킵니다',
-      body: ['<dl class="terms"><dt>적용되는 때</dt><dd>새 설정이 몇 장 뒤에 적용되는지</dd><dt>비닝</dt><dd>이웃 화소를 합쳐 읽는 방식</dd><dt>누수</dt><dd>놓지 않은 번호표가 쌓이는 일</dd><dt>오프라인 세션</dt><dd>앱이 떠나도 사진을 마저 만듭니다</dd></dl>', '앱은 능력표를 묻고, 카메라 서비스는 짝을 맞추고, HAL은 빠짐없이 돌려줍니다. 다음 네 레슨은 여기까지의 이야기를 <strong>AOSP의 함수 이름</strong>으로 처음부터 끝까지 따라갑니다.'],
+      body: ['<dl class="terms"><dt>적용되는 때</dt><dd>새 설정이 몇 장 뒤에 적용되는지</dd><dt>비닝</dt><dd>이웃 화소를 합쳐 읽는 방식</dd><dt>누수</dt><dd>놓지 않은 번호표가 쌓이는 일</dd><dt>오프라인 세션</dt><dd>앱이 떠나도 사진을 마저 만듭니다</dd></dl>', '앱은 능력표를 묻고, 카메라 서비스는 짝을 맞추고, HAL은 빠짐없이 돌려줍니다. 다음 레슨부터는 여기까지의 이야기를 <strong>AOSP의 함수 이름</strong>으로 처음부터 끝까지 따라갑니다.'],
       ...mine(['camapp', 'service', 'hal'], 0, 2), packets: [ask('camapp', 'service', 0, '요청'), ask('service', 'hal', 1.2, '요청'), answer('hal', 'service', 2.6, '결과'), answer('service', 'camapp', 3.8, '결과')],
     },
   ],

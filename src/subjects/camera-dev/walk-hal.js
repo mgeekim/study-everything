@@ -70,7 +70,7 @@ export const walkHal = {
     },
     {
       kind: '요약', short: '정리', title: '약속은 코드 어딘가에 줄로 있습니다',
-      body: ['<dl class="terms"><dt>HWL</dt><dd>그 폰의 부품을 움직이는 층</dd><dt>CaptureSession</dt><dd>HAL 안에서 처리 단계를 엮은 묶음</dd><dt>ProcessBlock</dt><dd>이미지를 만드는 토막</dd><dt>ResultDispatcher</dt><dd>번호 순서로 내보냅니다</dd></dl>', '앱의 한 줄이 센서까지 갔다가 돌아왔습니다. 소스는 cs.android.com에서 이름으로 찾을 수 있습니다.'],
+      body: ['<dl class="terms"><dt>HWL</dt><dd>그 폰의 부품을 움직이는 층</dd><dt>CaptureSession</dt><dd>HAL 안에서 처리 단계를 엮은 묶음</dd><dt>ProcessBlock</dt><dd>이미지를 만드는 토막</dd><dt>ResultDispatcher</dt><dd>번호 순서로 내보냅니다</dd></dl>', '앱의 한 줄이 센서까지 갔다가 돌아왔습니다. 다음 여섯 레슨은 안드로이드 카메라 주제의 등록부터 드라이버까지를 <strong>코드로</strong> 다시 봅니다.'],
       ...mine(['camapp', 'service', 'hal'], 0, 2), packets: [...along(['camapp', 'service', 'hal'], 0, '요청'), answer('hal', 'service', 2.6, '결과'), answer('service', 'camapp', 3.8, '결과')],
     },
   ],

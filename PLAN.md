@@ -180,10 +180,17 @@ HAL과 카메라 서비스, 받는 곳 사이를 지나는 것은 이미지가 �
 8. 코드로 따라가기, 세션과 요청: `configureStreamsChecked`, `Camera3OutputStream`, `submitCaptureRequest`, `threadLoop`, `prepareHalRequests`, `processCaptureRequest`
 9. 코드로 따라가기, 결과와 버퍼: `notifyShutter`, `processCaptureResult`, `mResultQueue`, `FrameProcessorBase`, `mCaptureCallbackMap`, `queueBuffer`와 `cancelBuffer`, `SET_ERR`
 10. 코드로 따라가기, 예제 HAL: `AidlCameraProvider`, `CreateCaptureSession`, `ProcessBlock`, `EmulatedSensor`, `GrallocSensorBuffer`, `ResultDispatcher`
+11. 코드로 따라가기, 등록과 복구: `instantiate`, `enumerateProviders`, `AidlProviderInfo`, `onDeviceStatusChanged`, `binderDied`, `dump`
+12. 코드로 따라가기, 설정이 담기는 모양: `CaptureRequest.Builder`, 템플릿, `setBase`, `camera_metadata`, `FLAG_SORTED`, 벤더 태그
+13. 코드로 따라가기, 버퍼와 화면: `BufferSlot`, `dequeueBuffer`, `queueBuffer`, `ImageReader`, `Fence`, `getRotationTransform`, `PreviewFrameSpacer`
+14. 코드로 따라가기, 3A: `DoFakeAE`, `CompensateAE`, 수동 노출, `ProcessAF`, 한 장에만 넣는 신호, 사전 측광, `CameraFlashlight`
+15. 코드로 따라가기, 사진과 여러 카메라: `ZslSnapshotCaptureSession`, `ZslBufferManager`, 물리 카메라, 줌, 동시 사용
+16. 코드로 따라가기, 센서 드라이버: 장치 트리, `probe`, 전원 순서, `v4l2-async`, `set_ctrl`, `start_streaming`, `videobuf2`
 
-안드로이드 카메라 주제를 본 사람이 한 단계 더 들어가는 주제다. 기본 개념은 되풀이하지 않는다. 지금 앉은 개발자가 고치는 물체는 `kit.js`의 `mine`으로 "내 코드" 구역에 넣는다.
+안드로이드 카메라 주제를 본 사람이 한 단계 더 들어가는 주제다. 기본 개념은 되풀이하지 않고, 다시 다룰 때는 코드로 설명한다. 지금 앉은 개발자가 고치는 물체는 `kit.js`의 `mine`으로 "내 코드" 구역에 넣는다.
 시간 약속과 오류의 규칙은 AOSP `android16-release`의 카메라 AIDL, `CameraService.cpp`, `ClientManager.h`, `Camera3Device.cpp`와 대조했다. 고칠 때도 같은 파일을 본다.
 코드로 따라가기 레슨의 함수 이름과 부르는 순서도 같은 가지의 `libcameraservice`, `android.hardware.camera2`, `hardware/google/camera`에서 확인했다. 클래스를 상자로 놓을 때는 `kit.js`의 `inside`를 쓰고, 이름마다 하는 일을 쉬운 말로 함께 적는다.
+11~16번은 안드로이드 카메라 주제에서 개념으로 설명한 것을 코드로 다시 보는 레슨이다. 버퍼 큐는 `frameworks/native/libs/gui`, 3A와 ZSL은 `hardware/google/camera`, 드라이버는 커널 `android16-6.12`의 `imx219.c`에서 확인했다.
 
 ## 안드로이드 카메라 (사용 사례) 학습 순서 (모두 완료)
 
