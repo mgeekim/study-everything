@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { legend, list, move, row, stack } from './kit.js';
+import { fork, legend, move, row, stack, still } from './kit.js';
 
 const SHIP = row('laptop', 'hub', 'server');
 const REPO = 'registry.example.com/my-shop';
@@ -20,7 +20,7 @@ export const real = {
     {
       kind: '문제', short: 'latest 함정', title: 'latest는 “가장 새 것”이 아닙니다',
       body: ['태그를 적지 않으면 <code>latest</code>가 붙습니다. 그저 <strong>기본 이름</strong>일 뿐, 최신 버전이라는 보장은 없습니다.', '같은 <code>latest</code>라도 언제 받았느냐에 따라 내용이 다를 수 있습니다. 문제가 생겨도 어느 버전인지 알기 어렵습니다.', '배포할 때는 <code>1.1</code>처럼 <strong>구분되는 태그</strong>를 쓰고, 이미 쓴 태그는 덮어쓰지 마세요.'],
-      things: { hub: [0, 0], shop: [-290, 0], spare: [0, -290] }, labels: { shop: '서버 A의 앱', spare: '서버 B의 앱' }, links: [['hub', 'shop'], ['hub', 'spare']],
+      ...fork('hub', 'shop', 'spare'), labels: { shop: '서버 A의 앱', spare: '서버 B의 앱' },
       packets: [move('hub', 'shop', 0, 'latest'), move('hub', 'spare', 2.4, 'latest')],
       notes: [{ on: 'spare', at: 3.6, text: '내용이 다름', tone: 'bad' }],
       cards: [{ title: 'my-shop:latest', cols: ['받은 곳', '실제 내용'], lines: [{ cells: ['서버 A (월요일)', '1.0'], at: 1 }, { cells: ['서버 B (금요일)', '1.1'], at: 3.4, state: 'bad', note: '다름' }] }],
@@ -35,7 +35,7 @@ export const real = {
     {
       kind: '문제', short: '비밀값', title: '이미지에 넣은 비밀은 지워지지 않습니다',
       body: ['비밀번호 파일을 복사했다가 다음 줄에서 지웠습니다. 겉으로는 없어 보여도 <strong>아래층에는 그대로</strong> 남아 있어, 이미지를 받은 사람이 꺼낼 수 있습니다.', '비밀값은 이미지에 담지 말고 <strong>실행할 때</strong> 넘깁니다. 이미 올렸다면 비밀번호부터 바꾸세요.'],
-      things: {}, trays: [stack('my-shop 이미지', [0, 0], [...list('Node.js'), { cells: ['COPY'], then: [{ at: 1, state: 'checking' }, { at: 2.6, state: 'bad' }] }, { cells: ['RUN rm'], at: 1.8 }])],
+      things: {}, trays: [stack('my-shop 이미지', [0, 0], [...still('Node.js'), { cells: ['COPY'], then: [{ at: 1, state: 'checking' }, { at: 2.6, state: 'bad' }] }, { cells: ['RUN rm'], at: 1.8 }])],
       code: '# 이렇게 하지 마세요\nCOPY .env .\nRUN rm .env\n\n# 실행할 때 넘기기\ndocker run --env-file .env my-shop:1.0',
       cards: [{ title: '.env가 보이나요?', cols: ['보는 곳', '결과'], lines: [{ cells: ['컨테이너 안', '안 보임'], at: 1.8, state: 'passed' }, { cells: ['이미지 아래층', '남아 있음'], at: 2.6, state: 'bad', note: '노출됨' }] }],
     },
@@ -57,7 +57,7 @@ export const real = {
     {
       kind: '개념', short: '여러 서버', title: '서버가 여러 대가 되면',
       body: ['손님이 늘어 컨테이너를 여러 서버에 나눠 켜야 합니다. 어느 서버에 켤지, 서버가 죽으면 어디로 옮길지 사람이 정하기는 어렵습니다.', '이 일을 맡는 도구를 <strong>오케스트레이션</strong> 도구라고 하고, <strong>쿠버네티스</strong>(Kubernetes)가 대표적입니다.', '배울 것과 관리할 것이 많습니다. 서버 한 대로 충분하다면 Compose로 시작해도 괜찮습니다. 자세한 내용은 쿠버네티스 주제에서 이어집니다.'],
-      things: { manager: [0, 0], shop: [-290, 0], spare: [0, -290] }, links: [['manager', 'shop'], ['manager', 'spare']], labels: { shop: '서버 A의 앱', spare: '서버 B의 앱' },
+      ...fork('manager', 'shop', 'spare'), labels: { shop: '서버 A의 앱', spare: '서버 B의 앱' },
       packets: [ask('manager', 'shop', 0, '상태?'), ask('manager', 'spare', 0, '상태?'), answer('shop', 'manager', 1.2, '정상'), answer('spare', 'manager', 1.2, '정상'), ask('manager', 'spare', 2.8, '하나 더')], off: { shop: 2.2 },
       cards: [{ title: '켜 둘 앱: 2개', cols: ['서버', '실행 중'], lines: [{ cells: ['A', '1개'], then: [{ at: 2.2, state: 'bad', note: '고장', cells: ['A', '0개'] }] }, { cells: ['B', '1개'], then: [{ at: 3.8, state: 'new', note: '늘림', cells: ['B', '2개'] }] }] }],
     },

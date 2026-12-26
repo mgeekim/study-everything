@@ -1,9 +1,11 @@
 import { answer, ask } from '../../story.js';
-import { frames, handles, image, legend, marked, PREVIEW, row, still, timeline } from './kit.js';
+import { frames, handles, image, legend, marked, press, PREVIEW, row, still, timeline } from './kit.js';
 
 // 화면용과 다른 스트림이 HAL과 카메라 서비스 사이에서 저마다의 길로 간다
 const PAIR = [['service', 'hal', -20], ['service', 'hal', 20]];
 const BOTH = { ...PREVIEW, links: [['camapp', 'service'], ...PAIR, ['service', 'screen']] };
+// 네 장만 보관하므로 앞의 두 장은 버려지고, 다섯째 장이 누른 순간이다
+const kept = (i) => ({ at: 0.3 + i * 0.45, then: [...(i < 2 ? [{ at: 2.2 + i * 0.45, state: 'lost', note: '버림' }] : []), ...(i === 4 ? [{ at: 3.4, state: 'new', note: '누른 순간' }] : [])] });
 
 export const shot = {
   id: 'shot',
@@ -20,15 +22,15 @@ export const shot = {
     {
       kind: '문제', short: '셔터 지연', title: '누른 순간이 아니라 조금 뒤가 찍힙니다',
       body: ['아이가 뛰어오르는 순간 눌렀는데 착지한 모습이 찍혔습니다. 누른 뒤에 요청이 내려가고, 앞선 요청이 끝나고, 그제야 노출이 시작되기 때문입니다.', '화면에 보이는 장면도 이미 조금 전의 것입니다. 이 차이를 <strong>셔터 지연</strong>이라고 합니다.'],
-      ...row('camapp', 'service', 'hal', 'sensor'), packets: [ask('camapp', 'service', 0, '사진 요청'), ask('service', 'hal', 1.1, '사진 요청'), ask('hal', 'sensor', 2.2, '노출 시작')],
+      ...row('camapp', 'service', 'hal', 'sensor'), packets: [...press(0, '사진 요청'), ask('hal', 'sensor', 2.2, '노출 시작')],
       notes: [{ on: 'camapp', at: 0, until: 1.2, text: '지금 누름' }, { on: 'sensor', at: 3.2, text: '이제야 노출', tone: 'bad' }],
       cards: [{ title: '누른 뒤의 시간', lines: marked([['요청이 내려감', 1, '', 'checking'], ['앞선 요청을 기다림', 2.1, '', 'checking'], ['노출 시작', 3.2, '늦음', 'bad']]) }],
     },
     {
       kind: '해결', short: 'ZSL', title: '이미 찍어 둔 장면에서 고릅니다',
       body: ['<strong>ZSL</strong>(제로 셔터 랙)은 미리보기 중에도 큰 이미지를 계속 찍어 최근 몇 장을 보관합니다. 셔터를 누르면 <strong>누른 순간과 가장 가까운 장</strong>을 골라 사진으로 만듭니다.', '큰 이미지를 계속 찍으니 메모리와 전기를 더 씁니다. 플래시가 필요한 장면에는 쓸 수 없습니다. 이미 지나간 장면에는 플래시를 켤 수 없기 때문입니다.'],
-      things: {}, trays: [{ label: '최근 장면', at: [0, 0], lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ cells: [n], at: 0.3 + i * 0.45, then: [...(i < 2 ? [{ at: 2.2 + i * 0.45, state: 'lost' }] : []), ...(i === 4 ? [{ at: 3.4, state: 'new' }] : [])] })) }],
-      cards: [{ title: '보관함 (최근 4장)', lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ text: `${n}번 장면`, at: 0.3 + i * 0.45, then: [...(i < 2 ? [{ at: 2.2 + i * 0.45, state: 'lost', note: '버림' }] : []), ...(i === 4 ? [{ at: 3.4, state: 'new', note: '누른 순간' }] : [])] })) }],
+      things: {}, trays: [{ label: '최근 장면', at: [0, 0], lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ cells: [n], ...kept(i) })) }],
+      cards: [{ title: '보관함 (최근 4장)', lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ text: `${n}번 장면`, ...kept(i) })) }],
     },
     {
       kind: '개념', short: '사진 만들기', title: '사진은 미리보기보다 늦게 나옵니다',

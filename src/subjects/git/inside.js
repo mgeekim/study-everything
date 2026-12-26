@@ -1,5 +1,7 @@
 import { timeline } from '../kit.js';
-import { commit, legend, main, push } from './kit.js';
+import { commit, commits, legend, line, main, pointer, push } from './kit.js';
+
+const HEAD = { things: {}, trays: [{ label: 'HEAD → main', at: [124, 190], lines: [pointer('HEAD', 'C')] }, commits(line('A', 'B', 'C'))], joins: [{ from: [0, 0], to: [1, 2], at: 0.6 }] };
 
 export const inside = {
   id: 'inside',
@@ -41,20 +43,20 @@ export const inside = {
     {
       kind: '개념', short: '브랜치', title: '브랜치는 커밋에 붙인 이름표',
       body: ['<strong>브랜치</strong>는 커밋을 담은 상자가 아닙니다. 커밋 번호 <strong>하나를 적어 둔 이름표</strong>일 뿐입니다.', '새로 커밋하면 이름표가 새 커밋으로 옮겨 갑니다. 그래서 브랜치를 만드는 일은 아주 가볍고 빠릅니다.'],
-      things: {}, trays: [{ label: '이름표', at: [62, 190], lines: [{ cells: ['main', 'B'], tile: 'main', tone: 'gold', then: [{ at: 1.8, state: 'passed' }] }, { cells: ['main', 'C'], tile: 'main', tone: 'gold', at: 1.8, state: '' }] }, { label: '커밋', at: [0, 0], back: true, lines: [commit('A'), commit('B'), commit('C', null, 1)] }], joins: [{ from: [0, 0], to: [1, 1], at: 0.3 }, { from: [0, 1], to: [1, 2], at: 2 }],
+      things: {}, trays: [{ label: '이름표', at: [62, 190], lines: [pointer('main', 'B', { then: [{ at: 1.8, state: 'passed' }] }), pointer('main', 'C', { at: 1.8, state: '' })] }, commits([...line('A', 'B'), commit('C', null, 1)])], joins: [{ from: [0, 0], to: [1, 1], at: 0.3 }, { from: [0, 1], to: [1, 2], at: 2 }],
       cards: [{ title: '.git/refs/heads/main', cols: ['', '적힌 번호'], lines: [{ cells: ['main', 'B'], then: [{ at: 1.8, state: 'new', cells: ['main', 'C'], note: '옮겨 감' }] }] }],
     },
     {
       kind: '개념', short: 'HEAD', title: '지금 내가 있는 곳',
       body: ['<strong>HEAD</strong>는 “나는 지금 여기”라는 표시입니다. 보통 브랜치 이름을 가리키고, 커밋하면 <strong>그 브랜치가</strong> 앞으로 나아갑니다.', '브랜치가 아닌 커밋을 직접 보면 detached HEAD입니다. 여기서 만든 커밋은 이름표가 없어 잃어버리기 쉬우니 브랜치를 만들어 둡니다.'],
-      things: {}, trays: [{ label: 'HEAD → main', at: [124, 190], lines: [{ cells: ['HEAD', 'C'], tile: 'HEAD', tone: 'gold' }] }, { label: '커밋', at: [0, 0], back: true, lines: [commit('A'), commit('B'), commit('C')] }], joins: [{ from: [0, 0], to: [1, 2], at: 0.6 }],
+      ...HEAD,
       code: '$ cat .git/HEAD\nref: refs/heads/main',
       cards: [{ title: '따라가기', lines: timeline([['HEAD → main', 0.6], ['main → C', 1.1], ['C → B → A', 1.6]]) }],
     },
     {
       kind: '요약', short: '정리', title: '내용의 번호와, 거기 붙인 이름표',
       body: ['<dl class="terms"><dt>blob과 tree</dt><dd>파일의 내용과, 폴더의 목록</dd><dt>커밋</dt><dd>tree와 부모를 가리키는 글 한 장</dd><dt>브랜치</dt><dd>커밋 하나를 가리키는 이름표</dd><dt>HEAD</dt><dd>지금 내가 있는 곳</dd></dl>', '이름표를 하나 더 붙이면 역사를 둘로 갈라 볼 수 있습니다. 다음은 브랜치입니다.'],
-      things: {}, trays: [{ label: 'HEAD → main', at: [124, 190], lines: [{ cells: ['HEAD', 'C'], tile: 'HEAD', tone: 'gold' }] }, { label: '커밋', at: [0, 0], back: true, lines: [commit('A'), commit('B'), commit('C')] }], joins: [{ from: [0, 0], to: [1, 2], at: 0.6 }],
+      ...HEAD,
     },
   ],
 };

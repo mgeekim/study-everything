@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { row, stack, timeline } from '../kit.js';
+import { row, timeline } from '../kit.js';
 import { cells, data, legend, TURNS, TWO } from './kit.js';
 
 const START = row('disk', 'kernel', 'ram');
@@ -20,7 +20,7 @@ export const process = {
     {
       kind: '개념', short: '메모리 구역', title: '프로세스의 메모리는 네 구역',
       body: ['<strong>코드</strong>에는 명령, <strong>데이터</strong>에는 전역 변수가 있습니다. <strong>힙</strong>은 실행 중에 필요한 만큼 빌려 쓰는 곳입니다.', '<strong>스택</strong>은 함수를 부를 때마다 쌓이고, 끝나면 저절로 치워집니다. 보통 힙은 위로, 스택은 아래로 자랍니다.'],
-      things: {}, trays: [stack('메모리', [0, 0], [['코드', 0.2, ''], ['데이터', 0.6, ''], ['힙', 1, 'new'], ['스택', 1.4, 'checking']].map(([n, at, state]) => ({ cells: [n], tile: n, at, state })))],
+      things: {}, trays: [cells('메모리', [['코드', 0.2, ''], ['데이터', 0.6, ''], ['힙', 1], ['스택', 1.4, 'checking']], { stack: true })],
       cards: [{ title: '무엇이 들어 있나', cols: ['구역', '예'], lines: timeline([[['코드', '실행할 명령'], 0.2, '', ''], [['데이터', '전역 변수'], 0.6, '', ''], [['힙', '재생 목록'], 1, '빌려 씀'], [['스택', '함수의 지역 변수'], 1.4, '쌓였다 치움', 'checking']]) }],
     },
     {
@@ -32,7 +32,11 @@ export const process = {
     {
       kind: '개념', short: '상태', title: '늘 달리고 있지는 않습니다',
       body: ['CPU를 쓰고 있으면 <strong>실행</strong>, 차례를 기다리면 <strong>준비</strong>, 디스크나 입력을 기다리면 <strong>대기</strong>입니다.', '대기가 끝나면 바로 실행되지 않고 준비로 돌아가 줄을 섭니다. 컴퓨터의 프로세스는 대부분 대기 상태입니다.'],
-      things: {}, trays: [cells('상태', [['준비', null, ''], ['실행', null, ''], ['대기', null, '']])].map((t) => ({ ...t, lines: t.lines.map((l, i) => ({ ...l, then: [[{ at: 0, state: 'checking' }, { at: 1, state: '' }, { at: 3, state: 'checking' }, { at: 4, state: '' }], [{ at: 1, state: 'new' }, { at: 2, state: '' }, { at: 4, state: 'new' }], [{ at: 2, state: 'checking' }, { at: 3, state: '' }]][i] })) })),
+      things: {}, trays: [{ label: '상태', at: [0, 0], lines: [
+        { cells: ['준비'], then: [{ at: 0, state: 'checking' }, { at: 1, state: '' }, { at: 3, state: 'checking' }, { at: 4, state: '' }] },
+        { cells: ['실행'], then: [{ at: 1, state: 'new' }, { at: 2, state: '' }, { at: 4, state: 'new' }] },
+        { cells: ['대기'], then: [{ at: 2, state: 'checking' }, { at: 3, state: '' }] },
+      ] }],
       cards: [{ title: '음악 앱의 상태', cols: ['상태', '까닭'], lines: timeline([[['준비', '차례를 기다림'], 0, '', ''], [['실행', '차례가 옴'], 1, '', ''], [['대기', '디스크를 기다림'], 2, '', ''], [['준비', '다 읽음'], 3, '', ''], [['실행', '다시 차례'], 4, '지금']]) }],
     },
     {

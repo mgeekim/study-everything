@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { row, stack, timeline } from '../kit.js';
+import { fork, row, stack, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const START = { things: { sysserver: [0, 0], screen: [0, 290], zygote: [-290, 0], photos: [0, -290] }, links: [['screen', 'sysserver'], ['sysserver', 'zygote'], ['sysserver', 'photos']], labels: { screen: '홈 앱' } };
@@ -32,7 +32,7 @@ export const launch = {
     {
       kind: '개념', short: 'fork', title: '복제해도 메모리는 나눠 씁니다',
       body: ['Zygote는 <strong>fork</strong>로 자기를 복제합니다. 복제본은 이미 데워진 틀을 갖고 태어나 빨리 시작합니다.', '메모리도 곧바로 두 배가 되지 않습니다. 같은 내용은 함께 보다가, 한쪽이 <strong>고치는 순간에만</strong> 그 부분을 따로 만듭니다. 이것이 copy-on-write입니다.'],
-      things: { zygote: [0, 0], photos: [-290, 0], maps: [0, -290] }, links: [['zygote', 'photos'], ['zygote', 'maps']], packets: [ask('zygote', 'photos', 0.2, 'fork'), ask('zygote', 'maps', 0.8, 'fork')],
+      ...fork('zygote', 'photos', 'maps'), packets: [ask('zygote', 'photos', 0.2, 'fork'), ask('zygote', 'maps', 0.8, 'fork')],
       cards: [{ title: '누구의 메모리인가', cols: ['내용', '어디에'], lines: timeline([[['프레임워크 클래스', '셋이 함께'], 1.8, '한 벌'], [['사진 앱의 코드', '사진 앱만'], 2.4, '', ''], [['지도 앱의 코드', '지도 앱만'], 2.9, '', '']]) }],
     },
     {

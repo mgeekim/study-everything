@@ -4,6 +4,8 @@ import { frames as flow, handles, image, legend, PREVIEW, row, still, timeline }
 // SurfaceView는 바로, TextureView는 앱이 한 번 더 그려서 화면에 닿는다
 const VIEWS = { things: { camapp: [0, 0], service: [0, -290], screen: [-290, -290] }, links: [['camapp', 'service'], ['service', 'screen'], ['screen', 'camapp']] };
 const frames = [1, 2, 3, 4, 5, 6];
+// 도착한 이미지 가운데 세 장마다 한 장만 분석한다
+const third = (i) => ({ at: 0.4 + i * 0.5, then: [i % 3 === 0 ? { at: 0.6 + i * 0.5, state: 'new', note: '분석' } : { at: 0.9 + i * 0.5, state: 'passed', note: '건너뜀' }] });
 
 export const preview = {
   id: 'preview',
@@ -53,8 +55,8 @@ export const preview = {
     {
       kind: '개념', short: '이미지 분석', title: '분석은 최신 한 장만 봅니다',
       body: ['QR 코드를 읽거나 얼굴을 찾으려면 이미지를 코드로 받아 분석합니다. 한 장을 분석하는 동안에도 새 이미지는 계속 옵니다.', '모두 줄 세우면 점점 옛날 장면을 보게 됩니다. 그래서 CameraX는 기본으로 <strong>가장 새 것 하나만</strong> 남기고 나머지는 건너뜁니다(<code>KEEP_ONLY_LATEST</code>).'],
-      things: {}, trays: [{ label: '도착한 이미지', at: [0, 0], lines: frames.map((n, i) => ({ cells: [n], at: 0.4 + i * 0.5, then: i % 3 === 0 ? [{ at: 0.6 + i * 0.5, state: 'new' }] : [{ at: 0.9 + i * 0.5, state: 'passed' }] })) }],
-      cards: [{ title: '한 장 분석에 세 장 걸릴 때', lines: frames.map((n, i) => ({ text: `${n}번 이미지`, at: 0.4 + i * 0.5, then: i % 3 === 0 ? [{ at: 0.6 + i * 0.5, state: 'new', note: '분석' }] : [{ at: 0.9 + i * 0.5, state: 'passed', note: '건너뜀' }] })) }],
+      things: {}, trays: [{ label: '도착한 이미지', at: [0, 0], lines: frames.map((n, i) => ({ cells: [n], ...third(i) })) }],
+      cards: [{ title: '한 장 분석에 세 장 걸릴 때', lines: frames.map((n, i) => ({ text: `${n}번 이미지`, ...third(i) })) }],
     },
     {
       kind: '개념', short: '손떨림 보정', title: '렌즈로 막거나, 이미지로 맞춥니다',

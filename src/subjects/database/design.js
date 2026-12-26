@@ -1,7 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, books, customers, grow, legend, linked, matched, only, orders, pair, still, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, legend, linked, matched, only, orders, ORDERS, pair, still, trayOf } from './shop.js';
 
-const ORDERS = ['id', 'book_id', 'customer_id'];
 const items = [[1, 1, 1], [1, 3, 2], [2, 3, 1]]; // order_id, book_id, quantity
 const ITEMS = `CREATE TABLE order_items (order_id INTEGER REFERENCES orders(id), book_id INTEGER REFERENCES books(id), quantity INTEGER, price INTEGER, PRIMARY KEY (order_id, book_id));
 INSERT INTO order_items VALUES (1, 1, 1, 12000), (1, 3, 2, 18000), (2, 3, 1, 18000);`;

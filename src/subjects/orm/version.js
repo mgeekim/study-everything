@@ -1,8 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { file, fork, legend, marked, row, timeline } from './kit.js';
+import { DEPLOY, DESK, file, fork, legend, marked, row, timeline } from './kit.js';
 
-const DESK = { ...row('hub', 'laptop', 'db'), labels: { hub: 'Git 저장소', laptop: '내 컴퓨터', db: '내 DB' } };
-const DEPLOY = { ...fork('server', 'hub', 'docs'), labels: { server: '배포 도구', hub: 'Git 저장소', docs: '운영 DB' } };
 // 민지가 10시에, 준호가 11시에 만들었고 준호의 것이 먼저 들어갔다
 const branch = (last) => [{ label: '만든 시각', at: [0, 0], lines: [{ cells: ['9시'], state: 'new' }, { cells: ['10시'], then: [last] }, { cells: ['11시'], then: [{ at: 0.8, state: 'new' }] }] }];
 

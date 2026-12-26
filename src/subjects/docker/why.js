@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { legend, list, move, reveal, row, stack } from './kit.js';
+import { legend, move, reveal, row, stack, still } from './kit.js';
 
 const NEED = [['Node.js', '24', '18'], ['이미지 도구', '있음', '없음'], ['환경 설정', '있음', '없음']];
 const PARTS = ['OS 파일', 'Node.js', '라이브러리', '앱 코드'];
@@ -47,7 +47,7 @@ export const why = {
       kind: '개념', short: '가상 머신과 차이', title: '컴퓨터를 통째로 흉내 내지는 않습니다',
       body: ['<strong>가상 머신</strong>은 저마다 운영체제를 통째로 켭니다. <strong>컨테이너</strong>는 운영체제의 핵심인 커널을 함께 쓰고, 앱과 필요한 파일만 따로 가집니다.', '그래서 컨테이너는 보통 더 가볍고 빨리 켜집니다. 대신 커널을 나눠 쓰는 만큼 격리는 가상 머신 쪽이 더 강합니다.', 'Mac과 Windows에서는 Docker Desktop이 작은 리눅스 가상 머신을 하나 켜고, 그 안에서 리눅스 컨테이너를 실행합니다.'],
       things: {},
-      trays: [stack('가상 머신', [130, -190], [...list('서버', '가상화'), { cells: ['OS 전체'], state: 'checking' }, ...list('라이브러리', '앱')]), stack('컨테이너', [0, 0], [...list('서버'), { cells: ['공용 커널'], state: '' }, ...list('라이브러리', '앱')])],
+      trays: [stack('가상 머신', [130, -190], [...still('서버', '가상화'), { cells: ['OS 전체'], state: 'checking' }, ...still('라이브러리', '앱')]), stack('컨테이너', [0, 0], [...still('서버'), { cells: ['공용 커널'], state: '' }, ...still('라이브러리', '앱')])],
       cards: [{ title: '한 개를 더 켤 때', cols: ['', '새로 켜는 것'], lines: [{ cells: ['가상 머신', 'OS 전체 + 앱'], state: 'checking', note: '무거움' }, { cells: ['컨테이너', '앱'], state: 'new', note: '가벼움' }] }],
     },
     {

@@ -5,6 +5,9 @@ const BAYER = [['G', 'R', 'G', 'R', 'G', 'R'], ['B', 'G', 'B', 'G', 'B', 'G'], [
 const TONE = { R: 'red', G: 'green', B: 'blue' };
 const PARTS = { things: { sensor: [0, 0], driver: [-290, 0], isp: [0, -290] }, links: [['sensor', 'driver'], ['sensor', 'isp']] };
 const STAGES = ['검은색 기준 맞추기', '렌즈 어두움 보정', '색 채우기', '잡음 줄이기', '색과 밝기 조정', '윤곽 다듬기'];
+// 블록과 카드가 함께 쓰는 시각표: 센서의 i번째 줄, ISP의 i번째 단계
+const exposed = (i) => [{ at: 0.5 + i * 0.4, state: 'checking', note: '노출 중' }, { at: 1.7 + i * 0.4, state: 'new', note: '읽음' }];
+const treated = (i) => [{ at: 0.4 + i * 0.5, state: 'checking' }, { at: 0.9 + i * 0.5, state: 'new' }];
 
 export const hardware = {
   id: 'hardware',
@@ -27,8 +30,8 @@ export const hardware = {
     {
       kind: '문제', short: '롤링 셔터', title: '위에서부터 한 줄씩 찍힙니다',
       body: ['폰의 센서는 대부분 모든 줄을 한꺼번에 찍지 않습니다. 윗줄부터 <strong>조금씩 늦게</strong> 노출하고 읽습니다. 이것을 <strong>롤링 셔터</strong>라고 합니다.', '그래서 빠르게 움직이는 물체가 기울어 보이고, 깜박이는 조명 아래에서 줄무늬가 생깁니다. 결과 정보의 <code>SENSOR_ROLLING_SHUTTER_SKEW</code>가 첫 줄과 마지막 줄의 시간 차이입니다.'],
-      things: {}, trays: [{ label: '센서의 줄', at: [0, 0], lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ cells: [n], then: [{ at: 0.5 + i * 0.4, state: 'checking' }, { at: 1.7 + i * 0.4, state: 'new' }] })) }],
-      cards: [{ title: '줄마다 다른 시각', lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ text: `${n}번째 줄`, then: [{ at: 0.5 + i * 0.4, state: 'checking', note: '노출 중' }, { at: 1.7 + i * 0.4, state: 'new', note: '읽음' }] })) }],
+      things: {}, trays: [{ label: '센서의 줄', at: [0, 0], lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ cells: [n], then: exposed(i) })) }],
+      cards: [{ title: '줄마다 다른 시각', lines: [1, 2, 3, 4, 5, 6].map((n, i) => ({ text: `${n}번째 줄`, then: exposed(i) })) }],
     },
     {
       kind: '개념', short: '두 가지 선', title: '명령과 이미지는 다른 선으로 갑니다',
@@ -39,8 +42,8 @@ export const hardware = {
     {
       kind: '해결', short: 'ISP', title: 'ISP가 RAW를 사진으로 바꿉니다',
       body: ['<strong>ISP</strong>(이미지 신호 처리기)는 RAW를 눈에 익숙한 사진으로 바꾸는 전용 회로입니다. 화소마다 빠진 두 색은 주변 화소로 짐작해 채웁니다.', '일반 연산 장치로 하면 느리고 전기를 많이 쓰는 일을 실시간으로 해냅니다. 단계의 순서와 방법은 칩마다 다르고, 여기서 <strong>제조사의 화질 차이</strong>가 크게 납니다.'],
-      things: {}, trays: [{ label: 'ISP의 단계', at: [0, 0], lines: STAGES.map((_, i) => ({ cells: [i + 1], then: [{ at: 0.4 + i * 0.5, state: 'checking' }, { at: 0.9 + i * 0.5, state: 'new' }] })) }],
-      cards: [{ title: 'RAW에서 YUV까지 (예)', lines: STAGES.map((text, i) => ({ text: `${i + 1}. ${text}`, then: [{ at: 0.4 + i * 0.5, state: 'checking' }, { at: 0.9 + i * 0.5, state: 'new' }] })) }],
+      things: {}, trays: [{ label: 'ISP의 단계', at: [0, 0], lines: STAGES.map((_, i) => ({ cells: [i + 1], then: treated(i) })) }],
+      cards: [{ title: 'RAW에서 YUV까지 (예)', lines: STAGES.map((text, i) => ({ text: `${i + 1}. ${text}`, then: treated(i) })) }],
     },
     {
       kind: '개념', short: '펌웨어', title: '부품 안에도 작은 프로그램이 있습니다',

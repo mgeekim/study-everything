@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, books, customers, grow, linked, matched, orders, pair, still, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, linked, matched, orders, ORDERS, pair, still, trayOf } from './shop.js';
 
 const person = (o) => customers[o[2] - 1];
 const wide = orders.map((o) => [o[0], person(o)[1], person(o)[2], books[o[1] - 1][1]]);
@@ -7,7 +7,6 @@ const WIDE = ['id', 'name', 'city', 'book'];
 const repeated = wide.map((cells) => ({ cells, then: cells[1] === '김민지' ? [{ at: 0.9, state: 'checking', note: '또 저장' }] : [] }));
 const broken = wide.map((cells, i) => ({ cells, then: [[{ at: 1.2, state: 'new', note: '고침', cells: [1, '김민지', '인천', cells[3]] }], [{ at: 2.2, state: 'bad', note: '그대로' }]][i] ?? [] }));
 
-const ORDERS = ['id', 'book_id', 'customer_id'];
 const PEOPLE = ['id', 'name', 'city'];
 const m = matched(0.8);
 const lonely = (state, note) => m.back.map((l, i) => (i === 3 ? { ...l, then: [{ at: 3, state, note }] } : l));

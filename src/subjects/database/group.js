@@ -1,6 +1,5 @@
-import { APP_DB, books, customers, grow, legend, orders, query, scan, trayOf } from './shop.js';
+import { APP_DB, books, customers, grow, legend, orders, ORDERS, query, scan, trayOf } from './shop.js';
 
-const ORDERS = ['id', 'book_id', 'customer_id'];
 const counts = [[1, 2], [2, 1], [3, 1]]; // customer_id, 주문 수
 const light = (rows, at) => rows.map((cells, i) => ({ cells, then: [{ at: at + i * 0.5, state: 'new', note: '' }] }));
 const behind = { at: [0, -210], back: true };
@@ -17,7 +16,6 @@ const topLines = top.map((cells, i) => ({ cells, then: [i < 3 ? { at: 1.2 + i * 
 const people = customers.map((c) => [c[1], c[2], orders.find((o) => o[2] === c[0])?.[0] ?? null]);
 const missing = scan(people, (r) => r[2] === null, { yes: 'NULL', no: '값 있음' });
 const ORDER = [['FROM', '표를 고르고 잇기'], ['WHERE', '행 거르기'], ['GROUP BY', '묶기'], ['HAVING', '묶음 거르기'], ['SELECT', '열 고르기, 계산'], ['ORDER BY', '줄 세우기'], ['LIMIT', '앞에서 자르기']];
-const inTurn = (rows) => rows.map((cells, i) => ({ cells, at: 0.4 + i * 0.5, state: 'new' }));
 
 export const group = {
   id: 'group',
@@ -71,8 +69,8 @@ export const group = {
     {
       kind: '개념', short: '처리 순서', title: '적는 순서와 처리하는 순서는 다릅니다',
       body: ['<code>SELECT</code>를 맨 앞에 적지만, 뜻으로는 표를 고르고(<code>FROM</code>) 행을 거른 뒤에야 열을 고릅니다.', '이 순서를 알면 <code>WHERE</code>에서 개수를 쓸 수 없는 이유와, <code>LIMIT</code>가 마지막인 이유가 보입니다. DB는 <strong>결과가 같다면</strong> 실제로는 더 빠른 순서로 처리하기도 합니다.'],
-      things: {}, trays: [{ label: '처리 순서', at: [0, 0], lines: inTurn(ORDER.map((_, i) => [i + 1])) }],
-      cards: [{ title: '뜻으로 본 순서', cols: ['', '하는 일'], lines: inTurn(ORDER.map(([a, b], i) => [`${i + 1}. ${a}`, b])) }],
+      things: {}, trays: [{ label: '처리 순서', at: [0, 0], lines: grow(ORDER.map((_, i) => [i + 1]), 0.4, 0.5) }],
+      cards: [{ title: '뜻으로 본 순서', cols: ['', '하는 일'], lines: grow(ORDER.map(([a, b], i) => [`${i + 1}. ${a}`, b]), 0.4, 0.5) }],
     },
     {
       kind: '요약', short: '정리', title: '묶고, 거르고, 자릅니다',

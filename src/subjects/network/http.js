@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { marked, still, timeline, trip } from '../kit.js';
-import { DIRECT, legend } from './kit.js';
+import { DIRECT, legend, PAIR } from './kit.js';
 
-const PAIR = ['laptop', 'server'];
 
 export const http = {
   id: 'http',

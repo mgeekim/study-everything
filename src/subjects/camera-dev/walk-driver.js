@@ -3,7 +3,7 @@ import { handles, image, inside, legend, marked, mine, timeline } from './kit.js
 
 const CODE = inside('커널', ['hal', 'controller', 'sensor'], 1, 1, { controller: 'imx219.c' });
 const MEET = inside('커널', ['controller', 'registry', 'isp'], 0, 2, { controller: 'imx219.c', registry: 'v4l2-async', isp: '수신 드라이버' });
-const BUFFERS = { ...inside('커널', ['hal', 'ram', 'isp'], 1, 2, { ram: 'videobuf2', isp: '수신 드라이버' }), legend: { ...handles, ask: '요청' } };
+const BUFFERS = { ...inside('커널', ['hal', 'ram', 'isp'], 1, 2, { ram: 'videobuf2', isp: '수신 드라이버' }), legend: handles };
 
 export const walkDriver = {
   id: 'walk-driver',

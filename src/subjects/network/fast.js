@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { fork, marked, timeline, trip } from '../kit.js';
-import { DIRECT, legend, packet } from './kit.js';
+import { DIRECT, legend, packet, PAIR } from './kit.js';
 
-const PAIR = ['laptop', 'server'];
 const NEAR = fork('laptop', 'serverB', 'server');
 const FILES = ['CSS', '코드', '그림']; // HTML을 읽고 나서 부탁하는 파일들
 

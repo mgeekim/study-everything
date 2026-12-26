@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { legend, list, move, row, stack } from './kit.js';
+import { legend, move, reveal, row, stack, still } from './kit.js';
 
 const FIRST = 'FROM node:24-slim\nWORKDIR /app\nCOPY . .\nRUN npm ci --omit=dev\nCMD ["node", "server.js"]';
 const BETTER = 'FROM node:24-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nCMD ["node", "server.js"]';
@@ -10,7 +10,7 @@ const play = (file, change) => ({
   tiles: orders(file).map((l, i) => ({ cells: [l.split(' ')[0]], ...change(i) })),
   lines: orders(file).map((cells, i) => ({ cells: [cells], ...change(i) })),
 });
-const scene = ({ code, tiles, lines }, title, more) => ({ things: {}, trays: [stack('my-shop 이미지', [0, 0], tiles)], code, cards: [{ title, lines }], ...more });
+const scene = ({ code, tiles, lines }, title) => ({ things: {}, trays: [stack('my-shop 이미지', [0, 0], tiles)], code, cards: [{ title, lines }] });
 const again = (from) => (i) => ({ then: [i < from ? { at: 0.8 + i * 0.4, state: '', note: '재사용' } : { at: 0.8 + from * 0.4 + (i - from) * 0.9, state: 'checking', note: '다시 실행' }] });
 
 const JOBS = ['Node.js가 든 이미지에서 시작', '작업할 폴더 정하기', '내 파일 복사하기', '라이브러리 설치'];
@@ -25,8 +25,7 @@ export const build = {
     {
       kind: '개념', short: 'Dockerfile', title: '이미지 만드는 순서를 적습니다',
       body: ['<strong>Dockerfile</strong>은 이미지를 만드는 조리법입니다. 위에서부터 한 줄씩 실행하고, 결과를 층으로 쌓습니다.', '<code>FROM</code>은 출발점이 될 이미지입니다. Node.js를 직접 설치하지 않고, 이미 들어 있는 이미지를 가져옵니다.', '마지막 <code>CMD</code>는 만들 때 실행되지 않습니다. 컨테이너를 <strong>켤 때</strong> 실행할 명령을 적어 둔 것입니다.'],
-      ...scene(first, '한 줄씩 하는 일'),
-      cards: [{ title: '한 줄씩 하는 일', lines: JOBS.map((text, i) => ({ text, at: 0.5 + i * 0.6, state: 'new' })) }],
+      ...scene({ ...first, lines: reveal(JOBS, 0.5, 0.6) }, '한 줄씩 하는 일'),
     },
     {
       kind: '개념', short: 'build', title: '조리법으로 이미지를 만듭니다',
@@ -63,7 +62,7 @@ export const build = {
       body: ['화면을 만드는 도구는 만들 때만 필요합니다. <code>FROM</code>을 두 번 써서 <strong>만드는 단계</strong>와 <strong>실행할 단계</strong>를 나눕니다.', '<code>COPY --from=build</code>가 앞 단계의 결과물만 가져옵니다. 최종 이미지에는 웹 서버와 결과 파일만 남아 작고, 불필요한 도구가 없어 더 안전합니다. 이것을 <strong>멀티 스테이지 빌드</strong>라고 합니다.'],
       things: {},
       trays: [
-        stack('만드는 단계', [130, -190], [...list('Node.js', '라이브러리', '원본 코드'), { cells: ['결과물'], at: 0.8, state: 'new' }]),
+        stack('만드는 단계', [130, -190], [...still('Node.js', '라이브러리', '원본 코드'), { cells: ['결과물'], at: 0.8, state: 'new' }]),
         stack('최종 이미지', [0, 0], [{ cells: ['nginx'], at: 1.6 }, { cells: ['결과물'], at: 2.4, state: 'new' }]),
       ],
       code: 'FROM node:24 AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.28\nCOPY --from=build /app/dist \\\n  /usr/share/nginx/html',

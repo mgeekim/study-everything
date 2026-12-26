@@ -1,8 +1,6 @@
-import { answer, ask } from '../../story.js';
 import { along, still, timeline, trip } from '../kit.js';
-import { DIRECT, legend, NET, VIA } from './kit.js';
+import { DIRECT, legend, NET, PAIR, VIA } from './kit.js';
 
-const PAIR = ['laptop', 'server'];
 const CAFE = { ...VIA, labels: { router: '카페 공유기' } };
 const chain = [['서점', '중간 기관'], ['중간 기관', '루트 기관'], ['루트 기관', '컴퓨터가 이미 믿음']];
 
@@ -39,13 +37,13 @@ export const secure = {
     {
       kind: '개념', short: '인증서', title: '진짜 서점인지 신분증을 봅니다',
       body: ['가짜 서점과 열쇠를 만들면 소용이 없습니다. 그래서 서버는 “이 공개키는 shop.example의 것”이라고 적힌 <strong>인증서</strong>를 보여 줍니다.', '인증서에는 믿을 만한 기관(CA)의 <strong>서명</strong>이 있습니다. 컴퓨터와 브라우저는 믿을 기관의 목록을 미리 갖고 있어, 서명을 따라가며 확인합니다.'],
-      ...DIRECT, packets: [ask(...PAIR, 0, '누구세요?'), answer('server', 'laptop', 1.4, '인증서')],
+      ...DIRECT, packets: trip(PAIR, 0, '누구세요?', '인증서'),
       cards: [{ title: '서명 따라가기', cols: ['누구', '보증하는 곳'], lines: chain.map((cells, i) => ({ cells, at: 2.4 + i * 0.6, state: 'new', note: '확인' })) }],
     },
     {
       kind: '개념', short: 'TLS 순서', title: '한 번 오가면 준비가 끝납니다',
       body: ['TLS 1.3에서는 첫인사에 키를 만들 공개 값을 함께 보냅니다. 서버는 자기 공개 값과 인증서로 답하고, 그 뒤로는 <strong>모두 잠긴 글</strong>입니다.', '데이터는 여기서 만든 대칭키로 잠급니다. 공개키 방식으로 안전하게 시작하고, 빠른 대칭키로 이어 가는 셈입니다.'],
-      ...DIRECT, packets: [ask(...PAIR, 0, '공개 A'), answer('server', 'laptop', 1.4, '인증서'), ask(...PAIR, 3, '잠긴 GET'), answer('server', 'laptop', 4.4, '잠긴 답')],
+      ...DIRECT, packets: [...trip(PAIR, 0, '공개 A', '인증서'), ...trip(PAIR, 3, '잠긴 GET', '잠긴 답')],
       cards: [{ title: 'TLS 1.3', lines: timeline([['지원하는 방식과 공개 값', 1], ['서버의 공개 값과 인증서', 2.4], ['인증서 확인, 열쇠 완성', 2.8], ['잠긴 HTTP', 4]]) }],
     },
     {

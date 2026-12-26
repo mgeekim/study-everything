@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { row, still, timeline, trip } from '../kit.js';
+import { along, row, still, timeline, trip } from '../kit.js';
 import { legend } from './kit.js';
 
 const PAIR = ['browser', 'server'];
@@ -31,7 +31,7 @@ export const origin = {
     {
       kind: '문제', short: '막힌 부탁', title: '착한 페이지도 똑같이 막힙니다',
       body: ['서점 페이지에 날씨를 보여 주려고 다른 출처의 날씨 서버를 불렀더니 <strong>CORS 오류</strong>가 납니다. 브라우저는 착한 페이지인지 알 수 없어, 허락이 없으면 모두 막습니다.', '서버가 거절한 것이 아닙니다. 이 요청은 서버까지 가서 <strong>처리됐고</strong> 답도 왔습니다. 코드가 읽지 못할 뿐입니다. 그래서 서버 기록에는 성공(200)으로 남기도 합니다.'],
-      ...PAGE, packets: [...trip(ALL, 0, '날씨?', '맑음').slice(0, 3), answer('browser', 'file', 3.8, '오류')],
+      ...PAGE, packets: [...along(ALL, 0, '날씨?'), answer('server', 'browser', 2.6, '맑음'), answer('browser', 'file', 3.8, '오류')],
       notes: [{ on: 'browser', at: 3.6, text: '허락이 없음', tone: 'bad' }],
       cards: [{ title: '같은 요청, 다른 모습', cols: ['보는 곳', '결과'], lines: timeline([[['날씨 서버의 기록', '200 성공'], 2.4], [['서점 페이지 코드', 'CORS 오류'], 4.8, '', 'bad']]) }],
     },

@@ -3,7 +3,6 @@ import { handles, image, legend, marked, mine, reveal, timeline } from './kit.js
 
 const PAIR = mine(['service', 'hal'], 1);
 const REST = mine(['service', 'hal', 'isp'], 1);
-const BUFFERS = { ...handles };
 const frame = (n) => `${n}번 장`;
 
 export const promise = {
@@ -51,7 +50,7 @@ export const promise = {
     {
       kind: '개념', short: '실패 알리기', title: '실패해도 버퍼는 돌려줍니다',
       body: ['한 장을 망쳤을 때 가장 나쁜 일은 <strong>말없이 넘어가는 것</strong>입니다. 카메라 서비스는 그 장을 끝없이 기다립니다. 실패했다고 알리고, 받은 버퍼에 “실패”라고 적어 모두 돌려줍니다. 알리는 함수는 <code>notify</code>, 버퍼에 적는 값은 <code>BufferStatus::ERROR</code>입니다.', '한 장 전체가 실패하면 <code>ERROR_REQUEST</code>를 <strong>한 번만</strong> 알립니다. 이미지 하나만 잃었다면 그 버퍼에만 실패라고 적으면 됩니다. 나머지 이미지와 결과 정보는 평소처럼 보냅니다.'],
-      ...PAIR, legend: BUFFERS, packets: [ask('service', 'hal', 0, '5번 요청'), answer('hal', 'service', 2, '5번 실패'), image('hal', 'service', 3.4, '실패 버퍼'), ask('service', 'hal', 4.8, '6번 요청')], notes: [{ on: 'hal', at: 1, until: 2.6, text: '처리 실패', tone: 'bad' }],
+      ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '5번 요청'), answer('hal', 'service', 2, '5번 실패'), image('hal', 'service', 3.4, '실패 버퍼'), ask('service', 'hal', 4.8, '6번 요청')], notes: [{ on: 'hal', at: 1, until: 2.6, text: '처리 실패', tone: 'bad' }],
       cards: [{ title: '무엇을 잃었나', cols: ['잃은 것', 'HAL이 할 일'], lines: marked([[['한 장 전체', '알림 + 모든 버퍼'], 4.4, '이 경우'], [['이미지 하나', '그 버퍼에만 실패'], 4.4, '', ''], [['결과 정보', '알림 + 이미지는 정상'], 4.4, '', '']]) }],
     },
     {
@@ -64,7 +63,7 @@ export const promise = {
       kind: '개념', short: '다시 닦을까', title: '정말 다시 준비할지 답합니다',
       body: ['어떤 설정은 바꿀 때마다 길을 새로 닦아야 할 수 있습니다. 이런 설정을 <strong>세션 설정</strong>이라고 하고, 앱은 세션을 만들 때 첫 값을 함께 줍니다.', '도중에 값이 바뀌면 카메라 서비스가 묻습니다. “이 정도면 다시 준비해야 해?” HAL이 <strong>아니라고 하면</strong> 멈추지 않고 이어 갑니다. 이 함수는 돌고 있는 미리보기를 방해하지 않고 바로 답해야 합니다. 답하지 못하는 HAL이면 늘 새로 준비합니다. 이 물음이 <code>isReconfigurationRequired</code>입니다.'],
       ...PAIR, packets: [ask('service', 'hal', 0, '30→24장?'), answer('hal', 'service', 1.4, '괜찮음'), ask('service', 'hal', 3, '30→60장?'), answer('hal', 'service', 4.4, '다시 준비')],
-      cards: [{ title: '1초의 장 수를 바꿀 때 (예)', cols: ['바뀜', '센서', '미리보기'], lines: timeline([[['30→24장', '그대로 됨'], 2.4], [['30→60장', '방식을 바꿈'], 5.4, '', 'bad']]).map((l, i) => ({ ...l, cells: [...l.cells, ['이어짐', '잠깐 끊김'][i]] })) }],
+      cards: [{ title: '1초의 장 수를 바꿀 때 (예)', cols: ['바뀜', '센서', '미리보기'], lines: timeline([[['30→24장', '그대로 됨', '이어짐'], 2.4], [['30→60장', '방식을 바꿈', '잠깐 끊김'], 5.4, '', 'bad']]) }],
     },
     {
       kind: '요약', short: '정리', title: '빨리 받고, 빠짐없이 돌려줍니다',

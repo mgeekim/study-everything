@@ -1,8 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { file, flow, fork, legend, row, still, timeline } from './kit.js';
+import { DEPLOY, file, flow, legend, MAKE, row, RUN, still, timeline } from './kit.js';
 
-const TOOL = { registry: 'ORM 명령' };
-const DEPLOY = { ...fork('server', 'hub', 'docs'), labels: { server: '배포 도구', hub: 'Git 저장소', docs: '운영 DB' } };
 
 export const compare = {
   id: 'compare',
@@ -35,14 +33,14 @@ export const compare = {
     {
       kind: '개념', short: '3 SQL 만들기', title: '명령은 달라도 나오는 SQL은 같습니다',
       body: ['지난 모양과 견줘 달라진 만큼 SQL을 만듭니다. 두 도구가 만든 SQL은 사실상 같습니다. 이 걸음에서는 <strong>DB에 접속하지 않습니다</strong>.', '다른 점은 무엇을 읽느냐입니다. Drizzle은 <code>schema.ts</code>를 바로 읽지만, Prisma는 앞에서 만든 <strong>번역본</strong>을 읽습니다. 그래서 <code>contract emit</code>을 빠뜨리면 “바뀐 것이 없다”고 나옵니다.'],
-      ...row('laptop', 'registry', 'file'), labels: { ...TOOL, file: '마이그레이션' }, packets: [ask('laptop', 'registry', 0, '만들기'), file('registry', 'file', 1.4, 'SQL')],
+      ...MAKE, packets: [ask('laptop', 'registry', 0, '만들기'), file('registry', 'file', 1.4, 'SQL')],
       code: '# Prisma\nnpx prisma migration plan \\\n  --name add_author\n# Drizzle\nnpx drizzle-kit generate \\\n  --name add_author',
       cards: [{ title: '만들어진 SQL', lines: timeline([['ALTER TABLE "books"', 2.4], ['ADD COLUMN "author" text;', 2.6]]) }],
     },
     {
       kind: '개념', short: '4 내 DB', title: '내 DB에 먼저 적용해 봅니다',
       body: ['만든 파일을 읽어 본 뒤 내 DB에 적용합니다. 두 도구 모두 <strong>적용 기록</strong>을 보고 남은 파일만 실행합니다. 그런 다음 앱을 켜서 저자가 저장되고 보이는지 확인합니다.', '어느 DB에 적용할지는 <code>DATABASE_URL</code>이 정합니다. 지금은 <code>.env</code>에 적힌 내 DB입니다. 이 값이 운영 DB를 가리키고 있으면 같은 명령이 운영 DB를 바꾸므로, 내 컴퓨터의 <code>.env</code>에는 운영 주소를 적지 않습니다.'],
-      ...row('laptop', 'registry', 'db'), labels: { ...TOOL, db: '내 DB' }, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 남음'), file('registry', 'db', 3.4, 'SQL'), answer('db', 'registry', 4.6, '됨'), answer('registry', 'laptop', 5.7, '완료')],
+      ...RUN, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 남음'), file('registry', 'db', 3.4, 'SQL'), answer('db', 'registry', 4.6, '됨'), answer('registry', 'laptop', 5.7, '완료')],
       code: '# Prisma\nnpx prisma db migrate\n\n# Drizzle\nnpx drizzle-kit migrate',
       cards: [{ title: '저자 열을 아는 곳', cols: ['', 'Prisma', 'Drizzle'], lines: [...still(['스키마', '앎', '앎'], ['앱의 타입', '앎', '앎']), { cells: ['내 DB', '아직', '아직'], then: [{ at: 4.4, cells: ['내 DB', '앎', '앎'], state: 'new' }] }, ...still(['운영 DB', '아직', '아직'])] }],
     },

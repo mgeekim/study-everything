@@ -1,7 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { CALL, file, flow, fork, legend, marked, PLACES, row, SITE, still, talk, timeline } from './kit.js';
 
-const SQL = { things: { app: [0, 0], db: [0, -280] }, links: [['app', 'db']] };
+const SQL = row('app', 'db');
 
 export const start = {
   id: 'start',

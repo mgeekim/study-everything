@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { fork, marked, row, still, timeline, trip } from '../kit.js';
-import { DIRECT, legend } from './kit.js';
+import { DIRECT, legend, PAIR } from './kit.js';
 
-const PAIR = ['laptop', 'server'];
 const STORED = row('laptop', 'server', 'db');
 const NEAR = fork('laptop', 'cache', 'server');
 
@@ -45,7 +44,7 @@ export const memory = {
     {
       kind: '개념', short: '바뀌었나요', title: '바뀐 것이 없으면 번호만 받습니다',
       body: ['시간이 지났다고 꼭 바뀐 것은 아닙니다. 브라우저는 전에 받은 <strong>ETag</strong>(내용의 표시)를 보내 “아직 이것인가요?”라고 묻습니다.', '그대로면 서버는 본문 없이 <code>304</code>만 답합니다. 글이 크다면 오가는 양이 크게 줄어듭니다.'],
-      ...DIRECT, packets: [ask(...PAIR, 0, 'v1인가요?'), answer('server', 'laptop', 1.4, '304')],
+      ...DIRECT, packets: trip(PAIR, 0, 'v1인가요?', '304'),
       cards: [{ title: '표지 그림', cols: ['', '크기 (예)'], lines: timeline([[['처음 받을 때', '200KB'], 0.1, '', ''], [['304를 받을 때', '1KB 안쪽'], 2.4, '그대로 사용']]) }],
     },
     {

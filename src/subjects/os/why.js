@@ -1,6 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { marked, stack, timeline, trip } from '../kit.js';
-import { CALL, legend, TURNS, TWO } from './kit.js';
+import { marked, timeline, trip } from '../kit.js';
+import { CALL, cells, legend, TURNS, TWO } from './kit.js';
 
 const mode = (label, i) => ({ label, at: [-95, i * -280 - 95, 95, i * -280 + 95] });
 
@@ -31,7 +31,7 @@ export const why = {
     {
       kind: '개념', short: '두 가지 모드', title: 'CPU에는 권한이 둘 있습니다',
       body: ['앱은 <strong>사용자 모드</strong>에서 돕니다. 여기서는 하드웨어를 만지거나 남의 메모리를 볼 수 없습니다. 하려고 하면 CPU가 막고 커널에 알립니다.', '커널은 <strong>커널 모드</strong>에서 돌며 모두 할 수 있습니다. 이 벽은 소프트웨어의 약속이 아니라 CPU가 지켜 줍니다.'],
-      ...CALL, zones: [mode('사용자 모드', 0), { label: '커널 모드', at: [-95, -375, 95, -185] }], packets: [ask('music', 'kernel', 0.2, '부탁'), ask('kernel', 'disk', 1.4, '읽기')],
+      ...CALL, zones: [mode('사용자 모드', 0), mode('커널 모드', 1)], packets: [ask('music', 'kernel', 0.2, '부탁'), ask('kernel', 'disk', 1.4, '읽기')],
       cards: [{ title: '누가 할 수 있나', cols: ['하는 일', '앱', '커널'], lines: marked([[['계산하기', '됨', '됨'], 0.4, '', ''], [['디스크에 직접 쓰기', '안 됨', '됨'], 1.2, '', 'checking'], [['남의 메모리 보기', '안 됨', '됨'], 1.8, '', 'checking']]) }],
     },
     {
@@ -49,7 +49,7 @@ export const why = {
     {
       kind: '개념', short: '구성', title: '커널만으로는 쓸 수 없습니다',
       body: ['커널 위에는 시스템 콜을 쓰기 쉽게 감싼 <strong>라이브러리</strong>, 명령을 받는 <strong>셸</strong>, 창을 그리는 프로그램이 있습니다. 우리가 보는 화면은 대부분 이쪽입니다.', '리눅스는 정확히는 커널의 이름입니다. 우분투나 안드로이드는 같은 리눅스 커널 위에 서로 다른 것을 얹었습니다.'],
-      things: {}, trays: [stack('층', [0, 0], [['하드웨어', 'HW', 0], ['커널', '커널', 0.5], ['라이브러리', '도구', 1], ['앱', '앱', 1.5]].map(([n, tile, at]) => ({ cells: [n], tile, at, state: n === '커널' ? 'new' : '' })))],
+      things: {}, trays: [cells('층', [['HW', 0, ''], ['커널', 0.5], ['도구', 1, ''], ['앱', 1.5, '']], { stack: true })],
       cards: [{ title: '아래에서 위로', cols: ['층', '예'], lines: timeline([[['하드웨어', 'CPU, 메모리, 디스크'], 0, '', ''], [['커널', '리눅스'], 0.5], [['라이브러리와 셸', 'glibc, bash'], 1, '', ''], [['앱', '브라우저'], 1.5, '', '']]) }],
     },
     {

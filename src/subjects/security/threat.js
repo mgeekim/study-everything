@@ -1,4 +1,4 @@
-import { answer, ask } from '../../story.js';
+import { ask } from '../../story.js';
 import { along, fork, row, timeline, trip } from '../kit.js';
 import { legend, MIDDLE, strike } from './kit.js';
 
@@ -53,7 +53,7 @@ export const threat = {
     {
       kind: '문제', short: '잠금 벗기기', title: '첫 요청이 잠기지 않으면 속습니다',
       body: ['<code>http://</code>로 적힌 옛 링크를 누르면 첫 요청은 <strong>잠기지 않은 채</strong> 나갑니다. 보통은 서점이 “HTTPS로 다시 오세요”라고 답해 옮겨 갑니다.', '가운데 공격자가 있으면 그 답을 숨깁니다. 서점과는 HTTPS로, 나와는 HTTP로 이야기하면서 내용을 모두 읽습니다. 인증서 경고도 뜨지 않습니다. 내 쪽은 HTTPS를 시작한 적이 없기 때문입니다.'],
-      ...SHOP, packets: trip(LINE, 0, '로그인', '화면').map((p, i) => ({ ...p, tag: [0, 3].includes(i) ? 'HTTP' : 'HTTPS' })), notes: [{ on: 'attacker', at: 1.1, text: '읽을 수 있음', tone: 'bad' }],
+      ...SHOP, packets: trip(LINE, 0).map((p) => ({ ...p, tag: [p.from, p.to].includes('laptop') ? 'HTTP' : 'HTTPS' })), notes: [{ on: 'attacker', at: 1.1, text: '읽을 수 있음', tone: 'bad' }],
       cards: [{ title: '구간마다 다른 길', cols: ['구간', '길'], lines: timeline([[['나와 공격자', 'HTTP'], 1, '열림', 'bad'], [['공격자와 서점', 'HTTPS'], 2.2, '잠김']]) }],
     },
     {

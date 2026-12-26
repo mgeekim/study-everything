@@ -7,7 +7,7 @@ const REVIEW = { ...row(...PAIR, 'attacker'), labels: { server: '서점 서버' 
 const read = [strike('attacker', 'server', 0, '나쁜 후기'), ask(...PAIR, 1.3, '책 페이지'), answer('server', 'browser', 2.6, '후기 포함')];
 const FORGED = { ...row('file', ...PAIR), labels: { file: '낯선 페이지', server: '서점 서버' } };
 const FETCH = { ...row('attacker', 'server', 'serverB'), labels: { server: '서점 서버', serverB: '안쪽 관리 서버' } };
-const PHISH = { ...fork('laptop', 'serverB', 'server'), links: [['laptop', 'serverB'], ['laptop', 'server']], labels: { serverB: '가짜 서점', server: '진짜 서점' } };
+const PHISH = { ...fork('laptop', 'serverB', 'server'), labels: { serverB: '가짜 서점', server: '진짜 서점' } };
 
 export const web = {
   id: 'web',

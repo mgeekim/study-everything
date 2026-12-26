@@ -1,12 +1,11 @@
 import { answer, ask } from '../../story.js';
-import { along, handles, image, inside, legend, marked, mine, reveal, stack, timeline } from './kit.js';
+import { along, DOWN, handles, image, inside, legend, marked, mine, reveal, stack, timeline, trip } from './kit.js';
 
 const PAIR = mine(['service', 'hal'], 1);
 const DOOR = inside('HAL', ['service', 'gateway', 'controller'], 1, 2, { gateway: 'AidlCameraDevice', controller: 'CameraDevice' });
 const REQUEST = inside('HAL', ['service', 'gateway', 'controller'], 1, 2, { gateway: 'AidlCameraDeviceSession', controller: 'CameraDeviceSession' });
 const CHAIN = inside('HAL', ['gateway', 'scheduler', 'controller'], 0, 2, { gateway: 'RequestProcessor', scheduler: 'ProcessBlock', controller: 'ResultProcessor' });
 const FAKE = inside('HAL', ['controller', 'scheduler', 'sensor'], 0, 2, { controller: 'ProcessBlock', scheduler: 'EmulatedRequestProcessor' });
-const BUFFERS = { ...handles, ask: '요청' };
 
 export const walkHal = {
   id: 'walk-hal',
@@ -59,7 +58,7 @@ export const walkHal = {
     {
       kind: '개념', short: '잊지 않는 반납', title: '객체가 사라질 때 버퍼를 돌려줍니다',
       body: ['버퍼를 빠뜨리지 않으려고 이 코드는 C++의 <strong>소멸자</strong>를 씁니다. 객체가 없어질 때 저절로 불리는 함수이고, 이름 앞에 <code>~</code>가 붙습니다. <code>GrallocSensorBuffer</code>는 버퍼 하나를 맡는데, 소멸자가 메모리를 놓고 펜스를 닫은 뒤 <code>process_pipeline_result</code>로 버퍼를 돌려줍니다.', '그래서 처리하다 중간에 그만둬도, 객체만 버리면 <strong>반납은 반드시</strong> 일어납니다. 상태가 정상이 아니면 <code>kErrorBuffer</code>도 함께 알립니다. 어디선가 <code>return</code>하다가 버퍼를 흘리는 실수를 사람이 아니라 언어가 막아 줍니다.'],
-      ...PAIR, legend: BUFFERS, packets: [ask('service', 'hal', 0, '빈 버퍼'), image('hal', 'service', 3.4, '반납')], notes: [{ on: 'hal', at: 1.1, until: 2.3, text: '그림 그리기' }, { on: 'hal', at: 2.4, until: 3.3, text: '객체 삭제' }],
+      ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '빈 버퍼'), image('hal', 'service', 3.4, '반납')], notes: [{ on: 'hal', at: 1.1, until: 2.3, text: '그림 그리기' }, { on: 'hal', at: 2.4, until: 3.3, text: '객체 삭제' }],
       code: '~GrallocSensorBuffer() {\n  importer_->unlock(buffer);\n  importer_->closeFence(fence);\n  if (실패) callback.notify(오류);\n  callback.process_pipeline_result();\n}',
     },
     {
@@ -71,7 +70,7 @@ export const walkHal = {
     {
       kind: '요약', short: '정리', title: '약속은 코드 어딘가에 줄로 있습니다',
       body: ['<dl class="terms"><dt>HWL</dt><dd>그 폰의 부품을 움직이는 층</dd><dt>CaptureSession</dt><dd>HAL 안에서 처리 단계를 엮은 묶음</dd><dt>ProcessBlock</dt><dd>이미지를 만드는 토막</dd><dt>ResultDispatcher</dt><dd>번호 순서로 내보냅니다</dd></dl>', '앱의 한 줄이 센서까지 갔다가 돌아왔습니다. 다음 여섯 레슨은 안드로이드 카메라 주제의 등록부터 드라이버까지를 <strong>코드로</strong> 다시 봅니다.'],
-      ...mine(['camapp', 'service', 'hal'], 0, 2), packets: [...along(['camapp', 'service', 'hal'], 0, '요청'), answer('hal', 'service', 2.6, '결과'), answer('service', 'camapp', 3.8, '결과')],
+      ...mine(DOWN, 0, 2), packets: trip(DOWN, 0, '요청', '결과'),
     },
   ],
 };

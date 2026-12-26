@@ -1,5 +1,5 @@
 import { marked, still, timeline } from '../kit.js';
-import { AREAS, commit, legend, main, push, TEAM } from './kit.js';
+import { AREAS, commit, legend, line, main, push, TEAM } from './kit.js';
 
 const COMMITS = [['A', '첫 화면 만들기'], ['B', '책 목록 추가'], ['C', '장바구니 추가']];
 
@@ -54,7 +54,7 @@ export const why = {
     {
       kind: '요약', short: '정리', title: '이름 대신 기록으로 남깁니다',
       body: ['<dl class="terms"><dt>커밋</dt><dd>그 순간의 모습과 이유를 남긴 기록</dd><dt>저장소</dt><dd>모든 커밋이 담긴 <code>.git</code> 폴더</dd><dt>분산</dt><dd>저마다 기록 전체를 갖습니다</dd><dt>GitHub</dt><dd>저장소를 올려 두고 함께 일하는 곳</dd></dl>', '그런데 고친 것을 모두 한 커밋에 넣어야 할까요? 다음에는 골라 담는 법을 봅니다.'],
-      things: {}, trays: [main([...['A', 'B'].map((id) => commit(id)), commit('C', null, 0.6)])],
+      things: {}, trays: [main([...line('A', 'B'), commit('C', null, 0.6)])],
     },
   ],
 };

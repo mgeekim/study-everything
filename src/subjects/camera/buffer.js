@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
-import { frames, handles, image, legend, marked, PREVIEW, row, STREAMS, timeline } from './kit.js';
+import { frames, handles, image, legend, marked, pool, press, row, STREAMS, timeline } from './kit.js';
 
 const FLOW = { ...row('hal', 'service', 'screen'), legend: handles };
-const pool = (lines, label, gap = 185) => ({ label, lines, at: [-gap - (lines.length - 1) * 62, -280] });
 
 export const buffer = {
   id: 'buffer',
@@ -72,8 +71,8 @@ export const buffer = {
       ],
       ...row('camapp', 'service', 'hal'),
       packets: [
-        ask('camapp', 'service', 0, '모두 크게?'), ask('service', 'hal', 1.1, '모두 크게?'), answer('hal', 'service', 2.6, '안 됨'), answer('service', 'camapp', 3.7, '안 됨'),
-        ask('camapp', 'service', 5.6, '사진만 크게?'), ask('service', 'hal', 6.7, '사진만 크게?'), answer('hal', 'service', 8.2, '됨'), answer('service', 'camapp', 9.3, '됨'),
+        ...press(0, '모두 크게?'), answer('hal', 'service', 2.6, '안 됨'), answer('service', 'camapp', 3.7, '안 됨'),
+        ...press(5.6, '사진만 크게?'), answer('hal', 'service', 8.2, '됨'), answer('service', 'camapp', 9.3, '됨'),
       ],
       notes: [{ on: 'camapp', at: 4.7, until: 5.6, text: '크기 줄이기' }],
       cards: [{ title: '어떤 폰의 예', cols: ['화면', '분석', '사진'], lines: [
@@ -88,7 +87,7 @@ export const buffer = {
         '식당에 비유하면 요청은 주문, 버퍼는 접시입니다. 주문이 여덟 개 밀렸다고 접시 여덟 개를 미리 꺼내 두면 자리만 차지합니다. <strong>지금 음식을 담을 두 개</strong>만 꺼내면 됩니다.',
         'Android 10부터 이 방식을 지원하는 폰이 있습니다. HAL은 요청만 먼저 받아 두고, 담을 때가 되면 카메라 서비스에 “빈 버퍼를 주세요”라고 부탁합니다(<code>requestStreamBuffers</code>). 큰 이미지는 버퍼 하나가 수십 MB라서, 고급 폰에서는 수백 MB까지 아낄 수 있습니다.',
       ],
-      ...row('service', 'hal'), legend: handles, trays: [{ label: '줄 선 요청', back: true, at: [-619, -280], lines: Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], at: 1, then: [{ at: 2.4, state: i < 2 ? 'checking' : 'passed' }, ...(i < 2 ? [{ at: 4.8, state: 'new' }] : [])] })) }],
+      ...row('service', 'hal'), legend: handles, trays: [{ ...pool(Array.from({ length: 8 }, (_, i) => ({ cells: [i + 1], at: 1, then: [{ at: 2.4, state: i < 2 ? 'checking' : 'passed' }, ...(i < 2 ? [{ at: 4.8, state: 'new' }] : [])] })), '줄 선 요청'), back: true }],
       packets: [ask('service', 'hal', 0, '요청 1~8번'), ask('hal', 'service', 2.4, '빈 버퍼 2개?'), image('service', 'hal', 3.8, '빈 버퍼 2개')],
       cards: [{ title: '요청 8개에 꺼내 둔 버퍼 (예)', cols: ['방식', '버퍼'], lines: timeline([[['요청마다 미리', '8개'], 1, '6개는 빈 채로 대기', 'bad'], [['필요할 때 받기', '2개'], 4.8, '담는 중인 것만']]) }],
     },

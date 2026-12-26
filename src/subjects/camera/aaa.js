@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { image, legend, marked, row, still, timeline } from './kit.js';
+import { image, legend, marked, press, row, still, timeline } from './kit.js';
 
 const LOOP = { things: { hal: [0, 0], sensor: [0, -290], isp: [-290, -290] }, links: [['hal', 'sensor'], ['sensor', 'isp'], ['isp', 'hal']] };
 const LINE = row('camapp', 'service', 'hal');
@@ -13,7 +13,7 @@ export const aaa = {
     {
       kind: '개념', short: '세 가지 자동', title: '셔터를 누르기 전에 이미 일하고 있습니다',
       body: ['사진이 또렷하고, 알맞게 밝고, 색이 자연스러우려면 세 가지를 맞춰야 합니다. 이름이 모두 A(Auto)로 시작해 <strong>3A</strong>라고 부릅니다.', '3A 계산은 HAL 쪽이 맡습니다. 앱은 방법을 고르거나 “여기에 맞춰 줘”라고 부탁하고, <strong>지금 상태</strong>를 결과로 받습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '3A 자동'), ask('service', 'hal', 1.1, '3A 자동'), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6, '3A 상태')],
+      ...LINE, packets: [...press(0, '3A 자동'), answer('hal', 'service', 2.5, '3A 상태'), answer('service', 'camapp', 3.6, '3A 상태')],
       cards: [{ title: '3A', cols: ['이름', '맞추는 것', '움직이는 것'], lines: still(['AF', '초점', '렌즈 위치'], ['AE', '밝기', '노출, 감도'], ['AWB', '색', '색 보정값']) }],
     },
     {
@@ -31,7 +31,7 @@ export const aaa = {
     {
       kind: '개념', short: 'AF', title: '초점: 렌즈를 어디에 둘까',
       body: ['화면을 누르면 앱은 그 위치와 함께 <strong>초점 시작 신호</strong>를 보냅니다. 렌즈가 움직이며 가장 또렷한 곳을 찾습니다.', '찾으면 <code>FOCUSED_LOCKED</code>, 못 찾으면 <code>NOT_FOCUSED_LOCKED</code>가 됩니다. 실패해도 끝은 납니다. 앱은 <strong>두 경우를 모두</strong> 기다려야 멈추지 않습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '여기에 초점'), ask('service', 'hal', 1.1, '여기에 초점'), answer('hal', 'service', 2.6, '찾는 중'), answer('service', 'camapp', 3.6, '찾는 중'), answer('hal', 'service', 4.6, '맞음'), answer('service', 'camapp', 5.6, '맞음')],
+      ...LINE, packets: [...press(0, '여기에 초점'), answer('hal', 'service', 2.6, '찾는 중'), answer('service', 'camapp', 3.6, '찾는 중'), answer('hal', 'service', 4.6, '맞음'), answer('service', 'camapp', 5.6, '맞음')],
       code: 'r.set(CONTROL_AF_REGIONS, touched)\nr.set(CONTROL_AF_TRIGGER,\n  CONTROL_AF_TRIGGER_START)',
       cards: [{ title: 'AF 상태', lines: timeline([['INACTIVE', 0, '쉬는 중', ''], ['ACTIVE_SCAN', 2.2, '찾는 중', 'checking'], ['FOCUSED_LOCKED', 4.5, '맞고 고정됨']]) }],
     },
@@ -50,13 +50,13 @@ export const aaa = {
     {
       kind: '개념', short: '플래시', title: '플래시와 손전등은 다르게 켭니다',
       body: ['<strong>플래시</strong>는 사진을 찍는 순간에 맞춰 터집니다. 어두울 때만 켤지, 항상 켤지는 노출 방식(<code>CONTROL_AE_MODE</code>)으로 정합니다.', '<strong>손전등</strong>(torch)은 계속 켜 두는 빛입니다. 카메라를 쓰는 중에는 요청에 적고, 쓰지 않을 때는 카메라를 열지 않고도 <code>setTorchMode</code>로 켤 수 있습니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '손전등 켜기'), ask('service', 'hal', 1.1, '손전등 켜기')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
+      ...LINE, packets: [...press(0, '손전등 켜기')], notes: [{ on: 'hal', at: 2.1, text: '빛을 계속 켬' }],
       cards: [{ title: '빛을 켜는 방법', cols: ['방법', '언제 켜지나'], lines: still(['ON_AUTO_FLASH', '어두울 때, 찍는 순간'], ['ON_ALWAYS_FLASH', '찍는 순간마다'], ['FLASH_MODE_TORCH', '요청이 도는 동안'], ['setTorchMode', '카메라를 안 열고도']) }],
     },
     {
       kind: '해결', short: '찍기 직전', title: '사진을 찍기 전에 한 번 더 잽니다',
       body: ['플래시를 쓰면 밝기와 색이 완전히 달라집니다. 그래서 찍기 직전에 <strong>사전 측정</strong>(precapture)을 합니다. 플래시를 미리 켜 보며 노출을 정하기도 합니다.', '초점을 고정하고, 사전 측정을 시작하고, 끝났다는 상태를 본 뒤 사진을 요청하는 것이 기본 순서입니다. CameraX는 이 순서를 대신해 줍니다.'],
-      ...LINE, packets: [ask('camapp', 'service', 0, '초점 고정'), ask('service', 'hal', 1.1, '초점 고정'), ask('camapp', 'service', 2.3, '사전 측정'), ask('service', 'hal', 3.4, '사전 측정'), answer('hal', 'service', 4.7, '준비됨'), answer('service', 'camapp', 5.8, '준비됨'), ask('camapp', 'service', 7, '사진 요청'), ask('service', 'hal', 8.1, '사진 요청')],
+      ...LINE, packets: [...press(0, '초점 고정'), ...press(2.3, '사전 측정'), answer('hal', 'service', 4.7, '준비됨'), answer('service', 'camapp', 5.8, '준비됨'), ...press(7, '사진 요청')],
       cards: [{ title: '사진 찍는 순서', lines: marked([['초점 고정', 2.1, '완료'], ['사전 측정', 4.7, '완료'], ['노출이 정해졌는지 확인', 6.8, '확인'], ['사진 요청', 9.1, '전달됨']]) }],
     },
     {

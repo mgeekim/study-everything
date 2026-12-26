@@ -1,9 +1,9 @@
 import { answer, ask } from '../../story.js';
-import { handles, image, inside, mine, still, timeline } from './kit.js';
+import { DOWN, handles, image, inside, mine, still, timeline } from './kit.js';
 
 const QUEUE = inside('버퍼 큐', ['service', 'stage', 'screen'], 1, 1, { stage: 'BufferQueueCore' });
 const READER = inside('카메라 앱', ['stage', 'music', 'browser'], 0, 2, { stage: 'BufferQueueCore', music: 'ImageReader', browser: '앱의 코드' });
-const LINE = { ...mine(['camapp', 'service', 'hal'], 1), legend: handles };
+const LINE = { ...mine(DOWN, 1), legend: handles };
 // 버퍼 칸 하나가 지나는 상태
 const slot = (no, ...then) => ({ cells: [no, 'FREE'], then: then.map(([at, name, state, note = '']) => ({ at, cells: [no, name], state, note })) });
 

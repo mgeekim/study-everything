@@ -1,9 +1,8 @@
 import { answer, ask } from '../../story.js';
-import { along, handles, image, inside, legend, marked, mine, still, timeline } from './kit.js';
+import { along, DOWN, handles, image, inside, legend, marked, mine, still, timeline, trip } from './kit.js';
 
-const BUFFERS = { ...handles, ask: '요청' };
-const CHAIN = { ...inside('HAL', ['service', 'controller', 'sensor'], 1, 1, { controller: 'RealtimeZslRequestProcessor' }), legend: BUFFERS };
-const SNAP = { ...inside('HAL', ['service', 'controller', 'ram'], 1, 2, { controller: 'SnapshotRequestProcessor', ram: 'ZslBufferManager' }), legend: BUFFERS };
+const CHAIN = { ...inside('HAL', ['service', 'controller', 'sensor'], 1, 1, { controller: 'RealtimeZslRequestProcessor' }), legend: handles };
+const SNAP = { ...inside('HAL', ['service', 'controller', 'ram'], 1, 2, { controller: 'SnapshotRequestProcessor', ram: 'ZslBufferManager' }), legend: handles };
 const PAIR = mine(['service', 'hal'], 0, 1);
 
 export const walkShot = {
@@ -46,7 +45,7 @@ export const walkShot = {
       kind: '개념', short: '묶인 카메라', title: '묶음인지는 능력표의 두 칸으로 압니다',
       body: ['이제 카메라가 여러 개일 때입니다. <code>queryPhysicalCameraIds</code>는 능력표에 <code>LOGICAL_MULTI_CAMERA</code>가 있는지 보고, 있으면 <code>LOGICAL_MULTI_CAMERA_PHYSICAL_IDS</code>에서 <strong>속에 든 카메라들의 번호</strong>를 읽습니다. 앱의 <code>getPhysicalCameraIds</code>가 돌려주는 값입니다.', '속에 든 카메라가 <code>getCameraIdList</code>에 없을 수도 있습니다. 이런 것을 <strong>숨은 물리 카메라</strong>라고 하고, <code>isHiddenPhysicalCamera</code>가 가려냅니다. 능력표는 볼 수 있지만 <strong>혼자서는 열 수 없고</strong>, 묶음을 연 뒤에만 쓸 수 있습니다.'],
       ...PAIR, packets: [ask('service', 'hal', 0, '능력표'), answer('hal', 'service', 1.4, '능력표')],
-      cards: [{ title: '뒤 카메라 0번 (예)', cols: ['번호', '무엇', '혼자 열기'], lines: timeline([[['0', '묶음'], 2.6, '됨'], [['2', '광각'], 3.2, '안 됨', 'passed'], [['3', '망원'], 3.8, '안 됨', 'passed']]).map((l) => ({ ...l, cells: [...l.cells, l.note], note: '' })) }],
+      cards: [{ title: '뒤 카메라 0번 (예)', cols: ['번호', '무엇', '혼자 열기'], lines: timeline([[['0', '묶음', '됨'], 2.6], [['2', '광각', '안 됨'], 3.2, '', 'passed'], [['3', '망원', '안 됨'], 3.8, '', 'passed']]) }],
     },
     {
       kind: '개념', short: '줌이 고른다', title: '줌 배율로 어느 카메라인지 정합니다',
@@ -57,19 +56,19 @@ export const walkShot = {
     {
       kind: '개념', short: '따로 받기', title: '두 카메라에 다른 설정을 줍니다',
       body: ['앱이 <code>OutputConfiguration.setPhysicalCameraId</code>로 받을 곳마다 카메라를 정하면, 두 카메라의 이미지를 <strong>나란히</strong> 받습니다. 설정도 다르게 줄 수 있습니다. <code>setPhysicalCameraKey</code>는 값을 <code>mPhysicalCameraSettings</code>에 카메라 번호별로 넣습니다.', '요청 하나에 설정 상자가 여러 개 들어가는 셈입니다. HAL은 이것을 <code>physical_camera_settings</code>로 받습니다. 예제 HAL의 <strong><code>InitializeLogicalSettings</code></strong>는 이 장에서 이미지를 받을 카메라에만 센서 설정을 만들어 줍니다. 필요 없는 센서까지 돌리지 않으려는 것입니다.'],
-      ...PAIR, legend: BUFFERS, packets: [ask('service', 'hal', 0, '요청'), image('hal', 'service', 2.4, '광각'), image('hal', 'service', 3.8, '망원')],
+      ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '요청'), image('hal', 'service', 2.4, '광각'), image('hal', 'service', 3.8, '망원')],
       cards: [{ title: '요청 하나의 설정 상자 (예)', cols: ['상자', '노출'], lines: [...still(['함께 쓰는 설정', '20ms']), ...timeline([[['2번 광각', '20ms'], 1], [['3번 망원', '10ms'], 1.4]])] }],
     },
     {
       kind: '개념', short: '앞뒤를 함께', title: '함께 열 수 있는 짝을 물어봅니다',
       body: ['앞과 뒤 카메라를 동시에 여는 것은 묶음과 다른 이야기입니다. 카메라를 <strong>따로 두 개</strong> 엽니다. ISP와 메모리를 나눠 써야 하므로 되는 짝이 정해져 있습니다. HAL이 알려 준 짝을 앱은 <code>getConcurrentCameraIds</code>로 받습니다.', '크기도 줄여야 할 수 있으므로, 열기 전에 <strong><code>isConcurrentSessionConfigurationSupported</code></strong>에 두 카메라의 세션을 함께 넣어 물어봅니다. 카메라 서비스는 이 질문을 <code>CameraProviderManager</code>를 거쳐 HAL에 전합니다. 짝에 없는 카메라를 열면 먼저 연 쪽이 끊길 수 있습니다.'],
-      ...mine(['camapp', 'service', 'hal'], 0, 1), packets: [...along(['camapp', 'service', 'hal'], 0, '될까요'), answer('hal', 'service', 2.6, '됨'), answer('service', 'camapp', 3.8, '됨')],
+      ...mine(DOWN, 0, 1), packets: trip(DOWN, 0, '될까요', '됨'),
       cards: [{ title: '함께 여는 짝 (예)', cols: ['짝', '답'], lines: marked([[['뒤 0번 + 앞 1번', '있음'], 4.8, '됨'], [['뒤 0번 + 뒤 4번', '없음'], 4.8, '안 됨', 'lost']]) }],
     },
     {
       kind: '요약', short: '정리', title: '고르는 일은 HAL이, 확인은 앱이 합니다',
       body: ['<dl class="terms"><dt>ZslBufferManager</dt><dd>찍기 전의 이미지를 보관합니다</dd><dt>SnapshotRequestProcessor</dt><dd>보관한 이미지로 사진을 만듭니다</dd><dt>ACTIVE_PHYSICAL_ID</dt><dd>이 장을 찍은 카메라의 번호</dd><dt>getConcurrentCameraIds</dt><dd>함께 열 수 있는 카메라의 짝</dd></dl>', '이제 가장 아래만 남았습니다. 마지막 레슨에서는 센서를 켜고 값을 쓰는 <strong>리눅스 드라이버</strong>를 읽습니다.'],
-      ...mine(['camapp', 'service', 'hal'], 1, 2), packets: along(['camapp', 'service', 'hal'], 0, '사진'),
+      ...mine(DOWN, 1, 2), packets: along(DOWN, 0, '사진'),
     },
   ],
 };

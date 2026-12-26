@@ -1,7 +1,8 @@
 import { answer, ask } from '../../story.js';
-import { fork, frames, image, legend, PREVIEW, process, row, still, STREAMS, tower } from './kit.js';
+import { fork, frames, image, legend, press, PREVIEW, process, row, still, STREAMS, tower } from './kit.js';
 
 const FLOW = [{ at: 0.4, state: 'checking', note: '노출' }, { at: 1.4, state: 'checking', note: '읽기' }, { at: 2.4, state: 'checking', note: '처리' }, { at: 3.4, state: 'new', note: '완료' }];
+const flow = (i) => FLOW.map((f) => ({ ...f, at: f.at + i })); // i번째 프레임은 i초 늦다
 
 export const words = {
   id: 'words',
@@ -51,19 +52,19 @@ export const words = {
     {
       kind: '개념', short: '파이프라인', title: '여러 단계를 이어 놓은 길입니다',
       body: ['<strong>파이프라인</strong>은 앞 단계의 결과가 다음 단계로 넘어가게 이어 놓은 처리 과정입니다. 카메라에서는 노출, 읽기, 처리가 이어집니다.', '공장의 컨베이어처럼 앞 장이 다음 단계로 가면 <strong>뒤 장이 바로 들어옵니다</strong>. 그래서 여러 장이 한꺼번에 진행됩니다.'],
-      things: {}, trays: [{ label: '프레임', at: [0, 0], lines: [0, 1, 2].map((i) => ({ cells: [i + 1], then: FLOW.map(({ at, state }) => ({ at: at + i, state })) })) }],
-      cards: [{ title: '세 장이 겹쳐 갑니다', lines: [0, 1, 2].map((i) => ({ text: `${i + 1}번 프레임`, then: FLOW.map((f) => ({ ...f, at: f.at + i })) })) }],
+      things: {}, trays: [{ label: '프레임', at: [0, 0], lines: [0, 1, 2].map((i) => ({ cells: [i + 1], then: flow(i) })) }],
+      cards: [{ title: '세 장이 겹쳐 갑니다', lines: [0, 1, 2].map((i) => ({ text: `${i + 1}번 프레임`, then: flow(i) })) }],
     },
     {
       kind: '개념', short: '메타데이터', title: '이미지에 딸린 정보입니다',
       body: ['<strong>메타데이터</strong>는 데이터를 설명하는 데이터입니다. 카메라에서는 노출 시간, 감도, 초점 상태처럼 이미지가 아닌 <strong>설정과 결과의 값</strong>을 말합니다.', '이미지보다 훨씬 작고 다른 길로 오갑니다. 요청에 담겨 내려가고, 결과에 담겨 올라옵니다.'],
-      ...PREVIEW, packets: [ask('camapp', 'service', 0, '설정'), ask('service', 'hal', 1.1, '설정'), answer('hal', 'service', 2.5, '결과'), answer('service', 'camapp', 3.6, '결과'), image('hal', 'service', 3.9, '번호표'), image('service', 'screen', 5, '번호표')],
+      ...PREVIEW, packets: [...press(0, '설정'), answer('hal', 'service', 2.5, '결과'), answer('service', 'camapp', 3.6, '결과'), image('hal', 'service', 3.9, '번호표'), image('service', 'screen', 5, '번호표')],
       cards: [{ title: '한 장의 메타데이터 (예)', cols: ['키', '요청', '결과'], lines: [{ cells: ['노출 시간', '자동', ''], then: [{ at: 4.6, state: 'new', cells: ['노출 시간', '자동', '20ms'] }] }, { cells: ['감도', '자동', ''], then: [{ at: 4.6, state: 'new', cells: ['감도', '자동', '200'] }] }] }],
     },
     {
       kind: '요약', short: '정리', title: '카메라 문서를 읽는 말',
       body: ['<dl class="terms"><dt>프로세스와 커널</dt><dd>따로 도는 프로그램과, 하드웨어를 맡은 중심</dd><dt>인터페이스와 구현</dt><dd>부를 함수의 약속과, 실제 코드</dd><dt>버퍼와 스트림</dt><dd>이미지를 담는 그릇과, 한곳으로 가는 흐름</dd><dt>파이프라인</dt><dd>겹쳐서 도는 처리 단계</dd></dl>', '이제 앱이 부르는 Camera2 API부터 봅니다.'],
-      ...PREVIEW, packets: [ask('camapp', 'service', 0, '반복 요청'), ask('service', 'hal', 1.1, '반복 요청'), ...frames(2.4, 2, 0.8)],
+      ...PREVIEW, packets: [...press(0, '반복 요청'), ...frames(2.4, 2, 0.8)],
     },
   ],
 };

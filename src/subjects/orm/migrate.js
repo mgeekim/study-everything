@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
-import { file, flow, legend, marked, PLACES, row, still, timeline } from './kit.js';
+import { APPLY, file, flow, legend, MAKE, marked, PLACES, RUN, still, timeline } from './kit.js';
 
 const books = [[1, '파도의 시간'], [2, '작은 서점의 밤'], [3, '별을 읽는 법']];
-const TOOL = { registry: 'ORM 명령' };
 const ids = (at, y, lines) => ({ label: at, at: [0, y], back: y !== 0, lines });
 
 export const migrate = {
@@ -26,7 +25,7 @@ export const migrate = {
     {
       kind: '개념', short: '만들기', title: '지난 모양과 견줘 SQL을 써 줍니다',
       body: ['스키마에 <code>stock</code>을 적고 만들기 명령을 실행합니다. 도구는 <strong>지난번 스키마의 모양</strong>을 폴더에 적어 두었다가 지금과 견주고, 달라진 만큼만 SQL로 써 줍니다.', '이때 DB는 건드리지 않습니다. 파일만 생깁니다. 그래서 실행하기 전에 <strong>꼭 읽어 봅니다</strong>. 도구는 모양의 차이만 알 뿐, 무엇을 하려는지는 모릅니다.'],
-      ...row('laptop', 'registry', 'file'), labels: { ...TOOL, file: '마이그레이션' }, packets: [ask('laptop', 'registry', 0, '만들기'), file('registry', 'file', 2.2, 'SQL')],
+      ...MAKE, packets: [ask('laptop', 'registry', 0, '만들기'), file('registry', 'file', 2.2, 'SQL')],
       notes: [{ on: 'registry', at: 1, until: 2.2, text: '차이 찾기' }],
       code: 'ALTER TABLE "books" ADD COLUMN\n  "stock" integer DEFAULT 0 NOT NULL;',
       cards: [{ title: 'books의 모양', cols: ['열', '지난번', '지금'], lines: [...still(['title', '있음', '있음'], ['price', '있음', '있음']), { cells: ['stock', '없음', '있음'], then: [{ at: 1.4, state: 'new', note: '추가' }] }] }],
@@ -34,19 +33,18 @@ export const migrate = {
     {
       kind: '개념', short: '적용하기', title: '아직 안 한 것만 차례로 실행합니다',
       body: ['적용 명령을 실행하면 도구가 DB에 <strong>어디까지 했는지</strong> 먼저 묻습니다. DB 안에 적용 기록이 있기 때문입니다. 남은 파일만 순서대로 실행하고 기록을 더합니다.', '그래서 같은 명령을 두 번 실행해도 안전합니다. PostgreSQL에서는 도중에 실패하면 그번에 하던 변경을 되돌립니다. 반쯤 바뀐 표가 남지 않습니다.'],
-      ...row('laptop', 'registry', 'db'), labels: { ...TOOL, db: '내 DB' }, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 했음'), file('registry', 'db', 3.5, '남은 SQL'), answer('db', 'registry', 4.8, '됨'), answer('registry', 'laptop', 5.9, '완료')],
+      ...RUN, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 했음'), file('registry', 'db', 3.5, '남은 SQL'), answer('db', 'registry', 4.8, '됨'), answer('registry', 'laptop', 5.9, '완료')],
       cards: [{ title: 'DB 안의 적용 기록', lines: [{ cells: ['1. books 만들기'], state: 'new', note: '적용됨' }, { cells: ['2. stock 더하기'], then: [{ at: 3.2, state: 'checking', note: '남음' }, { at: 4.5, state: 'new', note: '적용됨' }] }] }],
     },
     {
       kind: '개념', short: '명령 정리', title: '고치고, 만들고, 읽고, 적용합니다',
       body: ['표를 바꿀 때마다 이 네 걸음을 되풀이합니다. 카드의 명령 앞에는 각각 <code>npx prisma</code>와 <code>npx drizzle-kit</code>을 붙입니다.', 'Prisma는 스키마를 고친 뒤 <code>contract emit</code>으로 타입까지 새로 만들어야 합니다. 이름은 <code>--name add_stock</code>처럼 <strong>무엇을 바꾸는지</strong> 알 수 있게 붙입니다. Prisma 7에서는 <code>migrate dev</code>가 만들기와 적용을 한꺼번에 했습니다.'],
-      things: {}, trays: [{ label: '네 걸음', at: [0, 0], lines: ['고침', '만듦', '읽음', '적용'].map((c, i) => ({ cells: [c], at: 0.4 + i * 0.7, state: 'new' })) }],
-      cards: [{ title: '명령', cols: ['할 일', 'prisma', 'drizzle-kit'], lines: timeline([[['타입 만들기', 'contract emit', '필요 없음'], 0.4], [['파일 만들기', 'migration plan', 'generate'], 1.1], [['읽어 보기', 'migration.ts', '.sql 파일'], 1.8], [['적용하기', 'db migrate', 'migrate'], 2.5]]) }],
+      ...flow('네 걸음', '명령', ['할 일', 'prisma', 'drizzle-kit'], [['고침', '타입 만들기', 'contract emit', '필요 없음'], ['만듦', '파일 만들기', 'migration plan', 'generate'], ['읽음', '읽어 보기', 'migration.ts', '.sql 파일'], ['적용', '적용하기', 'db migrate', 'migrate']]),
     },
     {
       kind: '개념', short: '바로 맞추기', title: '파일 없이 맞추는 지름길도 있습니다',
       body: ['스키마를 이리저리 바꿔 보는 중이라면 매번 파일을 만들기 번거롭습니다. Prisma의 <code>db update</code>와 Drizzle의 <code>push</code>는 파일을 남기지 않고 <strong>DB를 스키마에 바로</strong> 맞춥니다.', '편하지만 무엇을 바꿨는지 기록이 남지 않습니다. 혼자 쓰는 연습용 DB에서만 쓰고, 모양이 정해지면 마이그레이션 파일을 만듭니다. <strong>운영 DB에는 쓰지 않습니다.</strong>'],
-      ...row('laptop', 'db'), labels: { db: '내 DB' }, packets: [ask('laptop', 'db', 0, '바로 맞춤'), answer('db', 'laptop', 1.4, '맞춤')],
+      ...APPLY, packets: [ask('laptop', 'db', 0, '바로 맞춤'), answer('db', 'laptop', 1.4, '맞춤')],
       cards: [{ title: '두 가지 방법', cols: ['', '마이그레이션', '바로 맞추기'], lines: still(['파일', '남음', '안 남음'], ['되짚어 보기', '됨', '안 됨'], ['쓰는 곳', '모든 DB', '혼자 쓰는 DB']) }],
     },
     {
@@ -70,7 +68,7 @@ export const migrate = {
     {
       kind: '요약', short: '정리', title: '모든 변경은 파일을 거칩니다',
       body: ['<dl class="terms"><dt>만들기</dt><dd>지난 모양과 견줘 SQL 파일을 씁니다</dd><dt>적용하기</dt><dd>DB의 기록을 보고 남은 것만 실행합니다</dd><dt>바로 맞추기</dt><dd>혼자 쓰는 DB에서만 씁니다</dd><dt>읽어 보기</dt><dd>채울 값과 지워질 값을 확인합니다</dd></dl>', '표가 생겼습니다. 이제 코드에서 책과 주문을 읽고 써 봅시다.'],
-      ...row('laptop', 'registry', 'db'), labels: { ...TOOL, db: '내 DB' }, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 했음'), file('registry', 'db', 3.5, '남은 SQL'), answer('db', 'registry', 4.8, '됨')],
+      ...RUN, packets: [ask('laptop', 'registry', 0, '적용'), ask('registry', 'db', 1.1, '어디까지?'), answer('db', 'registry', 2.2, '1개 했음'), file('registry', 'db', 3.5, '남은 SQL'), answer('db', 'registry', 4.8, '됨')],
     },
   ],
 };

@@ -12,11 +12,15 @@ export const books = [
 export const customers = [[1, '김민지', '서울'], [2, '이준호', '부산'], [3, '박서연', '서울'], [4, '김민지', '대구']];
 export const orders = [[1, 1, 1], [2, 3, 1], [3, 4, 2], [4, 5, 3]]; // id, book_id, customer_id
 
+export const ORDERS = ['id', 'book_id', 'customer_id'];
+
 // 행에서 필요한 열만 남긴다
 export const only = (rows, ...at) => rows.map((r) => at.map((i) => r[i]));
 
 export const legend = { ask: '요청', answer: '응답' };
 export const APP_DB = { things: { app: [0, 0], db: [0, -280] }, links: [['app', 'db']] };
+// 민지와 준호가 앱 하나를 함께 쓴다
+export const TWO = { things: { minji: [-290, -280], junho: [0, 0], app: [0, -280], db: [0, -560] }, links: [['minji', 'app'], ['junho', 'app'], ['app', 'db']] };
 
 // DB 왼쪽 뒤로 늘어놓은 표. 마지막 행이 DB 바로 옆에 온다.
 export const trayOf = (label, lines, y = -280, slots = lines.length) => ({ label, lines, slots, at: [-128 - (Math.max(slots, 1) - 1) * 62, y] });

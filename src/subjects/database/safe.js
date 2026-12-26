@@ -1,8 +1,7 @@
 import { answer, ask, write } from '../../story.js';
-import { APP_DB, books, only, orders, query, scan, still, trayOf } from './shop.js';
+import { APP_DB, books, only, orders, ORDERS, query, scan, still, trayOf, TWO } from './shop.js';
 
 const STOCK = ['id', 'title', 'stock'];
-const ORDERS = ['id', 'book_id', 'customer_id'];
 const star = books[2]; // 별을 읽는 법, 재고 3
 const CHECK = 'SELECT id, title, stock FROM books WHERE id = 3';
 const stock = (then) => [{ cells: [3, star[1], 3], then }];
@@ -15,7 +14,6 @@ const both = (stockLines, orderLines) => ({
   trays: two(stockLines, orderLines),
   cards: [{ title: 'books (3번 책)', cols: STOCK, lines: stockLines, check: CHECK }, { title: 'orders (최근 주문)', cols: ORDERS, lines: orderLines, check: 'SELECT * FROM orders WHERE id > 2' }],
 });
-const TWO = { things: { minji: [-290, -280], junho: [0, 0], app: [0, -280], db: [0, -560] }, links: [['minji', 'app'], ['junho', 'app'], ['app', 'db']] };
 
 const crashed = stock([{ at: 1.2, state: 'bad', note: '줄었음', cells: [3, star[1], 2] }]);
 const done = stock([{ at: 2, state: 'checking', note: '확정 전', cells: [3, star[1], 2] }, { at: 4.2, state: 'new', note: '확정' }]);

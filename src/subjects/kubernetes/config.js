@@ -1,8 +1,8 @@
 import { answer, ask } from '../../story.js';
-import { fork, legend, node, row, timeline } from './kit.js';
+import { fork, legend, row, timeline, TWO } from './kit.js';
 
 const CLAIM = { ...row('pod', 'volume'), labels: { pod: 'DB 파드', volume: '볼륨' } };
-const MOVE = { things: { volume: [0, 0], pod: [-290, 0], podB: [0, -290] }, links: [['volume', 'pod'], ['volume', 'podB']], labels: { pod: '옛 DB 파드', podB: '새 DB 파드' }, zones: [node('노드 A', [-290, 0]), node('노드 B', [0, -290])] };
+const MOVE = { ...fork('volume', 'pod', 'podB'), labels: { pod: '옛 DB 파드', podB: '새 DB 파드' }, zones: TWO.zones };
 
 export const config = {
   id: 'config',

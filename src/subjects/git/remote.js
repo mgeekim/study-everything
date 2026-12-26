@@ -2,7 +2,7 @@ import { answer, ask } from '../../story.js';
 import { timeline } from '../kit.js';
 import { legend, push, REMOTE, TEAM } from './kit.js';
 
-const state = (title, rows) => [{ title, cols: ['어디', '기록'], lines: rows }];
+const state = (rows) => [{ title: '기록', cols: ['어디', '기록'], lines: rows }];
 
 export const remote = {
   id: 'remote',
@@ -14,13 +14,13 @@ export const remote = {
       kind: '개념', short: 'clone', title: '저장소를 통째로 받아 옵니다',
       body: ['<code>git clone</code>은 원격 저장소의 모든 커밋을 받아 내 컴퓨터에 저장소를 만듭니다. 받아 온 곳은 <strong>origin</strong>이라는 이름으로 기억합니다.', '원격 저장소는 특별한 것이 아니라 <strong>다른 곳에 있는 똑같은 저장소</strong>입니다.'],
       ...REMOTE, packets: [ask('laptop', 'server', 0, 'clone'), push('server', 'laptop', 1.4, 'A B')], code: 'git clone https://git.example/shop.git',
-      cards: state('기록', [{ cells: ['원격', 'A B'] }, { cells: ['내 저장소', 'A B'], at: 2.4, state: 'new', note: '받음' }]),
+      cards: state([{ cells: ['원격', 'A B'] }, { cells: ['내 저장소', 'A B'], at: 2.4, state: 'new', note: '받음' }]),
     },
     {
       kind: '개념', short: 'push', title: '내 커밋을 올립니다',
       body: ['커밋은 내 컴퓨터에만 있습니다. <code>git push</code>를 해야 원격에 <strong>없는 커밋</strong>이 올라가고, 원격의 이름표도 옮겨 갑니다.', '그래서 커밋은 자주 하고, 올리는 것은 남에게 보여도 될 때 하면 됩니다.'],
       ...REMOTE, packets: [push('laptop', 'server', 0.6, 'C')], code: 'git push',
-      cards: state('기록', [{ cells: ['내 저장소', 'A B C'] }, { cells: ['원격', 'A B'], then: [{ at: 1.6, state: 'new', cells: ['원격', 'A B C'], note: '올라감' }] }]),
+      cards: state([{ cells: ['내 저장소', 'A B C'] }, { cells: ['원격', 'A B'], then: [{ at: 1.6, state: 'new', cells: ['원격', 'A B C'], note: '올라감' }] }]),
     },
     {
       kind: '개념', short: 'origin/main', title: '마지막으로 본 원격의 모습',
@@ -38,13 +38,13 @@ export const remote = {
       kind: '문제', short: '거절된 push', title: '원격에 내가 모르는 커밋이 있습니다',
       body: ['준호가 먼저 D를 올렸습니다. 민지가 C를 올리려 하면 원격은 <strong>거절합니다</strong>. 그대로 받으면 D가 이름표를 잃기 때문입니다.', '앞에서 본 “덮어쓰기”를 막아 주는 장치입니다. <code>--force</code>로 밀어붙이면 준호의 일이 사라집니다.'],
       ...TEAM, packets: [push('laptopB', 'server', 0, 'D'), push('laptop', 'server', 1.4, 'C'), answer('server', 'laptop', 2.8, '거절')],
-      cards: state('기록', [{ cells: ['원격', 'A B'], then: [{ at: 1, state: 'new', cells: ['원격', 'A B D'], note: '준호' }] }, { cells: ['민지', 'A B C'], then: [{ at: 2.4, state: 'bad', note: 'D가 없음' }] }]),
+      cards: state([{ cells: ['원격', 'A B'], then: [{ at: 1, state: 'new', cells: ['원격', 'A B D'], note: '준호' }] }, { cells: ['민지', 'A B C'], then: [{ at: 2.4, state: 'bad', note: 'D가 없음' }] }]),
     },
     {
       kind: '해결', short: '받고 올리기', title: '먼저 받아 합치고 다시 올립니다',
       body: ['민지는 D를 받아 C와 합칩니다. 이제 민지의 기록에는 원격의 것이 <strong>모두 들어 있으니</strong> 원격이 받아 줍니다.', '결과적으로 두 사람의 일이 모두 남습니다. 합치다가 같은 곳을 고쳤으면 앞에서처럼 충돌을 풉니다.'],
       ...TEAM, packets: [push('server', 'laptop', 0.2, 'D'), push('laptop', 'server', 2.4, 'C M')],
-      cards: state('기록', [{ cells: ['민지', 'A B C'], then: [{ at: 1.2, state: 'checking', cells: ['민지', 'A B C D'], note: '받음' }, { at: 1.8, state: 'new', cells: ['민지', 'A B C D M'], note: '합침' }] }, { cells: ['원격', 'A B D'], then: [{ at: 3.4, state: 'new', cells: ['원격', 'A B C D M'], note: '받아 줌' }] }]),
+      cards: state([{ cells: ['민지', 'A B C'], then: [{ at: 1.2, state: 'checking', cells: ['민지', 'A B C D'], note: '받음' }, { at: 1.8, state: 'new', cells: ['민지', 'A B C D M'], note: '합침' }] }, { cells: ['원격', 'A B D'], then: [{ at: 3.4, state: 'new', cells: ['원격', 'A B C D M'], note: '받아 줌' }] }]),
     },
     {
       kind: '개념', short: '풀 리퀘스트', title: '합치기 전에 보여 주고 묻습니다',

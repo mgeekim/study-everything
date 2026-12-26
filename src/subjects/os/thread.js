@@ -1,8 +1,8 @@
 import { ask } from '../../story.js';
-import { fork, still, timeline } from '../kit.js';
-import { cells, data, legend, run } from './kit.js';
+import { still, timeline } from '../kit.js';
+import { cells, data, legend, MEMORY, run } from './kit.js';
 
-const COUNT = { ...fork('ram', 'music', 'browser'), labels: { music: '스레드 1', browser: '스레드 2', ram: '재생 횟수' } };
+const COUNT = { ...MEMORY, labels: { music: '스레드 1', browser: '스레드 2', ram: '재생 횟수' } };
 const DEAD = { things: { music: [0, 0], disk: [-290, 0], ram: [0, -290], browser: [-290, -290] }, links: [['music', 'disk'], ['music', 'ram'], ['disk', 'browser'], ['ram', 'browser']], labels: { music: '스레드 1', browser: '스레드 2', disk: '잠금 A', ram: '잠금 B' } };
 
 export const thread = {

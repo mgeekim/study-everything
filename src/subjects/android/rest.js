@@ -4,6 +4,8 @@ import { data, legend } from './kit.js';
 
 const APPS = fork('sysserver', 'photos', 'maps');
 const HOURS = ['1시', '2시', '3시', '4시', '5시'];
+const awake = (i) => i === 1 || i === 4; // 모아서 일하려고 깨는 시각
+const BUCKETS = ['new', 'checking', '', 'passed', 'bad']; // 활성부터 제한됨까지의 색
 
 export const rest = {
   id: 'rest',
@@ -20,8 +22,8 @@ export const rest = {
     {
       kind: '해결', short: 'Doze', title: '모아서 한꺼번에 합니다',
       body: ['화면이 꺼진 채 충전하지 않고 가만히 두면 폰은 <strong>Doze</strong>에 들어갑니다. 앱의 네트워크와 예약한 일을 미뤄 둡니다.', '그러다 가끔 <strong>유지보수 시간</strong>을 열어 밀린 일을 한꺼번에 합니다. 오래 둘수록 이 시간은 드물게 옵니다.'],
-      things: {}, trays: [{ label: '밤', at: [0, 0], lines: HOURS.map((_, i) => ({ cells: [i + 1], then: [{ at: 0.4 + i * 0.6, state: i === 1 || i === 4 ? 'new' : 'passed' }] })) }],
-      cards: [{ title: '밤사이 (예)', cols: ['시각', '폰'], lines: HOURS.map((h, i) => ({ cells: [h, i === 1 || i === 4 ? '밀린 일 처리' : '잠'], then: [{ at: 0.4 + i * 0.6, state: i === 1 || i === 4 ? 'new' : 'passed', note: i === 1 || i === 4 ? '깸' : '' }] })) }],
+      things: {}, trays: [{ label: '밤', at: [0, 0], lines: HOURS.map((_, i) => ({ cells: [i + 1], then: [{ at: 0.4 + i * 0.6, state: awake(i) ? 'new' : 'passed' }] })) }],
+      cards: [{ title: '밤사이 (예)', cols: ['시각', '폰'], lines: HOURS.map((h, i) => ({ cells: [h, awake(i) ? '밀린 일 처리' : '잠'], then: [{ at: 0.4 + i * 0.6, state: awake(i) ? 'new' : 'passed', note: awake(i) ? '깸' : '' }] })) }],
     },
     {
       kind: '개념', short: 'WorkManager', title: '언제가 아니라 어떤 때인지 적습니다',
@@ -44,8 +46,8 @@ export const rest = {
     {
       kind: '개념', short: '대기 버킷', title: '안 쓰는 앱은 덜 깨웁니다',
       body: ['시스템은 앱을 얼마나 최근에, 자주 쓰는지에 따라 <strong>대기 버킷</strong>으로 나눕니다. 드물게 쓰는 앱일수록 예약한 일을 드물게 실행해 줍니다.', '사용자가 다시 열면 활성으로 돌아옵니다. 앱을 만드는 쪽은 어느 버킷에 있어도 문제없게 만들어야 합니다.'],
-      things: {}, trays: [{ label: '앱', at: [0, 0], lines: [1, 2, 3, 4, 5].map((n, i) => ({ cells: [n], then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed', 'bad'][i] }] })) }],
-      cards: [{ title: '다섯 버킷 (Android 12부터)', cols: ['버킷', '예약한 일'], lines: [['1. 활성', '거의 그대로'], ['2. 작업 중', '조금 줄임'], ['3. 자주', '더 줄임'], ['4. 드묾', '많이 줄임'], ['5. 제한됨', '하루에 한 번쯤']].map((cells, i) => ({ cells, then: [{ at: 0.5 + i * 0.5, state: ['new', 'checking', '', 'passed', 'bad'][i], note: '' }] })) }],
+      things: {}, trays: [{ label: '앱', at: [0, 0], lines: [1, 2, 3, 4, 5].map((n, i) => ({ cells: [n], then: [{ at: 0.5 + i * 0.5, state: BUCKETS[i] }] })) }],
+      cards: [{ title: '다섯 버킷 (Android 12부터)', cols: ['버킷', '예약한 일'], lines: [['1. 활성', '거의 그대로'], ['2. 작업 중', '조금 줄임'], ['3. 자주', '더 줄임'], ['4. 드묾', '많이 줄임'], ['5. 제한됨', '하루에 한 번쯤']].map((cells, i) => ({ cells, then: [{ at: 0.5 + i * 0.5, state: BUCKETS[i], note: '' }] })) }],
     },
     {
       kind: '요약', short: '정리', title: '모으고, 알리고, 기다립니다',

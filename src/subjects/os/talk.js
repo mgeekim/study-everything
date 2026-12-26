@@ -1,6 +1,6 @@
 import { ask } from '../../story.js';
 import { marked, row, still, timeline } from '../kit.js';
-import { data, legend, MEMORY, TWO } from './kit.js';
+import { CALL, data, legend, MEMORY, TWO } from './kit.js';
 
 const PIPE = { ...TWO, labels: { music: 'cat', browser: 'sort' } };
 
@@ -19,7 +19,7 @@ export const talk = {
     {
       kind: '개념', short: '세 개의 길', title: '모두 세 길을 갖고 태어납니다',
       body: ['프로세스는 보통 열린 파일 셋을 갖고 시작합니다. 0번 <strong>표준 입력</strong>, 1번 <strong>표준 출력</strong>, 2번 <strong>표준 오류</strong>입니다.', '프로그램은 1번에 쓸 뿐, 그것이 화면인지 파일인지 모릅니다. <code>&gt;</code>를 쓰면 셸이 1번을 파일로 바꿔 끼웁니다.'],
-      ...row('music', 'kernel', 'disk'), labels: { music: 'ls', disk: '목록.txt' }, packets: [data('music', 'kernel', 0.2, '1번'), data('kernel', 'disk', 1.4, '글자')], code: 'ls > 목록.txt',
+      ...CALL, labels: { music: 'ls', disk: '목록.txt' }, packets: [data('music', 'kernel', 0.2, '1번'), data('kernel', 'disk', 1.4, '글자')], code: 'ls > 목록.txt',
       cards: [{ title: 'ls의 번호표', cols: ['번호', '이어진 곳'], lines: [{ cells: ['0', '키보드'] }, { cells: ['1', '목록.txt'], then: [{ at: 0.2, state: 'new', note: '바꿔 끼움' }] }, { cells: ['2', '화면'] }] }],
     },
     {

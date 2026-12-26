@@ -1,15 +1,13 @@
 import { answer, ask } from '../../story.js';
-import { timeline } from '../kit.js';
-import { frames, image, press, roles, SCENE } from './kit.js';
+import { row, still, timeline } from '../kit.js';
+import { frames, image, press, PREVIEW, reply, roles, SCENE } from './kit.js';
 
 const PHOTO = { ...SCENE.legend, write: '사진' };
 const TALK = { ask: '요청', answer: '결과' };
-const { sensor, ...VIEW } = SCENE.things; // 센서를 뺀 미리보기 배치
-const LINES = [['camapp', 'service'], ['service', 'hal'], ['service', 'screen']];
 // 메신저가 시스템을 거쳐 카메라 앱에 사진을 맡긴다
 const ERRAND = { legend: PHOTO, things: { browser: [0, 0], sysserver: [0, -280], camapp: [0, -560], file: [-290, -560] }, links: [['browser', 'sysserver'], ['sysserver', 'camapp'], ['camapp', 'file']], labels: { browser: '메신저', file: '사진 파일' } };
 const errand = [ask('browser', 'sysserver', 0, '찍어 줘'), ask('sysserver', 'camapp', 1.2, '찍어 줘'), image('camapp', 'file', 3.4, '저장'), answer('camapp', 'sysserver', 4.6, '찍었음'), answer('sysserver', 'browser', 5.8, '찍었음')];
-const ASKING = { legend: TALK, things: { browser: [0, 0], sysserver: [0, -280], minji: [0, -560] }, links: [['browser', 'sysserver'], ['sysserver', 'minji']], labels: { browser: '메신저' } };
+const ASKING = { legend: TALK, ...row('browser', 'sysserver', 'minji'), labels: { browser: '메신저' } };
 
 export const outside = {
   id: 'outside',
@@ -28,7 +26,7 @@ export const outside = {
       body: ['다른 메신저는 카메라 앱으로 넘어가지 않고, 대화창 안에서 바로 찍습니다. 이때는 메신저가 카메라 서비스에 <strong>직접 부탁해</strong> 카메라를 엽니다. 앞 레슨에서 카메라 앱이 한 일을 메신저가 모두 합니다.', '화면을 마음대로 꾸밀 수 있지만 할 일이 많고, <strong>카메라 권한</strong>도 받아야 합니다. 맡기는 방식은 카메라 앱이 대신 찍으므로 보통 권한이 필요 없습니다. 열렸다는 답과 센서는 그림에서 줄였습니다.'],
       things: { browser: [0, 0], service: [0, -280], hal: [0, -560], screen: [-290, -280] }, links: [['browser', 'service'], ['service', 'hal'], ['service', 'screen']], labels: { browser: '메신저' },
       packets: [ask('browser', 'service', 0, '열기'), ask('service', 'hal', 1.1, '열기'), ask('browser', 'service', 2.4, '반복 요청'), ask('service', 'hal', 3.5, '반복 요청'), ...frames(4.8, 3, 0.5, '번호표')], notes: [{ on: 'service', at: 1, until: 2.1, text: '권한 확인' }],
-      cards: [{ title: '두 가지 방법', cols: ['', '맡기기', '직접 열기'], lines: [['찍는 화면', '카메라 앱의 것', '메신저의 것'], ['카메라 권한', '보통 필요 없음', '필요함'], ['메신저가 할 일', '적음', '많음']].map((cells) => ({ cells })) }],
+      cards: [{ title: '두 가지 방법', cols: ['', '맡기기', '직접 열기'], lines: still(['찍는 화면', '카메라 앱의 것', '메신저의 것'], ['카메라 권한', '보통 필요 없음', '필요함'], ['메신저가 할 일', '적음', '많음']) }],
     },
     {
       kind: '개념', short: '권한 창', title: '허락은 시스템이 대신 묻습니다',
@@ -45,8 +43,8 @@ export const outside = {
     {
       kind: '개념', short: '잠금 화면', title: '잠긴 채로 카메라만 열립니다',
       body: ['민지가 잠긴 폰의 전원 버튼을 두 번 눌러 카메라를 켭니다. 폰의 잠금이 풀린 것이 아닙니다. 카메라 앱의 화면 하나가 <strong>잠금 화면 위에</strong> 뜬 것입니다.', '이때 시스템은 “잠긴 상태로 열어 줘”라고 따로 적어 보냅니다. 그러면 카메라 앱은 <strong>지금 찍은 사진만</strong> 보여 주고, 전에 찍은 사진은 잠금을 풀어야 보여 줍니다. 남이 폰을 주워 카메라를 켜도 앨범은 볼 수 없는 까닭입니다. 버튼으로 켜는 방법은 폰마다 다릅니다.'],
-      legend: TALK, things: { sysserver: [0, 0], camapp: [0, -280], service: [0, -560], hal: [0, -840] }, links: [['sysserver', 'camapp'], ['camapp', 'service'], ['service', 'hal']],
-      packets: [ask('sysserver', 'camapp', 0, '잠긴 채로'), ...press(1.2, '열기'), answer('hal', 'service', 3.5, '열림'), answer('service', 'camapp', 4.6, '열림')], notes: [{ on: 'camapp', at: 5.7, text: '촬영 가능' }],
+      legend: TALK, ...row('sysserver', 'camapp', 'service', 'hal'),
+      packets: [ask('sysserver', 'camapp', 0, '잠긴 채로'), ...press(1.2, '열기'), ...reply(3.5, '열림')], notes: [{ on: 'camapp', at: 5.7, text: '촬영 가능' }],
       cards: [{ title: '잠긴 채로 볼 수 있나', cols: ['사진', '보이나'], lines: timeline([[['방금 찍은 사진', '보임'], 5.7], [['전에 찍은 사진', '잠금을 풀어야'], 6.1, '가림', 'passed']]) }],
     },
     {
@@ -59,21 +57,21 @@ export const outside = {
     {
       kind: '개념', short: '카메라 차단', title: '스위치를 끄면 검은 화면만 갑니다',
       body: ['민지가 빠른 설정에서 <strong>카메라 차단</strong>을 켭니다. 권한은 앱 하나를 막지만, 이 스위치는 모든 앱을 한꺼번에 막습니다. Android 12부터이고 지원하는 폰에만 있습니다.', '쓰고 있던 앱이 꼭 꺼지는 것은 아닙니다. 카메라 서비스가 진짜 장면 대신 <strong>검은 이미지</strong>가 가게 합니다. 앱은 오류를 받지 않을 수 있어서, 고장으로 여기기 쉽습니다. 차단한 채로 카메라를 쓰는 앱을 열면 시스템이 “차단되어 있다”고 알려 줍니다.'],
-      things: { ...VIEW, sysserver: [290, -280] }, links: [...LINES, ['sysserver', 'service']],
+      things: { ...PREVIEW.things, sysserver: [290, -280] }, links: [...PREVIEW.links, ['sysserver', 'service']],
       packets: [...frames(0, 1, 0, '평소 장'), ask('sysserver', 'service', 1.6, '차단'), ask('service', 'hal', 2.8, '검게'), ...frames(4.1, 2, 0.6, '검은 장')], notes: [{ on: 'screen', at: 6.2, text: '검은 화면' }],
-      cards: [{ title: '카메라를 막는 두 가지', cols: ['', '권한', '차단 스위치'], lines: [['막는 앱', '고른 앱 하나', '모든 앱'], ['앱이 겪는 일', '열지 못함', '검은 이미지']].map((cells) => ({ cells })) }],
+      cards: [{ title: '카메라를 막는 두 가지', cols: ['', '권한', '차단 스위치'], lines: still(['막는 앱', '고른 앱 하나', '모든 앱'], ['앱이 겪는 일', '열지 못함', '검은 이미지']) }],
     },
     {
       kind: '개념', short: '돌리고 펼치기', title: '화면이 바뀌면 다시 맞춥니다',
       body: ['민지가 폰을 옆으로 돌립니다. 접는 폰이라면 펼쳐서 큰 화면으로 옮겨 갑니다. 시스템은 화면의 방향과 크기가 바뀌었다고 알리고, 따로 정해 두지 않은 앱은 <strong>화면을 새로 만듭니다</strong>. 이때 카메라도 닫았다가 다시 여는 앱이 많아 잠깐 끊깁니다.', '센서는 폰에 붙은 채 그대로이므로, 앱은 이미지를 <strong>몇 도 돌리고 어떻게 자를지</strong> 다시 계산합니다. 이것을 빠뜨리면 미리보기가 눕거나 길쭉해집니다. 카메라를 켜 둔 채 화면만 바꾸도록 만든 앱은 덜 끊깁니다. 다시 여는 과정은 한 번으로 줄였습니다.'],
-      things: { ...VIEW, sysserver: [-290, 0] }, links: [...LINES, ['sysserver', 'camapp']],
+      things: { ...PREVIEW.things, sysserver: [-290, 0] }, links: [...PREVIEW.links, ['sysserver', 'camapp']],
       packets: [ask('sysserver', 'camapp', 0, '화면 바뀜'), ...press(2.4, '다시 열기'), ...frames(4.9, 2, 0.6, '새 장면')], notes: [{ on: 'camapp', at: 1.1, until: 2.3, text: '화면 새로' }, { on: 'screen', at: 3.4, until: 6.9, text: '잠깐 끊김' }],
       cards: roles(['시스템 서버', '방향과 크기를 알림', 0], ['앱', '화면을 새로 만듦', 1], ['앱', '돌릴 각도 다시 계산', 1.6], ['앱', '카메라를 다시 엶', 2.4], ['화면', '바르게 선 미리보기', 7]),
     },
     {
       kind: '개념', short: '갤러리', title: '다 쓴 사진만 갤러리에 보입니다',
       body: ['찍은 사진은 갤러리 앱에 저절로 나타납니다. 카메라 앱이 갤러리에 직접 보내는 것이 아닙니다. 둘 사이에는 폰의 사진과 동영상 목록을 맡은 <strong>미디어 저장소</strong>(MediaStore)가 있습니다.', '카메라 앱은 먼저 자리를 만들고 <strong>“아직 쓰는 중”</strong>이라고 표시합니다. 다 쓰고 표시를 지우면 그때부터 다른 앱에도 보입니다. 반쯤 저장된 사진이 갤러리에 뜨지 않는 까닭입니다. 갤러리는 목록이 바뀌었다는 알림을 받고 새 사진을 읽습니다.'],
-      legend: PHOTO, things: { camapp: [0, 0], docs: [0, -280], photos: [0, -560] }, links: [['camapp', 'docs'], ['docs', 'photos']], labels: { docs: '미디어 저장소' },
+      legend: PHOTO, ...row('camapp', 'docs', 'photos'), labels: { docs: '미디어 저장소' },
       packets: [ask('camapp', 'docs', 0, '새 자리'), answer('docs', 'camapp', 1.2, '여기'), image('camapp', 'docs', 2.4, '사진'), ask('camapp', 'docs', 3.7, '다 씀'), ask('docs', 'photos', 4.9, '목록 바뀜'), image('docs', 'photos', 6.4, '새 사진')],
       cards: [{ title: '미디어 저장소의 목록', cols: ['사진', '다른 앱에'], lines: [{ cells: ['어제 사진', '보임'] }, { cells: ['방금 사진', '안 보임'], at: 1, state: 'checking', note: '쓰는 중', then: [{ at: 4.7, state: 'new', cells: ['방금 사진', '보임'], note: '다 씀' }] }] }],
     },

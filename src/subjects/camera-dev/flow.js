@@ -1,11 +1,10 @@
 import { answer, ask } from '../../story.js';
-import { along, DOWN, handles, image, legend, marked, mine, timeline, trip, UP } from './kit.js';
+import { along, DOWN, handles, image, legend, marked, mine, timeline, UP } from './kit.js';
 
 const FULL = ['camapp', 'fwk', 'service', 'hal'];
 const ALL = mine(FULL, 1, 2);
 const LINE = mine(DOWN, 1);
 const PAIR = mine(['service', 'hal'], 0);
-const BUFFERS = { ...handles, ask: '요청' };
 // 처리 중인 두 장이 있을 때 스트림을 바꾸려 한다
 const DRAIN = [image('hal', 'service', 0.6, '1번 장')];
 
@@ -30,7 +29,7 @@ export const flow = {
     {
       kind: '개념', short: '처리 중 목록', title: '셋이 다 와야 목록에서 지웁니다',
       body: ['HAL에 보낸 요청은 끝날 때까지 <strong>처리 중 목록</strong>(<code>InFlightRequestMap</code>)에 적어 둡니다. 결과가 여러 조각으로 나눠 오므로, 무엇을 받았고 무엇이 남았는지 기억해야 합니다.', '성공한 한 장은 <strong>셔터 알림, 결과 정보, 모든 버퍼</strong>가 와야 지웁니다. HAL이 하나라도 빠뜨리면 그 장은 목록에 계속 남습니다. 목록에 쌓인 수는 HAL의 문제를 찾는 좋은 단서입니다. 적는 함수는 <code>registerInFlight</code>, 셋이 다 왔는지 보고 지우는 함수는 <code>removeInFlightRequestIfReadyLocked</code>입니다. 남은 버퍼 수는 <code>numBuffersLeft</code>에 있습니다.'],
-      ...PAIR, legend: BUFFERS, packets: [ask('service', 'hal', 0, '7번 요청'), answer('hal', 'service', 1.4, '셔터'), answer('hal', 'service', 2.8, '결과 정보'), image('hal', 'service', 4.2, '번호표')],
+      ...PAIR, legend: handles, packets: [ask('service', 'hal', 0, '7번 요청'), answer('hal', 'service', 1.4, '셔터'), answer('hal', 'service', 2.8, '결과 정보'), image('hal', 'service', 4.2, '번호표')],
       cards: [{ title: '7번 장을 기다리는 표', cols: ['받을 것', '상태'], lines: [...marked([[['셔터 알림', ''], 2.4, '받음'], [['결과 정보', ''], 3.8, '받음'], [['버퍼 1개', ''], 5.2, '받음']]), { cells: ['7번 장', ''], then: [{ at: 0, state: 'checking', note: '처리 중' }, { at: 5.4, state: 'passed', note: '목록에서 지움' }] }] }],
     },
     {
@@ -48,13 +47,13 @@ export const flow = {
     {
       kind: '문제', short: '오지 않는 장', title: '한 장을 잃으면 모두 멈춥니다',
       body: ['앱이 동영상 모드로 바꿔 받을 곳이 달라졌습니다. 카메라 서비스는 <strong>처리 중 목록이 빌 때까지</strong> 기다렸다가 HAL에 새 스트림을 알려야 합니다. 그런데 HAL이 2번 장의 버퍼를 돌려주지 않습니다.', '카메라 서비스는 적어도 5초를 기다립니다. 그래도 목록이 비지 않으면 카메라를 <strong>고장으로 처리</strong>합니다. 앱에는 HAL의 작은 실수가 “카메라 장치 오류”로 보입니다. 이때 로그에 <code>Can\'t idle device</code>가 남습니다. “카메라를 쉬게 하지 못했다”는 뜻입니다.'],
-      ...PAIR, legend: BUFFERS, packets: [...DRAIN, { ...image('hal', 'service', 2, '2번 장'), stop: 0.4 }], notes: [{ on: 'service', at: 3, text: '계속 기다림', tone: 'bad' }],
+      ...PAIR, legend: handles, packets: [...DRAIN, { ...image('hal', 'service', 2, '2번 장'), stop: 0.4 }], notes: [{ on: 'service', at: 3, text: '계속 기다림', tone: 'bad' }],
       cards: [{ title: '처리 중 목록', cols: ['장', '상태'], lines: [{ cells: ['1번', '처리 중'], then: [{ at: 1.6, state: 'new', note: '돌아옴' }] }, { cells: ['2번', '처리 중'], then: [{ at: 2.6, state: 'bad', note: '안 돌아옴' }] }, { cells: ['새 스트림', '기다림'], then: [{ at: 4.6, state: 'bad', note: '못 바꿈' }] }] }],
     },
     {
       kind: '해결', short: '비우고 바꾸기', title: '모두 돌아온 뒤에 길을 바꿉니다',
       body: ['HAL이 실패한 장의 버퍼도 <strong>“실패”라고 적어 돌려주면</strong> 목록이 비고, 다음으로 넘어갈 수 있습니다. 돌려주기만 하면 한 장의 실패로 끝납니다.', '순서는 요청 스레드 멈추기, 목록이 비기를 기다리기, <code>configureStreams</code> 부르기, 다시 시작하기입니다. 카메라 서비스의 상태 추적기(<code>StatusTracker</code>)가 스레드와 스트림이 <strong>모두 쉬는지</strong> 지켜보다 알려 줍니다. 앞의 두 일은 <code>internalPauseAndWaitLocked</code>가, 다시 시작하는 일은 <code>internalResumeLocked</code>가 합니다.'],
-      ...PAIR, legend: BUFFERS, packets: [...DRAIN, image('hal', 'service', 2, '2번 실패'), ask('service', 'hal', 3.4, '새 스트림'), answer('hal', 'service', 5.4, '준비됨')], notes: [{ on: 'service', at: 3, until: 4.2, text: '모두 비었음' }, { on: 'hal', at: 4.4, until: 5.3, text: '길 다시 닦기' }],
+      ...PAIR, legend: handles, packets: [...DRAIN, image('hal', 'service', 2, '2번 실패'), ask('service', 'hal', 3.4, '새 스트림'), answer('hal', 'service', 5.4, '준비됨')], notes: [{ on: 'service', at: 3, until: 4.2, text: '모두 비었음' }, { on: 'hal', at: 4.4, until: 5.3, text: '길 다시 닦기' }],
       cards: [{ title: '처리 중 목록', cols: ['장', '상태'], lines: [{ cells: ['1번', '처리 중'], then: [{ at: 1.6, state: 'new', note: '돌아옴' }] }, { cells: ['2번', '처리 중'], then: [{ at: 3, state: 'new', note: '실패로 돌아옴' }] }, { cells: ['새 스트림', '기다림'], then: [{ at: 6.4, state: 'new', note: '바꿈' }] }] }],
     },
     {

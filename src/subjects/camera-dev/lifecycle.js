@@ -51,7 +51,7 @@ export const lifecycle = {
       kind: '개념', short: '멈추는 세 방법', title: '얼마나 급하게 멈출지 고릅니다',
       body: ['<code>stopRepeating</code>은 <strong>새 주문만 그만</strong> 넣습니다. 이미 보낸 요청은 끝까지 찍습니다. <code>abortCaptures</code>는 이미 보낸 것도 되도록 버립니다. <code>close</code>는 카메라 자체를 돌려줍니다. 이 셋은 카메라 서비스의 <code>cancelRequest</code>, <code>flush</code>, <code>disconnect</code>로 이어집니다. 앱의 이름과 안쪽 이름이 다르니 소스를 찾을 때는 뒤의 이름을 씁니다.', '버리는 쪽이 늘 빠른 것은 아닙니다. 비운 길에 다시 첫 장이 나오려면 처리 단계를 모두 거쳐야 해서 <strong>화면이 잠깐 끊깁니다</strong>. 저장 중인 사진이 있다면 버리지 말고 기다려야 합니다.'],
       things: {}, trays: [{ label: 'stopRepeating', at: [0, 0], lines: [1, 2, 3].map((n, i) => ({ cells: [n], then: [{ at: 1 + i * 0.5, state: 'new' }] })) }, { label: 'abortCaptures', at: [0, 210], lines: [1, 2, 3].map((n, i) => ({ cells: [n], then: [i ? { at: 1, state: 'lost' } : { at: 1, state: 'new' }] })) }],
-      cards: [{ title: '처리 중이던 세 장은', cols: ['부르는 것', '세 장', '쓰는 때'], lines: timeline([[['stopRepeating', '모두 나옴'], 2.2], [['abortCaptures', '되도록 버림'], 2.6], [['close', '버림'], 3]]).map((l, i) => ({ ...l, state: '', cells: [...l.cells, ['잠깐 멈춤', '급한 전환', '떠날 때'][i]] })) }],
+      cards: [{ title: '처리 중이던 세 장은', cols: ['부르는 것', '세 장', '쓰는 때'], lines: timeline([[['stopRepeating', '모두 나옴', '잠깐 멈춤'], 2.2, '', ''], [['abortCaptures', '되도록 버림', '급한 전환'], 2.6, '', ''], [['close', '버림', '떠날 때'], 3, '', '']]) }],
     },
     {
       kind: '개념', short: '세션 바꾸기', title: '옛 세션은 닫지 않고 바꿉니다',

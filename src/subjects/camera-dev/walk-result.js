@@ -5,7 +5,7 @@ const LINE = mine(DOWN, 0, 2);
 const DEVICE = inside('카메라 서비스', ['camapp', 'controller', 'scheduler', 'hal'], 1, 2, { controller: 'CameraDeviceClient', scheduler: 'Camera3Device' });
 const FRAMES = inside('카메라 서비스', ['camapp', 'controller', 'scheduler'], 1, 2, { controller: 'CameraDeviceClient', scheduler: 'mResultQueue' });
 const CALLBACK = inside('카메라 앱', ['browser', 'controller', 'service'], 0, 1, { browser: '앱의 콜백', controller: 'CameraDeviceImpl' });
-const QUEUE = { ...inside('카메라 서비스', ['screen', 'stage', 'scheduler', 'hal'], 1, 2, { stage: 'Camera3OutputStream', scheduler: 'Camera3Device' }), legend: { ...handles, ask: '요청' } };
+const QUEUE = { ...inside('카메라 서비스', ['screen', 'stage', 'scheduler', 'hal'], 1, 2, { stage: 'Camera3OutputStream', scheduler: 'Camera3Device' }), legend: handles };
 const PAIR = mine(['service', 'hal'], 0, 0);
 // 결과를 이야기하려면 먼저 요청이 가 있어야 한다
 const sent = ask('scheduler', 'hal', 0, '7번 요청');

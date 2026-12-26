@@ -1,6 +1,6 @@
 // ORM 레슨들이 함께 쓰는 배치와 도구
 import { answer, ask, write } from '../../story.js';
-import { row, timeline } from '../kit.js';
+import { fork, row, timeline } from '../kit.js';
 
 export { fork, marked, row, still, timeline } from '../kit.js';
 
@@ -19,6 +19,13 @@ export const PLACES = {
   links: [['laptop', 'db'], ['server', 'docs']],
   labels: { db: '내 DB', docs: '운영 DB', server: '운영 서버' },
 };
+
+// 내 컴퓨터에서 하는 일: 파일 받기, DB에 바로 맞추기, ORM 명령으로 파일 만들기와 DB에 적용하기
+export const DESK = { ...row('hub', 'laptop', 'db'), labels: { hub: 'Git 저장소', db: '내 DB' } };
+export const APPLY = { ...row('laptop', 'db'), labels: { db: '내 DB' } };
+export const MAKE = { ...row('laptop', 'registry', 'file'), labels: { registry: 'ORM 명령', file: '마이그레이션' } };
+export const RUN = { ...row('laptop', 'registry', 'db'), labels: { registry: 'ORM 명령', db: '내 DB' } };
+export const DEPLOY = { ...fork('server', 'hub', 'docs'), labels: { server: '배포 도구', hub: 'Git 저장소', docs: '운영 DB' } };
 
 // 순서대로 나타나는 블록과, 같은 시각에 채워지는 카드
 export const flow = (label, title, cols, rows, each = 0.7) => ({

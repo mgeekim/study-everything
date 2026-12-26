@@ -1,5 +1,5 @@
 import { ask } from '../../story.js';
-import { CALL, file, flow, legend, marked, row, still, talk, timeline } from './kit.js';
+import { APPLY, CALL, file, flow, legend, marked, row, still, talk, timeline } from './kit.js';
 
 const COLUMNS = [['id', 'id', '번호', '자동'], ['title', 'title', '글자', '꼭 있음'], ['price', 'price', '정수', '꼭 있음']];
 const table = flow('books 표', '세 열', ['열', '타입', '규칙'], COLUMNS);
@@ -53,7 +53,7 @@ export const schema = {
     {
       kind: '해결', short: '타입 검사', title: '오타가 손님에게 가기 전에 멈춥니다',
       body: ['앞 레슨의 오타 <code>titel</code>을 이번에는 ORM으로 적었습니다. 스키마에 없는 이름이므로 편집기가 <strong>바로 빨간 줄</strong>을 긋습니다. 가격에 글자를 넣어도 마찬가지입니다.', '다만 타입 검사는 스키마 파일을 믿을 뿐, 진짜 DB를 들여다보지는 않습니다. 스키마만 고치고 마이그레이션을 잊으면 검사는 통과해도 실행할 때 오류가 납니다.'],
-      ...row('laptop', 'db'), labels: { db: '내 DB' }, packets: [{ ...ask('laptop', 'db', 1.2, '오타'), stop: 0.35 }],
+      ...APPLY, packets: [{ ...ask('laptop', 'db', 1.2, '오타'), stop: 0.35 }],
       notes: [{ on: 'laptop', at: 0.4, text: '빨간 줄', tone: 'bad' }],
       cards: [{ title: '오타를 언제 알게 되나', lines: marked([['코드를 쓸 때', 0.6, '바로 앎'], ['서버에 올릴 때', 1.8, '갈 일 없음', 'passed'], ['손님이 화면을 열 때', 2.4, '갈 일 없음', 'passed']]) }],
     },

@@ -1,6 +1,6 @@
 import { answer, ask } from '../../story.js';
 import { fork, row, stack, still, timeline, trip } from '../kit.js';
-import { legend, PAIR } from './kit.js';
+import { legend, PAIR, via } from './kit.js';
 
 const PARTS = ['책', '주문', '결제', '추천'];
 const GATE = { ...PAIR, labels: { balancer: 'API 게이트웨이', serverB: '책 서비스', server: '주문 서비스' } };
@@ -28,7 +28,7 @@ export const split = {
     {
       kind: '해결', short: '서비스 나누기', title: '일마다 따로 돌리고 따로 고칩니다',
       body: ['일을 기준으로 나눠 저마다 앱과 DB를 갖게 한 것이 <strong>마이크로서비스</strong>입니다. 따로 배포하고, 바쁜 것만 늘립니다.', '대신 함수 호출이 네트워크 호출로 바뀝니다. 느려지고, 실패할 수 있고, 지켜볼 것이 많아집니다. <strong>팀이 커서</strong> 나누는 이득이 더 클 때 나눕니다.'],
-      ...GATE, packets: [ask('customer', 'balancer', 0, '책'), ask('balancer', 'serverB', 1.2, '책'), ask('customer', 'balancer', 1, '주문'), ask('balancer', 'server', 2.2, '주문')],
+      ...GATE, packets: [...via('serverB', 0, '책'), ...via('server', 1, '주문')],
       cards: [{ title: '나누기 전과 후', cols: ['', '한 덩어리', '나눈 뒤'], lines: still(['배포', '모두 함께', '따로따로'], ['서로 부르기', '함수', '네트워크'], ['트랜잭션', '쉬움', '어려움'], ['맞는 팀', '작은 팀', '여러 팀']) }],
     },
     {
@@ -58,7 +58,7 @@ export const split = {
     {
       kind: '요약', short: '정리', title: '단순하게 시작해, 재면서 키우기',
       body: ['<dl class="terms"><dt>모놀리스</dt><dd>한 덩어리. 작은 팀에 잘 맞습니다</dd><dt>마이크로서비스</dt><dd>일마다 따로 돌리고 따로 고칩니다</dd><dt>사가</dt><dd>되돌리는 일을 짝지어 둡니다</dd><dt>지표, 로그, 추적</dt><dd>알아채고, 살펴보고, 따라갑니다</dd></dl>', '작은 서점에서 시작해 큰 서점까지 왔습니다. 정답보다 “왜 이것을 더했나”를 말할 수 있으면 충분합니다.'],
-      ...GATE, packets: [ask('customer', 'balancer', 0, '책'), ask('balancer', 'serverB', 1.2, '책'), ask('customer', 'balancer', 0.8, '주문'), ask('balancer', 'server', 2, '주문')],
+      ...GATE, packets: [...via('serverB', 0, '책'), ...via('server', 0.8, '주문')],
     },
   ],
 };

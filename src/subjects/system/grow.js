@@ -1,6 +1,6 @@
 import { ask } from '../../story.js';
 import { marked, still, timeline, trip } from '../kit.js';
-import { FULL, legend, PAIR } from './kit.js';
+import { FULL, legend, PAIR, via } from './kit.js';
 
 const PATH = ['customer', 'app', 'db'];
 
@@ -37,7 +37,7 @@ export const grow = {
     {
       kind: '개념', short: '두 가지 방법', title: '더 크게, 아니면 더 많이',
       body: ['서버를 더 좋은 것으로 바꾸는 것이 <strong>수직 확장</strong>입니다. 앱을 고칠 필요가 없지만, 살 수 있는 크기에 끝이 있고 한 대가 멈추면 모두 멈춥니다.', '같은 서버를 여러 대 두는 것이 <strong>수평 확장</strong>입니다. 계속 늘릴 수 있지만 일을 나누는 방법이 필요합니다.'],
-      ...PAIR, packets: [ask('customer', 'balancer', 0, '주문'), ask('balancer', 'serverB', 1.2, '주문'), ask('customer', 'balancer', 0.6, '주문'), ask('balancer', 'server', 1.8, '주문')],
+      ...PAIR, packets: [...via('serverB', 0, '주문'), ...via('server', 0.6, '주문')],
       cards: [{ title: '두 가지 확장', cols: ['', '크게', '많이'], lines: still(['앱 고치기', '거의 없음', '필요'], ['한계', '있음', '멀리 있음'], ['한 대가 멈추면', '모두 멈춤', '나머지가 받음']) }],
     },
     {

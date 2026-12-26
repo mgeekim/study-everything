@@ -1,9 +1,9 @@
 import { answer, ask } from '../../story.js';
-import { frames, press, raw, roles, SCENE } from './kit.js';
+import { timeline } from '../kit.js';
+import { frames, press, PREVIEW, raw, reply, roles, SCENE } from './kit.js';
 
 // 렌즈가 둘인 장면: 하나는 늘 쓰던 센서 자리에, 다른 하나는 HAL 뒤에 둔다
-const { sensor, ...rest } = SCENE.things;
-const TWO = { things: { ...rest, sensorB: sensor, sensorC: [0, -840] }, links: [...SCENE.links.slice(0, 3), ['hal', 'sensorB'], ['hal', 'sensorC']] };
+const TWO = { things: { ...PREVIEW.things, sensorB: SCENE.things.sensor, sensorC: [0, -840] }, links: [...PREVIEW.links, ['hal', 'sensorB'], ['hal', 'sensorC']] };
 const PAIR = [['service', 'hal', -20], ['service', 'hal', 20]];
 
 export const adjust = {
@@ -16,12 +16,12 @@ export const adjust = {
       kind: '개념', short: '다섯 구성요소', title: '사진 한 장에 다섯이 함께 일합니다',
       body: ['카메라 앱에서 버튼을 누르면 폰 안의 여러 구성요소가 차례로 움직입니다. 부탁은 <strong>앱에서 센서 쪽으로</strong>, 찍은 이미지는 센서에서 화면 쪽으로 갑니다.', '이미지는 커서 옮길 때마다 복사하면 느립니다. 그래서 메모리의 그릇(<strong>버퍼</strong>)에 담아 두고, 어느 그릇인지 적은 <strong>번호표</strong>만 건넵니다. RAW는 아직 다듬지 않은 센서의 이미지입니다.', '각 구성요소의 속은 “안드로이드 카메라” 주제에서 자세히 설명합니다.'],
       ...SCENE, packets: [...press(0, '요청'), ask('hal', 'sensor', 2.2, '찍기 설정'), raw(3.4), ...frames(4.5, 1, 0, '번호표')],
-      cards: [{ title: '다섯 구성요소', cols: ['이름', '맡은 일'], lines: [['카메라 앱', '버튼을 보여 주고 부탁함', 0], ['카메라 서비스', '모든 앱의 부탁을 받는 창구', 1], ['HAL', '폰 제조사의 부품 담당', 2.1], ['센서', '빛을 받아 이미지를 만듦', 3.2], ['화면', '이미지를 보여 줌', 6.6]].map(([a, b, at]) => ({ cells: [a, b], at, state: 'new' })) }],
+      cards: [{ title: '다섯 구성요소', cols: ['이름', '맡은 일'], lines: timeline([[['카메라 앱', '버튼을 보여 주고 부탁함'], 0], [['카메라 서비스', '모든 앱의 부탁을 받는 창구'], 1], [['HAL', '폰 제조사의 부품 담당'], 2.1], [['센서', '빛을 받아 이미지를 만듦'], 3.2], [['화면', '이미지를 보여 줌'], 6.6]]) }],
     },
     {
       kind: '개념', short: '앱 켜기', title: '아이콘을 누르면 카메라부터 빌립니다',
       body: ['앱 아이콘을 누르면 앱은 카메라 서비스에 <strong>“카메라를 열어 주세요”</strong>라고 부탁합니다.', '서비스는 권한과 다른 앱의 사용 여부를 확인한 뒤 HAL에 전합니다. 열리면 앱은 이미지를 받을 곳을 정합니다(세션). 아직 이미지가 없어 화면은 비어 있습니다. 앱이 쓰는 함수 모음(Camera2 API)과, HAL과 센서 사이의 드라이버는 그림에서 줄였습니다.'],
-      ...SCENE, packets: [...press(0, '열기'), ask('hal', 'sensor', 2.2, '전원 켜기'), answer('hal', 'service', 3.6, '열림'), answer('service', 'camapp', 4.7, '열림')],
+      ...SCENE, packets: [...press(0, '열기'), ask('hal', 'sensor', 2.2, '전원 켜기'), ...reply(3.6, '열림')],
       notes: [{ on: 'service', at: 1, until: 2.1, text: '권한 확인' }],
       cards: roles(['앱', '카메라 열기 부탁', 0], ['카메라 서비스', '권한, 우선순위 확인', 1], ['HAL', '부품 준비', 2.1], ['센서', '전원 켜짐', 3.2], ['앱', '받을 곳 정하기 (세션)', 5.7]),
     },
@@ -34,7 +34,7 @@ export const adjust = {
     {
       kind: '개념', short: '화면 누르기', title: '누른 곳에 초점과 밝기를 맞춥니다',
       body: ['화면 속 얼굴을 손가락으로 누릅니다. 앱은 누른 곳이 <strong>센서의 어디인지</strong> 계산해서 “여기에 맞춰 주세요”라고 보냅니다. 화면과 센서는 방향과 비율이 다르기 때문입니다.', 'HAL의 자동 조절 기능인 <strong>3A</strong>(초점, 노출, 색)가 렌즈를 조금씩 움직이며 가장 또렷한 자리를 찾습니다. 그림에서는 여러 번의 움직임을 한 번으로 줄였습니다. 맞았다는 답이 오면 앱이 누른 곳의 네모를 초록색으로 바꾸곤 합니다.'],
-      ...SCENE, packets: [...press(0, '여기에'), ask('hal', 'sensor', 2.2, '렌즈 이동'), raw(3.4), answer('hal', 'service', 5.2, '맞음'), answer('service', 'camapp', 6.3, '맞음'), ...frames(6.3, 1, 0, '또렷한 장')],
+      ...SCENE, packets: [...press(0, '여기에'), ask('hal', 'sensor', 2.2, '렌즈 이동'), raw(3.4), ...reply(5.2, '맞음'), ...frames(6.3, 1, 0, '또렷한 장')],
       notes: [{ on: 'hal', at: 4.4, until: 5.2, text: '또렷한지 확인' }],
       cards: roles(['앱', '누른 곳을 센서 위치로 바꿈', 0], ['HAL (3A)', '렌즈를 어디 둘지 계산', 2.1], ['렌즈, 센서', '움직이고 다시 찍음', 3.2], ['앱', '네모를 초록색으로', 7.3], ['화면', '얼굴이 또렷해짐', 8.4]),
     },
@@ -71,7 +71,7 @@ export const adjust = {
       kind: '개념', short: '다른 앱으로', title: '영상 통화가 카메라를 넘겨받습니다',
       body: ['카메라 앱을 쓰다가 영상 통화로 넘어갑니다. 카메라 앱은 화면에서 사라질 때 <strong>카메라를 닫아 돌려주고</strong>, 통화 앱이 새로 엽니다.', '카메라 앱이 닫지 않아도 서비스는 사용자가 보고 있는 통화 앱의 손을 들어 줍니다. 이때 카메라 앱은 <code>onDisconnected</code>로 빼앗겼다는 알림을 받습니다. 다시 카메라 앱으로 돌아오면 “앱 켜기”부터 되풀이합니다.'],
       legend: { ask: '요청', answer: '결과' }, things: { camapp: [0, 0], service: [0, -280], hal: [0, -560], phone: [-290, -280] }, links: [['camapp', 'service'], ['service', 'hal'], ['service', 'phone']],
-      packets: [...press(0, '닫기'), ask('phone', 'service', 2.4, '열기'), ask('service', 'hal', 3.5, '열기'), answer('hal', 'service', 4.8, '열림'), answer('service', 'phone', 5.9, '열림')],
+      packets: [...press(0, '닫기'), ask('phone', 'service', 2.4, '열기'), ask('service', 'hal', 3.5, '열기'), ...reply(4.8, '열림', 'phone')],
       cards: roles(['카메라 앱', '화면을 떠나며 닫음', 0], ['HAL', '부품 끄기', 2.1], ['통화 앱', '열기 부탁', 2.4], ['카메라 서비스', '확인하고 열어 줌', 3.4], ['통화 앱', '카메라를 씀', 6.9]),
     },
     {

@@ -9,8 +9,11 @@ spec:
   containers:
     - name: shop
       image: my-shop:1.0`;
-const LABELS = [['1', 'app: shop', 'env: prod'], ['2', 'app: shop', 'env: dev'], ['3', 'app: payment', 'env: prod'], ['4', 'app: shop', 'env: prod']];
-const picked = (i) => i === 0 || i === 3;
+// 레이블(app, env)을 차례로 견줘 둘 다 맞는 파드만 고른다. 블록과 카드가 함께 쓴다
+const LABELS = [['1', 'shop', 'prod'], ['2', 'shop', 'dev'], ['3', 'payment', 'prod'], ['4', 'shop', 'prod']].map((cells, i) => {
+  const picked = cells[1] === 'shop' && cells[2] === 'prod';
+  return { cells, then: [{ at: 0.6 + i * 0.6, state: 'checking' }, { at: 1.1 + i * 0.6, state: picked ? 'new' : 'passed', note: picked ? '고름' : '' }] };
+});
 
 export const pod = {
   id: 'pod',
@@ -41,9 +44,9 @@ export const pod = {
     {
       kind: '개념', short: '레이블', title: '꼬리표를 붙이고, 꼬리표로 고릅니다',
       body: ['파드는 수시로 사라지고 새로 생겨서 이름으로 가리키기 어렵습니다. 대신 <code>app: shop</code> 같은 <strong>레이블</strong>을 붙입니다.', '“<code>app: shop</code>이 붙은 것 모두”처럼 고르는 조건은 <strong>셀렉터</strong>입니다. 뒤에 나올 디플로이먼트와 서비스는 모두 셀렉터로 자기 파드를 찾습니다.'],
-      things: {}, trays: [{ label: '파드', at: [0, 0], lines: LABELS.map(([n], i) => ({ cells: [n], then: [{ at: 0.6 + i * 0.6, state: 'checking' }, { at: 1.1 + i * 0.6, state: picked(i) ? 'new' : 'passed' }] })) }],
+      things: {}, trays: [{ label: '파드', at: [0, 0], lines: LABELS }],
       code: 'kubectl get pods -l app=shop,env=prod',
-      cards: [{ title: '레이블이 둘 다 맞는 파드', cols: ['파드', 'app', 'env'], lines: LABELS.map(([n, a, e], i) => ({ cells: [n, a.slice(5), e.slice(5)], then: [{ at: 0.6 + i * 0.6, state: 'checking' }, { at: 1.1 + i * 0.6, state: picked(i) ? 'new' : 'passed', note: picked(i) ? '고름' : '' }] })) }],
+      cards: [{ title: '레이블이 둘 다 맞는 파드', cols: ['파드', 'app', 'env'], lines: LABELS }],
     },
     {
       kind: '개념', short: '네임스페이스', title: '한 클러스터를 구역으로 나눕니다',

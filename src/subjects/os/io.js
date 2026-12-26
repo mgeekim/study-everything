@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { marked, row, stack, timeline } from '../kit.js';
+import { marked, row, timeline } from '../kit.js';
 import { CALL, cells, data, legend } from './kit.js';
 
 const NET = { things: { server: [0, 290], kernel: [0, 0], browser: [-290, 0], music: [0, -290] }, links: [['server', 'kernel'], ['kernel', 'browser'], ['kernel', 'music']], labels: { server: '서버 앱', browser: '손님 1', music: '손님 2' } };
@@ -19,7 +19,7 @@ export const io = {
     {
       kind: '개념', short: '드라이버', title: '장치마다 통역이 있습니다',
       body: ['장치는 회사마다 명령이 다릅니다. <strong>드라이버</strong>는 커널의 “읽어 줘”를 그 장치의 말로 바꿔 줍니다.', '덕분에 커널의 나머지와 앱은 장치가 바뀌어도 그대로입니다. 드라이버는 보통 커널 안에서 돌기 때문에, 잘못 만들면 전체가 멈출 수 있습니다.'],
-      things: {}, trays: [stack('층', [0, 0], [['장치', 0, ''], ['드라이버', 0.5, 'new'], ['파일 시스템', 1, ''], ['앱', 1.5, '']].map(([n, at, state]) => ({ cells: [n], tile: { 드라이버: '통역', '파일 시스템': '파일' }[n] ?? n, at, state })))],
+      things: {}, trays: [cells('층', [['장치', 0, ''], ['통역', 0.5], ['파일', 1, ''], ['앱', 1.5, '']], { stack: true })],
       cards: [{ title: '부탁이 내려가며 바뀌는 말', cols: ['층', '하는 말'], lines: timeline([[['앱', '노래.mp3 읽어 줘'], 1.6, '', ''], [['파일 시스템', '11번 블록 읽어 줘'], 2, '', ''], [['드라이버', '이 장치의 명령으로'], 2.4, '통역']]) }],
     },
     {

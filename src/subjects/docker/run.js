@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { legend, list, move, NAMES, row, stack, TWINS } from './kit.js';
+import { legend, move, NAMES, row, stack, still, TWINS } from './kit.js';
 
 const PS = ['NAMES', 'IMAGE', 'STATUS'];
 const one = (then) => [{ cells: ['shop-1', 'my-shop:1.0', 'Up'], then }];
@@ -43,7 +43,7 @@ export const run = {
       kind: '문제', short: '지우면', title: '컨테이너를 지우면 바뀐 파일도 사라집니다',
       body: ['컨테이너는 이미지 위에 얇은 <strong>쓰기 층</strong>을 하나 얹습니다. 실행 중에 만든 파일은 여기에 쌓이고, 이미지는 그대로입니다.', '<code>rm</code>으로 컨테이너를 지우면 쓰기 층도 지워집니다. 새로 만든 컨테이너는 이미지의 처음 모습으로 시작합니다. <code>-f</code>는 실행 중이어도 지우라는 뜻입니다.'],
       things: {},
-      trays: [stack('shop-1 컨테이너', [0, 0], [...list('OS 파일', 'Node.js', '앱 코드'), { cells: ['쓰기 층'], at: 0.8, state: 'new', then: [{ at: 2.8, state: 'lost' }] }])],
+      trays: [stack('shop-1 컨테이너', [0, 0], [...still('OS 파일', 'Node.js', '앱 코드'), { cells: ['쓰기 층'], at: 0.8, state: 'new', then: [{ at: 2.8, state: 'lost' }] }])],
       code: 'docker rm -f shop-1\ndocker run -d --name shop-1 my-shop:1.0',
       cards: [{ title: '컨테이너 안의 파일', cols: ['파일', '있는 곳'], lines: [{ cells: ['server.js', '이미지'] }, { cells: ['orders.txt', '쓰기 층'], at: 0.8, state: 'new', note: '만들어짐', then: [{ at: 2.8, state: 'lost', note: '사라짐' }] }] }],
     },

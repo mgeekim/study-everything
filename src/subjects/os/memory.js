@@ -1,9 +1,8 @@
 import { answer, ask } from '../../story.js';
 import { row, timeline } from '../kit.js';
-import { cells, data, legend, MEMORY } from './kit.js';
+import { CALL, cells, data, legend, MEMORY } from './kit.js';
 
 const WALK = row('music', 'cpu', 'ram');
-const FAULT = row('music', 'kernel', 'disk');
 // 앱이 쓴 가상 주소는 CPU를 지나며 진짜 주소로 바뀐다
 const MAPPED = { things: { browser: [0, 280], music: [-290, 0], cpu: [0, 0], ram: [0, -280] }, links: [['cpu', 'music'], ['browser', 'cpu'], ['cpu', 'ram']] };
 const mapped = [data('music', 'cpu', 0.2, '1000'), data('cpu', 'ram', 1.3, '7000'), data('browser', 'cpu', 2.8, '1000'), data('cpu', 'ram', 3.9, '3000')];
@@ -48,7 +47,7 @@ export const memory = {
     {
       kind: '개념', short: '페이지 폴트', title: '실제로 쓸 때 채워 줍니다',
       body: ['앱을 켜도 전부 메모리에 올리지 않습니다. 없는 페이지를 건드리면 CPU가 커널을 부르고, 이것을 <strong>페이지 폴트</strong>라고 합니다.', '커널은 디스크에서 그 페이지만 가져와 표를 고치고, 멈췄던 명령을 <strong>다시</strong> 하게 합니다. 앱은 눈치채지 못합니다.'],
-      ...FAULT, packets: [ask('music', 'kernel', 0, '2번 없음'), ask('kernel', 'disk', 1.2, '2번'), answer('disk', 'kernel', 2.4, '내용'), answer('kernel', 'music', 3.6, '다시')],
+      ...CALL, packets: [ask('music', 'kernel', 0, '2번 없음'), ask('kernel', 'disk', 1.2, '2번'), answer('disk', 'kernel', 2.4, '내용'), answer('kernel', 'music', 3.6, '다시')],
       cards: [{ title: '음악 앱의 페이지', cols: ['페이지', '어디에'], lines: [{ cells: ['0', '메모리'] }, { cells: ['1', '메모리'] }, { cells: ['2', '디스크'], then: [{ at: 1, state: 'checking', note: '가져오는 중' }, { at: 3.4, state: 'new', cells: ['2', '메모리'], note: '채움' }] }] }],
     },
     {

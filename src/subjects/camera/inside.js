@@ -1,9 +1,9 @@
 import { answer, ask } from '../../story.js';
-import { image, legend, marked, process, row, still, timeline } from './kit.js';
+import { image, legend, marked, press, process, row, still, timeline } from './kit.js';
 
 const HALS = { things: { hal: [0, 0], sensor: [0, -290], isp: [-290, -290] }, links: [['hal', 'sensor'], ['sensor', 'isp'], ['isp', 'hal']] };
-const layers = (label, names, each = 0.5) => [{ label, at: [0, 0], stack: true, lines: names.map((name, i) => ({ cells: [name], at: 0.4 + (names.length - 1 - i) * each, state: 'new' })) }];
-const chain = (label, names, y, at, more) => ({ label, at: [0, y], lines: names.map((name, i) => ({ cells: [name], at: at + i * 0.4, state: 'new' })), ...more });
+const layers = (label, names) => [{ label, at: [0, 0], stack: true, lines: names.map((name, i) => ({ cells: [name], at: 0.4 + (names.length - 1 - i) * 0.5, state: 'new' })) }];
+const chain = (label, names, y, more) => ({ label, at: [0, y], lines: names.map((name, i) => ({ cells: [name], at: 0.4 + i * 0.4, state: 'new' })), ...more });
 
 export const inside = {
   id: 'inside',
@@ -26,7 +26,7 @@ export const inside = {
     {
       kind: '개념', short: '제조사 태그', title: '제조사는 자기만의 키를 더합니다',
       body: ['안드로이드가 정한 키로 표현하지 못하는 기능이 있습니다. 제조사는 <strong>벤더 태그</strong>(vendor tag)라는 자기만의 키를 더합니다. 겹치지 않게 번호의 범위도 따로 둡니다.', 'HAL이 <code>getVendorTags</code>로 이름과 타입을 알려 주면, 서비스와 Camera2 API가 뜻을 몰라도 그대로 전달합니다. 기본 카메라 앱의 특별한 기능이 이렇게 동작하기도 합니다. 다른 폰에는 없는 키이므로 <strong>있는지 먼저 확인</strong>합니다.'],
-      ...row('camapp', 'service', 'hal'), packets: [ask('service', 'hal', 0, '태그 목록?'), answer('hal', 'service', 1.2, '이름, 타입'), ask('camapp', 'service', 2.8, '벤더 태그'), ask('service', 'hal', 3.9, '벤더 태그')],
+      ...row('camapp', 'service', 'hal'), packets: [ask('service', 'hal', 0, '태그 목록?'), answer('hal', 'service', 1.2, '이름, 타입'), ...press(2.8, '벤더 태그')],
       cards: [{ title: '키의 두 종류', cols: ['이름', '정한 곳'], lines: still(['android.control.afMode', '안드로이드'], ['com.example.superNight', '제조사']) }],
     },
     {
@@ -44,7 +44,7 @@ export const inside = {
     {
       kind: '개념', short: '처리 파이프라인', title: '출력에 맞춰 처리 단계를 잇습니다',
       body: ['HAL은 스트림마다 이미지를 다듬을 단계를 골라 <strong>처리 파이프라인</strong>으로 잇습니다. 미리보기는 짧고 빠르게, 사진은 길고 꼼꼼하게 만듭니다. 이 일 때문에 스트림 설정이 무겁습니다.', '앞에서 본 <strong>요청 파이프라인</strong>은 여러 장이 겹쳐 흐르는 구조이고, 처리 파이프라인은 한 장이 거치는 단계입니다.'],
-      things: {}, trays: [chain('사진', ['RAW', '합성', '잡음', 'JPEG'], -210, 0.4, { back: true }), chain('미리보기', ['RAW', 'ISP', '화면'], 0, 0.4)],
+      things: {}, trays: [chain('사진', ['RAW', '합성', '잡음', 'JPEG'], -210, { back: true }), chain('미리보기', ['RAW', 'ISP', '화면'], 0)],
       cards: [{ title: '스트림마다 다른 처리 파이프라인', cols: ['', '미리보기', '사진'], lines: still(['목표', '매끄러움', '화질'], ['단계', '적음', '많음'], ['시간', '짧게', '길어도 됨']) }],
     },
     {

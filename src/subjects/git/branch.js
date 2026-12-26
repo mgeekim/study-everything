@@ -1,10 +1,8 @@
 import { timeline } from '../kit.js';
-import { branch as side, commit, legend, line, main } from './kit.js';
+import { branch as side, commit, commits, legend, line, main, OFF, pointer } from './kit.js';
 
 const D = commit('D', 'B');
 const E = commit('E', 'D');
-const FORK = { things: {}, trays: [side('cart', 2, [D, E], 2), main(line('A', 'B', 'C'), 4)] };
-const OFF = { from: [0, 0], to: [1, 1], at: 0.2 };
 const names = (rows) => [{ title: '이름표', cols: ['브랜치', '커밋'], lines: rows }];
 
 export const branch = {
@@ -34,7 +32,7 @@ export const branch = {
     {
       kind: '개념', short: '빨리 감기', title: '앞으로 옮기기만 하면 될 때',
       body: ['갈라진 뒤 main에 새 커밋이 없었다면 합치기는 쉽습니다. main 이름표를 cart가 있는 곳까지 <strong>앞으로 옮기면</strong> 끝입니다.', '새 커밋이 생기지 않습니다. 이것을 <strong>빨리 감기</strong>(fast-forward)라고 합니다.'],
-      things: {}, trays: [{ label: '커밋', at: [0, 0], back: true, lines: line('A', 'B', 'D', 'E') }, { label: '이름표', at: [62, 190], lines: [{ cells: ['main', 'B'], tile: 'main', tone: 'gold', then: [{ at: 1.2, state: 'passed' }] }, { cells: ['', ''], tile: '', state: 'hidden' }, { cells: ['main', 'E'], tile: 'main', tone: 'gold', at: 1.2, state: '' }] }], joins: [{ from: [1, 0], to: [0, 1], at: 0.2 }, { from: [1, 2], to: [0, 3], at: 1.5 }], code: 'git merge cart',
+      things: {}, trays: [commits(line('A', 'B', 'D', 'E')), { label: '이름표', at: [62, 190], lines: [pointer('main', 'B', { then: [{ at: 1.2, state: 'passed' }] }), { cells: ['', ''], tile: '', state: 'hidden' }, pointer('main', 'E', { at: 1.2, state: '' })] }], joins: [{ from: [1, 0], to: [0, 1], at: 0.2 }, { from: [1, 2], to: [0, 3], at: 1.5 }], code: 'git merge cart',
       cards: names([{ cells: ['main', 'B'], then: [{ at: 1.2, state: 'new', cells: ['main', 'E'], note: '앞으로 옮김' }] }, { cells: ['cart', 'E'] }]),
     },
     {
@@ -46,7 +44,7 @@ export const branch = {
     {
       kind: '개념', short: '충돌', title: '같은 곳을 다르게 고쳤다면',
       body: ['main은 배송비를 3000으로, cart는 2500으로 바꿨습니다. 어느 쪽이 맞는지 Git은 모릅니다. 이것이 <strong>충돌</strong>입니다. 잘못이 아니라 질문입니다.', 'Git은 파일에 양쪽을 모두 적어 두고, 사람이 고르기를 기다립니다.'],
-      ...FORK, trays: [side('cart', 2, [D, { ...E, then: [{ at: 0.6, state: 'bad' }] }], 2), main([...line('A', 'B'), { ...commit('C'), then: [{ at: 0.6, state: 'bad' }] }], 4)], joins: [OFF],
+      things: {}, trays: [side('cart', 2, [D, { ...E, then: [{ at: 0.6, state: 'bad' }] }], 2), main([...line('A', 'B'), { ...commit('C'), then: [{ at: 0.6, state: 'bad' }] }], 4)], joins: [OFF],
       code: '<<<<<<< HEAD\nconst fee = 3000;\n=======\nconst fee = 2500;\n>>>>>>> cart',
       cards: [{ title: '배송비', cols: ['', '값'], lines: timeline([[['갈라진 곳 (B)', '2800'], 0.2, '', ''], [['main (C)', '3000'], 0.6, '바꿈', 'bad'], [['cart (E)', '2500'], 0.6, '바꿈', 'bad']]) }],
     },

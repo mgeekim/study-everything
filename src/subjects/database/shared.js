@@ -1,9 +1,8 @@
 import { answer, ask } from '../../story.js';
-import { APP_DB, legend, still, trayOf } from './shop.js';
+import { timeline } from '../kit.js';
+import { APP_DB, legend, still, trayOf, TWO } from './shop.js';
 
-const TWO = { things: { minji: [-290, -280], junho: [0, 0], app: [0, -280], db: [0, -560] }, links: [['minji', 'app'], ['junho', 'app'], ['app', 'db']] };
 const COPY = { things: { app: [0, 0], db: [0, -290], docs: [-290, 0] }, links: [['app', 'db'], ['app', 'docs'], ['db', 'docs']], labels: { db: '원본', docs: '복제본' } };
-const steps = (rows) => rows.map(([cells, at, note = '', state = 'new']) => ({ cells, at, note, state }));
 const pool = [1, 2, 3].map((n, i) => ({ cells: [n], then: [{ at: 0.6 + i * 0.5, state: 'checking', note: '사용 중' }, { at: 3 + i * 0.5, state: '', note: '돌려받음' }, ...(i ? [] : [{ at: 4.4, state: 'checking', note: '다시 사용' }])] }));
 
 export const shared = {
@@ -16,7 +15,7 @@ export const shared = {
       kind: '개념', short: '네 가지 약속', title: '트랜잭션은 네 가지를 약속합니다',
       body: ['앞에서 본 트랜잭션의 성질을 영어 첫 글자를 따서 <strong>ACID</strong>라고 부릅니다.', '함께 성공하거나 함께 취소되고, 규칙을 어기지 않고, 서로 방해하지 않고, 확정되면 사라지지 않습니다. 이 레슨은 세 번째인 <strong>격리성</strong>에서 시작합니다.'],
       ...APP_DB, packets: [ask('app', 'db', 0, 'BEGIN'), ask('app', 'db', 1, '변경'), ask('app', 'db', 2, 'COMMIT'), answer('db', 'app', 3.4, '확정')],
-      cards: [{ title: 'ACID', cols: ['', '이름', '약속'], lines: steps([[['A', '원자성', '모두 되거나, 모두 안 되거나'], 1], [['C', '일관성', '정해 둔 규칙을 지킨다'], 1.6], [['I', '격리성', '동시에 해도 서로 덜 방해한다'], 2.2], [['D', '지속성', '확정된 것은 꺼져도 남는다'], 3.4]]) }],
+      cards: [{ title: 'ACID', cols: ['', '이름', '약속'], lines: timeline([[['A', '원자성', '모두 되거나, 모두 안 되거나'], 1], [['C', '일관성', '정해 둔 규칙을 지킨다'], 1.6], [['I', '격리성', '동시에 해도 서로 덜 방해한다'], 2.2], [['D', '지속성', '확정된 것은 꺼져도 남는다'], 3.4]]) }],
     },
     {
       kind: '개념', short: '잠금', title: '같은 행을 바꿀 때는 차례를 기다립니다',

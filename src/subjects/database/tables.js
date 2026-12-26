@@ -2,7 +2,6 @@ import { answer, ask } from '../../story.js';
 import { APP_DB, books, customers, grow, legend, only, orders, still, trayOf } from './shop.js';
 
 const TYPES = ['글자 TEXT', '숫자 INTEGER'];
-const people = only(customers, 1, 2);
 const twins = customers.map((c) => ({ cells: [c[1], c[2]], tile: c[1][0], then: c[1] === '김민지' ? [{ at: 0.8, state: 'checking', note: '누구?' }] : [] }));
 const numbered = customers.map((cells, i) => ({ cells, tile: cells[1][0], then: [{ at: 0.6 + i * 0.4, state: 'new', note: `${cells[0]}번` }] }));
 const refused = [

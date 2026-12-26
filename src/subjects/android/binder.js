@@ -31,7 +31,7 @@ export const binder = {
     {
       kind: '개념', short: 'AIDL', title: '약속을 적으면 코드가 생깁니다',
       body: ['프록시와 스텁을 손으로 쓰면 번거롭고 틀리기 쉽습니다. <strong>AIDL</strong> 파일에 함수의 모양만 적으면 빌드할 때 둘 다 만들어 줍니다.', '양쪽이 같은 파일에서 나온 코드를 쓰므로 담는 순서와 푸는 순서가 어긋나지 않습니다.'],
-      things: { file: [0, 0], maps: [-290, 0], sysserver: [0, -290] }, links: [['file', 'maps'], ['file', 'sysserver']], labels: { file: 'ILocation.aidl' }, packets: [data('file', 'maps', 0.3, '프록시'), data('file', 'sysserver', 0.8, '스텁')],
+      ...fork('file', 'maps', 'sysserver'), labels: { file: 'ILocation.aidl' }, packets: [data('file', 'maps', 0.3, '프록시'), data('file', 'sysserver', 0.8, '스텁')],
       code: 'interface ILocation {\n  Location getLast(String provider);\n  oneway void stop();\n}',
       cards: [{ title: '적은 것', cols: ['', '뜻'], lines: still(['getLast', '답을 기다린다'], ['oneway', '보내고 기다리지 않는다']) }],
     },
@@ -50,7 +50,7 @@ export const binder = {
     {
       kind: '개념', short: '큰 데이터', title: '큰 것은 내용 대신 열쇠를 보냅니다',
       body: ['한 프로세스가 Binder로 주고받는 공간은 <strong>모두 합쳐 1MB</strong>쯤입니다. 사진 한 장을 그대로 담기에는 좁습니다.', '그래서 큰 데이터는 공유 메모리나 파일에 두고, 그것을 <strong>열 수 있는 손잡이</strong>만 Binder로 넘깁니다. 받은 쪽은 복사하지 않고 같은 곳을 읽습니다.'],
-      things: { photos: [0, 0], file: [-290, 0], sysserver: [0, -290] }, links: [['photos', 'file'], ['photos', 'sysserver']], labels: { file: '공유 메모리' }, packets: [data('photos', 'file', 0.2, '8MB'), ask('photos', 'sysserver', 1.6, '손잡이')],
+      ...fork('photos', 'file', 'sysserver'), labels: { file: '공유 메모리' }, packets: [data('photos', 'file', 0.2, '8MB'), ask('photos', 'sysserver', 1.6, '손잡이')],
       cards: [{ title: 'Binder로 보낸 크기 (예)', cols: ['방법', '크기'], lines: marked([[['사진을 그대로', '8MB'], 0.6, '넘침', 'bad'], [['손잡이만', '수십 바이트'], 2.6, '전달됨']]) }],
     },
     {

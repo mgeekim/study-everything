@@ -1,8 +1,7 @@
 import { still, timeline } from '../kit.js';
-import { branch, commit, legend, line, main, push, TEAM } from './kit.js';
+import { branch, commit, commits, legend, line, main, OFF, pointer, push, TEAM } from './kit.js';
 
 const old = (id, parent, at) => ({ ...commit(id, parent), then: [{ at, state: 'passed' }] });
-const OFF = { from: [0, 0], to: [1, 1], at: 0.2 };
 
 export const history = {
   id: 'history',
@@ -43,7 +42,7 @@ export const history = {
     {
       kind: '개념', short: '태그', title: '움직이지 않는 이름표',
       body: ['브랜치는 커밋할 때마다 옮겨 갑니다. <strong>태그</strong>는 한 커밋에 붙어 움직이지 않습니다. 손님에게 내보낸 버전을 표시하기에 알맞습니다.', '<code>v1.2.0</code>처럼 큰 변화, 기능 추가, 고침 순서로 번호를 매기는 방법을 많이 씁니다. 태그는 따로 올려야 합니다.'],
-      things: {}, trays: [{ label: '이름표', at: [62, 190], lines: [{ cells: ['v1.0', 'B'], tile: 'v1.0', tone: 'gold', at: 0.4, state: '' }, { cells: ['', ''], tile: '', state: 'hidden' }, { cells: ['main', 'D'], tile: 'main', tone: 'gold', at: 2, state: '' }] }, { label: '커밋', at: [0, 0], back: true, lines: [...line('A', 'B'), commit('C', null, 1.2), commit('D', null, 1.7)] }], joins: [{ from: [0, 0], to: [1, 1], at: 0.7 }, { from: [0, 2], to: [1, 3], at: 2.3 }], code: 'git tag -a v1.0 -m "첫 배포"\ngit push origin v1.0',
+      things: {}, trays: [{ label: '이름표', at: [62, 190], lines: [pointer('v1.0', 'B', { at: 0.4, state: '' }), { cells: ['', ''], tile: '', state: 'hidden' }, pointer('main', 'D', { at: 2, state: '' })] }, commits([...line('A', 'B'), commit('C', null, 1.2), commit('D', null, 1.7)])], joins: [{ from: [0, 0], to: [1, 1], at: 0.7 }, { from: [0, 2], to: [1, 3], at: 2.3 }], code: 'git tag -a v1.0 -m "첫 배포"\ngit push origin v1.0',
       cards: [{ title: '이름표', cols: ['이름', '커밋'], lines: [{ cells: ['v1.0', 'B'], at: 0.4, state: 'new', note: '그대로' }, { cells: ['main', 'B'], then: [{ at: 2, state: 'checking', cells: ['main', 'D'], note: '옮겨 감' }] }] }],
     },
     {

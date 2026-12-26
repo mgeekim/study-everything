@@ -1,8 +1,7 @@
 import { answer, ask } from '../../story.js';
 import { timeline } from '../kit.js';
-import { copy, legend, PAIR } from './kit.js';
+import { copy, legend, PAIR, via } from './kit.js';
 
-const via = (target, at, tag) => [ask('customer', 'balancer', at, tag), ask('balancer', target, at + 1.2, tag)];
 const STORE = { things: { balancer: [0, 0], serverB: [-290, 0], server: [0, -290], cache: [-290, -290] }, links: [['balancer', 'serverB'], ['balancer', 'server'], ['serverB', 'cache'], ['server', 'cache']], labels: { serverB: '서버 1', server: '서버 2', cache: '세션 저장소' } };
 
 export const balance = {

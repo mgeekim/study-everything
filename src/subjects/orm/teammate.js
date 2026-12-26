@@ -1,8 +1,6 @@
 import { answer, ask } from '../../story.js';
-import { file, legend, marked, row, timeline } from './kit.js';
+import { APPLY, DESK, file, legend, marked, row, timeline } from './kit.js';
 
-const DESK = { ...row('hub', 'laptop', 'db'), labels: { hub: 'Git 저장소', db: '내 DB' } };
-const APPLY = { ...row('laptop', 'db'), labels: { db: '내 DB' } };
 const mine = (at) => ({ title: '내 DB의 books', cols: ['id', 'title', 'author'], lines: [['1', '파도의 시간'], ['2', '작은 서점의 밤']].map((cells) => ({ cells: [...cells, '열 없음'], then: [{ at, cells: [...cells, null], state: 'new' }] })) });
 
 export const teammate = {
@@ -28,14 +26,14 @@ export const teammate = {
       body: ['<code>migration status</code>는 받은 파일 가운데 내 DB에 <strong>아직 안 한 것</strong>을 보여 줍니다. 준호의 <code>add_author</code>가 남아 있습니다. <code>db migrate</code>를 실행하면 그것만 적용됩니다.', '<code>npm install</code>은 준호가 꾸러미를 더했을 때를 위한 것입니다. Prisma 7이라면 아래 두 줄 대신 <code>npx prisma migrate dev</code>와 <code>npx prisma generate</code>를 실행합니다.'],
       ...DESK, packets: [ask('laptop', 'hub', 0, 'pull'), file('hub', 'laptop', 1.2, '저자 열'), ask('laptop', 'db', 2.4, '남은 것?'), answer('db', 'laptop', 3.5, '1개'), file('laptop', 'db', 4.7, '저자 열'), answer('db', 'laptop', 5.9, '됨')],
       code: 'git pull\nnpm install\nnpx prisma migration status\nnpx prisma db migrate',
-      cards: [{ title: '내 DB의 적용 기록', lines: [...timeline([['init', 0], ['add_stock', 0], ['add_orders', 0]]).map((l) => ({ ...l, note: '적용됨' })), { cells: ['add_author'], at: 2.2, state: 'checking', note: '남음', then: [{ at: 5.7, state: 'new', note: '적용됨' }] }] }],
+      cards: [{ title: '내 DB의 적용 기록', lines: [...timeline([['init', 0, '적용됨'], ['add_stock', 0, '적용됨'], ['add_orders', 0, '적용됨']]), { cells: ['add_author'], at: 2.2, state: 'checking', note: '남음', then: [{ at: 5.7, state: 'new', note: '적용됨' }] }] }],
     },
     {
       kind: '해결', short: 'Drizzle로', title: '받고, 적용합니다',
       body: ['Drizzle은 더 짧습니다. <code>drizzle-kit migrate</code>가 내 DB의 기록을 보고 준호의 파일만 적용합니다. <strong><code>generate</code>는 실행하지 않습니다.</strong> 그것은 내가 스키마를 바꿨을 때 쓰는 명령입니다.', 'drizzle-kit 0.31에는 남은 것을 보여 주는 명령이 없고, 적용할 것이 없어도 똑같이 “성공”이라고 나옵니다. 무엇이 왔는지는 <code>drizzle</code> 폴더에 새로 생긴 <code>.sql</code> 파일로 확인합니다.'],
       ...DESK, packets: [ask('laptop', 'hub', 0, 'pull'), file('hub', 'laptop', 1.2, '저자 열'), file('laptop', 'db', 2.6, '저자 열'), answer('db', 'laptop', 3.8, '됨')],
       code: 'git pull\nnpm install\nnpx drizzle-kit migrate',
-      cards: [{ title: 'drizzle 폴더와 내 DB', lines: [...timeline([['0000_init', 0], ['0001_add_stock', 0], ['0002_add_orders', 0]]).map((l) => ({ ...l, note: '적용됨' })), { cells: ['0003_add_author'], at: 2.2, state: 'checking', note: '새로 옴', then: [{ at: 3.6, state: 'new', note: '적용됨' }] }] }],
+      cards: [{ title: 'drizzle 폴더와 내 DB', lines: [...timeline([['0000_init', 0, '적용됨'], ['0001_add_stock', 0, '적용됨'], ['0002_add_orders', 0, '적용됨']]), { cells: ['0003_add_author'], at: 2.2, state: 'checking', note: '새로 옴', then: [{ at: 3.6, state: 'new', note: '적용됨' }] }] }],
     },
     {
       kind: '개념', short: '내 데이터', title: '열만 늘고, 넣어 둔 책은 그대로입니다',

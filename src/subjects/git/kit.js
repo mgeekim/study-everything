@@ -13,7 +13,12 @@ export const REMOTE = { ...row('laptop', 'server'), labels: { laptop: '내 저�
 
 // 커밋 블록. 마지막 칸은 부모 커밋이라 joins로 이을 수 있다. at이 없으면 처음부터 있다.
 export const commit = (id, parent, at, state = 'new') => ({ cells: parent ? [id, parent] : [id], tile: id, ...(at == null ? {} : { at, state }) });
+// 커밋이나 HEAD를 가리키는 이름표. 둘째 칸은 가리키는 커밋이다
+export const pointer = (name, id, more) => ({ cells: [name, id], tile: name, tone: 'gold', ...more });
+export const commits = (lines) => ({ label: '커밋', at: [0, 0], back: true, lines });
 export const line = (...ids) => ids.map((id) => commit(id));
 export const main = (lines, slots) => ({ label: 'main', at: [0, 0], back: true, lines, slots });
 // main의 n번째 커밋 다음 자리에서 갈라져 앞쪽에 놓이는 브랜치
 export const branch = (label, n, lines, slots) => ({ label, at: [n * 62, 190], lines, slots });
+// 브랜치의 첫 커밋에서 main의 둘째 커밋으로 가는 선
+export const OFF = { from: [0, 0], to: [1, 1], at: 0.2 };

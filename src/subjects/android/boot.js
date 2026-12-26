@@ -3,7 +3,7 @@ import { fork, row, timeline } from '../kit.js';
 import { data, legend } from './kit.js';
 
 const BOOT = [['부트로더', '커널을 확인하고 켬'], ['커널', '하드웨어를 준비'], ['init', '바탕 서비스를 켬'], ['Zygote', '앱의 틀을 준비'], ['시스템 서버', '관리자들을 켬'], ['홈 앱', '첫 화면을 그림']];
-const FAMILY = { things: { init: [0, 0], registry: [-290, 0], zygote: [0, -290] }, links: [['init', 'registry'], ['init', 'zygote']] };
+const FAMILY = fork('init', 'registry', 'zygote');
 
 export const boot = {
   id: 'boot',
@@ -50,7 +50,7 @@ export const boot = {
     {
       kind: '개념', short: '홈 화면', title: '홈 화면도 앱입니다',
       body: ['관리자들이 준비되면 시스템 서버는 “홈 화면을 띄워 달라”는 인텐트를 보냅니다. 이것을 받는 앱이 <strong>런처</strong>입니다.', '홈도 보통 앱처럼 Zygote를 복제해 켜집니다. 그래서 다른 런처를 설치해 바꿀 수 있습니다. 첫 화면이 그려지면 부팅 애니메이션이 사라집니다.'],
-      off: { screen: [-9, 1.4] }, things: { sysserver: [0, 0], zygote: [-290, 0], screen: [0, -290] }, links: [['sysserver', 'zygote'], ['sysserver', 'screen']], labels: { screen: '홈 앱' }, packets: [ask('sysserver', 'zygote', 0, '홈 앱!'), answer('zygote', 'sysserver', 1.4, '만듦'), ask('sysserver', 'screen', 2.8, '홈 띄우기')],
+      off: { screen: [-9, 1.4] }, ...fork('sysserver', 'zygote', 'screen'), labels: { screen: '홈 앱' }, packets: [ask('sysserver', 'zygote', 0, '홈 앱!'), answer('zygote', 'sysserver', 1.4, '만듦'), ask('sysserver', 'screen', 2.8, '홈 띄우기')],
       cards: [{ title: '부팅의 마지막', lines: timeline([['홈 앱의 프로세스 만들기', 1.4], ['홈 화면 띄우기', 3.8], ['“부팅 끝” 방송 보내기', 4.4]]) }],
     },
     {

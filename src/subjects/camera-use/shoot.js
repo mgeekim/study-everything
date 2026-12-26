@@ -1,5 +1,6 @@
-import { answer, ask } from '../../story.js';
-import { frames, image, press, raw, roles, SCENE } from './kit.js';
+import { ask } from '../../story.js';
+import { timeline } from '../kit.js';
+import { frames, image, press, raw, reply, roles, SCENE } from './kit.js';
 
 // 미리보기는 뒤에서 계속 돌고 있으므로, 사진이 주인공인 단계에서는 화면을 빼고 저장할 파일을 놓는다
 const { screen, ...rest } = SCENE.things;
@@ -18,14 +19,14 @@ export const shoot = {
     {
       kind: '개념', short: '한 장 찍기', title: '밝은 낮, 셔터를 한 번 누릅니다',
       body: ['공원에서 셔터를 누릅니다. 앱은 <strong>사진 요청</strong> 하나를 보냅니다. 많은 폰의 HAL은 새로 찍지 않고, 방금 찍어 둔 장면 가운데 누른 순간과 가까운 것을 고릅니다. 이것을 ZSL(제로 셔터 랙)이라고 합니다.', '셔터 알림이 오면 앱은 “찰칵” 소리를 냅니다. 이어서 완성된 사진의 번호표가 오고, 앱이 파일로 저장합니다. 이 레슨에서는 뒤에서 계속 도는 미리보기를 줄이고 <strong>찍는 일만</strong> 그립니다.'],
-      ...SAVE, packets: [raw(0), raw(0.6, ''), ...press(0, '사진'), answer('hal', 'service', 2.4, '셔터'), answer('service', 'camapp', 3.5, '셔터'), ...frames(3.8, 1, 0, '사진', 'camapp'), image('camapp', 'file', 6, '저장')],
+      ...SAVE, packets: [raw(0), raw(0.6, ''), ...press(0, '사진'), ...reply(2.4, '셔터'), ...frames(3.8, 1, 0, '사진', 'camapp'), image('camapp', 'file', 6, '저장')],
       notes: [{ on: 'hal', at: 2.1, until: 3.7, text: '찍어 둔 장 고름' }],
       cards: roles(['센서', '큰 이미지를 계속 찍음', 0], ['앱', '사진 요청', 0.1], ['HAL', '알맞은 장을 골라 JPEG로', 2.1], ['앱', '“찰칵” 소리와 효과', 4.5], ['앱', '저장, 썸네일 바꾸기', 7]),
     },
     {
       kind: '개념', short: '플래시', title: '어두우면 한 번 비춰 보고 찍습니다',
       body: ['생일 케이크 앞, 방이 어둡습니다. 셔터를 누르면 바로 찍지 않습니다. 플래시가 켜졌을 때 얼마나 밝을지 모르기 때문입니다. 그래서 빛을 <strong>먼저 비춰 보고</strong> 밝기와 색을 정합니다(사전 측정).', '준비됐다는 답이 오면 앱이 사진을 요청하고, 노출에 맞춰 플래시가 터집니다. 셔터를 누르고 조금 뒤에 찍히는 까닭입니다. 사진이 돌아와 저장되는 길은 앞 단계와 같아 줄였습니다.'],
-      ...TAKE, packets: [...press(0, '사전 측정'), raw(2.4, '비춘 장'), answer('hal', 'service', 3.7, '준비됨'), answer('service', 'camapp', 4.8, '준비됨'), ...press(5.9, '사진'), ask('hal', 'sensor', 8.1, '노출 시작')],
+      ...TAKE, packets: [...press(0, '사전 측정'), raw(2.4, '비춘 장'), ...reply(3.7, '준비됨'), ...press(5.9, '사진'), ask('hal', 'sensor', 8.1, '노출 시작')],
       notes: [{ on: 'sensor', at: 2.1, until: 3.4, text: '미리 비춤' }, { on: 'sensor', at: 9.1, text: '플래시 번쩍' }],
       cards: roles(['앱', '사전 측정 부탁', 0], ['HAL', '비춰 보며 밝기 결정', 2.1], ['앱', '준비된 뒤 사진 요청', 5.8], ['센서, 플래시', '함께 맞춰 찍음', 9.1]),
     },
@@ -80,7 +81,7 @@ export const shoot = {
       body: ['물풍선이 터지는 순간을 슬로 모션으로 찍습니다. 앱은 1초에 120장을 찍는 <strong>고속 촬영 세션</strong>을 새로 만듭니다. 요청도 여러 개씩 묶어 보내야 따라갈 수 있습니다.', '녹화용은 120장이 모두 인코더로 가고, 화면용은 그중 30장만 화면으로 가는 식입니다. 찍은 영상을 1초에 30장씩 틀면 4배 느려집니다. 지원하는 폰에서만 되고, 이 세션에서는 받을 곳이 두 개까지라 사진을 함께 찍을 수 없습니다.'],
       things: { ...SCENE.things, codec: [290, -280] }, links: [...BASE.slice(0, 1), ...LANES, ['service', 'screen'], ['service', 'codec'], ['hal', 'sensor']],
       packets: [...press(0, '120장/초'), ...[0, 1, 2, 3].map((i) => raw(2.3 + i * 0.3, i ? '' : 'RAW')), ...frames(3.4, 4, 0.3, '녹화용', 'codec', 36), ...frames(3.4, 1, 0, '화면용', 'screen', -36)],
-      cards: [{ title: '1초 동안 (예)', cols: ['곳', '장 수'], lines: [['센서', '120장 찍음', 2.3], ['화면', '30장 보여 줌', 5.5], ['인코더', '120장 모두 압축', 6.4], ['재생', '30장씩 4초 동안', 6.8]].map(([a, b, at]) => ({ cells: [a, b], at, state: 'new' })) }],
+      cards: [{ title: '1초 동안 (예)', cols: ['곳', '장 수'], lines: timeline([[['센서', '120장 찍음'], 2.3], [['화면', '30장 보여 줌'], 5.5], [['인코더', '120장 모두 압축'], 6.4], [['재생', '30장씩 4초 동안'], 6.8]]) }],
     },
     {
       kind: '요약', short: '정리', title: '길은 같고, 부탁이 다릅니다',

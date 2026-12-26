@@ -1,5 +1,5 @@
 import { answer, ask } from '../../story.js';
-import { along, inside, legend, mine, timeline } from './kit.js';
+import { along, DOWN, inside, legend, mine, timeline, UP } from './kit.js';
 
 const START = inside('카메라 서비스', ['registry', 'gateway'], 1, 1, { gateway: 'CameraService' });
 const FIND = inside('카메라 서비스', ['controller', 'registry'], 0, 0, { controller: 'CameraProviderManager' });
@@ -70,7 +70,7 @@ export const walkBoot = {
     {
       kind: '요약', short: '정리', title: '맡겨 둔 알림이 전부를 잇습니다',
       body: ['<dl class="terms"><dt>enumerateProviders</dt><dd>HAL을 찾고 카메라 목록을 만듭니다</dd><dt>AidlProviderInfo</dt><dd>HAL 하나를 맡는 객체</dd><dt>onDeviceStatusChanged</dt><dd>있음과 없음을 적고 앱에 알립니다</dd><dt>binderDied</dt><dd>상대 프로세스가 죽으면 불립니다</dd></dl>', '능력표가 앱까지 왔습니다. 다음은 능력표와 요청에 담긴 <strong>설정 하나</strong>가 메모리에 어떤 모양으로 있는지 봅니다.'],
-      ...mine(['camapp', 'service', 'hal'], 1), packets: along(['hal', 'service', 'camapp'], 0, '있음'),
+      ...mine(DOWN, 1), packets: along(UP, 0, '있음'),
     },
   ],
 };
