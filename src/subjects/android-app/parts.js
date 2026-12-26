@@ -24,7 +24,7 @@ export const parts = {
     },
     {
       kind: '개념', short: '화면 상태', title: '가능한 모습을 미리 적어 둡니다',
-      body: ['목록 화면은 늘 셋 중 하나입니다. 불러오는 중, 책이 보임, 실패함. ViewModel은 이것을 <strong>화면 상태</strong>라는 값 하나로 만들어 화면에 줍니다.', '“불러오는 중인가”와 “실패했나”를 따로 두면 둘 다 참인 이상한 화면이 생길 수 있습니다. 하나로 묶으면 그런 일이 없고, 실패했을 때 무엇을 보여 줄지도 빠뜨리지 않습니다.'],
+      body: ['이 목록 화면은 셋 중 하나로 정했습니다. 불러오는 중, 책이 보임, 실패함. ViewModel은 이것을 <strong>화면 상태</strong>라는 값 하나로 만들어 화면에 줍니다.', '“불러오는 중인가”와 “실패했나”를 따로 두면 둘 다 참인 이상한 화면이 생길 수 있습니다. 하나로 묶으면 그런 일이 없고, 실패했을 때 무엇을 보여 줄지도 빠뜨리지 않습니다. 다만 책을 보여 주면서 새로 불러오는 화면이라면, “불러오는 중”을 따로 두는 편이 맞습니다.'],
       ...PARTS, packets: [ask('screen', 'controller', 0, '목록!'), data('controller', 'screen', 1.2, '로딩'), ask('controller', 'registry', 1.5, '책 목록'), data('registry', 'controller', 3.4, '책 3권'), data('controller', 'screen', 4.6, '책 3권')],
       cards: [{ title: '화면이 받은 상태', cols: ['상태', '보이는 것'], lines: [{ cells: ['불러오는 중', '도는 동그라미'], at: 2.2, state: 'checking', then: [{ at: 5.6, state: 'passed', note: '끝' }] }, { cells: ['성공', '책 3권'], at: 5.6, state: 'new', note: '지금' }, { cells: ['실패', '다시 시도 버튼'], state: 'passed' }] }],
     },

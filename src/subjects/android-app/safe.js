@@ -30,7 +30,7 @@ export const safe = {
     },
     {
       kind: '개념', short: 'Keystore', title: '열쇠를 꺼내지 않고 씁니다',
-      body: ['로그인 표시처럼 폰에 꼭 두어야 하는 비밀도 있습니다. 앱 전용 공간은 다른 앱이 볼 수 없고 폰의 저장소도 암호화되어 있어, 보통은 여기에 두면 됩니다.', '더 단단히 지키려면 암호화해서 두고, 그 열쇠를 <strong>Keystore</strong>에 맡깁니다. 금고 직원에게 “이것을 잠가 주세요”라고 부탁하는 것과 같습니다. 열쇠는 <strong>앱의 메모리에 들어오지 않습니다</strong>. 많은 폰은 열쇠를 분리된 안전한 하드웨어에 둡니다.'],
+      body: ['로그인 표시처럼 폰에 꼭 두어야 하는 비밀도 있습니다. 앱 전용 공간은 다른 앱이 볼 수 없고, 안드로이드 10부터는 암호화도 되어 있어 보통은 여기에 두면 됩니다.', '더 단단히 지키려면 암호화해서 두고, 그 열쇠를 <strong>Keystore</strong>에 맡깁니다. 금고 직원에게 “이것을 잠가 주세요”라고 부탁하는 것과 같습니다. 열쇠는 <strong>앱의 메모리에 들어오지 않습니다</strong>. 많은 폰은 열쇠를 분리된 안전한 하드웨어에 둡니다.'],
       ...row('app', 'registry'), labels: { registry: 'Keystore' }, packets: [ask('app', 'registry', 0, '잠그기'), answer('registry', 'app', 2, '암호문')], notes: [{ on: 'registry', at: 1.1, text: '열쇠는 여기에' }],
       cards: [{ title: '앱이 갖는 것', cols: ['무엇', '앱에'], lines: [{ cells: ['잠근 로그인 표시', '-'], then: [{ at: 3, state: 'new', cells: ['잠근 로그인 표시', '있음'] }] }, { cells: ['열쇠', '없음'], state: 'passed' }] }],
     },
