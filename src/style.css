@@ -119,6 +119,7 @@ header { display: flex; align-items: center; gap: 10px; min-height: 44px; margin
 .subject.empty { border: 1.5px dashed var(--dash); background: none; box-shadow: none; }
 .subject.empty .art { border: 0; background: none; }
 .plot path { fill: var(--paper); fill-opacity: .7; stroke: var(--dash); stroke-width: 2; stroke-dasharray: 8 6; }
+.version { margin-top: 28px; color: var(--soft); font-size: 14px; text-align: center; }
 
 /* 주제: 배우는 순서대로 놓인 레슨 */
 .intro { display: grid; align-items: center; gap: 24px; margin-bottom: 26px; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); overflow: hidden; }

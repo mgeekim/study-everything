@@ -24,6 +24,7 @@ export function openHome() {
       make('li', {}, make('div', { className: 'subject empty' }, island('plot', plate('', -92, -92, 92, 92, 14)),
         make('div', {}, make('h2', { textContent: '다음 주제' }), make('p', { textContent: '새로운 주제가 이 자리에 놓입니다.' })))),
     ),
+    make('p', { className: 'version', textContent: `버전 ${__VERSION__}` }), // vite.config.js가 빌드할 때 채운다
   );
 }
 
