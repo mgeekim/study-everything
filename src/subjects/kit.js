@@ -1,5 +1,5 @@
 // 여러 주제가 함께 쓰는 배치와 도구
-import { send } from '../story.js';
+import { answer, ask, send, write } from '../story.js';
 
 // 앞에서 뒤로 한 줄: 물체 이름을 앞에 있는 것부터 적는다
 export const row = (...ids) => ({
@@ -24,3 +24,35 @@ export const stack = (label, at, lines) => ({ label, at, lines, stack: true });
 export const along = (ids, at, tag, kind = 'ask') => ids.slice(1).map((id, i) => send(ids[i], id, at + i * 1.2, kind, { tag }));
 // 끝까지 갔다가 같은 길로 돌아온다. 물체가 둘이면 at + 2.4에, 셋이면 at + 4.8에 끝난다.
 export const trip = (ids, at, tag, back) => [...along(ids, at, tag), ...along(ids.toReversed(), at + (ids.length - 1) * 1.2 + 0.2, back, 'answer')];
+
+// 블록이 차례로 놓이는 트레이. rows는 [글자, 상태]
+export const blocks = (label, rows, { from = 0.4, step = 0.6, ...rest } = {}) => ({ label, at: [0, 0], ...rest, lines: rows.map(([text, state = ''], i) => ({ cells: [text], at: from + i * step, state })) });
+
+// 이름표로 물체를 놓고 점을 보내는 도구. cast는 주제에 나오는 이름표 → 물체 표다
+export function actors(cast) {
+  const id = (name) => cast[name];
+  const place = (spots, ...links) => {
+    const names = Object.keys(spots);
+    // 두 이름이 같은 물체를 쓰면 하나가 조용히 사라지므로 바로 알린다
+    if (new Set(names.map(id)).size < names.length || !names.every(id)) throw new Error(`물체가 겹치거나 없음: ${names}`);
+    return {
+      things: Object.fromEntries(names.map((name) => [id(name), spots[name]])),
+      labels: Object.fromEntries(names.map((name) => [id(name), name])),
+      links: links.map(([a, b, ...rest]) => [id(a), id(b), ...rest]), // [이름, 이름, 비킬 거리, [생기는 시각, 사라지는 시각]]
+    };
+  };
+  return {
+    place,
+    // 앞에서 뒤로 한 줄
+    line: (...names) => place(Object.fromEntries(names.map((n, i) => [n, [0, i * -280]])), ...names.slice(1).map((n, i) => [names[i], n])),
+    // 가운데 하나에서 왼쪽과 뒤로 갈라지는 모양. 선이 보이는 시간을 따로 줄 수 있다
+    split: (center, left, back, leftShown, backShown) => place({ [center]: [0, 0], [left]: [-290, 0], [back]: [0, -290] }, [center, left, undefined, leftShown], [center, back, undefined, backShown]),
+    call: (from, to, at, tag) => ask(id(from), id(to), at, tag),
+    back: (from, to, at, tag) => answer(id(from), id(to), at, tag),
+    give: (from, to, at, tag) => write(id(from), id(to), at, tag),
+    pass: (names, at, tag) => along(names.map(id), at, tag),
+    round: (names, at, tag, result) => trip(names.map(id), at, tag, result),
+    say: (on, at, text, until, tone) => ({ on: id(on), at, text, until, tone }),
+    off: (name, when) => ({ off: { [id(name)]: when } }),
+  };
+}

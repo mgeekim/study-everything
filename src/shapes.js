@@ -112,6 +112,8 @@ export const SHAPES = {
   egg: (tone) => [box('sand', 22, 22, 8, 7), move('sway', 0, paint(tone, 'M0-62C16-62 24-38 24-26A24 21 0 0 1-24-26C-24-38-16-62 0-62z'), icon('M-23-32l9 6 8-8 8 8 8-8 8 8 5-5'), paint('white', 'M-9-51q-7 7-7 12q5-3 7-12z'))],
   // 카페
   cup: (tone) => [shade(18), paint('white', 'M-19-48L-13 2A13 6 0 0 0 13 2L19-48z'), paint(tone, 'M-17.4-34L-14.6-10A14.6 6 0 0 0 14.6-10L17.4-34A17.4 6 0 0 1-17.4-34z'), svg('ellipse', { class: `paint ${tone}`, cy: -50, rx: 21, ry: 8 }), svg('ellipse', { class: 'paint white', cy: -53, rx: 15, ry: 5 })],
+  ice: (tone) => [box('white', 32, 32, 5, 14), ...[[-9, -9, 5], [13, 5, 5], [-7, 14, 5], [1, 2, 25]].map(([x, y, z]) => put(x, y, z, box(tone, 11, 11, 20, 4)))],
+  thermometer: (tone) => [shade(16), paint('white', 'M-8-20V-54a8 8 0 0 1 16 0V-20a13 13 0 1 1-16 0z'), paint(tone, ring(0, -9, 7.5)), paint(tone, rect(-2.5, -42, 5, 28)), icon('M12-50h7M12-41h5M12-32h7')],
   receipt: (tone) => [shade(22, 8), onFace(-23, 0, 62, paint('white', 'M0 0h46v60l-5.75-6-5.75 6-5.75-6-5.75 6-5.75-6-5.75 6-5.75-6-5.75 6z'), paint(tone, rect(7, 7, 32, 9)), icon('M8 24h18M34 24h4M8 32h14M34 32h4M8 42h30'))],
   coupon: (tone) => [shade(28, 9), at(0, -30, move('sway', 0, paint(tone, 'M-32-17h64v10a7 7 0 0 0 0 14v10h-64v-10a7 7 0 0 0 0-14z'), icon('M14-17v5M14-6v5M14 6v5M-20 9L-2-9'), paint('white', ring(-18, -6, 4) + ring(-4, 6, 4))))],
   machine: (tone) => [box('sand', 30, 24, 8, 4), put(0, -12, 8, box(tone, 28, 11, 34, 3)), put(0, 2, 38, box(tone, 30, 22, 16, 4)), onFace(-30, 24, 54, lamp(10, 8, 0, 'red'), lamp(20, 8, 2)), at(...iso(4, 14, 8), paint('dark', 'M-4-30h8v7h-8z'), paint('white', 'M-9-15h18l-3 15h-12z'))],
