@@ -38,7 +38,7 @@ export const walkOpen = {
     },
     {
       kind: '개념', short: '기기 고르기', title: '옛 HAL과 새 HAL에 맞춰 고릅니다',
-      body: ['담당자는 앱만 상대합니다. HAL과의 대화는 <code>mDevice</code>에 넣어 둔 다른 객체에 맡깁니다. <code>Camera2ClientBase::initializeImpl</code>이 이 카메라의 HAL이 어떤 방식으로 대화하는지 <code>getCameraIdIPCTransport</code>로 물어보고, AIDL이면 <strong><code>AidlCamera3Device</code></strong>를, 옛 방식인 HIDL이면 <code>HidlCamera3Device</code>를 만듭니다.', '둘은 모두 <strong><code>Camera3Device</code></strong>를 물려받습니다. 요청 줄과 처리 중 목록 같은 큰일은 부모인 <code>Camera3Device</code>에 한 번만 적고, HAL의 방식에 맞춰 요청을 옮겨 적는 부분만 자식이 따로 가집니다. 그래서 소스를 찾을 때는 부모와 자식 파일을 함께 봅니다.'],
+      body: ['담당자는 앱만 상대합니다. HAL과의 대화는 <code>mDevice</code>에 넣어 둔 다른 객체에 맡깁니다. <code>Camera2ClientBase::initializeImpl</code>이 이 카메라의 HAL이 어떤 방식으로 대화하는지 <code>getCameraIdIPCTransport</code>로 물어보고, AIDL이면 <strong><code>AidlCamera3Device</code></strong>를, 옛 방식인 HIDL이면 <code>HidlCamera3Device</code>를 만듭니다.', '둘은 모두 <strong><code>Camera3Device</code></strong>를 물려받습니다. 요청 줄과 처리 중 목록 같은 큰일은 부모인 <code>Camera3Device</code>에 한 번만 적고, HAL의 방식에 맞추는 부분만 자식이 가집니다. 그래서 두 파일을 함께 봅니다.'],
       ...CLIENT, packets: [ask('controller', 'scheduler', 1.6, '열기')], notes: [{ on: 'controller', at: 0.2, until: 1.5, text: '방식 확인' }],
       cards: [{ title: 'getCameraIdIPCTransport의 답', cols: ['답', '만드는 것'], lines: marked([[['AIDL', 'AidlCamera3Device'], 1.6, '이 폰'], [['HIDL', 'HidlCamera3Device'], 1.6, '', '']]) }],
     },
