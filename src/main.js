@@ -1,4 +1,5 @@
 // 주소에 맞는 화면을 연다: #/ 홈, #/database 주제, #/database/why/3 레슨의 3단계, #/search/표 검색
+import { version } from '../package.json';
 import { $, make } from './dom.js';
 import { closeLesson, openLesson } from './lesson.js';
 import { openHome, openSearch, openSubject } from './pages.js';
@@ -54,5 +55,6 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
   goSearch();
 });
+$('version').textContent = `V${version}`;
 addEventListener('hashchange', render);
 render();

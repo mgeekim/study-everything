@@ -1,5 +1,4 @@
 // 홈(주제 목록)과 주제(레슨 목록), 검색 화면
-import { version } from '../package.json';
 import { $, make } from './dom.js';
 import { box, g, plate, svg } from './iso.js';
 import { collect, excerpt, search, split, withoutTail, wordsOf } from './search.js';
@@ -25,7 +24,6 @@ export function openHome() {
       make('li', {}, make('div', { className: 'subject empty' }, island('plot', plate('', -92, -92, 92, 92, 14)),
         make('div', {}, make('h2', { textContent: '다음 주제' }), make('p', { textContent: '새로운 주제가 이 자리에 놓입니다.' })))),
     ),
-    make('p', { className: 'version', textContent: `V${version}` }),
   );
 }
 
