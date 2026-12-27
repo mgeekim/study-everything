@@ -60,7 +60,7 @@ export function createStage(root, cards, onTime) {
     return g('wire', svg('path', { class: 'line', d: `M${p}L${q}` }), tip(q, turn), tip(p, turn + 180));
   }
 
-  // 모든 물체와 표가 들어오고 카드에 가리지 않는 가장 큰 배율과 위치를 찾는다
+  // 모든 물체와 표를 가장 크게, 가운데에 놓되 카드에 가리지 않게 한다
   function target() {
     const { clientWidth: W, clientHeight: H } = root;
     const ends = Object.entries(step.things).map(([id, at]) => {
@@ -85,18 +85,23 @@ export function createStage(root, cards, onTime) {
     const [x0, y0] = [0, 1].map((i) => Math.min(...ends.map((e) => e[i])));
     const [x1, y1] = [2, 3].map((i) => Math.max(...ends.map((e) => e[i])));
     const most = Math.max(Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0), 1.25), 0.05);
-    const middle = { x: W / 2 - (most * (x0 + x1)) / 2, y: H / 2 - (most * (y0 + y1)) / 2, s: most };
-    if (cards.hidden || !overlay.matches) return middle;
+    const place = (s, kx, ky) => ({ x: 20 + (W - 40 - s * (x1 - x0)) * kx - s * x0, y: 20 + (H - 40 - s * (y1 - y0)) * ky - s * y0, s });
+    if (cards.hidden || !overlay.matches) return place(most, 0.5, 0.5);
     const [view, card] = [root, cards].map((el) => el.getBoundingClientRect());
     const [left, top] = [card.left - view.left - 12, card.top - view.top - 12];
-    for (let s = most; s > 0.05; s *= 0.97) {
-      const [roomX, roomY] = [W - 40 - s * (x1 - x0), H - 40 - s * (y1 - y0)];
-      for (const [kx, ky] of [[0.1, 0.5], [0, 0.5], [0, 0.2], [0, 0]]) {
-        const [x, y] = [20 + roomX * kx - s * x0, 20 + roomY * ky - s * y0];
-        if (ends.every((e) => x + s * e[2] < left || y + s * e[3] < top)) return { x, y, s };
+    const fit = (kx) => {
+      for (let s = most; s > 0.05; s *= 0.97) {
+        for (const ky of [0.5, 0.35, 0.2, 0.1]) {
+          const spot = place(s, kx, ky);
+          if (ends.every((e) => spot.x + s * e[2] < left || spot.y + s * e[3] < top)) return spot;
+        }
       }
-    }
-    return middle;
+      return place(0.05, kx, 0);
+    };
+    // 가로로는 한가운데가 먼저다. 카드가 커서 그림이 많이 작아질 때만 덜 비켜난 자리부터 찾는다
+    const spots = [0.5, 0.35, 0.2, 0].map(fit);
+    const best = Math.max(...spots.map((spot) => spot.s));
+    return spots.find((spot) => spot.s >= best * 0.8);
   }
 
   // 주제의 look.names는 이름표나 물체 id로 모양을 고른다. 이름을 바꿔 단 물체는 이름표가 먼저다

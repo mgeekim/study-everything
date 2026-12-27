@@ -297,6 +297,11 @@ article h2 { margin: 10px 0 12px; line-height: 1.4; }
   article { padding-block: 12px; }
   #body { line-height: 1.6; }
   #body .terms { gap: 6px; }
+  #cards { gap: 6px; margin: 0 12px 13px; }
+  #cards pre { padding: 7px 11px; font-size: 13px; line-height: 1.45; }
+  .card { padding: 7px 9px 8px; }
+  .card h2 { padding-bottom: 4px; font-size: 13px; }
+  .card table { font-size: 13px; line-height: 1.5; }
 }
 @media (max-width: 999.98px) {
   .view { height: 460px; }
