@@ -16,9 +16,10 @@ import { os } from './os/index.js';
 import { patterns } from './patterns/index.js';
 import { rust } from './rust/index.js';
 import { security } from './security/index.js';
+import { shell } from './shell/index.js';
 import { system } from './system/index.js';
 import { tactics } from './tactics/index.js';
 import { verify } from './verify/index.js';
 import { web } from './web/index.js';
 
-export const subjects = [git, os, database, orm, network, security, docker, kubernetes, patterns, system, tactics, observe, verify, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
+export const subjects = [git, shell, os, database, orm, network, security, docker, kubernetes, patterns, system, tactics, observe, verify, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
