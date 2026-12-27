@@ -17,5 +17,6 @@ import { patterns } from './patterns/index.js';
 import { security } from './security/index.js';
 import { system } from './system/index.js';
 import { tactics } from './tactics/index.js';
+import { verify } from './verify/index.js';
 
-export const subjects = [git, os, database, orm, network, security, docker, kubernetes, patterns, system, tactics, observe, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
+export const subjects = [git, os, database, orm, network, security, docker, kubernetes, patterns, system, tactics, observe, verify, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
