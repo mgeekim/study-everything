@@ -19,7 +19,12 @@ export const log = {
       kind: '해결', short: '구조화된 로그', title: '문장 대신 이름 붙은 칸에 적습니다',
       body: ['문장 하나에 다 섞지 않고 <strong>이름과 값의 짝</strong>으로 적습니다. 무슨 일인지는 <code>event</code>, 까닭은 <code>reason</code>, 금액은 <code>won</code>에 넣는 식입니다. 이것이 <strong>구조화된 로그</strong>이고 보통 JSON으로 씁니다.', '이제 “<code>reason</code>이 card인 것”을 고르면 정확히 셀 수 있고, 지역별로 나눠 볼 수도 있습니다. 대신 칸의 이름을 모두 똑같이 써야 합니다. 한 서버는 <code>user</code>, 다른 서버는 <code>userId</code>라고 적으면 다시 따로따로가 됩니다.'],
       ...KEEP, packets: [call('손님', '주문 서버', 0, '주문'), give('주문 서버', '로그 저장소', 1.4, '한 줄')],
-      code: "log({\n  event: 'order_failed',\n  reason: 'card',\n  region: '부산',\n  won: 18000,\n});",
+      code: {
+        JavaScript: "log({\n  event: 'order_failed',\n  reason: 'card',\n  region: '부산',\n  won: 18000,\n});",
+        Python: "log(event='order_failed',\n    reason='card',\n    region='부산',\n    won=18000)",
+        Java: 'log(Map.of(\n  "event", "order_failed",\n  "reason", "card",\n  "region", "부산",\n  "won", 18000));',
+        Kotlin: 'log(mapOf(\n  "event" to "order_failed",\n  "reason" to "card",\n  "region" to "부산",\n  "won" to 18000))',
+      },
       cards: [{ title: 'reason이 card인 것 (예)', cols: ['지역', '건수'], lines: timeline([[['부산', '31'], 2.6], [['서울', '2'], 3]]) }],
     },
     {

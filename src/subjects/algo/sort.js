@@ -88,7 +88,12 @@ export const sort = {
       kind: '개념', short: '안정 정렬', title: '값이 같으면 앞뒤를 지킵니다',
       body: ['상자가 온 차례로 서 있습니다. 1번은 서울, 2번은 부산, 3번은 서울, 4번은 부산으로 갑니다. 이것을 가나다순으로 정렬하면 부산 상자가 앞에 모입니다. 이때 부산 상자끼리는 <strong>먼저 온 2번이 여전히 4번보다 앞</strong>에 있습니다. 서울도 1번이 3번보다 앞입니다.', '이렇게 값이 같은 것끼리 원래 순서를 지키는 정렬을 <strong>안정 정렬</strong>이라고 합니다. 온 차례로 세운 뒤 지역으로 다시 정렬하면, 지역별로 모이면서도 그 안은 온 차례가 됩니다. 지키지 않는 정렬도 있으니 쓰는 도구의 설명을 확인합니다. 파이썬의 <code>sorted</code>는 안정 정렬이라고 문서에 적혀 있습니다.'],
       things: {}, trays: [...film('온 차례', [0, 0], [[0, '서1 부2 서3 부4'], [0.6, '서1 부2? 서3 부4'], [1.2, '서1 - 서3 부4'], [1.8, '서1 - 서3 -'], [2.8, '- - 서3 -'], [3.4, '- - - -']]), ...film('지역으로 정렬한 줄', [0, -190], [[0, '- - - -'], [1.2, '부2+ - - -'], [1.8, '부2+ 부4+ - -'], [2.8, '부2+ 부4+ 서1? -'], [3.4, '부2+ 부4+ 서1? 서3?']], { back: true })],
-      code: "boxes = [('서울', 1), ('부산', 2),\n         ('서울', 3), ('부산', 4)]\nsorted(boxes, key=lambda b: b[0])\n# 부산 2, 부산 4, 서울 1, 서울 3",
+      code: {
+        Python: "boxes = [('서울', 1), ('부산', 2),\n         ('서울', 3), ('부산', 4)]\nsorted(boxes, key=lambda b: b[0])\n# 부산 2, 부산 4, 서울 1, 서울 3",
+        JavaScript: "const boxes = [['서울', 1], ['부산', 2],\n               ['서울', 3], ['부산', 4]];\nboxes.toSorted(\n  (a, b) => a[0].localeCompare(b[0]));\n// 부산 2, 부산 4, 서울 1, 서울 3",
+        Java: 'record Box(String to, int no) {}\nvar boxes = List.of(\n  new Box("서울", 1), new Box("부산", 2),\n  new Box("서울", 3), new Box("부산", 4));\nboxes.stream()\n  .sorted(comparing(Box::to)).toList();\n// 부산 2, 부산 4, 서울 1, 서울 3',
+        Kotlin: 'val boxes = listOf(\n  "서울" to 1, "부산" to 2,\n  "서울" to 3, "부산" to 4)\nboxes.sortedBy { it.first }\n// 부산 2, 부산 4, 서울 1, 서울 3',
+      },
     },
     {
       kind: '개념', short: '이진 탐색', title: '볼 때마다 절반을 버립니다',
@@ -109,7 +114,11 @@ export const sort = {
       kind: '개념', short: '있는 것 쓰기', title: '정렬은 직접 만들지 않습니다',
       body: ['언어마다 잘 다듬은 정렬이 이미 들어 있습니다. 파이썬에는 <code>sorted</code>와 이진 탐색을 해 주는 <code>bisect</code>가 있습니다. 직접 만들면 상자가 없을 때나 같은 번호가 있을 때를 빠뜨리기 쉽습니다. 이 레슨은 만드는 법이 아니라 <strong>무엇을 부탁하는지 알기 위한 것</strong>입니다.', '들어 있는 정렬은 사정도 봐 줍니다. 파이썬의 정렬은 <strong>이미 줄 선 부분을 알아보고</strong> 그대로 씁니다. 처음부터 번호순인 여덟 개를 주면 이웃끼리 일곱 번만 견주고 끝냅니다. 우리가 정할 것은 무엇을 기준으로 줄 세울지, 그리고 정말 정렬이 필요한지입니다.'],
       things: {}, trays: film('이미 번호순인 줄', [0, 0], [[0, SORTED], ...times(7, '').map((_, n) => [0.4 + n * 0.6, SORTED.split(' ').map((b, i) => (i < n ? `${b}+` : i <= n + 1 ? `${b}?` : b)).join(' ')]), [4.6, SORTED.split(' ').map((b) => `${b}+`).join(' ')]]),
-      code: 'from bisect import bisect_left\nline = sorted([31, 17, 45, 12])\nline      # [12, 17, 31, 45]\nbisect_left(line, 31)  # 2번 칸',
+      code: {
+        Python: 'from bisect import bisect_left\nline = sorted([31, 17, 45, 12])\nline      # [12, 17, 31, 45]\nbisect_left(line, 31)  # 2번 칸',
+        Java: 'int[] line = {31, 17, 45, 12};\nArrays.sort(line);\n// line은 [12, 17, 31, 45]\nArrays.binarySearch(line, 31); // 2번 칸',
+        Kotlin: 'val line =\n  listOf(31, 17, 45, 12).sorted()\nline // [12, 17, 31, 45]\nline.binarySearch(31) // 2번 칸',
+      },
       cards: [{ title: '파이썬이 견준 횟수', lines: [tally(['번호순 여덟 개', '0번'], ...times(7, '').map((_, n) => [0.4 + n * 0.6, ['번호순 여덟 개', `${n + 1}번`], '', n === 6 ? 'new' : 'checking']))] }],
     },
     {

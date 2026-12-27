@@ -1,4 +1,6 @@
 // 검색: 주제와 레슨, 단계의 글을 모아 낱말이 모두 든 것을 찾는다. DOM을 쓰지 않는다
+import { codesOf } from './code.js';
+
 const nfc = (s) => String(s).normalize('NFC');
 const ENTITIES = { lt: '<', gt: '>', amp: '&' };
 const plain = (html) => html.replace(/<\/d[dt]>/g, ' ').replace(/<[^>]+>/g, '').replace(/&(lt|gt|amp);/g, (_, name) => ENTITIES[name]);
@@ -19,7 +21,7 @@ export const collect = (subjects) => subjects.flatMap((s) => [
   ...s.lessons.flatMap((l) => [
     entry(`#/${s.id}/${l.id}/1`, `${s.title} › 레슨`, l.title, l.summary),
     ...l.steps.map((step, i) => entry(`#/${s.id}/${l.id}/${i + 1}`, `${s.title} › ${l.title}`, step.short, step.title,
-      [...step.body.map(plain), ...(step.cards ?? []).map(cardText), step.sql ?? step.code ?? ''].join('\n'))),
+      [...step.body.map(plain), ...(step.cards ?? []).map(cardText), ...Object.values(codesOf(step))].join('\n'))),
   ]),
 ]);
 

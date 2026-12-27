@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { codesOf, languageOf } from '../src/code.js';
 import { ending, linesAt } from '../src/story.js';
 import { subjects } from '../src/subjects/index.js';
 import { books, customers, orders } from '../src/subjects/database/shop.js';
@@ -116,7 +117,17 @@ test('카메라 레슨의 꺼진 물체에서는 점이 출발하지 않는다',
 });
 
 test('코드는 카드에서 넘치지 않게 한 줄이 39자를 넘지 않는다', () => {
-  for (const { short, sql, code } of steps) for (const line of (sql ?? code ?? '').split('\n')) assert.ok(line.length <= 39, `${short}: ${line}`);
+  for (const step of steps) for (const line of Object.values(codesOf(step)).join('\n').split('\n')) assert.ok(line.length <= 39, `${step.short}: ${line}`);
+});
+
+test('고른 언어로 보여 주고, 그 언어가 없으면 원래 언어로 보여 준다', () => {
+  const codes = codesOf({ code: { TypeScript: 'a', Python: 'b' } });
+  assert.deepEqual(['Python', 'Kotlin', null, 'toString'].map((name) => languageOf(codes, name)), ['Python', 'TypeScript', 'TypeScript', 'TypeScript']);
+  assert.deepEqual([codesOf({ code: 'git init' }), codesOf({ sql: 'SELECT 1' }), codesOf({})], [{ '': 'git init' }, { '': 'SELECT 1' }, {}]);
+});
+
+test('언어 탭의 이름은 정해 둔 것만 쓴다', () => {
+  for (const { short, code } of steps) if (typeof code === 'object') for (const name of Object.keys(code)) assert.ok(['TypeScript', 'JavaScript', 'Python', 'Java', 'Kotlin'].includes(name), `${short}: ${name}`);
 });
 
 test('주제마다 고른 모양은 실제로 있고, 그 이름을 쓰는 물체가 있다', () => {

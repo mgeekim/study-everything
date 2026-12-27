@@ -39,7 +39,12 @@ export const token = {
       body: ['해결은 단순합니다. 안내 앱이 대화를 적어 두었다가, 질문할 때마다 <strong>처음부터 지금까지의 대화를 모두</strong> 보냅니다. 모델은 이번에도 처음 보는 글이지만, 그 안에 “강아지 데려가요”가 있으니 “얘”가 강아지임을 압니다.', '모델 회사가 대화를 대신 보관해 주는 기능도 있습니다. 그때도 보관한 대화를 모델에 다시 넣는 것이라, <strong>모델이 읽는 양은 그대로</strong>입니다.'],
       ...TALK, trays: [paper([['강아지와 감', 0.2], ['좋아요', 0.4], ['얘 목줄은?', 1, 'new']])],
       packets: [...pass(['민지', '안내 앱'], 0, '얘 목줄은?'), call('안내 앱', '모델', 1.8, '대화 전부'), back('모델', '안내 앱', 3, '강아지는…'), back('안내 앱', '민지', 4.2, '꼭 매세요')], notes: [say('모델', 2.9, '얘 = 강아지')],
-      code: "log.push({ role: 'user', content: q });\nconst a = await model(log);\nlog.push({\n  role: 'assistant', content: a });",
+      code: {
+        JavaScript: "log.push({ role: 'user', content: q });\nconst a = await model(log);\nlog.push({\n  role: 'assistant', content: a });",
+        Python: "log.append({'role': 'user',\n            'content': q})\na = await model(log)\nlog.append({'role': 'assistant',\n            'content': a})",
+        Java: 'log.add(new Message("user", q));\nString a = model(log);\nlog.add(new Message("assistant", a));',
+        Kotlin: 'log += Message("user", q)\nval a = model(log)\nlog += Message("assistant", a)',
+      },
     },
     {
       kind: '문제', short: '길어진 대화', title: '길어질수록 느리고 비싸집니다',

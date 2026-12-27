@@ -51,7 +51,12 @@ export const quote = {
       kind: '문제', short: '남이 준 글', title: '남의 글을 명령에 이어 붙이지 않습니다',
       body: ['신청 앱이 단원에게 폴더 이름을 받아 <code>ls</code>를 실행한다고 합시다. 앱이 받은 글을 명령 한 줄에 이어 붙여 셸에 넘기면, 셸은 그 글에 든 기호까지 풀이합니다. <strong>이름이어야 할 글이 명령으로 읽힐</strong> 수 있습니다. 이것이 명령 주입입니다.', '막는 방법은 <strong>셸을 거치지 않고 낱말을 따로 건네는 것</strong>입니다. 아래 코드는 프로그램 이름과 낱말 목록을 나눠 넘깁니다. 받은 글은 끝까지 글 하나입니다. <code>--</code>는 “이 뒤는 옵션이 아니다”라는 표시입니다. 정해 둔 이름만 받도록 먼저 확인하면 더 좋습니다.'],
       ...place({ 민지: [0, 290], '신청 앱': [0, 0], 셸: [-290, 0], ls: [0, -290] }, ['민지', '신청 앱'], ['신청 앱', 'ls'], ['신청 앱', '셸', undefined, [-Infinity, 1.4]]), packets: [give('민지', '신청 앱', 0, '받은 이름'), give('신청 앱', 'ls', 2, '--'), give('신청 앱', 'ls', 2.8, '받은 이름')], off: { controller: 1.4 }, notes: [say('셸', 1.6, '거치지 않음'), say('ls', 3.9, '이름으로만 읽음')],
-      code: "// Node.js\nexecFile('ls', ['--', name], done);",
+      code: {
+        JavaScript: "// Node.js\nexecFile('ls', ['--', name], done);",
+        Python: "subprocess.run(['ls', '--', name])",
+        Java: 'new ProcessBuilder("ls", "--", name)\n  .start();',
+        Kotlin: 'ProcessBuilder("ls", "--", name)\n  .start()',
+      },
     },
     {
       kind: '요약', short: '정리', title: '프로그램은 셸이 바꾼 글을 받습니다',

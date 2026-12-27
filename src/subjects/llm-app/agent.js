@@ -31,7 +31,12 @@ export const agent = {
       kind: '해결', short: '멈추는 조건', title: '언제 멈출지는 앱이 정합니다',
       body: ['모델이 “다 됐다”고 할 때까지만 기다리면 위험합니다. 자리가 없는데 같은 날짜를 자꾸 다시 찾기도 합니다. 그래서 앱이 <strong>끝을 정해 둡니다</strong>. 정한 바퀴 수를 넘거나(그림에서는 다섯), 정한 시간이나 돈을 넘거나, 같은 부탁을 되풀이하면 멈춥니다.', '멈출 때는 조용히 끝내지 않습니다. <strong>어디까지 했고 왜 멈췄는지</strong> 알려 줍니다. “5월 주말을 모두 봤지만 맑고 빈 날이 없습니다”도 좋은 답입니다. 결제처럼 손님이 정할 일이 나오면 그 앞에서도 멈춥니다.'],
       things: {}, trays: [{ label: '바퀴 수 (끝은 5)', at: [0, 0], lines: [1, 2, 3, 4, 5].map((n, i) => ({ cells: [n], at: 0.3 + i * 0.7, state: i === 4 ? 'bad' : 'checking', ...(i < 4 ? { then: [{ at: 0.9 + i * 0.7, state: 'passed' }] } : {}) })) }],
-      code: "for (let i = 0; i < 5; i++) {\n  const r = await model(log);\n  if (!r.call) return r.text;\n  log.push(r, await run(r.call));\n}\nreturn '다섯 번 찾고 멈췄습니다';",
+      code: {
+        JavaScript: "for (let i = 0; i < 5; i++) {\n  const r = await model(log);\n  if (!r.call) return r.text;\n  log.push(r, await run(r.call));\n}\nreturn '다섯 번 찾고 멈췄습니다';",
+        Python: "for i in range(5):\n  r = await model(log)\n  if not r.call: return r.text\n  log += [r, await run(r.call)]\nreturn '다섯 번 찾고 멈췄습니다'",
+        Java: 'for (int i = 0; i < 5; i++) {\n  var r = model(log);\n  if (r.call() == null)\n    return r.text();\n  log.add(r);\n  log.add(run(r.call()));\n}\nreturn "다섯 번 찾고 멈췄습니다";',
+        Kotlin: 'repeat(5) {\n  val r = model(log)\n  if (r.call == null) return r.text\n  log += listOf(r, run(r.call))\n}\nreturn "다섯 번 찾고 멈췄습니다"',
+      },
     },
     {
       kind: '문제', short: '쌓이는 실수', title: '처음의 작은 실수가 끝까지 갑니다',

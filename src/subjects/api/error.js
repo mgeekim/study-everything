@@ -26,7 +26,12 @@ export const error = {
       kind: '문제', short: '글로 구별', title: '안내 글을 고쳤더니 앱이 깨졌습니다',
       body: ['상태 코드만으로는 까닭이 모자랍니다. 같은 <code>409</code>라도 자리가 팔린 것인지, 예매 시간이 끝난 것인지에 따라 앱이 띄울 화면이 다릅니다. 그래서 앱은 답에 적힌 <strong>글을 비교해</strong> 구별했습니다.', '어느 날 창구가 글을 더 친절하게 고쳤습니다. 뜻은 같지만 앱에게는 처음 보는 글입니다. 다른 자리를 고르는 화면 대신 “알 수 없는 오류”가 뜹니다. 사람이 읽을 글은 언제든 바뀝니다. 프로그램에게는 <strong>바뀌지 않는 이름</strong>을 따로 주어야 합니다.'],
       ...DESK, packets: [call('극장 앱', '예매 창구', 0, 'C7 예매'), back('예매 창구', '극장 앱', 1.4, '409')], notes: [say('극장 앱', 2.6, '모르는 글', undefined, 'bad')],
-      code: "// 글이 바뀌면 어긋난다\nif (body.message === '팔린 자리') {\n  pickAnotherSeat();\n}",
+      code: {
+        JavaScript: "// 글이 바뀌면 어긋난다\nif (body.message === '팔린 자리') {\n  pickAnotherSeat();\n}",
+        Python: "# 글이 바뀌면 어긋난다\nif body['message'] == '팔린 자리':\n  pick_another_seat()",
+        Java: '// 글이 바뀌면 어긋난다\nif (body.message().equals("팔린 자리")) {\n  pickAnotherSeat();\n}',
+        Kotlin: '// 글이 바뀌면 어긋난다\nif (body.message == "팔린 자리") {\n  pickAnotherSeat()\n}',
+      },
       cards: [{ title: '창구가 보낸 글', cols: ['때', '글'], lines: [{ cells: ['어제', '팔린 자리'], note: '알아들음' }, { cells: ['오늘', '이미 팔렸어요'], at: 2.4, state: 'bad', note: '못 알아들음' }] }],
     },
     {

@@ -45,7 +45,12 @@ export const oauth = {
       body: ['가게가 휴대폰 앱이라면 문제가 있습니다. 앱은 누구나 내려받아 뜯어볼 수 있어서 가게만의 비밀을 숨길 곳이 없습니다. 그러면 돌아오는 길에 코드를 가로챈 공격자도 창구에서 입장권으로 바꿀 수 있습니다. 그래서 <strong>PKCE</strong>(픽시)를 씁니다.', '가게는 시작할 때마다 긴 값을 새로 뽑아 간직하고, 창구에는 그 값의 <strong>해시만</strong> 먼저 보냅니다. 나중에 코드를 바꿀 때 원래 값을 냅니다. 창구는 그 값을 해시해서 처음 받은 것과 견줍니다. 공격자는 코드가 있어도 원래 값을 몰라 막힙니다. 비밀을 숨길 수 없는 앱은 <strong>반드시</strong> 써야 하고, 서버가 있는 가게에도 권합니다.'],
       ...split('로그인 창구', '공격자', '인화 가게'), packets: [call('인화 가게', '로그인 창구', 0, '해시'), { ...give('로그인 창구', '인화 가게', 1.4, '코드'), stop: 0.55 }, call('공격자', '로그인 창구', 3, '훔친 코드'), back('로그인 창구', '공격자', 4.6, '거절')],
       notes: [say('공격자', 2, '코드 가로챔', undefined, 'bad'), say('로그인 창구', 4.1, '원래 값이 없음')],
-      code: "const url = 'base64url';\nconst verifier =\n  randomBytes(32).toString(url);\nconst hash = createHash('sha256')\n  .update(verifier).digest(url);",
+      code: {
+        JavaScript: "const url = 'base64url';\nconst verifier =\n  randomBytes(32).toString(url);\nconst hash = createHash('sha256')\n  .update(verifier).digest(url);",
+        Python: "verifier = token_urlsafe(32)\nhash = urlsafe_b64encode(\n  sha256(verifier.encode()).digest()\n).rstrip(b'=')",
+        Java: 'var url = Base64.getUrlEncoder()\n  .withoutPadding();\nvar raw = new byte[32];\nnew SecureRandom().nextBytes(raw);\nvar verifier = url.encodeToString(raw);\nvar hash = url.encodeToString(\n  MessageDigest.getInstance("SHA-256")\n    .digest(verifier.getBytes()));',
+        Kotlin: 'val url = Base64.getUrlEncoder()\n  .withoutPadding()\nval raw = ByteArray(32)\nSecureRandom().nextBytes(raw)\nval verifier = url.encodeToString(raw)\nval hash = url.encodeToString(\n  MessageDigest.getInstance("SHA-256")\n    .digest(verifier.toByteArray()))',
+      },
       cards: [{ title: '코드를 바꾸러 온 사람', cols: ['누구', '코드', '원래 값'], lines: timeline([[['공격자', '있음'], 4.1, '거절', 'bad'], [['인화 가게', '있음'], 5.1, '통과']]).map((l, i) => ({ ...l, cells: [...l.cells, i ? '있음' : '없음'] })) }],
     },
     {

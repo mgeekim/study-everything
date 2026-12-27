@@ -38,7 +38,12 @@ export const review = {
       kind: '개념', short: '값에 안 보임', title: '맞게 돌아가지만 위험한 코드가 있습니다',
       body: ['테스트는 나온 값만 봅니다. 요금을 맞게 돌려주면서 카드 번호를 로그에 적어도, 비밀번호를 코드에 박아 두어도, 남의 주차 기록을 볼 수 있게 열어 두어도 통과합니다. 이런 것은 <strong>읽는 사람</strong>이 찾아야 합니다.', '특히 밖에서 들어온 글을 그대로 명령에 이어 붙이는 코드를 봅니다. 차 번호 칸에 명령을 적어 넣는 공격이 됩니다. 또 오류를 <strong>조용히 삼키는 코드</strong>도 흔합니다. 요금 계산이 실패했는데 0원으로 처리하고 넘어가면 아무도 모릅니다.'],
       ...READ, packets: [give('AI 에이전트', '코드 변경', 0, '코드'), give('코드 변경', '동료', 1.4, '코드')], notes: [say('동료', 2.6, '여기 이상해요')],
-      code: "try {\n  return fee(min);\n} catch {\n  return 0; // 실패해도 0원\n}",
+      code: {
+        JavaScript: "try {\n  return fee(min);\n} catch {\n  return 0; // 실패해도 0원\n}",
+        Python: 'try:\n  return fee(m)\nexcept Exception:\n  return 0  # 실패해도 0원',
+        Java: 'try {\n  return fee(min);\n} catch (Exception e) {\n  return 0; // 실패해도 0원\n}',
+        Kotlin: 'return try {\n  fee(min)\n} catch (e: Exception) {\n  0 // 실패해도 0원\n}',
+      },
       cards: [{ title: '테스트로는 안 보이는 것', lines: marked([['오류를 삼킴', 2.7, '위험', 'bad'], ['카드 번호를 로그에 적음', 3.1, '위험', 'bad'], ['누구인지 확인하지 않음', 3.5, '위험', 'bad']]) }],
     },
     {

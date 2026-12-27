@@ -32,7 +32,12 @@ export const task = {
       kind: '해결', short: '확인할 방법', title: '결과를 스스로 볼 수 있게 해 줍니다',
       body: ['문자 기능은 진짜로 보내 봐야 맞는지 알 수 있습니다. 그렇다고 고칠 때마다 회원에게 문자를 보낼 수는 없습니다. 민지는 <strong>보내는 척하고 화면에 적기만 하는</strong> 가짜 문자를 만들어 주었습니다. 따로 “진짜”라고 켜지 않으면 늘 가짜로 돕니다.', '이제 에이전트는 한 번 돌려 보고 누구에게 무슨 글이 나가는지 읽습니다. 면제된 영수가 보이면 <strong>민지가 말하기 전에 스스로 고칩니다</strong>. 이런 방법이 없으면 틀릴 때마다 민지가 눌러 보고 알려 주어야 합니다. 화면을 고치는 일이라면 화면을 찍어 보게 해 줍니다.'],
       ...line('민지', '에이전트', '가짜 문자'), packets: [call('민지', '에이전트', 0, '영수는 빼고'), call('에이전트', '가짜 문자', 1.2, '돌려 보기'), back('가짜 문자', '에이전트', 2.3, '영수, 지우'), call('에이전트', '가짜 문자', 4, '고쳐 다시'), back('가짜 문자', '에이전트', 5.1, '지우')], notes: [say('에이전트', 3.3, '영수가 있네', 4)],
-      code: "const send = process.env.SMS === 'real'\n  ? sendText\n  : (to, msg) => console.log(to, msg);",
+      code: {
+        JavaScript: "const send = process.env.SMS === 'real'\n  ? sendText\n  : (to, msg) => console.log(to, msg);",
+        Python: "real = os.environ.get('SMS') == 'real'\nsend = send_text if real else print",
+        Java: 'BiConsumer<String, String> send =\n  "real".equals(System.getenv("SMS"))\n    ? this::sendText\n    : (to, msg) -> System.out\n        .println(to + " " + msg);',
+        Kotlin: 'val send: (String, String) -> Unit =\n  if (System.getenv("SMS") == "real")\n    ::sendText\n  else { to, msg ->\n    println("$to $msg") }',
+      },
       cards: [{ title: '문자를 받을 사람', cols: ['번째', '화면에 나온 이름'], lines: timeline([[['1', '영수, 지우'], 3.3, '면제인데', 'bad'], [['2', '지우'], 6.1, '맞음']]) }],
     },
     {

@@ -25,7 +25,12 @@ export const queue = {
         ...film('', [0, -96], [[0, '31 17 45 12 - -'], [0.6, '31+ 17 45 12 - -'], [1.3, '- 17 45 12 - -'], [2.4, '- 17 45 12 58 -'], [3.5, '- 17+ 45 12 58 -'], [4.2, '- - 45 12 58 -']]),
         ...film('줄의 앞과 뒤', [0, 0], [[0, '앞? - - 뒤 - -'], [1.6, '- 앞? - 뒤 - -'], [2.6, '- 앞? - - 뒤 -'], [4.5, '- - 앞? - 뒤 -']]),
       ],
-      code: 'from collections import deque\nline = deque([31, 17, 45, 12])\nline.popleft()   # 31\nline.append(58)\nline.popleft()   # 17',
+      code: {
+        Python: 'from collections import deque\nline = deque([31, 17, 45, 12])\nline.popleft()   # 31\nline.append(58)\nline.popleft()   # 17',
+        JavaScript: '// 양 끝이 가벼운 큐는 따로 없다\nconst line = [31, 17, 45, 12];\nline.shift();  // 31\nline.push(58);\nline.shift();  // 17',
+        Java: 'var line = new ArrayDeque<>(\n  List.of(31, 17, 45, 12));\nline.removeFirst(); // 31\nline.addLast(58);\nline.removeFirst(); // 17',
+        Kotlin: 'val line =\n  ArrayDeque(listOf(31, 17, 45, 12))\nline.removeFirst() // 31\nline.addLast(58)\nline.removeFirst() // 17',
+      },
     },
     {
       kind: '개념', short: '스택', title: '마지막에 넣은 것이 먼저 나옵니다',
@@ -34,13 +39,23 @@ export const queue = {
         ...film('트럭', [0, -270], [[0, '- - -'], [0.4, '셋째 - -'], [1, '셋째 둘째 -'], [1.6, '셋째 둘째 첫째'], [2.4, '셋째 둘째 첫째?'], [3, '셋째 둘째 -'], [3.6, '셋째 둘째? -'], [4.2, '셋째 - -'], [4.8, '셋째? - -'], [5.4, '- - -']], { stack: true }),
         ...film('내린 짐', [-62, 0], [[0, '- - -'], [3, '첫째+ - -'], [4.2, '첫째+ 둘째+ -'], [5.4, '첫째+ 둘째+ 셋째+']]),
       ],
-      code: "truck = ['셋째', '둘째', '첫째']\ntruck.pop()  # '첫째'\ntruck.pop()  # '둘째'",
+      code: {
+        Python: "truck = ['셋째', '둘째', '첫째']\ntruck.pop()  # '첫째'\ntruck.pop()  # '둘째'",
+        JavaScript: "const truck = ['셋째', '둘째', '첫째'];\ntruck.pop(); // '첫째'\ntruck.pop(); // '둘째'",
+        Java: 'var truck = new ArrayDeque<String>();\ntruck.push("셋째");\ntruck.push("둘째");\ntruck.push("첫째");\ntruck.pop(); // "첫째"\ntruck.pop(); // "둘째"',
+        Kotlin: 'val truck =\n  ArrayDeque(listOf("셋째", "둘째", "첫째"))\ntruck.removeLast() // "첫째"\ntruck.removeLast() // "둘째"',
+      },
     },
     {
       kind: '개념', short: '돌아올 자리', title: '함수가 함수를 부를 때도 쌓습니다',
       body: ['프로그램은 함수가 다른 함수를 부를 때마다 “어디까지 하다가 불렀는지”를 적어 위에 쌓습니다. 그림에서는 분류하던 중에 무게 재기를 부릅니다. 무게 재기가 끝나면 맨 위를 치우고, <strong>그 바로 아래</strong>에 적힌 분류로 돌아갑니다. 마지막에 부른 함수가 먼저 끝나니 스택입니다.', '이것을 <strong>콜 스택</strong>이라고 합니다. 오류가 났을 때 함수 이름이 줄줄이 나오는 것은 이 스택을 그대로 보여 준 것입니다. 함수가 끝나지 않고 자꾸 다른 함수를 부르면 층이 끝없이 높아집니다. 그래서 언어마다 높이에 한도가 있고, 넘으면 오류를 냅니다.'],
       things: {}, trays: film('콜 스택', [0, 0], [[0, '하루일 - -'], [0.8, '하루일 분류 -'], [1.8, '하루일 분류 무게재기?'], [3.2, '하루일 분류+ -'], [4.4, '하루일+ - -']], { stack: true }),
-      code: "def weigh(box): return box['kg']\ndef sort_box(box):       # 분류\n    kg = weigh(box)      # 무게재기\n    return '대형' if kg > 20 else '소형'\nsort_box({'kg': 25})  # 하루일",
+      code: {
+        Python: "def weigh(box): return box['kg']\ndef sort_box(box):       # 분류\n    kg = weigh(box)      # 무게재기\n    return '대형' if kg > 20 else '소형'\nsort_box({'kg': 25})  # 하루일",
+        JavaScript: "const weigh = (box) => box.kg;\nfunction sortBox(box) {  // 분류\n  const kg = weigh(box); // 무게재기\n  return kg > 20 ? '대형' : '소형';\n}\nsortBox({ kg: 25 });     // 하루일",
+        Java: 'int weigh(Box box) { return box.kg(); }\nString sortBox(Box box) { // 분류\n  int kg = weigh(box);    // 무게재기\n  return kg > 20 ? "대형" : "소형";\n}\nsortBox(new Box(25));     // 하루일',
+        Kotlin: 'fun weigh(box: Box) = box.kg\nfun sortBox(box: Box): String { // 분류\n  val kg = weigh(box)       // 무게재기\n  return if (kg > 20) "대형" else "소형"\n}\nsortBox(Box(kg = 25))       // 하루일',
+      },
       cards: [{ title: '돌아가는 곳', cols: ['끝난 함수', '답', '돌아갈 곳'], lines: timeline([[['무게재기', '25', '분류'], 3.2], [['분류', '대형', '하루일'], 4.4]]) }],
     },
     {
@@ -53,7 +68,11 @@ export const queue = {
       kind: '해결', short: '힙', title: '급한 것이 위로 올라가게 둡니다',
       body: ['상자를 한 줄로 다 세우지 않고 층층이 놓습니다. 지킬 규칙은 하나입니다. <strong>위 상자가 바로 아래 두 상자보다 급하거나 같으면</strong> 됩니다. 이렇게 놓은 것이 <strong>힙</strong>입니다. 옆에 있는 상자끼리는 순서가 뒤섞여도 괜찮습니다. 그래도 맨 위는 언제나 가장 급한 상자입니다.', '10시 상자가 오면 맨 아래 빈자리에 놓고 바로 위와 견줍니다. 14시보다 급하니 자리를 바꾸고, 12시보다도 급하니 또 바꿉니다. 두 번 만에 맨 위에 닿았습니다. 17시와 19시 상자는 <strong>건드리지 않았습니다</strong>.'],
       ...net(SPOTS, LINKS, [[0, '12시 14시 19시 17시 -'], [0.5, '12시 14시 19시 17시 10시?'], [1.5, '12시 14시? 19시 17시 10시?'], [2.3, '12시 10시? 19시 17시 14시'], [3.3, '12시? 10시? 19시 17시 14시'], [4.1, '10시+ 12시 19시 17시 14시']]),
-      code: 'from heapq import heappush\nboxes = [12, 14, 19, 17]\nheappush(boxes, 10)\nboxes[0]  # 10',
+      code: {
+        Python: 'from heapq import heappush\nboxes = [12, 14, 19, 17]\nheappush(boxes, 10)\nboxes[0]  # 10',
+        Java: 'var boxes = new PriorityQueue<>(\n  List.of(12, 14, 19, 17));\nboxes.add(10);\nboxes.peek(); // 10',
+        Kotlin: 'val boxes = PriorityQueue(\n  listOf(12, 14, 19, 17))\nboxes.add(10)\nboxes.peek() // 10',
+      },
       cards: [{ title: '10시 상자가 오르는 길', cols: ['위 상자', '한 일'], lines: timeline([[['14시', '바꿈'], 2.3], [['12시', '바꿈'], 4.1, '맨 위']]) }],
     },
     {

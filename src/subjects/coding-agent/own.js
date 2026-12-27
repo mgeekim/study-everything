@@ -25,7 +25,12 @@ export const own = {
       kind: '개념', short: '고쳐 보기', title: '값 하나를 바꾸고 결과를 맞혀 봅니다',
       body: ['읽기만 하면 다 안 것 같은 기분이 듭니다. 정말 아는지 보려면 <strong>작게 고쳐 보면</strong> 됩니다. 민지는 알리는 때를 사흘에서 이레로 잠깐 바꿔 보기로 하고, 돌리기 전에 먼저 맞혀 봅니다. “닷새 밀린 지우는 빠지겠지. 시험도 하나 깨질 거야.” 그리고 돌려 봅니다.', '맞히면 이해한 것입니다. 틀렸다면 <strong>모르던 곳을 찾은 것</strong>이니 그 자리를 다시 읽습니다. 모든 줄을 이렇게 볼 필요는 없습니다. 돈과 회원 정보에 닿는 곳, 앞으로 자주 고칠 곳만 해 봅니다. 다 보았으면 원래대로 되돌립니다.'],
       ...line('민지', '테스트'), packets: [call('민지', '테스트', 1.2, '이레로'), back('테스트', '민지', 2.6, '1개 실패')], notes: [say('민지', 0.2, '깨질 거야', 1.2), say('민지', 3.7, '맞혔다')],
-      code: 'export const late = (days) =>\n  days >= 3; // 7로 바꾸면?',
+      code: {
+        JavaScript: 'export const late = (days) =>\n  days >= 3; // 7로 바꾸면?',
+        Python: 'def late(days):\n  return days >= 3  # 7로 바꾸면?',
+        Java: 'static boolean late(int days) {\n  return days >= 3; // 7로 바꾸면?\n}',
+        Kotlin: 'fun late(days: Int) =\n  days >= 3 // 7로 바꾸면?',
+      },
       cards: [{ title: '이레로 바꾸면', cols: ['물음', '짐작', '결과'], lines: [['지우(5일)는?', '빠짐', '빠짐'], ['시험은?', '깨짐', '깨짐']].map(([a, b, c], i) => ({ cells: [a, b, ''], at: 0.3 + i * 0.3, state: 'checking', then: [{ at: 3.6, cells: [a, b, c], state: 'new', note: '맞힘' }] })) }],
     },
     {

@@ -20,7 +20,12 @@ export const tell = {
       body: ['알림, 주방 화면, 적립이 주문에게 “준비되면 불러 주세요”라고 <strong>미리 신청</strong>합니다. 주문은 신청한 쪽을 목록에 적어 두었다가, 음료가 준비되면 목록을 돌며 모두에게 알립니다. 소식을 기다리며 지켜보는 쪽을 <strong>옵서버</strong>(관찰자)라고 하고, 이 패턴의 이름이 되었습니다.', '소식이 필요한 곳이 더 생겨도 그쪽에서 신청만 하면 되고, 주문 코드는 그대로입니다. 다만 화면을 닫을 때 신청을 취소하지 않으면 주문은 없어진 화면도 계속 부릅니다. 소식을 받을 곳이 늘 하나라면 직접 부르는 편이 분명합니다.'],
       ...READY, packets: ['알림', '주방 화면', '적립'].flatMap((n, i) => [call(n, '주문', i * 0.4, '신청'), call('주문', n, 3.4 + i * 0.4, '준비됨')]), notes: [say('주문', 2.5, '음료 준비됨')],
       cards: [{ title: '주문이 가진 목록', cols: ['신청한 쪽'], lines: ['알림', '주방 화면', '적립'].map((n, i) => ({ cells: [n], at: 1 + i * 0.4, note: '기다림', then: [{ at: 4.4 + i * 0.4, state: 'new', note: '소식 받음' }] })) }],
-      code: 'const list: (() => void)[] = [];\nfunction onReady(f: () => void) {\n  list.push(f); // 신청\n}\nlist.forEach((f) => f()); // 준비되면',
+      code: {
+        TypeScript: 'const list: (() => void)[] = [];\nfunction onReady(f: () => void) {\n  list.push(f); // 신청\n}\nlist.forEach((f) => f()); // 준비되면',
+        Python: 'listeners = []\ndef on_ready(f):\n  listeners.append(f)  # 신청\n\nfor f in listeners: f()  # 준비되면',
+        Java: 'List<Runnable> list =\n  new ArrayList<>();\nvoid onReady(Runnable f) {\n  list.add(f); // 신청\n}\nlist.forEach(Runnable::run); // 준비되면',
+        Kotlin: 'val list = mutableListOf<() -> Unit>()\nfun onReady(f: () -> Unit) {\n  list.add(f) // 신청\n}\nlist.forEach { f -> f() } // 준비되면',
+      },
     },
     {
       kind: '개념', short: '중재자', title: '서로 말하지 않고 가운데에 말합니다',
@@ -40,7 +45,12 @@ export const tell = {
       kind: '해결', short: '책임 연쇄', title: '할 수 있는 사람이 나올 때까지 넘깁니다',
       body: ['이번에는 직원, 점장, 본사를 한 줄로 세우고 저마다 자기가 돌려줄 수 있는 금액만 알게 합니다. 민지가 직원에게 3만 원을 환불해 달라고 하면, 직원은 자기 금액을 넘으니 직접 점장에게 넘깁니다. 점장은 5만 원까지 되니 “됩니다”라고 답하고, 본사까지는 가지 않습니다. 이렇게 <strong>자기가 할 수 없으면 다음으로 넘기는 것</strong>이 <strong>책임 연쇄</strong>입니다.', '민지는 첫 사람에게만 말하면 되고, 누가 처리할지 몰라도 됩니다. 줄에 새 사람을 끼우거나 순서를 바꾸기도 쉽습니다. 대신 아무도 처리하지 못한 채 끝날 수 있으니, 맨 끝 사람은 “거절”이라도 꼭 답하게 합니다. 누가 할지 처음부터 정해져 있다면 그 사람을 바로 부릅니다.'],
       ...line('민지', '직원', '점장', '본사'), packets: [...pass(['민지', '직원', '점장'], 0, '3만 원'), back('점장', '직원', 3.4, '됩니다'), back('직원', '민지', 4.6, '됩니다')], notes: [say('직원', 1, '5천 원까지', 2.2), say('점장', 2.2, '5만 원까지')], off: { queue: 2.2 }, // 본사까지 가지 않는다
-      code: "refund(won: number): string {\n  if (won <= this.max) return '됩니다';\n  if (!this.next) return '거절';\n  return this.next.refund(won);\n}",
+      code: {
+        TypeScript: "refund(won: number): string {\n  if (won <= this.max) return '됩니다';\n  if (!this.next) return '거절';\n  return this.next.refund(won);\n}",
+        Python: "def refund(self, won):\n  if won <= self.max: return '됩니다'\n  if not self.next: return '거절'\n  return self.next.refund(won)",
+        Java: 'String refund(int won) {\n  if (won <= max) return "됩니다";\n  if (next == null) return "거절";\n  return next.refund(won);\n}',
+        Kotlin: 'fun refund(won: Int): String {\n  if (won <= max) return "됩니다"\n  return next?.refund(won) ?: "거절"\n}',
+      },
     },
     {
       kind: '개념', short: '이터레이터', title: '속을 모르고도 하나씩 꺼냅니다',
@@ -53,21 +63,36 @@ export const tell = {
       kind: '개념', short: '메멘토', title: '속은 감춘 채 지금 모습을 맡깁니다',
       body: ['민지가 장바구니를 이것저것 바꾸다가 “아까 그대로 해 주세요”라고 합니다. 그러려면 아까의 모습을 저장해 두어야 합니다. 그런데 다른 객체가 장바구니의 속을 꺼내 적으면 감춰 둔 것까지 드러납니다. 그래서 <strong>장바구니가 스스로</strong> 자기 모습을 적어 봉투에 넣고 봉합니다. 이 봉투가 <strong>메멘토</strong>입니다.', '보관함은 봉투를 맡아 둘 뿐 <strong>열어 보지 않습니다</strong>. 봉투를 돌려받은 장바구니가 직접 열어 그때 모습으로 돌아갑니다. 커맨드의 되돌리기는 한 일을 하나씩 거꾸로 하고, 메멘토는 예전 모습을 통째로 되살립니다. 담긴 것이 아주 많으면 저장할 때마다 메모리도 많이 듭니다.'],
       legend: { write: '봉투' }, ...line('장바구니', '보관함'), packets: [give('장바구니', '보관함', 0.3, '아까 모습'), give('보관함', '장바구니', 3.6, '아까 모습')], notes: [say('보관함', 1.4, '열지 않음', 3.6), say('장바구니', 2.2, '홍차로 바꿈', 3.5), say('장바구니', 4.7, '아까 그대로')],
-      code: 'save(): Memento {\n  return new Memento([...this.items]);\n}\nrestore(m: Memento) {\n  this.items = [...m.items];\n}',
+      code: {
+        TypeScript: 'save(): Memento {\n  return new Memento([...this.items]);\n}\nrestore(m: Memento) {\n  this.items = [...m.items];\n}',
+        Python: 'def save(self):\n  return Memento(list(self.items))\n\ndef restore(self, m):\n  self.items = list(m.items)',
+        Java: 'Memento save() {\n  return new Memento(\n    List.copyOf(items));\n}\nvoid restore(Memento m) {\n  items = new ArrayList<>(m.items());\n}',
+        Kotlin: 'fun save() = Memento(items.toList())\n\nfun restore(m: Memento) {\n  items = m.items.toMutableList()\n}',
+      },
       cards: [{ title: '어디에 무엇이 들었나', cols: ['곳', '든 것'], lines: [{ cells: ['장바구니', '라테, 쿠키'], then: [{ at: 2.2, state: 'checking', cells: ['장바구니', '홍차'], note: '바꿈' }, { at: 4.6, state: 'new', cells: ['장바구니', '라테, 쿠키'], note: '되돌림' }] }, { cells: ['봉투', '라테, 쿠키'], at: 0.3, note: '그대로' }] }],
     },
     {
       kind: '개념', short: '비지터', title: '새 일이 물건을 찾아다닙니다',
       body: ['포장비 계산, 세금 계산처럼 라테와 쿠키로 할 일이 자꾸 늘어납니다. 그때마다 라테와 쿠키의 코드에 더하면 상관없는 계산으로 가득 찹니다. 그래서 포장비 계산이라는 <strong>일 하나를 따로 객체로</strong> 만들어 물건마다 들르게 합니다. 이것이 <strong>비지터</strong>, 곧 방문자입니다.', '주문이 라테에게 포장비 계산을 받아들이라고(<code>accept</code>) 합니다. 그러면 라테는 포장비 계산에게 “음료예요”(<code>drink</code>)라고 알려 컵값을 더하게 합니다. 쿠키는 “과자예요”(<code>snack</code>)라고 알려 봉투값을 더하게 합니다. 세금 계산은 객체를 하나 더 만들면 되고 라테와 쿠키는 그대로입니다. 거꾸로 샌드위치 같은 새 종류가 생기면 계산 객체를 모두 고쳐야 합니다.'],
       ...place({ '포장비 계산': [-290, -290], 라테: [-290, 0], 쿠키: [0, -290], 주문: [0, 0] }, ['주문', '라테'], ['주문', '쿠키'], ['라테', '포장비 계산'], ['쿠키', '포장비 계산']), packets: [call('주문', '라테', 0, 'accept'), call('라테', '포장비 계산', 1.2, '음료예요'), call('주문', '쿠키', 2.8, 'accept'), call('쿠키', '포장비 계산', 4, '과자예요')],
-      code: 'class Packing implements Visitor {\n  won = 0;\n  drink() { this.won += 300; } // 컵\n  snack() { this.won += 100; } // 봉투\n}\nitems.forEach((x) => x.accept(pack));',
+      code: {
+        TypeScript: 'class Packing implements Visitor {\n  won = 0;\n  drink() { this.won += 300; } // 컵\n  snack() { this.won += 100; } // 봉투\n}\nitems.forEach((x) => x.accept(pack));',
+        Python: 'class Packing:\n  won = 0\n  def drink(self): self.won += 300\n  def snack(self): self.won += 100\n\nfor x in items: x.accept(pack)',
+        Java: 'class Packing implements Visitor {\n  int won = 0;\n  public void drink() { won += 300; }\n  public void snack() { won += 100; }\n}\nitems.forEach(x -> x.accept(pack));',
+        Kotlin: 'class Packing : Visitor {\n  var won = 0\n  override fun drink() { won += 300 }\n  override fun snack() { won += 100 }\n}\nitems.forEach { it.accept(pack) }',
+      },
       cards: [{ title: '포장비 (예)', cols: ['찾아간 곳', '더한 값', '합'], lines: timeline([[['라테', '300원', '300원'], 2.2], [['쿠키', '100원', '400원'], 5]]) }],
     },
     {
       kind: '개념', short: '인터프리터', title: '작은 말의 규칙을 객체로 짭니다',
       body: ['사장님이 “아침 그리고 단골이면 할인”처럼 할인 조건을 직접 적고 싶어 합니다. 앱은 이 말을 “아침?”, “단골?”, “그리고”로 나누어 <strong>낱말마다 객체를 하나씩</strong> 만들고 서로 잇습니다. “그리고”는 양쪽에 차례로 물어, 둘 다 “네”일 때만 “네”라고 답합니다. 이렇게 작은 말의 뜻을 풀어내는 것이 <strong>인터프리터</strong>, 곧 해석기입니다.', '큰 것이 작은 것에게 물어 답을 모으는 모양은 컴포지트와 같습니다. “또는”이라는 낱말이 필요하면 객체를 하나 더하면 됩니다. 하지만 말의 규칙이 복잡해지면 객체가 너무 많아집니다. 앱에서 직접 만들 일은 드물고, 보통은 이미 있는 도구를 씁니다.'],
       ...place({ 그리고: [0, 0], '아침?': [-290, 0], '단골?': [0, -290] }, ['그리고', '아침?'], ['그리고', '단골?']), packets: [call('그리고', '아침?', 0, '맞나요?'), back('아침?', '그리고', 1.2, '네'), call('그리고', '단골?', 2.5, '맞나요?'), back('단골?', '그리고', 3.7, '네')], notes: [say('그리고', 4.7, '둘 다 네, 할인')],
-      code: 'type Rule = (o: Order) => boolean;\n// 자바스크립트에서는 함수도 객체입니다\nconst and = (a: Rule, b: Rule): Rule =>\n  (o) => a(o) && b(o);\nconst rule = and(isMorning, isRegular);',
+      code: {
+        TypeScript: 'type Rule = (o: Order) => boolean;\n// 자바스크립트에서는 함수도 객체입니다\nconst and = (a: Rule, b: Rule): Rule =>\n  (o) => a(o) && b(o);\nconst rule = and(isMorning, isRegular);',
+        Python: '# 파이썬에서는 함수도 객체입니다\ndef both(a, b):\n  return lambda o: a(o) and b(o)\n\nrule = both(is_morning, is_regular)',
+        Java: 'interface Rule { boolean ok(Order o); }\n// 자바에서는 람다도 객체입니다\nRule and(Rule a, Rule b) {\n  return o -> a.ok(o) && b.ok(o);\n}\nRule rule = and(isMorning, isRegular);',
+        Kotlin: 'typealias Rule = (Order) -> Boolean\n// 코틀린에서는 함수도 객체입니다\nfun and(a: Rule, b: Rule): Rule =\n  { o -> a(o) && b(o) }\nval rule = and(isMorning, isRegular)',
+      },
     },
     {
       kind: '요약', short: '정리', title: '서로 덜 알수록 고치기 쉽습니다',

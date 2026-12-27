@@ -23,7 +23,12 @@ export const graph = {
       kind: '개념', short: '그래프', title: '점과 선으로 적습니다',
       body: ['센터는 점으로, 도로는 점과 점을 잇는 선으로 나타냅니다. 이렇게 점과 선으로 된 자료구조가 <strong>그래프</strong>입니다. 점을 <strong>노드</strong>, 선을 <strong>간선</strong>이라고 합니다. 트리도 그래프의 한 가지입니다. 막대그래프 같은 그림과는 이름만 같습니다.', '컴퓨터에는 그림 대신 <strong>센터마다 바로 갈 수 있는 곳</strong>을 적어 둡니다. 가 센터에는 나와 다, 다 센터에는 라와 마를 적습니다. 도로가 몇 안 되는 지도라면 이 방법이 자리를 적게 씁니다. 한쪽으로만 가는 선인지, 양쪽으로 오가는 선인지도 정해야 합니다. 여기서는 한쪽입니다.'],
       ...net(SPOTS, ROADS, [[0, NAMES], [0.5, '가? 나+ 다+ 라 마 바'], [1.7, '가 나? 다 라+ 마 바'], [2.9, '가 나 다? 라+ 마+ 바'], [4.1, '가 나 다 라? 마 바+'], [5.3, '가 나 다 라 마? 바+']]),
-      code: "roads = {'가': ['나', '다'],\n         '나': ['라'],\n         '다': ['라', '마'],\n         '라': ['바'],\n         '마': ['바'], '바': []}",
+      code: {
+        Python: "roads = {'가': ['나', '다'],\n         '나': ['라'],\n         '다': ['라', '마'],\n         '라': ['바'],\n         '마': ['바'], '바': []}",
+        JavaScript: "const roads = {\n  가: ['나', '다'], 나: ['라'],\n  다: ['라', '마'], 라: ['바'],\n  마: ['바'], 바: [] };",
+        Java: 'var roads = Map.of(\n  "가", List.of("나", "다"),\n  "나", List.of("라"),\n  "다", List.of("라", "마"),\n  "라", List.of("바"),\n  "마", List.of("바"),\n  "바", List.<String>of());',
+        Kotlin: 'val roads = mapOf(\n  "가" to listOf("나", "다"),\n  "나" to listOf("라"),\n  "다" to listOf("라", "마"),\n  "라" to listOf("바"),\n  "마" to listOf("바"), "바" to listOf())',
+      },
     },
     {
       kind: '개념', short: '가까운 순서', title: '한 걸음 거리부터 차례로 퍼집니다',
@@ -45,7 +50,12 @@ export const graph = {
       legend, ...place({ '가 센터': [70, 70], '나 센터': [-290, 0], '다 센터': [0, -290] }, ['가 센터', '나 센터'], ['나 센터', '다 센터'], ['다 센터', '가 센터']),
       packets: [call('가 센터', '나 센터', 0.4, '나로'), call('나 센터', '다 센터', 1.8, '다로'), { ...call('다 센터', '가 센터', 3.4, '가로?'), stop: 0.4 }],
       notes: [say('가 센터', 4, '이미 온 곳', undefined, 'bad')],
-      code: "seen = set()\ndef visit(x):\n    if x in seen: return  # 이미 온 곳\n    seen.add(x)\n    for y in roads[x]: visit(y)",
+      code: {
+        Python: "seen = set()\ndef visit(x):\n    if x in seen: return  # 이미 온 곳\n    seen.add(x)\n    for y in roads[x]: visit(y)",
+        JavaScript: 'const seen = new Set();\nfunction visit(x) {\n  if (seen.has(x)) return; // 이미 온 곳\n  seen.add(x);\n  for (const y of roads[x]) visit(y);\n}',
+        Java: 'Set<String> seen = new HashSet<>();\nvoid visit(String x) {\n  if (!seen.add(x)) return; // 이미 온 곳\n  for (var y : roads.get(x)) visit(y);\n}',
+        Kotlin: 'val seen = mutableSetOf<String>()\nfun visit(x: String) {\n  if (x in seen) return // 이미 온 곳\n  seen.add(x)\n  for (y in roads.getValue(x)) visit(y)\n}',
+      },
       trays: film('온 곳(집합)', [-60, 320], [[0, '가+ - -'], [1.4, '가+ 나+ -'], [2.8, '가+ 나+ 다+'], [4, '가? 나+ 다+']]),
     },
     {

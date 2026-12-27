@@ -16,7 +16,12 @@ export const why = {
       kind: '문제', short: '하나씩 뒤지기', title: '맞는 상자가 나올 때까지 봅니다',
       body: ['민지는 택배 분류 센터에서 일합니다. 손님이 전화해 “송장 62번 상자가 어디 있나요?”라고 묻습니다. <strong>송장 번호</strong>는 상자마다 붙은 번호입니다. 실제로는 훨씬 길지만 여기서는 두 자리만 씁니다.', '상자는 들어온 대로 놓여 있어서, 62번이 어디 있는지 알려 주는 것이 없습니다. 민지는 맨 앞부터 번호를 하나씩 읽습니다. <strong>일곱 번째</strong>에서야 62번을 찾았습니다. 앞의 여섯 개를 읽은 일은 헛수고였습니다.'],
       things: {}, trays: film('들어온 대로 놓은 상자', [0, 0], scan(BOXES, [0, 1, 2, 3, 4, 5, 6])),
-      code: 'def find(boxes, want):\n    for i, box in enumerate(boxes):\n        if box == want:\n            return i',
+      code: {
+        Python: 'def find(boxes, want):\n    for i, box in enumerate(boxes):\n        if box == want:\n            return i',
+        JavaScript: 'function find(boxes, want) {\n  const n = boxes.length;\n  for (let i = 0; i < n; i++)\n    if (boxes[i] === want) return i;\n}',
+        Java: 'int find(int[] boxes, int want) {\n  int n = boxes.length;\n  for (int i = 0; i < n; i++)\n    if (boxes[i] == want) return i;\n  return -1; // 없음\n}',
+        Kotlin: 'fun find(boxes: List<Int>,\n    want: Int): Int? {\n  for ((i, box) in boxes.withIndex())\n    if (box == want) return i\n  return null // 없음\n}',
+      },
       cards: [{ title: '62번 찾기', lines: [tally(['읽은 상자', '0개'], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [0.4 + (n - 1) * 0.6, ['읽은 상자', `${n}개`], n === 7 ? '찾음' : '아님', n === 7 ? 'new' : 'checking']))] }],
     },
     {

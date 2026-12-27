@@ -17,7 +17,12 @@ export const why = {
         { label: '주문 앱의 파일', at: [0, 0], lines: FILES.map((n, i) => ({ cells: [n], then: [{ at: 1.2 + i * 0.6, state: 'bad' }] })) },
         { label: '새 부탁', at: [0, -190], back: true, lines: [{ cells: ['간편'], at: 0.3, state: 'new' }] },
       ],
-      code: "if (how === 'card') payCard(won);\nif (how === 'easy') payEasy(won);",
+      code: {
+        TypeScript: "if (how === 'card') payCard(won);\nif (how === 'easy') payEasy(won);",
+        Python: "if how == 'card': pay_card(won)\nif how == 'easy': pay_easy(won)",
+        Java: 'if (how.equals("card")) payCard(won);\nif (how.equals("easy")) payEasy(won);',
+        Kotlin: 'if (how == "card") payCard(won)\nif (how == "easy") payEasy(won)',
+      },
       cards: [{ title: '간편 결제를 더하려면', cols: ['파일', '고칠 내용'], lines: FILES.map((n, i) => ({ cells: [n, ['결제 방법 고르기', '돌려주는 방법 고르기', '결제 이름 적기', '방법마다 세기'][i]], then: [{ at: 1.2 + i * 0.6, state: 'bad', note: '고침' }] })) }],
     },
     {
@@ -34,7 +39,12 @@ export const why = {
       body: ['결제 방법을 떼어 놓았어도, 주문 코드가 “카드 결제야, 돈 받아”라고 콕 집어 부르면 간편 결제로 바꿀 때 주문 코드도 고쳐야 합니다. 그래서 “돈을 받는 부품은 모두 <code>pay</code>라는 이름으로 부를 수 있어야 한다”라고 약속합니다. 어떤 일을 할 수 있는지만 적은 이 약속이 <strong>인터페이스</strong>입니다.', '그림에서 주문은 두 번 모두 똑같이 <code>pay</code>를 부릅니다. 카드 결제를 간편 결제로 바꿔 끼워도 주문은 <strong>고칠 것이 없습니다</strong>. 디자인 패턴을 처음 모은 책은 이것을 “구현이 아니라 인터페이스에 맞춰 짜라”라고 적었습니다. 구현은 약속한 일을 실제로 하는 코드입니다.'],
       ...split('주문', '간편 결제', '카드 결제', [2.8], [-9, 2.5]), off: { browser: [-9, 2.8], ram: 2.5 }, packets: [call('주문', '카드 결제', 0, 'pay'), back('카드 결제', '주문', 1.3, '성공'), call('주문', '간편 결제', 3.2, 'pay'), back('간편 결제', '주문', 4.5, '성공')],
       notes: [say('간편 결제', 2.7, '바꿔 끼움', 4)],
-      code: 'interface Payment {\n  pay(won: number): boolean;\n}\nfunction order(p: Payment) {\n  return p.pay(4500);\n}',
+      code: {
+        TypeScript: 'interface Payment {\n  pay(won: number): boolean;\n}\nfunction order(p: Payment) {\n  return p.pay(4500);\n}',
+        Python: 'class Payment(Protocol):\n  def pay(self, won: int) -> bool: ...\n\ndef order(p: Payment):\n  return p.pay(4500)',
+        Java: 'interface Payment {\n  boolean pay(int won);\n}\nboolean order(Payment p) {\n  return p.pay(4500);\n}',
+        Kotlin: 'interface Payment {\n  fun pay(won: Int): Boolean\n}\nfun order(p: Payment) = p.pay(4500)',
+      },
     },
     {
       kind: '문제', short: '상속의 덫', title: '토핑 셋에 클래스가 여덟 개입니다',
@@ -49,7 +59,12 @@ export const why = {
         { label: '클래스는 네 개', at: [0, 0], lines: ['라테', '샷', '휘핑', '시럽'].map((n) => ({ cells: [n] })) },
         { label: '손님의 라테 한 잔', at: [0, -190], back: true, lines: [{ cells: ['라테'], at: 0, state: 'new' }, { cells: ['샷'], at: 0.8, state: 'new' }, { cells: ['휘핑'], at: 1.6, state: 'new', then: [{ at: 3.4, state: 'lost' }] }, { cells: ['시럽'], at: 2.4, state: 'new' }] },
       ],
-      code: 'latte.add(shot);\nlatte.add(whip);\nlatte.add(syrup);\nlatte.remove(whip); // 휘핑만 뺍니다',
+      code: {
+        TypeScript: 'latte.add(shot);\nlatte.add(whip);\nlatte.add(syrup);\nlatte.remove(whip); // 휘핑만 뺍니다',
+        Python: 'latte.add(shot)\nlatte.add(whip)\nlatte.add(syrup)\nlatte.remove(whip)  # 휘핑만 뺍니다',
+        Java: 'latte.add(shot);\nlatte.add(whip);\nlatte.add(syrup);\nlatte.remove(whip); // 휘핑만 뺍니다',
+        Kotlin: 'latte.add(shot)\nlatte.add(whip)\nlatte.add(syrup)\nlatte.remove(whip) // 휘핑만 뺍니다',
+      },
       cards: [{ title: '라테 한 잔에 일어난 일', cols: ['손님의 말', '새 클래스'], lines: timeline([[['샷 추가요', '없음'], 0.8, '넣음'], [['휘핑도요', '없음'], 1.6, '넣음'], [['시럽도요', '없음'], 2.4, '넣음'], [['휘핑은 빼 주세요', '없음'], 3.4, '뺌', 'checking']]) }],
     },
     {
@@ -66,10 +81,15 @@ export const why = {
     },
     {
       kind: '개념', short: '모양은 여럿', title: '베껴 쓰는 코드가 아닙니다',
-      body: ['패턴은 붙여 넣는 코드가 아니라 <strong>생각의 틀</strong>입니다. 같은 패턴도 언어와 상황에 따라 모양이 다릅니다. 그림의 주문은 할인을 직접 계산하지 않고, 할인 부품에 값을 건네 깎인 값을 받습니다. 이렇게 계산하는 방법을 부품으로 떼어 바꿔 끼우는 패턴이 <strong>전략</strong>입니다.', '1994년의 책은 이런 부품을 클래스로 만들었습니다. 타입스크립트에서는 함수 하나면 충분할 때가 많습니다. 그림에서 할인 객체를 할인 함수로 바꿔 끼워도 주문이 건네는 값과 받는 답은 똑같습니다. 그러니 둘 다 전략입니다. 책의 그림과 다르게 생겼다고 틀린 것이 아닙니다.'],
+      body: ['패턴은 붙여 넣는 코드가 아니라 <strong>생각의 틀</strong>입니다. 같은 패턴도 언어와 상황에 따라 모양이 다릅니다. 그림의 주문은 할인을 직접 계산하지 않고, 할인 부품에 값을 건네 깎인 값을 받습니다. 이렇게 계산하는 방법을 부품으로 떼어 바꿔 끼우는 패턴이 <strong>전략</strong>입니다.', '1994년의 책은 이런 부품을 클래스로 만들었습니다. 요즘 언어에서는 함수 하나면 충분할 때가 많습니다. 그림에서 할인 객체를 할인 함수로 바꿔 끼워도 주문이 건네는 값과 받는 답은 똑같습니다. 그러니 둘 다 전략입니다. 책의 그림과 다르게 생겼다고 틀린 것이 아닙니다.'],
       ...split('주문', '할인 함수', '할인 객체', [2.8], [-9, 2.5]), off: { browser: [-9, 2.8], ram: 2.5 }, packets: [call('주문', '할인 객체', 0, '4500원'), back('할인 객체', '주문', 1.3, '4000원'), call('주문', '할인 함수', 3.2, '4500원'), back('할인 함수', '주문', 4.5, '4000원')],
       notes: [say('할인 함수', 2.7, '바꿔 끼움', 4)],
-      code: '// 할인 객체\norder.off = new MorningOff();\n// 할인 함수\norder.off = (won) => won - 500;',
+      code: {
+        TypeScript: '// 할인 객체\norder.off = new MorningOff();\n// 할인 함수\norder.off = (won) => won - 500;',
+        Python: '# 할인 객체\norder.off = MorningOff()\n# 할인 함수\norder.off = lambda won: won - 500',
+        Java: '// 할인 객체\norder.off = new MorningOff();\n// 할인 함수\norder.off = won -> won - 500;',
+        Kotlin: '// 할인 객체\norder.off = MorningOff()\n// 할인 함수\norder.off = { won -> won - 500 }',
+      },
       cards: [{ title: '주문이 받은 답', cols: ['할인 부품', '4500원을 건네면'], lines: timeline([[['할인 객체', '4000원'], 2.3], [['할인 함수', '4000원'], 5.5, '같은 답']]) }],
     },
     {

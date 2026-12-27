@@ -59,7 +59,12 @@ export const detect = {
       kind: '개념', short: '예외 감지', title: '일하다가 걸린 자리에서 압니다',
       body: ['밖에서 살피는 것 말고, <strong>일을 하던 프로그램이 스스로</strong> 이상을 알아챌 수도 있습니다. 평소의 흐름을 끊는 일을 예외라고 하고, 이것을 잡아내는 전술이 <strong>예외 감지</strong>(exception detection)입니다.', '예약 서버가 결제 회사에 물었는데 답이 없습니다. 끝없이 기다리면 그 요청이 자리를 차지합니다. 그래서 3초를 넘기면 예외로 봅니다. 이것이 <strong>타임아웃</strong>(timeout)입니다.', '조심할 것은 “답을 못 받음”이 “결제 안 됨”은 아니라는 점입니다. 결제는 됐는데 답만 사라졌을 수도 있어, <strong>같은 번호로 다시 확인</strong>해야 합니다.'],
       ...PAY, packets: [ask('server', 'gateway', 0, '7번 결제')], notes: [{ on: 'gateway', at: 1.2, text: '답이 없음', tone: 'bad' }, { on: 'server', at: 3.6, text: '3초 지남' }],
-      code: 'try {\n  await fetch(payUrl, {\n    signal: AbortSignal.timeout(3000),\n  });\n} catch (e) { // 시간이 지나면 여기로\n  checkLater(7); }',
+      code: {
+        JavaScript: 'try {\n  await fetch(payUrl, {\n    signal: AbortSignal.timeout(3000),\n  });\n} catch (e) { // 시간이 지나면 여기로\n  checkLater(7); }',
+        Python: 'try:\n  urlopen(pay_url, timeout=3)\nexcept OSError:  # 시간이 지나면 여기로\n  check_later(7)',
+        Java: 'try {\n  var call = payUrl.openConnection();\n  call.setConnectTimeout(3000);\n  call.setReadTimeout(3000);\n  call.getInputStream();\n} catch (IOException e) { // 시간이 지나면\n  checkLater(7); }',
+        Kotlin: 'try {\n  val call = payUrl.openConnection()\n  call.connectTimeout = 3000\n  call.readTimeout = 3000\n  call.getInputStream()\n} catch (e: IOException) { // 지나면 여기로\n  checkLater(7) }',
+      },
     },
     {
       kind: '요약', short: '정리', title: '무엇이 잘못될지에 따라 고릅니다',

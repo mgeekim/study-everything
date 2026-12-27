@@ -37,7 +37,12 @@ export const ci = {
       kind: '문제', short: '흔들리는 검사', title: '다시 돌리면 통과하는 테스트',
       body: ['코드는 그대로인데 어떤 때는 통과하고 어떤 때는 실패하는 테스트가 있습니다. <strong>흔들리는 테스트</strong>(flaky)라고 합니다. 현재 시각을 쓰거나, 순서에 기대거나, 바깥 서버에 진짜로 연결할 때 생깁니다.', '그대로 두면 모두가 “또 그거네” 하고 다시 누릅니다. 그러다 <strong>진짜 실패도 다시 누릅니다</strong>. 시각과 무작위 값은 정해서 넣고, 바깥 서버는 흉내로 바꿉니다. 당장 못 고치면 따로 떼어 두고 고칠 사람을 정합니다.'],
       things: {}, trays: [blocks('같은 코드, 다섯 번', [['통과', 'new'], ['통과', 'new'], ['실패', 'bad'], ['통과', 'new'], ['실패', 'bad']], { step: 0.5 })],
-      code: '// 자정 무렵에만 틀립니다\nconst now = new Date();\n// 정한 시각을 넣어 고칩니다\nconst day = new Date(\'2026-05-01\');',
+      code: {
+        JavaScript: '// 자정 무렵에만 틀립니다\nconst now = new Date();\n// 정한 시각을 넣어 고칩니다\nconst day = new Date(\'2026-05-01\');',
+        Python: '# 자정 무렵에만 틀립니다\nnow = date.today()\n# 정한 시각을 넣어 고칩니다\nday = date(2026, 5, 1)',
+        Java: '// 자정 무렵에만 틀립니다\nvar now = LocalDate.now();\n// 정한 시각을 넣어 고칩니다\nvar day = LocalDate.of(2026, 5, 1);',
+        Kotlin: '// 자정 무렵에만 틀립니다\nval now = LocalDate.now()\n// 정한 시각을 넣어 고칩니다\nval day = LocalDate.of(2026, 5, 1)',
+      },
     },
     {
       kind: '개념', short: '에이전트 울타리', title: '실수해도 멀리 못 가게 합니다',

@@ -21,14 +21,24 @@ export const real = {
       kind: '개념', short: '앱에서 연결', title: '코드에서 SQL을 보냅니다',
       body: ['지금까지의 SQL은 실제로 앱의 코드가 보냅니다. 대부분의 언어에는 DB에 연결해 주는 라이브러리(<strong>드라이버</strong>)가 있습니다.', '코드는 SQL을 글자로 보내고, 결과를 목록(카드의 <code>rows</code>)으로 받습니다. 손님은 DB에 직접 닿지 않고 <strong>항상 앱을 거칩니다</strong>.', '카드의 코드는 모양을 보여 주는 예입니다. 함수 이름은 라이브러리마다 다릅니다.'],
       ...LINE, packets: [ask('customer', 'app', 0, '고객 목록'), ask('app', 'db', 1.2, 'SQL'), ...[0, 1, 2, 3].map((i) => answer('db', 'app', 2.6 + i * 0.22)), answer('app', 'customer', 4.5, '화면')],
-      code: "const rows = await db.query(\n  'SELECT * FROM customers'\n);",
+      code: {
+        JavaScript: "const rows = await db.query(\n  'SELECT * FROM customers'\n);",
+        Python: "rows = db.execute(\n  'SELECT * FROM customers'\n).fetchall()",
+        Java: 'List<Map<String, Object>> rows =\n  db.queryForList(\n    "SELECT * FROM customers");',
+        Kotlin: 'val rows = db.queryForList(\n  "SELECT * FROM customers")',
+      },
       trays: [trayOf('customers 고객', still(customers), -560)], cards: [{ title: 'rows', cols: COLS, lines: grow(customers, 3.6, 0.22) }],
     },
     {
       kind: '문제', short: '비밀번호', title: '비밀번호를 코드에 적지 않습니다',
       body: ['DB에 연결하려면 주소와 비밀번호가 필요합니다. 코드에 그대로 적으면 저장소를 볼 수 있는 <strong>모든 사람이 비밀번호를 알게 됩니다</strong>.', '그래서 값은 서버의 <strong>환경 변수</strong>에 둡니다. 프로그램을 켤 때 코드 밖에서 건네주는, 이름 붙은 값입니다. 코드에는 <code>DATABASE_URL</code> 같은 이름만 적습니다. 실수로 비밀번호를 저장소에 올렸다면 이미 누가 봤을 수 있으니, 지우는 데 그치지 말고 비밀번호를 바꿔야 합니다.'],
       things: { app: [0, 0], db: [0, -280] }, links: [['app', 'db']], packets: [ask('app', 'db', 0.4, '연결'), answer('db', 'app', 1.8, '허용')],
-      code: 'const db = connect(\n  process.env.DATABASE_URL\n);',
+      code: {
+        JavaScript: 'const db = connect(\n  process.env.DATABASE_URL\n);',
+        Python: "db = connect(\n  os.environ['DATABASE_URL']\n)",
+        Java: 'var db = connect(\n  System.getenv("DATABASE_URL")\n);',
+        Kotlin: 'val db = connect(\n  System.getenv("DATABASE_URL")\n)',
+      },
       cards: [{ title: '어디에 둘까요?', lines: [{ text: '코드 파일', then: [{ at: 0.6, state: 'bad', note: '노출됨' }] }, { text: '브라우저로 보내는 코드', then: [{ at: 1.2, state: 'bad', note: '노출됨' }] }, { text: '서버의 환경 변수', then: [{ at: 1.8, state: 'new', note: '여기' }] }] }],
     },
     {

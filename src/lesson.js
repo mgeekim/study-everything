@@ -1,4 +1,5 @@
 // 레슨 화면: 설명, 단계 막대, 버튼과 키보드
+import { codesOf, languageOf } from './code.js';
 import { $, make } from './dom.js';
 import { createStage } from './stage.js';
 import { linesAt } from './story.js';
@@ -18,7 +19,42 @@ const stage = createStage($('stage'), $('cards'), (step, t, paused) => {
 });
 
 const KEYWORDS = /\b(SELECT|FROM|WHERE|AND|OR|ORDER BY|GROUP BY|HAVING|LIMIT|LIKE|IS NULL|NOT NULL|UNIQUE|CHECK|ALTER TABLE|ADD COLUMN|GRANT|DESC|COUNT|AVG|MAX|AS|INSERT INTO|VALUES|UPDATE|SET|DELETE|CREATE TABLE|CREATE INDEX|PRIMARY KEY|REFERENCES|LEFT JOIN|JOIN|ON|INTEGER|TEXT|BEGIN|COMMIT|ROLLBACK|WORKDIR|COPY|RUN|CMD|USER|ENV|interface|oneway|service|val|override|fun|adb shell|git [a-z-]+|docker(?: compose)? [a-z]+)\b/;
-const showCode = (code) => make('pre', {}, ...code.split(KEYWORDS).map((part, i) => (i % 2 ? make('b', { textContent: part }) : part)));
+// 여러 언어로 적은 코드에서는 이름을 짓는 낱말만 굵게 한다
+const DECLARES = /\b(class|interface|typealias|def|fun|function|const|let|val|var|override)\b/;
+const showCode = (code, words = KEYWORDS) => make('pre', {}, ...code.split(words).map((part, i) => (i % 2 ? make('b', { textContent: part }) : part)));
+
+let language; // 직접 고른 언어. 그 언어가 없는 단계를 지나도 그대로 둔다
+try { language = localStorage.getItem('language'); } catch {}
+
+function showCodes(codes) {
+  const names = Object.keys(codes);
+  if (names.length < 2) return names.map((name) => showCode(codes[name]));
+  // 모든 언어를 한자리에 겹쳐 두어, 언어를 바꿔도 카드 크기와 그림이 그대로다
+  const panes = names.map((name) => Object.assign(showCode(codes[name], DECLARES), { id: `code-${name}`, role: 'tabpanel', ariaLabel: name }));
+  const tabs = names.map((name) => make('button', { id: `tab-${name}`, role: 'tab', textContent: name, onclick: () => {
+    language = name;
+    try { localStorage.setItem('language', name); } catch {}
+    select(name);
+  } }));
+  const select = (name) => names.forEach((n, i) => {
+    tabs[i].ariaSelected = n === name;
+    tabs[i].tabIndex = n === name ? 0 : -1;
+    panes[i].classList.toggle('off', n !== name);
+  });
+  tabs.forEach((tab, i) => tab.setAttribute('aria-controls', panes[i].id));
+  select(languageOf(codes, language));
+  const list = make('div', { role: 'tablist', ariaLabel: '코드의 언어', onkeydown: (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = tabs.indexOf(e.target);
+    const tab = { ArrowRight: tabs[i + 1] ?? tabs[0], ArrowLeft: tabs.at(i - 1), Home: tabs[0], End: tabs.at(-1) }[e.key];
+    if (!tab) return;
+    e.preventDefault();
+    e.stopPropagation(); // 화살표가 단계까지 넘기지 않게 한다
+    tab.focus();
+    tab.click();
+  } }, ...tabs);
+  return [make('div', { className: 'codes' }, list, ...panes)];
+}
 
 function showCard({ title, cols, types, mark = [], lines }) {
   const cells = (tag, values) => values.map((v, i) => make(tag, { className: mark.includes(cols?.[i]) ? 'mark' : '' }, v));
@@ -60,9 +96,9 @@ export function openLesson(subject, lesson, i, next) {
   $('term').textContent = step.short;
   $('title').textContent = step.title;
   $('body').innerHTML = step.body.map((b) => (b.startsWith('<dl') ? b : `<p>${b}</p>`)).join(''); // 레슨 파일에 직접 쓴 글만 들어온다
-  const code = step.sql ?? step.code;
-  $('cards').hidden = !code && !step.cards;
-  $('cards').replaceChildren(...(code ? [showCode(code)] : []), ...(step.cards ?? []).map(showCard));
+  const codes = showCodes(codesOf(step));
+  $('cards').hidden = !codes.length && !step.cards;
+  $('cards').replaceChildren(...codes, ...(step.cards ?? []).map(showCard));
   $('prev').disabled = i === 0;
   $('next').textContent = steps[i + 1] ? `다음: ${steps[i + 1].short} →` : `${after.label} →`;
   [...$('steps').children].forEach((li, k) => {

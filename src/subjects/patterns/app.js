@@ -12,17 +12,27 @@ export const app = {
   steps: [
     {
       kind: '문제', short: '속에서 만들기', title: '테스트하는데 진짜 돈이 나갑니다',
-      body: ['주문 클래스가 자기 속에서 <code>new CardPay()</code>로 카드 결제 부품을 만듭니다. 개발자가 주문이 잘 되는지 보려고 테스트를 돌리면, 주문은 늘 이 카드 결제를 부릅니다. 그래서 테스트할 때마다 <strong>진짜 카드사에서 4,500원이 결제됩니다</strong>.', '테스트할 때만 다른 결제 부품을 쓰고 싶어도, 부품이 주문 클래스 속에 박혀 있어 밖에서 바꿔 끼울 수 없습니다. 주문이 결제를 <strong>쓰는 것</strong>은 괜찮습니다. 문제는 주문이 결제 부품을 <strong>직접 만드는 것</strong>입니다.'],
+      body: ['주문 클래스가 자기 속에서 카드 결제 부품(<code>CardPay</code>)을 만듭니다. 개발자가 주문이 잘 되는지 보려고 테스트를 돌리면, 주문은 늘 이 카드 결제를 부릅니다. 그래서 테스트할 때마다 <strong>진짜 카드사에서 4,500원이 결제됩니다</strong>.', '테스트할 때만 다른 결제 부품을 쓰고 싶어도, 부품이 주문 클래스 속에 박혀 있어 밖에서 바꿔 끼울 수 없습니다. 주문이 결제를 <strong>쓰는 것</strong>은 괜찮습니다. 문제는 주문이 결제 부품을 <strong>직접 만드는 것</strong>입니다.'],
       ...line('테스트', '주문', '카드 결제', '카드사'), zones: [process('주문 클래스 속', 1, 2)],
       packets: [call('테스트', '주문', 0, '주문하기'), call('주문', '카드 결제', 1.8, '4500원'), call('카드 결제', '카드사', 3, '4500원')], notes: [say('주문', 1, '직접 만듦', 2.6), say('카드사', 4, '진짜 결제됨', undefined, 'bad')],
-      code: 'class Order {\n  private pay = new CardPay(); // 여기!\n  submit(won: number) {\n    return this.pay.pay(won);\n  }\n}',
+      code: {
+        TypeScript: 'class Order {\n  private pay = new CardPay(); // 여기!\n  submit(won: number) {\n    return this.pay.pay(won);\n  }\n}',
+        Python: 'class Order:\n  def __init__(self):\n    self.card = CardPay()  # 여기!\n  def submit(self, won):\n    return self.card.pay(won)',
+        Java: 'class Order {\n  private CardPay pay =\n    new CardPay(); // 여기!\n  boolean submit(int won) {\n    return pay.pay(won);\n  }\n}',
+        Kotlin: 'class Order {\n  private val pay = CardPay() // 여기!\n  fun submit(won: Int) = pay.pay(won)\n}',
+      },
     },
     {
       kind: '해결', short: '의존성 주입', title: '필요한 것은 밖에서 건네받습니다',
       body: ['이제 주문은 결제 부품을 만들지 않습니다. 주문을 만드는 쪽이 생성자로 <strong>넣어 줍니다</strong>. 테스트는 늘 “성공”이라고만 답하는 가짜 결제를 넣으니 돈이 나가지 않습니다. 실제 앱은 같은 자리에 카드 결제를 넣습니다. 주문 클래스의 코드는 어느 쪽이든 똑같습니다.', '주문에게 결제처럼, 일하는 데 필요한 부품을 의존성이라고 합니다. 그것을 밖에서 넣어 주므로 <strong>의존성 주입</strong>(DI)이라고 합니다. GoF의 23가지에는 들지 않는 패턴입니다. 날짜를 글자로 바꾸는 함수처럼 바꿔 끼울 일이 없는 것까지 넣어 줄 필요는 없습니다.'],
       ...place({ 테스트: [0, 0], 주문: [0, -280], '카드 결제': [-290, -280], '가짜 결제': [0, -560] }, ['테스트', '주문'], ['주문', '가짜 결제', undefined, [1]]), zones: [process('주문 클래스 속', 1)], off: { ram: -1 },
       packets: [call('테스트', '주문', 0, '가짜 넣기'), call('테스트', '주문', 1.5, '주문하기'), call('주문', '가짜 결제', 2.7, '4500원'), back('가짜 결제', '주문', 4, '성공'), back('주문', '테스트', 5.2, '성공')], notes: [say('카드 결제', 0, '실제 앱에서만'), say('가짜 결제', 3.7, '돈은 안 나감')],
-      code: 'class Order {\n  constructor(private pay: Payment) {}\n  submit(won: number) {\n    return this.pay.pay(won); }\n}\nnew Order(new FakePay()).submit(4500);',
+      code: {
+        TypeScript: 'class Order {\n  constructor(private pay: Payment) {}\n  submit(won: number) {\n    return this.pay.pay(won); }\n}\nnew Order(new FakePay()).submit(4500);',
+        Python: 'class Order:\n  def __init__(self, payment):\n    self.payment = payment\n  def submit(self, won):\n    return self.payment.pay(won)\n\nOrder(FakePay()).submit(4500)',
+        Java: 'class Order {\n  private final Payment pay;\n  Order(Payment p) { pay = p; }\n  boolean submit(int won) {\n    return pay.pay(won); }\n}\nnew Order(new FakePay()).submit(4500);',
+        Kotlin: 'class Order(private val pay: Payment) {\n  fun submit(won: Int) = pay.pay(won)\n}\nOrder(FakePay()).submit(4500)',
+      },
     },
     {
       kind: '개념', short: '조립하는 곳', title: '만들고 잇는 일은 시작할 때 한 번',
@@ -30,14 +40,24 @@ export const app = {
       ...place({ '주문 화면': [0, 0], 주문: [0, -280], 번호표: [-290, -280], '카드 결제': [0, -560] }, ['주문 화면', '주문', undefined, [3]], ['주문', '번호표', undefined, [2.1]], ['주문', '카드 결제', undefined, [2.1]]),
       off: { controller: [-1, 0.3], ram: [-1, 1.2], gateway: [-1, 2.1], music: [-1, 3] }, notes: [say('번호표', 0.3, '1. 만듦'), say('카드 결제', 1.2, '2. 만듦'), say('주문', 2.1, '3. 둘을 넣음'), say('주문 화면', 3, '4. 주문 넣음')],
       packets: [call('주문 화면', '주문', 4, '주문하기'), call('주문', '카드 결제', 5.2, '4500원')],
-      code: '// main.ts: 만들고 잇는 유일한 곳\nconst ticket = new Ticket();\nconst pay = new CardPay();\nconst order = new Order(pay, ticket);\nnew Screen(order).open();',
+      code: {
+        TypeScript: '// main.ts: 만들고 잇는 유일한 곳\nconst ticket = new Ticket();\nconst pay = new CardPay();\nconst order = new Order(pay, ticket);\nnew Screen(order).open();',
+        Python: '# main.py: 만들고 잇는 유일한 곳\nticket = Ticket()\npay = CardPay()\norder = Order(pay, ticket)\nScreen(order).open()',
+        Java: '// Main.java: 만들고 잇는 유일한 곳\nvar ticket = new Ticket();\nvar pay = new CardPay();\nvar order = new Order(pay, ticket);\nnew Screen(order).open();',
+        Kotlin: '// Main.kt: 만들고 잇는 유일한 곳\nval ticket = Ticket()\nval pay = CardPay()\nval order = Order(pay, ticket)\nScreen(order).open()',
+      },
     },
     {
       kind: '개념', short: '리포지터리', title: '저장하는 방법을 목록 뒤에 감춥니다',
       body: ['주문 처리 코드에 DB에게 보내는 말인 SQL이 섞여 있으면, 할인 규칙을 고치려다 SQL까지 건드리게 됩니다. 그래서 DB와 이야기하는 일만 맡는 객체를 사이에 둡니다. 주문 처리는 이 객체를 <strong>주문이 담긴 평범한 목록처럼</strong> 씁니다. 이것이 <strong>리포지터리</strong>입니다.', '주문 처리는 “42번 주문 주세요”라고만 합니다. 리포지터리가 이 말을 SQL로 바꿔 DB에 묻고, DB가 준 표의 한 줄을 주문 객체로 바꿔 돌려줍니다. 테스트할 때는 DB 대신 배열에 담아 두는 리포지터리로 바꿔 끼우면 됩니다. 저장할 것이 몇 개 없는 작은 앱이라면 한 겹을 더하는 일이 번거롭기만 할 수 있습니다.'],
       ...line('주문 처리', '리포지터리', 'DB'), zones: [process('주문 처리는 모르는 곳', 2)],
       packets: [call('주문 처리', '리포지터리', 0, '42번 주문'), call('리포지터리', 'DB', 1.7, 'SELECT'), back('DB', '리포지터리', 3, '표의 한 줄'), back('리포지터리', '주문 처리', 4.7, '주문 객체')], notes: [say('리포지터리', 1, 'SQL로 바꿈', 2.5), say('리포지터리', 4, '객체로 바꿈')],
-      code: 'interface Orders {\n  find(id: number): Order | undefined;\n  add(order: Order): void;\n}',
+      code: {
+        TypeScript: 'interface Orders {\n  find(id: number): Order | undefined;\n  add(order: Order): void;\n}',
+        Python: 'class Orders(Protocol):\n  def find(self, id): ...  # 없으면 None\n  def add(self, order: Order): ...',
+        Java: 'interface Orders {\n  Optional<Order> find(int id);\n  void add(Order order);\n}',
+        Kotlin: 'interface Orders {\n  fun find(id: Int): Order?\n  fun add(order: Order)\n}',
+      },
     },
     {
       kind: '문제', short: '뒤섞인 화면', title: '화면 파일 하나가 모든 일을 합니다',

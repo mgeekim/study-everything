@@ -8,7 +8,7 @@ const entries = collect([{
   lessons: [{
     id: 'l', title: '이야기하기', summary: '프로세스끼리',
     steps: [
-      step('소켓', '문을 엽니다', '<strong>파이프</strong>와 다릅니다. a &lt; b', { code: 'docker run' }),
+      step('소켓', '문을 엽니다', '<strong>파이프</strong>와 다릅니다. a &lt; b', { code: { JavaScript: 'docker run', Python: 'docker ps' } }),
       step('시그널', '파이프보다 짧습니다', '알립니다'),
       step('파이프', '한 줄로 잇습니다', '글을 보냅니다', { cards: [{ title: '통로', cols: ['칸'], lines: [{ cells: [null], then: [{ at: 1, cells: ['도착'] }] }] }] }),
     ],
@@ -21,6 +21,7 @@ test('주제 이름과 함께 적어도 그 안의 단계를 찾는다', () => a
 test('주제와 레슨도 찾는다', () => assert.deepEqual([find('운영체제')[0], find('프로세스끼리')], ['#/s', ['#/s/l/1']]));
 test('낱말이 모두 있어야 하고, 대소문자와 한글 저장 방식은 가리지 않는다', () => {
   assert.deepEqual(find(' DOCKER  파이프와 '), ['#/s/l/1']);
+  assert.deepEqual(find('docker ps'), ['#/s/l/1']);
   assert.deepEqual(find('docker 시그널'), []);
   assert.deepEqual(find('소켓'.normalize('NFD')), ['#/s/l/1']);
 });

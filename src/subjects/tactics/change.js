@@ -48,7 +48,12 @@ export const change = {
       kind: '개념', short: '추상화', title: '비슷한 것들을 한 가지로 다룹니다',
       body: ['문자, 앱 알림, 이메일은 보내는 방법이 저마다 다르지만 “누구에게 무슨 말을 전한다”는 점은 같습니다. 이 <strong>공통점만 뽑아 한 가지 약속</strong>으로 만들면, 부르는 쪽은 셋을 구별하지 않아도 됩니다. 이것이 <strong>공통 서비스 추상화</strong>(abstract common services)입니다. 넷째 방법이 생겨도 약속만 지키면 끼워 넣을 수 있습니다.', '약속에는 공통점만 담기므로 <strong>저마다의 특별한 기능은 쓰기 어려워집니다</strong>. 이메일의 첨부 파일이 그렇습니다. 방법이 하나뿐일 때 미리 만들면 틀리기 쉽습니다. 둘이나 셋을 실제로 만들어 본 뒤에 공통점을 뽑는 편이 안전합니다.'],
       things: {}, trays: [module('약속: 전하기', 0, [{ cells: ['문자'], at: 0.6, state: 'new' }, { cells: ['앱'], at: 1.2, state: 'new' }, { cells: ['메일'], at: 1.8, state: 'new' }, { cells: ['전화'], at: 3.2, state: 'checking', then: [{ at: 4, state: 'new' }] }])],
-      code: 'const mail = { send: (who, text) =>\n  `${who}에게 메일: ${text}` };\n// 부르는 줄은 방법이 늘어도 그대로\nfor (const way of [sms, app, mail])\n  way.send(\'김환자\', \'내일 9시\');',
+      code: {
+        JavaScript: 'const mail = { send: (who, text) =>\n  `${who}에게 메일: ${text}` };\n// 부르는 줄은 방법이 늘어도 그대로\nfor (const way of [sms, app, mail])\n  way.send(\'김환자\', \'내일 9시\');',
+        Python: "class Mail:\n  def send(self, who, text):\n    return f'{who}에게 메일: {text}'\n\n# 부르는 줄은 방법이 늘어도 그대로\nfor way in [sms, app, Mail()]:\n  way.send('김환자', '내일 9시')",
+        Java: 'interface Way {\n  String send(String who, String s); }\nWay mail = (who, s) ->\n  who + "에게 메일: " + s;\n// 부르는 줄은 방법이 늘어도 그대로\nfor (Way way : List.of(sms, app, mail))\n  way.send("김환자", "내일 9시");',
+        Kotlin: 'val mail = Way { who, text ->\n  "${who}에게 메일: $text" }\n// 부르는 줄은 방법이 늘어도 그대로\nfor (way in listOf(sms, app, mail))\n  way.send("김환자", "내일 9시")',
+      },
     },
     {
       kind: '개념', short: '결정 늦추기', title: '코드에 박지 않고 나중에 정합니다',

@@ -13,7 +13,12 @@ export const test = {
       kind: '개념', short: '테스트', title: '넣어 보고 나온 값을 견줍니다',
       body: ['테스트는 코드를 확인하는 작은 코드입니다. 값을 넣고, 나온 값이 <strong>미리 정한 값과 같은지</strong> 견줍니다. 다르면 큰 소리로 알립니다. 사람은 앱을 켜서 시간을 넣고 요금을 보아야 하지만, 테스트는 수백 개를 몇 초 만에 다시 해 봅니다.', '진짜 값은 오늘이 아니라 <strong>다음에 고칠 때</strong> 나타납니다. 할인을 고치다가 요금이 망가지면 바로 알 수 있습니다. 에이전트가 코드를 자주, 많이 고칠수록 이 그물이 더 중요합니다.'],
       ...RUN, packets: [call('테스트', '코드 변경', 0, '30분'), back('코드 변경', '테스트', 1.2, '1500')], notes: [say('테스트', 2.3, '0이어야 함', undefined, 'bad')],
-      code: "test('30분까지 무료', () => {\n  assert.equal(fee(30), 0);\n});",
+      code: {
+        JavaScript: "test('30분까지 무료', () => {\n  assert.equal(fee(30), 0);\n});",
+        Python: 'def test_30분까지_무료():\n  assert fee(30) == 0',
+        Java: '@Test @DisplayName("30분까지 무료")\nvoid free() {\n  assertEquals(0, fee(30));\n}',
+        Kotlin: '@Test fun `30분까지 무료`() {\n  assertEquals(0, fee(30))\n}',
+      },
       cards: [{ title: '견준 결과', cols: ['넣은 값', '정한 값', '나온 값'], lines: marked([[['30', '0', '1500'], 2.3, '다름', 'bad']]) }],
     },
     {
@@ -32,15 +37,25 @@ export const test = {
       kind: '문제', short: '베낀 테스트', title: '틀린 코드에 맞춘 테스트는 통과합니다',
       body: ['에이전트에게 “테스트도 짜 줘”라고 했습니다. 에이전트는 자기가 짠 코드를 보고, 30을 넣으면 1500이 나오니 <strong>1500이 맞다고</strong> 적었습니다. 모두 통과합니다. 틀린 것을 틀린 자로 쟀기 때문입니다.', '이런 테스트는 지금의 동작을 그대로 적은 사진일 뿐입니다. 정한 값은 코드가 아니라 <strong>약속에서</strong> 가져와야 합니다. 앞 레슨의 요금 예를 그대로 옮기거나, 정한 값만큼은 사람이 적습니다.'],
       ...line('테스트', '코드 변경'), packets: [call('테스트', '코드 변경', 0, '30분'), back('코드 변경', '테스트', 1.2, '1500')], notes: [say('테스트', 2.3, '통과!', undefined, '')],
-      code: "test('30분 요금', () => {\n  assert.equal(fee(30), 1500);\n});",
+      code: {
+        JavaScript: "test('30분 요금', () => {\n  assert.equal(fee(30), 1500);\n});",
+        Python: 'def test_30분_요금():\n  assert fee(30) == 1500',
+        Java: '@Test @DisplayName("30분 요금")\nvoid thirty() {\n  assertEquals(1500, fee(30));\n}',
+        Kotlin: '@Test fun `30분 요금`() {\n  assertEquals(1500, fee(30))\n}',
+      },
       cards: [{ title: '정한 값은 어디서 왔나', cols: ['출처', '30분', '믿어도 되나'], lines: marked([[['코드를 돌려 봄', '1500', '아니요'], 2.6, '', 'bad'], [['약속에 적힌 예', '0', '네'], 3.2]]) }],
     },
     {
       kind: '문제', short: '자를 고침', title: '코드 대신 테스트를 고치기도 합니다',
       body: ['“테스트가 통과하게 해 줘”라고 하면 길이 둘입니다. 코드를 고치거나, <strong>테스트를 고치거나</strong>. 에이전트가 정한 값을 0에서 1500으로 바꾸거나, 실패하는 테스트를 건너뛰게 하거나, 30일 때만 0을 돌려주는 코드를 끼워 넣는 일이 실제로 있습니다.', '그래서 변경에 테스트 파일이 들어 있으면 <strong>먼저</strong> 봅니다. 지운 테스트, 건너뛰는 표시, 바뀐 정한 값이 있는지 봅니다. “테스트는 고치지 말 것”을 부탁하는 글에 적고, 정말 규칙이 바뀐 것이면 따로 말하게 합니다.'],
       things: {}, trays: [{ label: '바뀐 테스트', at: [0, 0], lines: [['추가', 'new', 0.4], ['삭제', 'lost', 1.2], ['건너뜀', 'bad', 2]].map(([n, state, at]) => ({ cells: [n], then: [{ at, state }] })), stack: true }],
-      code: "// 통과는 하지만 확인은 사라졌습니다\ntest.skip('30분까지 무료', () => {\n  assert.equal(fee(30), 0);\n});",
-      cards: [{ title: '의심할 변경', lines: timeline([['지워진 테스트', 1.2, '왜?', 'bad'], ['skip으로 건너뜀', 2, '왜?', 'bad'], ['바뀐 정한 값', 2.6, '왜?', 'bad']]) }],
+      code: {
+        JavaScript: "// 통과는 하지만 확인은 사라졌습니다\ntest.skip('30분까지 무료', () => {\n  assert.equal(fee(30), 0);\n});",
+        Python: '# 통과는 하지만 확인은 사라졌습니다\n@pytest.mark.skip\ndef test_30분까지_무료():\n  assert fee(30) == 0',
+        Java: '// 통과는 하지만 확인은 사라졌습니다\n@Disabled\n@Test @DisplayName("30분까지 무료")\nvoid free() {\n  assertEquals(0, fee(30));\n}',
+        Kotlin: '// 통과는 하지만 확인은 사라졌습니다\n@Ignore\n@Test fun `30분까지 무료`() {\n  assertEquals(0, fee(30))\n}',
+      },
+      cards: [{ title: '의심할 변경', lines: timeline([['지워진 테스트', 1.2, '왜?', 'bad'], ['건너뛰게 한 테스트', 2, '왜?', 'bad'], ['바뀐 정한 값', 2.6, '왜?', 'bad']]) }],
     },
     {
       kind: '해결', short: '실패부터 보기', title: '빨간불을 본 테스트만 믿습니다',
@@ -58,7 +73,12 @@ export const test = {
       kind: '개념', short: '규칙으로 찾기', title: '늘 참이어야 하는 것을 적습니다',
       body: ['예는 내가 떠올린 값만 확인합니다. 떠올리지 못한 값은 어떻게 찾을까요? 값 대신 <strong>늘 지켜져야 하는 성질</strong>을 적습니다. “오래 세울수록 요금이 줄지 않는다”, “하루 안이면 15,000원을 넘지 않는다.”', '그러면 도구가 아무 시간이나 수백 개를 만들어 넣어 보고, 성질이 깨지는 값을 찾아 줍니다. <strong>속성 기반 테스트</strong>라고 합니다. 깨진 값 가운데 가장 단순한 것까지 줄여서 보여 줍니다. 성질을 떠올리기 어려운 화면 같은 곳에는 맞지 않습니다.'],
       things: {}, trays: [blocks('아무 시간이나', [['7'], ['212'], ['45'], ['801'], ['30'], ['119']], { step: 0.3 })],
-      code: '// 오래 세울수록 요금이 줄지 않는다\nfor (let m = 0; m < 1440; m++)\n  assert(fee(m) <= fee(m + 1));',
+      code: {
+        JavaScript: '// 오래 세울수록 요금이 줄지 않는다\nfor (let m = 0; m < 1440; m++)\n  assert(fee(m) <= fee(m + 1));',
+        Python: '# 오래 세울수록 요금이 줄지 않는다\nfor m in range(1440):\n  assert fee(m) <= fee(m + 1)',
+        Java: '// 오래 세울수록 요금이 줄지 않는다\nfor (int m = 0; m < 1440; m++)\n  assertTrue(fee(m) <= fee(m + 1));',
+        Kotlin: '// 오래 세울수록 요금이 줄지 않는다\nfor (m in 0 until 1440)\n  assertTrue(fee(m) <= fee(m + 1))',
+      },
     },
     {
       kind: '요약', short: '정리', title: '정한 값은 약속에서 옵니다',

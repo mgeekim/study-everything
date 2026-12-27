@@ -169,6 +169,16 @@ button.primary:hover:not(:disabled) { background: var(--action-hover); }
 #cards { position: relative; display: grid; gap: 10px; align-content: end; font-variant-ligatures: none; }
 #cards pre { margin: 0; padding: 10px 14px; border-radius: 11px; background: var(--code); color: #fff; font: 14px/1.6 var(--sans); font-variant-ligatures: none; white-space: pre; overflow-x: auto; }
 #cards pre b { color: var(--code-key); }
+/* 언어 탭과, 한자리에 겹쳐 둔 언어마다의 코드 */
+.codes { display: grid; min-width: 0; border-radius: 11px; background: var(--code); }
+.codes pre { grid-area: 2 / 1; min-width: 0; }
+.codes .off { visibility: hidden; }
+.codes [role=tablist] { display: flex; gap: 2px; padding: 5px 8px 0; }
+.codes button { min-height: 28px; padding: 2px 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: none; color: #fff; font-size: 13px; font-weight: 400; box-shadow: none; }
+.codes button:hover:not(:disabled) { background: #ffffff1f; }
+.codes button:active:not(:disabled) { transform: none; box-shadow: none; }
+.codes [aria-selected=true] { border-color: var(--code-key); color: var(--code-key); font-weight: 700; }
+.codes :focus-visible { outline-color: var(--code-key); outline-offset: -3px; }
 .card { padding: 10px 12px 12px; border: 1.5px solid var(--line); border-radius: 11px; background: var(--paper); box-shadow: 0 3px 0 var(--line); overflow-x: auto; }
 .card h2 { margin-bottom: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 14px; }
 .card table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; white-space: nowrap; }

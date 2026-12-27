@@ -29,7 +29,12 @@ export const hash = {
       kind: '개념', short: '해시 표', title: '찾을 때도 같은 계산을 합니다',
       body: ['58번을 찾습니다. 58을 8로 나눈 나머지는 2이니 2번 칸을 봅니다. 58번이 거기 있습니다. 이번에는 22번을 찾습니다. 나머지가 6인데 6번 칸은 비어 있습니다. 다른 칸은 볼 것도 없이 <strong>없다고 바로 답합니다</strong>. 있었다면 6번 칸에 놓았을 테니까요.', '이렇게 계산한 칸에 자료를 넣고 꺼내는 자료구조가 <strong>해시 표</strong>(해시 테이블)입니다. 칸에는 송장 번호와 함께 “다 구역” 같은 값도 넣어 둡니다. 찾는 데 쓰는 번호를 <strong>키</strong>라고 합니다. 파이썬의 <code>dict</code>가 해시 표입니다. 상자가 아무리 많아도 보통 O(1)입니다.'],
       things: {}, trays: shelf(null, [[0, HOME], [1.2, '- 17 58+ - 12 45 - 31']], ask([0.5, 2], [2.4, null], [2.9, 6])),
-      code: "where = {31: '가 구역', 58: '다 구역'}\nwhere[58]      # '다 구역'\nwhere.get(22)  # None (없음)",
+      code: {
+        Python: "where = {31: '가 구역', 58: '다 구역'}\nwhere[58]      # '다 구역'\nwhere.get(22)  # None (없음)",
+        JavaScript: "const where = new Map([\n  [31, '가 구역'], [58, '다 구역']]);\nwhere.get(58); // '다 구역'\nwhere.get(22); // undefined (없음)",
+        Java: 'var where = new HashMap<>(Map.of(\n  31, "가 구역", 58, "다 구역"));\nwhere.get(58); // "다 구역"\nwhere.get(22); // null (없음)',
+        Kotlin: 'val where = hashMapOf(\n  31 to "가 구역", 58 to "다 구역")\nwhere[58] // "다 구역"\nwhere[22] // null (없음)',
+      },
       cards: [{ title: '찾기', cols: ['송장', '칸'], lines: timeline([[['58', '2번'], 1.2, '있음'], [['22', '6번'], 3.4, '없음', 'passed']]) }],
     },
     {
@@ -58,7 +63,12 @@ export const hash = {
         ...film('이미 찍은 번호(집합)', [0, -190], [[0, '- - - - - - - -'], [0.9, '- - - - - - - 31'], [1.9, '- 17 - - - - - 31'], [2.9, '- 17 - - - 45 - 31'], [3.9, '- 17 - - - 45 - 31?'], [4.7, '- 17 - - - 45 - 31'], [4.9, '- 17 - - 12 45 - 31']], { back: true }),
         ...film('문을 지나는 상자', [0, 0], [[0, '31 17 45 31 12'], [0.4, '31? 17 45 31 12'], [0.9, '31+ 17 45 31 12'], [1.4, '31+ 17? 45 31 12'], [1.9, '31+ 17+ 45 31 12'], [2.4, '31+ 17+ 45? 31 12'], [2.9, '31+ 17+ 45+ 31 12'], [3.4, '31+ 17+ 45+ 31? 12'], [3.9, '31+ 17+ 45+ 31! 12'], [4.4, '31+ 17+ 45+ 31! 12?'], [4.9, '31+ 17+ 45+ 31! 12+']]),
       ],
-      code: 'seen = set()\nfor n in [31, 17, 45, 31, 12]:\n    if n in seen:\n        print(n, "두 번째")\n    seen.add(n)',
+      code: {
+        Python: 'seen = set()\nfor n in [31, 17, 45, 31, 12]:\n    if n in seen:\n        print(n, "두 번째")\n    seen.add(n)',
+        JavaScript: "const seen = new Set();\nfor (const n of [31, 17, 45, 31, 12]) {\n  if (seen.has(n))\n    console.log(n, '두 번째');\n  seen.add(n);\n}",
+        Java: 'var seen = new HashSet<Integer>();\nint[] scans = {31, 17, 45, 31, 12};\nfor (int n : scans) {\n  if (seen.contains(n))\n    System.out.println(n + " 두 번째");\n  seen.add(n);\n}',
+        Kotlin: 'val seen = mutableSetOf<Int>()\nfor (n in listOf(31, 17, 45, 31, 12)) {\n  if (n in seen)\n    println("$n 두 번째")\n  seen.add(n)\n}',
+      },
     },
     {
       kind: '문제', short: '순서 없음', title: '“10번대를 모두”에는 맞지 않습니다',

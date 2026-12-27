@@ -23,7 +23,12 @@ export const right = {
         { label: '준호의 부탁', at: [0, 0], lines: [{ cells: ['보기'], then: [{ at: 1, state: 'new' }] }, { cells: ['지움'], then: [{ at: 1.8, state: 'bad' }] }, { cells: ['공유'], then: [{ at: 2.6, state: 'bad' }] }] },
         { label: '적어 둔 규칙', at: [0, -190], back: true, slots: 3, lines: [{ cells: ['보기'], then: [{ at: 0.6, state: 'checking' }, { at: 1, state: 'new' }] }, { cells: ['지움'], then: [{ at: 1.4, state: 'checking' }, { at: 1.8, state: '' }] }] },
       ],
-      code: 'const rules = {\n  view: (me, p) => p.family.has(me),\n  remove: (me, p) => p.owner === me };\nconst can = (me, act, photo) =>\n  rules[act]?.(me, photo) ?? false;',
+      code: {
+        JavaScript: 'const rules = {\n  view: (me, p) => p.family.has(me),\n  remove: (me, p) => p.owner === me };\nconst can = (me, act, photo) =>\n  rules[act]?.(me, photo) ?? false;',
+        Python: "rules = {\n  'view': lambda m, p: m in p.family,\n  'remove': lambda m, p: p.owner == m }\nno = lambda m, p: False\ndef can(me, act, photo):\n  return rules.get(act, no)(me, photo)",
+        Java: 'Map<String, BiPredicate<User, Photo>>\n  rules = Map.of(\n    "view", (me, p) -> p.has(me),\n    "remove", (me, p) -> p.by == me);\nboolean can(User me, String act,\n    Photo p) {\n  return rules.getOrDefault(act,\n    (m, x) -> false).test(me, p); }',
+        Kotlin: 'val rules = mapOf<String, Rule>(\n  "view" to { m, p -> m in p.family },\n  "remove" to { m, p -> p.owner == m })\nfun can(me: User, act: String,\n    photo: Photo) =\n  rules[act]?.invoke(me, photo)\n    ?: false',
+      },
       cards: [{ title: '민지가 올린 사진에 준호가', cols: ['하려는 일', '규칙'], lines: timeline([[['보기', '가족이면 됨'], 1, '됨'], [['지우기', '올린 사람이면 됨'], 1.8, '안 됨', 'bad'], [['공유', '없음'], 2.6, '안 됨', 'bad']]) }],
     },
     {

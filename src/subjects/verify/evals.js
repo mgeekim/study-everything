@@ -25,7 +25,12 @@ export const evals = {
       kind: '개념', short: '코드로 채점', title: '셀 수 있는 것은 코드로 봅니다',
       body: ['답이 문장이어도 코드로 확인할 수 있는 것이 많습니다. “15,000원”이 들어 있는가, 세 문장을 넘지 않는가, 정한 형식에 맞는가, 요금 함수를 <strong>불렀는가</strong>. 빠르고, 싸고, 몇 번을 돌려도 같은 점수가 나옵니다.', '그래서 채점은 <strong>코드로 할 수 있는 것부터</strong> 합니다. 한 걸음 더 나아가 답 자체를 바꿀 수도 있습니다. 봇이 요금을 암산하게 두지 말고 앞에서 만든 요금 함수를 부르게 하면, 계산은 이미 테스트로 지킨 코드가 맡습니다.'],
       ...line('안내 봇', '정답 규칙'), packets: [give('안내 봇', '정답 규칙', 0, '답안')],
-      code: "const ok = (answer) =>\n  answer.includes('15,000원') &&\n  answer.length < 120;",
+      code: {
+        JavaScript: "const ok = (answer) =>\n  answer.includes('15,000원') &&\n  answer.length < 120;",
+        Python: "def ok(answer):\n  return ('15,000원' in answer\n          and len(answer) < 120)",
+        Java: 'boolean ok(String answer) {\n  return answer.contains("15,000원")\n    && answer.length() < 120;\n}',
+        Kotlin: 'fun ok(answer: String) =\n  "15,000원" in answer &&\n  answer.length < 120',
+      },
       cards: [{ title: '답안: “30,000원입니다”', cols: ['규칙', '결과'], lines: marked([[['15,000원이 있나', '아니요'], 1.3, '', 'bad'], [['120자보다 짧나', '네'], 1.8], [['합격', '아니요'], 2.4, '', 'bad']]) }],
     },
     {

@@ -13,7 +13,12 @@ export const otel = {
       kind: '문제', short: '도구에 묶임', title: '회사를 바꾸려면 코드를 다 고칩니다',
       body: ['가 회사의 관측 도구를 쓰려고 그 회사가 준 라이브러리로 기록을 남겼습니다. 주문 서버에도, 결제 서버에도 그 회사의 함수가 수백 번 나옵니다. 값이 올라 나 회사로 옮기려니 <strong>기록을 남기는 코드를 모두 다시</strong> 써야 합니다.', '쓰고 있는 웹 프레임워크나 DB 라이브러리도 문제입니다. 만든 사람이 회사마다 다른 도구를 모두 지원해 줄 수는 없습니다. 그래서 결국 직접 붙여야 합니다.'],
       ...split('주문 서버', '가 회사', '나 회사'), packets: [give('주문 서버', '가 회사', 0, '가의 모양'), { ...give('주문 서버', '나 회사', 1.6, '가의 모양'), stop: 0.6 }], notes: [say('나 회사', 2.3, '못 읽음', undefined, 'bad')],
-      code: "// 가 회사의 함수가 곳곳에 있습니다\ngaTool.startSpan('결제');\ngaTool.count('주문');",
+      code: {
+        JavaScript: "// 가 회사의 함수가 곳곳에 있습니다\ngaTool.startSpan('결제');\ngaTool.count('주문');",
+        Python: "# 가 회사의 함수가 곳곳에 있습니다\nga_tool.start_span('결제')\nga_tool.count('주문')",
+        Java: '// 가 회사의 함수가 곳곳에 있습니다\ngaTool.startSpan("결제");\ngaTool.count("주문");',
+        Kotlin: '// 가 회사의 함수가 곳곳에 있습니다\ngaTool.startSpan("결제")\ngaTool.count("주문")',
+      },
     },
     {
       kind: '해결', short: '공통 표준', title: '기록하는 법을 함께 정했습니다',
@@ -25,7 +30,12 @@ export const otel = {
       kind: '개념', short: 'API와 SDK', title: '부르는 말과 하는 일을 나눴습니다',
       body: ['OTel은 두 겹입니다. <strong>API</strong>는 “스팬을 시작해 줘” 같은 부르는 말만 정해 둔 얇은 겹입니다. <strong>SDK</strong>는 실제로 기록을 만들고, 골라내고, 보내는 두꺼운 겹입니다.', '웹 프레임워크 같은 라이브러리는 API만 부릅니다. 앱이 SDK를 켜지 않았다면 그 부름은 <strong>아무 일도 하지 않고 바로 돌아옵니다</strong>. 그래서 라이브러리를 만드는 사람은 누가 어떤 도구를 쓸지 몰라도 마음 놓고 넣을 수 있습니다. SDK는 앱이 시작할 때 한 곳에서만 켭니다.'],
       things: {}, trays: [{ label: '주문 서버 안', at: [0, 0], stack: true, lines: ['SDK', 'API', '라이브러리', '우리 코드'].map((n, i) => ({ cells: [n], at: 0.3 + i * 0.6, state: i === 0 ? 'checking' : i === 1 ? 'new' : '' })) }],
-      code: "const t = trace.getTracer('order');\nt.startActiveSpan('쿠폰 확인', (s) => {\n  checkCoupon();\n  s.end();\n});",
+      code: {
+        JavaScript: "const t = trace.getTracer('order');\nt.startActiveSpan('쿠폰 확인', (s) => {\n  checkCoupon();\n  s.end();\n});",
+        Python: "t = trace.get_tracer('order')\nwith t.start_as_current_span('쿠폰 확인'):\n  check_coupon()",
+        Java: 'var t = GlobalOpenTelemetry\n  .getTracer("order");\nvar s = t.spanBuilder("쿠폰 확인")\n  .startSpan();\ntry (var on = s.makeCurrent()) {\n  checkCoupon();\n} finally { s.end(); }',
+        Kotlin: 'val t = GlobalOpenTelemetry\n  .getTracer("order")\nval s = t.spanBuilder("쿠폰 확인")\n  .startSpan()\ntry {\n  s.makeCurrent().use { checkCoupon() }\n} finally { s.end() }',
+      },
     },
     {
       kind: '개념', short: '자동 계측', title: '코드를 고치지 않아도 많은 것이 남습니다',

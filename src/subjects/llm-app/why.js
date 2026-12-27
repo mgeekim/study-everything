@@ -19,7 +19,12 @@ export const why = {
       kind: '문제', short: '낱말 봇', title: '적어 둔 낱말이 없으면 답을 못 합니다',
       body: ['준호는 먼저 간단한 봇을 만들었습니다. 질문에 “입실”이라는 낱말이 있으면 “오후 3시부터”라고 답하게 했습니다. 빠르고, 돈도 거의 들지 않고, 적어 둔 답만 하니 엉뚱한 말을 지어내지도 않습니다.', '그런데 손님은 “몇 시에 가면 돼요?”라고 묻습니다. 뜻은 같지만 “입실”이 없어서 봇은 모른다고 합니다. 낱말을 아무리 더해도 사람이 말하는 방법은 더 많습니다. 봇이 찾는 것은 <strong>뜻이 아니라 글자</strong>이기 때문입니다.'],
       ...line('민지', '낱말 봇'), packets: [call('민지', '낱말 봇', 0, '입실은?'), back('낱말 봇', '민지', 1.2, '3시부터'), call('민지', '낱말 봇', 2.8, '몇 시에?'), back('낱말 봇', '민지', 4, '모름')], notes: [say('낱말 봇', 3.8, '입실이 없음', undefined, 'bad')],
-      code: "const bot = (question) =>\n  question.includes('입실')\n    ? '오후 3시부터입니다'\n    : '잘 모르겠습니다';",
+      code: {
+        JavaScript: "const bot = (question) =>\n  question.includes('입실')\n    ? '오후 3시부터입니다'\n    : '잘 모르겠습니다';",
+        Python: "def bot(question):\n  if '입실' in question:\n    return '오후 3시부터입니다'\n  return '잘 모르겠습니다'",
+        Java: 'String bot(String question) {\n  return question.contains("입실")\n    ? "오후 3시부터입니다"\n    : "잘 모르겠습니다";\n}',
+        Kotlin: 'fun bot(question: String) =\n  if ("입실" in question)\n    "오후 3시부터입니다"\n  else "잘 모르겠습니다"',
+      },
     },
     {
       kind: '개념', short: '다음 말 고르기', title: '앞의 글을 보고 다음 조각을 고릅니다',

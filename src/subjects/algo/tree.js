@@ -34,7 +34,12 @@ export const tree = {
       kind: '개념', short: '재귀', title: '큰 답을 같은 모양의 작은 답으로',
       body: ['전국의 상자 수를 셉니다. 북부와 남부의 수를 알면 더하면 됩니다. 북부의 수는 가동과 나동의 수를 더하면 됩니다. 어느 곳에서나 하는 일이 똑같이 <strong>“내 자식들의 수를 더하기”</strong>입니다. 동까지 내려가면 더할 자식이 없으니 적힌 수를 그대로 답합니다.', '이렇게 함수가 더 작은 일을 맡기려고 자기 자신을 다시 부르는 것을 <strong>재귀</strong>라고 합니다. 트리는 갈래 하나하나가 다시 작은 트리라서 재귀와 잘 맞습니다. 바로 답할 수 있는 <strong>끝나는 조건</strong>이 꼭 있어야 합니다. 없으면 끝없이 자기를 부르다가 오류가 납니다.'],
       ...net(SPOTS, LINKS, [[0, '전국 북부 남부 3 5 2 4'], [0.5, '전국? 북부 남부 3 5 2 4'], [1, '전국? 북부? 남부 3 5 2 4'], [1.6, '전국? 북부? 남부 3+ 5+ 2 4'], [2.4, '전국? 8+ 남부 3~ 5~ 2 4'], [3, '전국? 8+ 남부? 3~ 5~ 2 4'], [3.6, '전국? 8+ 남부? 3~ 5~ 2+ 4+'], [4.4, '전국? 8+ 6+ 3~ 5~ 2~ 4~'], [5.4, '14+ 8~ 6~ 3~ 5~ 2~ 4~']]),
-      code: 'def count(area):\n    if isinstance(area, int):\n        return area      # 끝나는 조건\n    return sum(count(a) for a in area)\n\ncount([[3, 5], [2, 4]])  # 14',
+      code: {
+        Python: 'def count(area):\n    if isinstance(area, int):\n        return area      # 끝나는 조건\n    return sum(count(a) for a in area)\n\ncount([[3, 5], [2, 4]])  # 14',
+        JavaScript: "function count(area) {\n  if (typeof area === 'number')\n    return area; // 끝나는 조건\n  return area.reduce(\n    (sum, a) => sum + count(a), 0);\n}\ncount([[3, 5], [2, 4]]); // 14",
+        Java: 'int count(Object area) {\n  if (area instanceof Integer n)\n    return n; // 끝나는 조건\n  return ((List<?>) area).stream()\n    .mapToInt(a -> count(a)).sum();\n}\ncount(List.of(List.of(3, 5),\n  List.of(2, 4))); // 14',
+        Kotlin: 'fun count(area: Any): Int {\n  if (area is Int)\n    return area // 끝나는 조건\n  return (area as List<*>)\n    .sumOf { count(it!!) }\n}\ncount(listOf(\n  listOf(3, 5), listOf(2, 4))) // 14',
+      },
     },
     {
       kind: '개념', short: '찾기 트리', title: '작으면 왼쪽, 크면 오른쪽입니다',

@@ -28,9 +28,14 @@ export const pick = {
     },
     {
       kind: '해결', short: '답 적어 두기', title: '한 번 푼 답은 다시 풀지 않습니다',
-      body: ['짐의 칸 수마다 답을 공책에 적어 둡니다. 물음이 오면 <strong>공책부터 봅니다</strong>. 적혀 있으면 그대로 답하고, 없으면 풀어서 적습니다. 이제 0칸부터 6칸까지 일곱 가지를 한 번씩만 풉니다. 나머지 물음은 공책을 보고 바로 답합니다.', '이 방법을 <strong>메모이제이션</strong>이라고 합니다. 메모한다는 뜻입니다. 파이썬에서는 함수 위에 <code>@cache</code> 한 줄을 적으면 됩니다. 조건이 하나 있습니다. 같은 것을 물으면 <strong>늘 같은 답</strong>이 나와야 합니다. 지금 시각이나 남은 재고처럼 바뀌는 답을 적어 두면 틀린 답을 돌려줍니다.'],
+      body: ['짐의 칸 수마다 답을 공책에 적어 둡니다. 물음이 오면 <strong>공책부터 봅니다</strong>. 적혀 있으면 그대로 답하고, 없으면 풀어서 적습니다. 이제 0칸부터 6칸까지 일곱 가지를 한 번씩만 풉니다. 나머지 물음은 공책을 보고 바로 답합니다.', '이 방법을 <strong>메모이제이션</strong>이라고 합니다. 메모한다는 뜻입니다. 파이썬에서는 함수 위에 <code>@cache</code> 한 줄을 적으면 되고, 그런 것이 없는 언어에서는 표를 만들어 직접 적어 둡니다. 조건이 하나 있습니다. 같은 것을 물으면 <strong>늘 같은 답</strong>이 나와야 합니다. 지금 시각이나 남은 재고처럼 바뀌는 답을 적어 두면 틀린 답을 돌려줍니다.'],
       things: {}, trays: [...film('', [0, -96], [[0, '- - - - - - -'], ...times(7, '').map((_, n) => [0.5 + n * 0.55, best.map((b, i) => (i > n ? '-' : i === n ? `${b}+` : `${b}`)).join(' ')]), [4.9, best.map((b, i) => (i === 2 ? `${b}?` : b)).join(' ')]]), ...film('짐의 칸 수', [0, 0], [[0, INDEX], [4.6, INDEX.replace('2~', '2?')]])],
-      code: 'from functools import cache\n@cache\ndef carts(n):\n    if n == 0: return 0\n    return 1 + min(carts(n - s)\n          for s in (1, 3, 4) if s <= n)',
+      code: {
+        Python: 'from functools import cache\n@cache\ndef carts(n):\n    if n == 0: return 0\n    return 1 + min(carts(n - s)\n          for s in (1, 3, 4) if s <= n)',
+        JavaScript: 'const note = new Map([[0, 0]]); // 공책\nfunction carts(n) {\n  if (!note.has(n))\n    note.set(n, 1 + Math.min(\n      ...[1, 3, 4]\n        .filter((s) => s <= n)\n        .map((s) => carts(n - s))));\n  return note.get(n); }',
+        Java: 'int[] note = new int[7]; // 공책\nint carts(int n) {\n  if (n == 0 || note[n] > 0)\n    return note[n];\n  return note[n] = 1 +\n    IntStream.of(1, 3, 4)\n      .filter(s -> s <= n)\n      .map(s -> carts(n - s))\n      .min().getAsInt(); }',
+        Kotlin: 'val note = mutableMapOf(0 to 0) // 공책\nfun carts(n: Int): Int =\n  note.getOrPut(n) {\n    1 + listOf(1, 3, 4)\n      .filter { it <= n }\n      .minOf { carts(n - it) } }',
+      },
       cards: [{ title: '6칸 물었을 때', lines: [tally(['푼 물음', '0번'], ...times(7, '').map((_, n) => [0.5 + n * 0.55, ['푼 물음', `${n + 1}번`], '', n === 6 ? 'new' : 'checking'])), { cells: ['2칸을 또 물으면', '안 풂'], at: 4.9, state: 'checking', note: '공책에서' }] }],
     },
     {

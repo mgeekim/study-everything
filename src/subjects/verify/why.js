@@ -19,7 +19,12 @@ export const why = {
       kind: '개념', short: '그럴듯함', title: '있을 법한 코드를 이어 씁니다',
       body: ['코드를 쓰는 AI는 수많은 글과 코드를 보고 <strong>다음에 올 법한 것</strong>을 이어 쓰는 언어 모델입니다. 요즘은 스스로 실행해 보고 고치기도 합니다. 그래도 우리 주차장의 규칙을 알려 주지 않으면 알 길이 없고, 흔한 규칙으로 빈칸을 채웁니다.', '사람이 서툴게 짠 코드는 대개 겉모습도 서툽니다. AI의 코드는 <strong>틀렸을 때도 똑같이 깔끔</strong>합니다. 이름도 좋고 설명도 붙어 있습니다. 그래서 “잘 써 보인다”는 느낌은 맞았다는 증거가 되지 못합니다.'],
       ...split('AI 에이전트', '개발자', '코드 변경'), packets: [call('개발자', 'AI 에이전트', 0, '요금 계산'), give('AI 에이전트', '코드 변경', 1.4, '코드')],
-      code: 'function fee(min) {\n  if (min < 30) return 0;\n  const won = Math.ceil(min/10) * 500;\n  return Math.min(won, 15000);\n}',
+      code: {
+        JavaScript: 'function fee(min) {\n  if (min < 30) return 0;\n  const won = Math.ceil(min/10) * 500;\n  return Math.min(won, 15000);\n}',
+        Python: 'def fee(m):\n  if m < 30: return 0\n  won = math.ceil(m / 10) * 500\n  return min(won, 15000)',
+        Java: 'int fee(int min) {\n  if (min < 30) return 0;\n  int won = ceilDiv(min, 10) * 500;\n  return Math.min(won, 15000);\n}',
+        Kotlin: 'fun fee(min: Int): Int {\n  if (min < 30) return 0\n  val won = ceilDiv(min, 10) * 500\n  return minOf(won, 15000)\n}',
+      },
       cards: [{ title: '겉모습으로 알 수 있나', cols: ['보이는 것', '맞다는 증거?'], lines: marked([[['이름이 깔끔함', '아님'], 2.6, '', 'passed'], [['설명이 친절함', '아님'], 3, '', 'passed'], [['정한 값이 나옴', '맞음'], 3.4]]) }],
     },
     {

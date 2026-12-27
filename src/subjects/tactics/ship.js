@@ -22,7 +22,12 @@ export const ship = {
       kind: '해결', short: '제어와 관찰', title: '시계를 바꿔 끼웁니다',
       body: ['예약 서버가 시계를 직접 읽지 않고 <strong>밖에서 받게</strong> 고쳤습니다. 평소에는 진짜 시계를 받고, 시험할 때는 시험 도구가 “내일 아침 9시”라고 말해 줍니다. 하루가 0.01초로 줄었습니다. 데이터가 오는 곳을 바꿔 끼울 수 있게 하는 전술이 <strong>데이터 출처 추상화</strong>(abstract data sources)입니다.', '안의 상태를 넣거나 꺼내 볼 수 있는 시험용 창구를 두는 것은 <strong>전용 인터페이스</strong>(specialized interfaces)입니다. 상태를 여기저기 두지 않고 <strong>한곳에 모으면</strong>(localize state storage) 시작할 상태를 만들기도 쉽습니다.', '시험용 창구가 실제 서비스에 그대로 열려 있으면 공격자가 씁니다. 내보낼 때는 막아 둡니다.'],
       ...CLOCK, packets: [ask('controller', 'scheduler', 0, '내일 9시로'), ask('controller', 'server', 1.3, '알림 확인'), ask('server', 'scheduler', 2.5, '지금 몇 시?'), answer('scheduler', 'server', 3.7, '내일 9시')], notes: [{ on: 'server', at: 4.9, text: '알림을 보냄' }],
-      code: "const DAY = 24 * 60 * 60 * 1000;\n// now는 시계를 읽는 함수. 밖에서 받는다\nconst due = (visit, now) =>\n  visit - now() <= DAY;\ndue(visit, Date.now);          // 평소\ndue(visit, () => visit - DAY); // 시험",
+      code: {
+        JavaScript: "const DAY = 24 * 60 * 60 * 1000;\n// now는 시계를 읽는 함수. 밖에서 받는다\nconst due = (visit, now) =>\n  visit - now() <= DAY;\ndue(visit, Date.now);          // 평소\ndue(visit, () => visit - DAY); // 시험",
+        Python: 'DAY = 24 * 60 * 60\n# now는 시계를 읽는 함수. 밖에서 받는다\ndef due(visit, now):\n  return visit - now() <= DAY\ndue(visit, time.time)           # 평소\ndue(visit, lambda: visit - DAY)  # 시험',
+        Java: 'long DAY = 24 * 60 * 60 * 1000;\n// now는 시계를 읽는 함수. 밖에서 받는다\nboolean due(long visit,\n    Supplier<Long> now) {\n  return visit - now.get() <= DAY;\n}\ndue(visit, System::currentTimeMillis);\ndue(visit, () -> visit - DAY); // 시험',
+        Kotlin: 'val DAY = 24 * 60 * 60 * 1000L\n// now는 시계를 읽는 함수. 밖에서 받는다\nfun due(visit: Long, now: () -> Long) =\n  visit - now() <= DAY\ndue(visit, System::currentTimeMillis)\ndue(visit) { visit - DAY } // 시험',
+      },
     },
     {
       kind: '개념', short: '샌드박스', title: '마음껏 망쳐도 되는 곳',
