@@ -2,7 +2,7 @@
 import { write } from '../../story.js';
 import { process, row } from '../kit.js';
 
-export { fork, marked, row, stack, still, timeline } from '../kit.js';
+export { fork, marked, process, row, stack, still, timeline } from '../kit.js';
 
 export const legend = { ask: '부탁', answer: '답', write: '데이터' };
 export const data = write;
