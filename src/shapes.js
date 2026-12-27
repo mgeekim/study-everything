@@ -110,6 +110,12 @@ export const SHAPES = {
   calculator: (tone) => slab(tone, 24, 58, paint('white', rect(6, 6, 36, 12)), ...[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => paint(c === 2 ? 'gold' : 'white', rect(6 + c * 13, 24 + r * 10, 9, 7))))),
   lens: (tone) => [shade(22, 9), at(-4, -34, move('sway', 0, paint(tone, 'M11 18l7-6 16 20-7 6z'), paint(tone, ring(0, 0, 23)), paint('white', ring(0, 0, 17)), icon('M-9-5a11 11 0 0 1 9-7')))],
   egg: (tone) => [box('sand', 22, 22, 8, 7), move('sway', 0, paint(tone, 'M0-62C16-62 24-38 24-26A24 21 0 0 1-24-26C-24-38-16-62 0-62z'), icon('M-23-32l9 6 8-8 8 8 8-8 8 8 5-5'), paint('white', 'M-9-51q-7 7-7 12q5-3 7-12z'))],
+  // 카페
+  cup: (tone) => [shade(18), paint('white', 'M-19-48L-13 2A13 6 0 0 0 13 2L19-48z'), paint(tone, 'M-17.4-34L-14.6-10A14.6 6 0 0 0 14.6-10L17.4-34A17.4 6 0 0 1-17.4-34z'), svg('ellipse', { class: `paint ${tone}`, cy: -50, rx: 21, ry: 8 }), svg('ellipse', { class: 'paint white', cy: -53, rx: 15, ry: 5 })],
+  receipt: (tone) => [shade(22, 8), onFace(-23, 0, 62, paint('white', 'M0 0h46v60l-5.75-6-5.75 6-5.75-6-5.75 6-5.75-6-5.75 6-5.75-6-5.75 6z'), paint(tone, rect(7, 7, 32, 9)), icon('M8 24h18M34 24h4M8 32h14M34 32h4M8 42h30'))],
+  coupon: (tone) => [shade(28, 9), at(0, -30, move('sway', 0, paint(tone, 'M-32-17h64v10a7 7 0 0 0 0 14v10h-64v-10a7 7 0 0 0 0-14z'), icon('M14-17v5M14-6v5M14 6v5M-20 9L-2-9'), paint('white', ring(-18, -6, 4) + ring(-4, 6, 4))))],
+  machine: (tone) => [box('sand', 30, 24, 8, 4), put(0, -12, 8, box(tone, 28, 11, 34, 3)), put(0, 2, 38, box(tone, 30, 22, 16, 4)), onFace(-30, 24, 54, lamp(10, 8, 0, 'red'), lamp(20, 8, 2)), at(...iso(4, 14, 8), paint('dark', 'M-4-30h8v7h-8z'), paint('white', 'M-9-15h18l-3 15h-12z'))],
+  cookie: () => [box('white', 32, 32, 5, 14), put(0, 0, 5, cylinder('gold', 22, 9)), over(0, 0, 14, ...[[-9, -8], [8, -11], [1, 3], [-11, 9], [11, 9]].map(([x, y]) => paint('dark', ring(x, y, 3.2))))],
   // 병원
   doctor: () => [person('blue', 0, 0), paint('white', 'M-10-12v-8a10 10 0 0 1 20 0v20q-4 3.5-10 5q-6-1.5-10-5z'), icon('M-5-29l5 9 5-9M0-20V4M3-8h4')],
   hospital: (tone) => [box('white', 27, 22, 50, 3), put(0, 0, 50, box(tone, 28, 23, 5, 3)), onFace(-27, 22, 50, paint('red', 'M22 5h10v7h7v10h-7v7h-10v-7h-7v-10h7z'), paint('blue', rect(20, 35, 14, 15))), right(27, 22, 50, paint('blue', rect(8, 9, 9, 9) + rect(26, 9, 9, 9) + rect(8, 26, 9, 9) + rect(26, 26, 9, 9)))],
@@ -139,6 +145,7 @@ export const LOADS = {
   photo: load('M-12-9h24v18h-24z', 'M-9 5l6-7 5 5 3-3 4 5M5-5h.1'),
   ticket: load('M-12-7h24v4a3 3 0 0 0 0 6v4h-24v-4a3 3 0 0 0 0-6z', 'M4-5v10M-7-1h7M-7 3h5'),
   crate: load('M-11-8h22v16h-22z', 'M-6-5v10M-2-5v10M2-5v10M6-5v10'),
+  cup: load('M-9-10h18l-3 20h-12z', 'M-8-4h16'),
   row: load('M-14-6h28v12h-28z', 'M-6-6v12M4-6v12'),
   heart: load('M0 11C-18 0-13-13-5-11Q-1-10 0-6Q1-10 5-11C13-13 18 0 0 11z'),
 };
