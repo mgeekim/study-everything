@@ -82,6 +82,14 @@ export function createStage(root, cards, onTime) {
         for (const [x, y] of [iso(mix(x0, x1, k), y0), iso(x1, mix(y0, y1, k)), iso(mix(x0, x1, k), y1), iso(x0, mix(y0, y1, k))]) ends.push([x, y, x, y]);
       }
     }
+    // 카드의 모서리는 두 물체 사이의 연결선만 가릴 수도 있다
+    for (const [from, to, lane] of step.links ?? []) {
+      const [p, q] = line(from, to, lane).map((at) => iso(...at));
+      for (let k = 0; k <= 1; k += 0.125) {
+        const [x, y] = [mix(p[0], q[0], k), mix(p[1], q[1], k)];
+        ends.push([x, y, x, y]);
+      }
+    }
     const [x0, y0] = [0, 1].map((i) => Math.min(...ends.map((e) => e[i])));
     const [x1, y1] = [2, 3].map((i) => Math.max(...ends.map((e) => e[i])));
     const most = Math.max(Math.min((W - 40) / (x1 - x0), (H - 40) / (y1 - y0), 1.25), 0.05);
