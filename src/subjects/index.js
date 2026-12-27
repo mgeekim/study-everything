@@ -11,6 +11,7 @@ import { database } from './database/index.js';
 import { docker } from './docker/index.js';
 import { git } from './git/index.js';
 import { kubernetes } from './kubernetes/index.js';
+import { llmApp } from './llm-app/index.js';
 import { llmWiki } from './llm-wiki/index.js';
 import { network } from './network/index.js';
 import { observe } from './observe/index.js';
@@ -26,4 +27,4 @@ import { tactics } from './tactics/index.js';
 import { verify } from './verify/index.js';
 import { web } from './web/index.js';
 
-export const subjects = [git, shell, os, database, orm, network, api, security, auth, docker, kubernetes, patterns, system, tactics, observe, codingAgent, verify, supply, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
+export const subjects = [git, shell, os, database, orm, network, api, security, auth, docker, kubernetes, patterns, system, tactics, llmApp, observe, codingAgent, verify, supply, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
