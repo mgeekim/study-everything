@@ -5,6 +5,7 @@ import { auth } from './auth/index.js';
 import { cameraDev } from './camera-dev/index.js';
 import { cameraUse } from './camera-use/index.js';
 import { camera } from './camera/index.js';
+import { codingAgent } from './coding-agent/index.js';
 import { database } from './database/index.js';
 import { docker } from './docker/index.js';
 import { git } from './git/index.js';
@@ -24,4 +25,4 @@ import { tactics } from './tactics/index.js';
 import { verify } from './verify/index.js';
 import { web } from './web/index.js';
 
-export const subjects = [git, shell, os, database, orm, network, security, auth, docker, kubernetes, patterns, system, tactics, observe, verify, supply, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
+export const subjects = [git, shell, os, database, orm, network, security, auth, docker, kubernetes, patterns, system, tactics, observe, codingAgent, verify, supply, rust, web, android, androidApp, camera, cameraDev, cameraUse, llmWiki];
